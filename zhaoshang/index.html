@@ -2093,6 +2093,204 @@ button.pf-name { border: 0; background: none; padding: 0; cursor: pointer; }
   .inv-menu { min-width: min(268px, calc(100vw - 40px)); }
   .stage-pop { width: min(280px, calc(100vw - 16px)); }
 }
+
+/* ===================== 2026-12 迭代十（覆盖层：任务信息卡 / 周视图 / 行内文件 / 表头筛选排序 / 行高密度 / 示例横幅 / 存储统计） ===================== */
+/* ---- 9. 列表行高密度与操作图标尺寸 ---- */
+:root { --row-h: 42px; --act-sz: 34px; --act-ico: 16px; }
+:root[data-row-density="compact"] { --row-h: 36px; --act-sz: 30px; --act-ico: 15px; }
+:root[data-row-density="normal"]  { --row-h: 42px; --act-sz: 34px; --act-ico: 16px; }
+:root[data-row-density="roomy"]   { --row-h: 50px; --act-sz: 40px; --act-ico: 17px; }
+:root[data-row-density="touch"]   { --row-h: 56px; --act-sz: 44px; --act-ico: 18px; }
+.ptable.project-table tbody td, .ptable.contact-table tbody td {
+  height: var(--row-h); padding-top: 2px; padding-bottom: 2px; vertical-align: middle; }
+.ptable.project-table thead th, .ptable.contact-table thead th { padding-top: 6px; padding-bottom: 6px; }
+.ptable.project-table thead th.th-acts, .ptable.project-table td.t-acts {
+  width: calc(var(--act-sz) * 4 + 34px); min-width: calc(var(--act-sz) * 4 + 34px); max-width: calc(var(--act-sz) * 4 + 34px); }
+.ptable.contact-table thead th.th-acts, .ptable.contact-table td.t-acts {
+  width: calc(var(--act-sz) * 3 + 28px); min-width: calc(var(--act-sz) * 3 + 28px); max-width: calc(var(--act-sz) * 3 + 28px); }
+.project-table .t-acts-grid { grid-template-columns: repeat(4, var(--act-sz)); gap: 6px; }
+.contact-table .t-acts-grid { grid-template-columns: repeat(3, var(--act-sz)); gap: 6px; }
+.project-table .t-btn, .contact-table .t-btn {
+  width: var(--act-sz); min-width: var(--act-sz); max-width: var(--act-sz);
+  height: var(--act-sz); min-height: var(--act-sz); padding: 0; }
+.project-table .t-btn .ricon, .contact-table .t-btn .ricon { font-size: calc(var(--act-ico) * var(--fs)); }
+.contact-table td.c-edit { padding: 2px 5px; }
+.contact-table .cell-input { height: calc(var(--row-h) - 6px); min-height: 0; padding: 2px 6px; }
+/* ---- 7 / 8. 表头每列排序与筛选 ---- */
+.ptable thead th.th-sort { padding: 0; }
+.th-sort-btn { display: inline-flex; align-items: center; gap: 5px; width: 100%; min-height: 34px;
+  padding: 4px 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.th-sort-btn .ricon { font-size: calc(13px * var(--fs)); color: var(--text-3); flex: none; }
+.th-sort-btn.on { color: var(--accent-text); font-weight: 650; }
+.th-sort-btn.on .ricon { color: var(--accent-text); }
+.th-filter-btn { display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 24px; height: 24px; border: 0; border-radius: 6px; background: none; color: var(--text-3); cursor: pointer; }
+.th-filter-btn .ricon { font-size: calc(12px * var(--fs)); }
+.th-filter-btn.on { color: var(--accent-text); background: var(--accent-soft); }
+@media (hover:hover) { .th-sort-btn:hover, .th-filter-btn:hover { background: var(--surface-3); color: var(--accent-text); } }
+.th-sort-btn:focus-visible, .th-filter-btn:focus-visible { outline: none; box-shadow: var(--focus); }
+.ptable th[data-col]::after { display: none; }
+.ptable th[data-col] { padding-right: 4px; }
+.ptable th[data-col]:not(.col-name) { cursor: default; }
+.ptable th.col-dragging { opacity: .45; }
+/* 单元格校验提醒 */
+.cell-input.invalid { border-color: var(--danger) !important; background: var(--danger-soft) !important; }
+.field input.invalid, .field select.invalid { border-color: var(--danger) !important; }
+.pe-field-err { font-size: calc(11px * var(--fs)); color: var(--danger); margin-top: 3px; line-height: 1.4; }
+.pe-field-err:empty { display: none; }
+/* 通讯录横向滑动 + 底部滚动条 */
+.table-wrap.h-drag { touch-action: pan-y; }
+.table-wrap.h-dragging { cursor: grabbing; user-select: none; }
+.contact-table td.c-edit .cell-input { cursor: text; }
+.demo-banner { display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 14px; padding: 11px 14px; border: 1px solid color-mix(in srgb, var(--warn, #e8a13a) 45%, var(--border));
+  border-radius: 12px; background: color-mix(in srgb, var(--warn, #e8a13a) 11%, var(--surface)); }
+.demo-banner > .ricon { font-size: calc(20px * var(--fs)); color: var(--warn, #e8a13a); flex: none; }
+.demo-banner-t { flex: 1 1 240px; font-size: calc(13px * var(--fs)); color: var(--text); line-height: 1.5; }
+.demo-banner-btn { flex: none; min-height: 36px; padding: 6px 12px; border: 0; border-radius: 8px;
+  background: var(--warn, #e8a13a); color: #fff; font-size: calc(12.5px * var(--fs)); font-weight: 650; cursor: pointer; }
+.demo-banner-btn:focus-visible { outline: none; box-shadow: var(--focus); }
+/* ---- 1. 任务信息卡（与日程信息弹窗同构） ---- */
+.sch-detail.task-detail .sch-hero { --c: var(--accent); }
+.sch-detail.task-detail.done .sch-hero { --c: var(--ok); }
+.sch-detail.task-detail.over .sch-hero { --c: var(--danger); }
+.task-detail .sch-hero-time { font-size: calc(12px * var(--fs)); color: var(--text-2); }
+/* ---- 2. 日历周视图（左侧时间轴 + 点击拖拽创建精确日程） ---- */
+.wcal { border-radius: 16px; box-shadow: 0 2px 18px rgba(20,30,50,.05); background: var(--surface); }
+.wcal-scroll { overflow-x: auto; overflow-y: hidden; border-radius: 0 0 16px 16px; }
+.wcal-inner { min-width: 680px; }
+.wcal-head { display: grid; grid-template-columns: 58px repeat(7, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border); background: var(--surface-2); }
+.wcal-corner { border-right: 1px solid var(--border); }
+.wcal-dayhead { display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 8px 4px; border-right: 1px solid var(--border); }
+.wcal-dayhead:last-child { border-right: 0; }
+.wcal-dayhead .wd { font-size: calc(11px * var(--fs)); color: var(--text-3); }
+.wcal-dayhead .dn { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  font-size: calc(13.5px * var(--fs)); font-weight: 650; color: var(--text); }
+.wcal-dayhead.today .dn { background: var(--danger); color: #fff; }
+.wcal-allday { display: grid; grid-template-columns: 58px repeat(7, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border); }
+.wcal-allday-lab { display: grid; place-items: center; font-size: calc(10px * var(--fs)); color: var(--text-3);
+  border-right: 1px solid var(--border); }
+.wcal-allday-cell { min-height: 26px; padding: 3px; border-right: 1px solid var(--border); }
+.wcal-allday-cell:last-child { border-right: 0; }
+.wcal-allday-ev { display: block; width: 100%; padding: 2px 5px; border: 0; border-left: 3px solid var(--c, var(--accent));
+  border-radius: 5px; background: color-mix(in srgb, var(--c, var(--accent)) 15%, var(--surface));
+  color: var(--text); font-size: calc(10px * var(--fs)); text-align: left; overflow: hidden; white-space: nowrap;
+  text-overflow: ellipsis; cursor: pointer; }
+.wcal-body { position: relative; display: grid; grid-template-columns: 58px repeat(7, minmax(0, 1fr)); }
+.wcal-axis { position: relative; border-right: 1px solid var(--border); }
+.wcal-axis-t { position: absolute; right: 6px; transform: translateY(-50%); font-size: calc(10px * var(--fs));
+  color: var(--text-3); font-variant-numeric: tabular-nums; }
+.wcal-col { position: relative; border-right: 1px solid var(--border); touch-action: none; cursor: crosshair; }
+.wcal-col:last-child { border-right: 0; }
+.wcal-col.today { background: color-mix(in srgb, var(--accent) 3.5%, var(--surface)); }
+.wcal-hr { position: absolute; left: 0; right: 0; height: 1px; background: var(--border); pointer-events: none; }
+.wcal-hr.half { background: color-mix(in srgb, var(--border) 50%, transparent); }
+.wcal-now { position: absolute; left: 0; right: 0; height: 2px; background: var(--danger); pointer-events: none; z-index: 4; }
+.wcal-now::before { content: ""; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px;
+  border-radius: 50%; background: var(--danger); }
+.wcal-ev { position: absolute; left: 3px; right: 3px; z-index: 2; overflow: hidden;
+  padding: 3px 6px; border: 0; border-left: 3px solid var(--c, var(--accent)); border-radius: 6px;
+  background: color-mix(in srgb, var(--c, var(--accent)) 16%, var(--surface)); color: var(--text);
+  font-size: calc(10.5px * var(--fs)); line-height: 1.3; text-align: left; cursor: pointer; }
+.wcal-ev b { display: block; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wcal-ev small { display: block; color: var(--text-3); font-size: calc(9.5px * var(--fs)); white-space: nowrap; }
+.wcal-ev.task-ev { border-left-style: dashed; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, var(--accent)) 40%, transparent); }
+.wcal-sel { position: absolute; left: 3px; right: 3px; z-index: 3; pointer-events: none;
+  border: 1px dashed var(--accent); border-radius: 6px; background: color-mix(in srgb, var(--accent) 20%, var(--surface));
+  display: flex; align-items: center; justify-content: center; font-size: calc(10px * var(--fs));
+  color: var(--accent-text); font-weight: 650; }
+.wcal-tip { padding: 8px 12px; font-size: calc(11.5px * var(--fs)); color: var(--text-3);
+  border-top: 1px solid var(--border); }
+/* ---- 10. 日历头部：年月右侧集成显示内容 / 行程类型下拉，紧凑今天与左右按钮 ---- */
+.cal-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 16px; }
+.cal-head-title { font-size: calc(18px * var(--fs)); font-weight: 650; margin-right: auto; white-space: nowrap; }
+.cal-h-ctrl { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cal-h-sel { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 4px 9px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--text-2);
+  font-size: calc(12px * var(--fs)); }
+.cal-h-sel select { border: 0; background: none; color: var(--text); font: inherit; cursor: pointer; max-width: 116px; }
+.cal-h-sel .ricon { font-size: calc(13px * var(--fs)); color: var(--text-3); }
+.cal-h-nav { display: inline-flex; align-items: center; gap: 3px; }
+.cal-h-nav .btn { min-height: 32px; padding: 4px 10px; font-size: calc(12px * var(--fs)); }
+.cal-h-nav .icon-btn { width: 32px; height: 32px; min-width: 32px; border-radius: 8px; }
+.cal-h-nav .icon-btn .ricon { font-size: calc(17px * var(--fs)); }
+.cal-h-manage .btn { min-height: 32px; padding: 4px 9px; font-size: calc(12px * var(--fs)); }
+@media (max-width: 760px) {
+  .cal-head { padding: 10px 10px; gap: 6px; }
+  .cal-head-title { font-size: calc(15px * var(--fs)); width: 100%; margin-right: 0; }
+  .cal-h-ctrl { width: 100%; justify-content: space-between; gap: 4px; }
+  .cal-h-sel { flex: 1 1 0; min-width: 0; padding: 4px 6px; min-height: 32px; }
+  .cal-h-sel select { max-width: none; width: 100%; font-size: 13px; }
+  .cal-h-sel .ricon { display: none; }
+  .cal-h-nav .btn { min-height: 32px; padding: 3px 8px; }
+  .wcal-inner { min-width: 600px; }
+  .wcal-head, .wcal-allday, .wcal-body { grid-template-columns: 44px repeat(7, minmax(0, 1fr)); }
+  .wcal-dayhead .dn { width: 26px; height: 26px; font-size: calc(12px * var(--fs)); }
+}
+/* ---- 3. 项目文件管理：行内信息展示 / 折叠 / 顶部编辑按钮 ---- */
+.pfm-acts .btn { min-height: 34px; padding: 4px 9px; font-size: calc(12px * var(--fs)); }
+.pfm-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 14px; margin-top: 7px; }
+.pfm-info-item { display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: calc(11.5px * var(--fs)); }
+.pfm-info-k { flex: none; color: var(--text-3); }
+.pfm-info-v { color: var(--text); word-break: break-word; }
+.pfm-desc-box { margin-top: 6px; padding: 2px 0 2px 9px; border: 0; border-left: 2px solid var(--accent);
+  font-size: calc(11.5px * var(--fs)); line-height: 1.55; color: var(--text-2); word-break: break-word; }
+.pfm-desc-box.empty { border-left-color: var(--border); color: var(--text-3); }
+.pfm-desc-box.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pfm-desc-toggle { margin-left: 6px; border: 0; background: none; color: var(--accent-text);
+  font-size: calc(11px * var(--fs)); font-weight: 600; cursor: pointer; padding: 0 2px; }
+.pfm-edit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px 12px; margin-top: 8px; }
+.pfm-edit-grid .field { margin: 0; }
+.pfm-edit-grid .field label { font-size: calc(11px * var(--fs)); color: var(--text-3); margin-bottom: 3px; }
+.pfm-edit-grid input, .pfm-edit-grid textarea { width: 100%; min-height: 34px; padding: 5px 8px;
+  border: 1px solid var(--border); border-radius: 7px; background: var(--surface);
+  color: var(--text); font: inherit; font-size: calc(12px * var(--fs)); }
+.pfm-edit-grid textarea { min-height: 56px; resize: vertical; }
+.pfm-edit-foot { display: flex; gap: 8px; margin-top: 8px; }
+.pfm-edit-foot .btn { min-height: 32px; padding: 4px 10px; font-size: calc(12px * var(--fs)); }
+/* ---- 4. 通讯录单位下拉 + 新建选项 ---- */
+.cell-input.org-select { cursor: pointer; }
+.org-new-opt { font-weight: 700; color: var(--accent-text); }
+/* ---- 6. 本地文件夹链接状态 ---- */
+.fs-status { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 5px 12px;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2);
+  color: var(--text-2); font-size: calc(12px * var(--fs)); font-weight: 600; white-space: nowrap; }
+.fs-status .ricon { font-size: calc(15px * var(--fs)); flex: none; }
+.fs-status.on { border-color: color-mix(in srgb, var(--ok) 45%, var(--border));
+  background: color-mix(in srgb, var(--ok) 12%, var(--surface)); color: var(--ok); }
+.fs-status.off { border-color: color-mix(in srgb, var(--warn, #e8a13a) 45%, var(--border));
+  background: color-mix(in srgb, var(--warn, #e8a13a) 12%, var(--surface)); color: var(--warn, #e8a13a); }
+.fs-status.no { border-color: var(--border-strong); color: var(--text-3); }
+.fs-btns { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+/* ---- 12. 存储空间占用 ---- */
+.storage-box { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid var(--border);
+  border-radius: 11px; background: var(--surface-2); }
+.storage-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.storage-big { display: flex; flex-direction: column; gap: 2px; }
+.storage-big b { font-size: calc(20px * var(--fs)); font-weight: 700; color: var(--accent-text); }
+.storage-big small { font-size: calc(11px * var(--fs)); color: var(--text-3); }
+.storage-bar { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+.storage-bar > i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+.storage-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 6px 14px; }
+.storage-row { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: calc(12px * var(--fs)); color: var(--text-2); }
+.storage-row b { font-variant-numeric: tabular-nums; color: var(--text); }
+.storage-note { font-size: calc(11px * var(--fs)); color: var(--text-3); line-height: 1.55; }
+/* ---- 迭代十补充：标签排序按钮 / 单列筛选静态字段名 ---- */
+.itag-move { width: 30px; height: 30px; flex: none; }
+.itag-move .ricon { font-size: calc(13px * var(--fs)); }
+.pf-field-static { flex: none; min-width: 96px; padding: 6px 8px; border-radius: 8px;
+  background: var(--surface-2); color: var(--text-2); font-size: calc(12.5px * var(--fs)); font-weight: 600; }
+@media (max-width: 760px) {
+  .pf-field-static { flex: 1 1 100%; }
+  .demo-banner { padding: 10px; }
+  .demo-banner-t { flex: 1 1 100%; font-size: calc(12px * var(--fs)); }
+  .demo-banner-btn { width: 100%; }
+  .pfm-edit-grid { grid-template-columns: 1fr; }
+}
 </style>
 
 </head>
@@ -2219,7 +2417,7 @@ const CONTACT_FIELDS = [['org','单位'],['duty','职务'],['name','姓名'],['t
 const KEYS = { real: 'wb.real.v1', demo: 'wb.demo.v1', theme: 'wb.theme.v1', backups: 'wb.backups.v1',
                accent: 'wb.accent.v1', scale: 'wb.scale.v1', themeMode: 'wb.themeMode.v1',
                cols: 'wb.cols.v1', side: 'wb.side.v1', pageSize: 'wb.pageSize.v1',
-               lock: 'wb.lock.v1' };
+               lock: 'wb.lock.v1', rowDensity: 'wb.rowDensity.v1' };
 const ROUTES = [
   { id: 'board',    name: '项目',     ico: 'ri-dashboard-line',  sub: '招商项目跟进' },
   { id: 'schedule', name: '任务行程', ico: 'ri-calendar-line',   sub: '任务、外勤与出差' },
@@ -2339,7 +2537,7 @@ const DEFAULT_DB = () => ({
   projects: [], tasks: [], schedule: [], contacts: [],
   intelDocs: [], intelTabs: {}, intelTabsDef: DEFAULT_INTEL_TABS(),
   schTypes: DEFAULT_SCH_TYPES(),
-  cats: CATS.slice(),
+  cats: CATS.slice(), orgs: [],
   logs: [], meta: { version: '1.3', lastSaved: 0 }, isDemo: false
 });
 /* 行程类型取值（兼容旧数据：缺失时回退默认四类） */
@@ -2367,6 +2565,10 @@ function ensureSchema() {
   if (!DB.intelTabsDef.length) DB.intelTabsDef = DEFAULT_INTEL_TABS();
   if (!DB.intelTabs || typeof DB.intelTabs !== 'object' || Array.isArray(DB.intelTabs)) DB.intelTabs = {};
   if (!Array.isArray(DB.intelDocs)) DB.intelDocs = [];
+  if (!Array.isArray(DB.orgs)) DB.orgs = [];
+  DB.orgs = DB.orgs.filter(x => typeof x === 'string' && x.trim());
+  (DB.contacts || []).forEach(c => { if (c && c.org && c.org.trim() && !DB.orgs.includes(c.org.trim())) DB.orgs.push(c.org.trim()); });
+  if (DB.profile && DB.profile.org && DB.profile.org.trim() && !DB.orgs.includes(DB.profile.org.trim())) DB.orgs.push(DB.profile.org.trim());
   const keys = DB.intelTabsDef.map(t => t.k);
   DB.intelDocs.forEach(d => { if (!keys.includes(d.tab || 'policy')) d.tab = keys[0]; });
   if (!keys.includes(intelKey)) intelKey = keys[0];
@@ -2404,6 +2606,14 @@ let viewCtx = '', scrollMem = {};
 /* 1.1 项目列表：高级筛选条件 + 排序状态（跨渲染保留） */
 const projView = { conds: [], sort: { k: '', dir: 'asc' } };
 
+const ROW_DENSITIES = [['compact', '紧凑', 36], ['normal', '标准', 42], ['roomy', '宽松', 50], ['touch', '触控', 56]];
+const rowDensity = () => { const v = pref(KEYS.rowDensity, 'normal'); return ROW_DENSITIES.some(x => x[0] === v) ? v : 'normal'; };
+function applyRowDensity(v) {
+  const val = ROW_DENSITIES.some(x => x[0] === v) ? v : 'normal';
+  document.documentElement.dataset.rowDensity = val;
+  try { localStorage.setItem(KEYS.rowDensity, val); } catch (e) {}
+  return val;
+}
 const STORE_LABEL = { fs: '本地数据包', local: '浏览器存储', memory: '内存态' };
 const STORE_NOTE = { fs: '已挂载本地目录，改动双向同步到 JSON / Markdown 文件',
   local: '浏览器本地存储，导出整包可迁移', memory: '不持久，关闭页面将丢失' };
@@ -2913,7 +3123,7 @@ function render() {
   layoutCalSpans();
   fitProgressList();
   bindMarquee($('#view'));
-  if (curRoute === 'settings' && !settingsSub) bindProfileAutoSave();
+  if (curRoute === 'settings' && !settingsSub) { bindProfileAutoSave(); refreshStorageBox(); }
 }
 /* 详情页进展列表：默认只展示最近 fit 条，其余向下滚动查看（按实际排版高度裁切） */
 function fitProgressList() {
@@ -3129,6 +3339,9 @@ function openEditor(type, id, prefill) {
     if (type === 'schedule') { data.type = data.type || schTypeNames()[0] || '外勤'; data.date = data.date || dstr(now()); data.time = data.time || '09:00'; data.allDay = data.allDay || '否'; }
     if (type === 'contact') data.category = catList()[0] || '企业方';
   }
+  const orgList = type === 'contact' ? orgOptions() : [];
+  const orgDatalist = type === 'contact'
+    ? el('datalist', { id: 'orgOpts' }, ...orgList.map(v => el('option', { value: v }))) : null;
   const form = el('form', { id:'editForm', novalidate: true, spellcheck:'false', autocomplete:'off' });
   const grid = el('div', { class:'form-grid' });
   fieldDefs(type).forEach(f => {
@@ -3177,13 +3390,20 @@ function openEditor(type, id, prefill) {
       input.value = data[f.k] || '';
     } else {
       input = el('input', { id: fid, name: f.k, type: f.t, required: f.req || null,
-                            spellcheck:'false', autocomplete:'off', placeholder: f.l });
+                            spellcheck:'false', autocomplete:'off', placeholder: f.l,
+                            list: (type === 'contact' && f.k === 'org') ? 'orgOpts' : null });
       input.value = data[f.k] || '';
+      if (type === 'contact' && contactFieldError(f.k, input.value)) markInvalid(input, true);
+      if (type === 'contact' && ['tel', 'mobile', 'email'].includes(f.k)) {
+        input.addEventListener('input', () => { if (!contactFieldError(f.k, input.value)) markInvalid(input, false); });
+        input.addEventListener('blur', () => markInvalid(input, !!contactFieldError(f.k, input.value)));
+      }
     }
     grid.append(el('div', { class:'field' + (f.full ? ' full' : '') },
       el('label', { for: fid }, ico(PF_ICON(f.k), 'sm'), el('span', { text: f.l + (f.req ? ' *' : '') })), input));
   });
   form.append(grid);
+  if (orgDatalist) form.append(orgDatalist);
   if (type === 'schedule') {
     const ad = $('#f_allDay', form), ti = $('#f_time', form), te = $('#f_timeEnd', form);
     const syncAD = () => { const off = ad.value === '是'; ti.disabled = off; te.disabled = off;
@@ -3199,6 +3419,12 @@ function openEditor(type, id, prefill) {
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (!form.reportValidity()) return;
+    if (type === 'contact') {
+      for (const f of fieldDefs(type)) {
+        const inp = form.elements[f.k], err = contactFieldError(f.k, inp ? inp.value.trim() : '');
+        if (err) { markInvalid(inp, true); toast(((CONTACT_FIELDS.find(([x]) => x === f.k) || [f.l])[1] || f.l) + '：' + err); return; }
+      }
+    }
     submit.disabled = true;                     // 提交后禁用，避免重复写入（PRD 4.2）
     const obj = {};
     fieldDefs(type).forEach(f => { const n = form.elements[f.k]; obj[f.k] = n ? n.value.trim() : ''; });
@@ -3457,14 +3683,18 @@ function progressFileChips(p, g) {
   return chips.length ? el('div', { class: 'prog-files' },
     el('span', { class: 'prog-files-lab' }, ico(ICO.folder, 'sm'), el('span', { text: '附件' })), ...chips) : null;
 }
-/* 项目文件管理页：全屏管理，可分类 / 加标签 / 描述 / 编制日期，支持搜索筛选 */
+/* 项目文件管理页：默认行内展示分类 / 标签 / 编制日期 / 描述（可折叠），点顶部「编辑信息」行内编辑 */
 function openProjectFileManage(id) {
   const p = DB.projects.find(x => x.id === id);
   if (!p) return;
-  let q = '', cat = '';
+  let q = '', cat = '', editMode = false;
   const wrap = el('div', { class: 'pfm' });
   const bar = el('div', { class: 'pfm-bar' });
   const list = el('div', { class: 'pfm-list' });
+  const dl = el('datalist', { id: 'pfmCats' }, ...FILE_CATS.map(c => el('option', { value: c })));
+  const infoItem = (k, v) => el('div', { class: 'pfm-info-item' },
+    el('span', { class: 'pfm-info-k', text: k + '：' }),
+    el('span', { class: 'pfm-info-v', text: v || '—' }));
   const draw = () => {
     const files = p.files || [];
     const hits = files.filter(f => (!cat || (f.category || '未分类') === cat) &&
@@ -3477,31 +3707,73 @@ function openProjectFileManage(id) {
     const catSel = el('select', { class: 'pfm-cat', 'aria-label': '按分类筛选' },
       el('option', { value: '', text: '全部分类' }), ...cats.map(c => el('option', { value: c, text: c, selected: cat === c })));
     catSel.addEventListener('change', () => { cat = catSel.value; draw(); });
+    const editToggle = el('button', { class: 'btn' + (editMode ? ' btn-primary' : ''), type: 'button',
+      'aria-pressed': String(editMode), title: editMode ? '退出行内编辑，返回信息展示' : '在每一行内编辑分类 / 标签 / 编制日期 / 描述' },
+      ico(editMode ? ICO.check : ICO.edit, 'sm'), el('span', { text: editMode ? '完成编辑' : '编辑信息' }));
+    editToggle.addEventListener('click', () => { editMode = !editMode; draw(); });
     bar.replaceChildren(
       el('div', { class: 'pfm-bar-top' },
         el('button', { class: 'btn', type: 'button',
           onclick: () => { closeDlg(); detailId = p.id; render(); } }, ico(ICO.back, 'sm'), el('span', { text: '返回项目详情' })),
         el('div', { class: 'pfm-bar-acts' },
+          editToggle,
           btn(ICO.upload, '上传文件', 'btn-primary', 'proj-file-manage-upload', { id: p.id }),
           btn(ICO.folder, '打开项目文件夹', '', 'proj-folder-open', { id: p.id }))),
       el('div', { class: 'pfm-bar-filters' }, search, catSel,
-        el('span', { class: 'pfm-count', text: '共 ' + files.length + ' 个文件' + (q || cat ? '，匹配 ' + hits.length + ' 个' : '') })));
-    list.replaceChildren(...(hits.length ? hits.map(f => el('div', { class: 'pfm-row' },
-      el('span', { class: 'pfm-ico', 'aria-hidden': 'true' }, ico(fileIcon(f.name))),
-      el('div', { class: 'pfm-main' },
-        el('button', { class: 'pfm-name', type: 'button', dataset: { act: 'proj-file-open', id: p.id, value: f.id }, text: f.name }),
-        el('div', { class: 'pfm-tags' },
-          f.category ? el('span', { class: 'pfm-cat-tag', text: f.category }) : null,
-          ...fileTagsOf(f).map(t => el('span', { class: 'pfm-tag', text: '#' + t })),
-          el('span', { class: 'pfm-meta', text: fmtSize(f.size) + (f.compiledAt ? ' · 编制 ' + f.compiledAt : '') })),
-        f.desc ? el('div', { class: 'pfm-desc', text: f.desc }) : null),
-      el('div', { class: 'pfm-acts' },
-        btn(ICO.download, '下载', '', 'proj-file-download', { id: p.id, value: f.id }),
-        btn(ICO.edit, '编辑', '', 'proj-file-edit', { id: p.id, value: f.id }),
-        btn(ICO.trash, '删除', '', 'proj-file-del', { id: p.id, value: f.id }))))
-      : [el('div', { class: 'att-empty', text: (q || cat) ? '没有匹配的项目文件' : '暂无项目文件，点「上传文件」添加' })]));
+        el('span', { class: 'pfm-count', text: '共 ' + files.length + ' 个文件' + (q || cat ? '，匹配 ' + hits.length + ' 个' : '') +
+          (editMode ? ' · 行内编辑模式' : '') })));
+    list.replaceChildren(...(hits.length ? hits.map(f => {
+      const main = el('div', { class: 'pfm-main' },
+        el('button', { class: 'pfm-name', type: 'button', dataset: { act: 'proj-file-open', id: p.id, value: f.id }, text: f.name }));
+      if (editMode) {
+        const catI = el('input', { type: 'text', value: f.category || '', list: 'pfmCats', placeholder: '选择或输入分类', 'aria-label': '分类：' + f.name });
+        const tagI = el('input', { type: 'text', value: fileTagsOf(f).join('、'), placeholder: '多个标签用逗号或顿号分隔', 'aria-label': '标签：' + f.name });
+        const dateI = el('input', { type: 'date', value: f.compiledAt || '', 'aria-label': '编制日期：' + f.name });
+        const descI = el('textarea', { rows: 2, placeholder: '描述文件内容', 'aria-label': '描述文件：' + f.name });
+        descI.value = f.desc || '';
+        const field = (lab, node) => el('div', { class: 'field' }, el('label', { text: lab }), node);
+        main.append(
+          el('div', { class: 'pfm-edit-grid' },
+            field('分类', catI), field('标签', tagI), field('编制日期', dateI), field('描述文件', descI)),
+          el('div', { class: 'pfm-edit-foot' },
+            el('button', { class: 'btn btn-primary btn-sm', type: 'button', text: '保存此文件信息',
+              onclick: () => {
+                mutate(() => {
+                  f.category = catI.value.trim();
+                  f.tags = fileTagsOf({ tags: tagI.value });
+                  f.compiledAt = dateI.value;
+                  f.desc = descI.value.trim();
+                  p.updated = now();
+                }, { type: '项目', text: p.name + '：更新项目文件「' + f.name + '」的元数据', projectId: p.id });
+                toast('已保存「' + f.name + '」的信息');
+              } })));
+      } else {
+        const desc = f.desc || '';
+        const long = desc.length > 120 || desc.split('\n').length > 2;
+        const descBox = el('div', { class: 'pfm-desc-box' + (long ? ' clamp' : '') + (!desc ? ' empty' : ''), text: desc || '—' });
+        let folded = long;
+        const info = el('div', { class: 'pfm-info-grid' },
+          infoItem('分类', f.category || '未分类'),
+          infoItem('标签', fileTagsOf(f).map(t => '#' + t).join(' ')),
+          infoItem('编制日期', f.compiledAt || '未填写'),
+          infoItem('文件大小', fmtSize(f.size)));
+        const tog = long ? el('button', { class: 'pfm-desc-toggle', type: 'button', text: '展开',
+          onclick: () => { folded = !folded; descBox.classList.toggle('clamp', folded);
+            descBox.textContent = desc || '—'; tog.textContent = folded ? '展开' : '收起'; } }) : null;
+        const descWrap = el('div', { class: 'pfm-info-item' },
+          el('span', { class: 'pfm-info-k', text: '描述文件：' }),
+          el('div', { style: { flex: '1', minWidth: '0' } }, descBox, tog));
+        main.append(info, descWrap);
+      }
+      return el('div', { class: 'pfm-row' },
+        el('span', { class: 'pfm-ico', 'aria-hidden': 'true' }, ico(fileIcon(f.name))),
+        main,
+        el('div', { class: 'pfm-acts' },
+          btn(ICO.download, '下载', '', 'proj-file-download', { id: p.id, value: f.id }),
+          btn(ICO.trash, '删除', '', 'proj-file-del', { id: p.id, value: f.id })));
+    }) : [el('div', { class: 'att-empty', text: (q || cat) ? '没有匹配的项目文件' : '暂无项目文件，点「上传文件」添加' })]));
   };
-  wrap.append(bar, list);
+  wrap.append(bar, list, dl);
   draw();
   showDialog([
     el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '项目文件管理 · ' + p.name }),
@@ -3894,11 +4166,24 @@ function renderProjectTable(list, cols) {
   const wrap = el('div', { class: 'table-wrap' },
     el('table', { class: 'ptable project-table' },
       el('caption', { class: 'vh', text: '项目列表：每行一个项目，最右侧固定为查看、修改、更新进展、变更状态四个操作；表头可拖动调整列顺序' }),
-      el('thead', {}, el('tr', {}, ...cols.map(c => el('th', {
-        scope: 'col', 'data-col': c.k,
-        class: c.k === 'name' ? 'col-name' : '',
-        title: c.k === 'name' ? '项目名称固定在第一列' : '按住左右拖动可调整列顺序，松开即保存',
-        text: c.l })), el('th', { scope: 'col', class: 'th-acts', text: '操作' }))),
+      el('thead', {}, el('tr', {}, ...cols.map(c => {
+        const on = projView.sort.k === c.k, dir = projView.sort.dir;
+        const filtered = projView.conds.some(x => x.k === c.k);
+        const arrow = on ? (dir === 'desc' ? ICO.down : ICO.up) : ICO.sort;
+        return el('th', {
+          scope: 'col', 'data-col': c.k, class: 'th-sort' + (c.k === 'name' ? ' col-name' : ''),
+          'aria-sort': on ? (dir === 'desc' ? 'descending' : 'ascending') : 'none',
+          title: '点击列名排序，点漏斗按该列筛选；按住表头空白处左右拖动可调整列顺序'
+        },
+          el('button', { class: 'th-sort-btn' + (on ? ' on' : ''), type: 'button',
+            dataset: { act: 'proj-head-sort', value: c.k },
+            'aria-label': '按「' + c.l + '」' + (on && dir === 'asc' ? '降序' : '升序') + '排列' },
+            el('span', { text: c.l }), ico(arrow, 'sm')),
+          el('button', { class: 'th-filter-btn' + (filtered ? ' on' : ''), type: 'button',
+            dataset: { act: 'proj-head-filter', value: c.k },
+            'aria-label': '按「' + c.l + '」筛选',
+            'aria-pressed': String(filtered), title: '按「' + c.l + '」筛选' }, ico(ICO.filter, 'sm')));
+      }), el('th', { scope: 'col', class: 'th-acts', text: '操作' }))),
       el('tbody', {}, ...list.map(p => el('tr', {},
         ...cols.map(c => {
           const val = c.get(p);
@@ -3945,7 +4230,7 @@ function bindColDrag(wrap) {
   thead.addEventListener('pointerdown', e => {
     if (e.pointerType !== 'mouse' || e.button !== 0 || drag) return;
     const th = e.target.closest('th[data-col]');
-    if (!th || th.dataset.col === 'name') return;
+    if (!th || th.dataset.col === 'name' || e.target.closest('button')) return;
     drag = { th, key: th.dataset.col, sx: e.clientX, sy: e.clientY, started: false, origin: colKeys().slice(), ghost: null };
     try { thead.setPointerCapture(e.pointerId); } catch (err) {}
     e.preventDefault();
@@ -3956,7 +4241,7 @@ function bindColDrag(wrap) {
       if (Math.abs(e.clientX - drag.sx) < 5 && Math.abs(e.clientY - drag.sy) < 5) return;
       drag.started = true;
       const r = drag.th.getBoundingClientRect();
-      drag.ghost = el('div', { class: 'col-ghost', text: drag.th.textContent });
+      drag.ghost = el('div', { class: 'col-ghost', text: (PROJECT_COLUMNS.find(c => c.k === drag.key) || {}).l || drag.key });
       drag.ghost.style.width = Math.max(70, Math.round(r.width)) + 'px';
       drag.ghost.style.top = Math.round(r.top + r.height / 2) + 'px';
       document.body.append(drag.ghost);
@@ -4163,22 +4448,75 @@ function projTools() {
       el('button', { class: 'pf-chip-x', type: 'button', 'aria-label': '移除筛选条件：' + f.l,
         dataset: { act: 'proj-cond-del', value: String(i) } }, ico(ICO.close, 'sm')));
   }).filter(Boolean);
-  const sel = el('select', { id: 'projSortSel', class: 'proj-sort-sel', 'aria-label': '按字段排序', style: { fontSize: '16px' } });
-  sel.append(el('option', { value: '', text: '默认排序' }));
-  PROJECT_FILTER_FIELDS.forEach(f => sel.append(el('option', { value: f.k, text: f.l })));
-  sel.value = projView.sort.k || '';
-  const dirBtn = el('button', { class: 'proj-dir-btn', type: 'button',
-    'aria-label': projView.sort.dir === 'desc' ? '当前降序，点击切换为升序' : '当前升序，点击切换为降序',
-    title: projView.sort.dir === 'desc' ? '降序（点击切换升序）' : '升序（点击切换降序）',
-    dataset: { act: 'proj-sort-dir' }, disabled: !projView.sort.k || null },
-    ico(projView.sort.dir === 'desc' ? ICO.down : ICO.up), el('span', { text: projView.sort.dir === 'desc' ? '降序' : '升序' }));
   return el('div', { class: 'proj-tools' },
     el('div', { class: 'pt-left' },
-      btn(ICO.filter, n ? '筛选（' + n + '）' : '筛选', n ? 'btn-primary' : '', 'proj-filter'),
-      n ? el('div', { class: 'pf-chips' }, ...chips) : el('span', { class: 'pt-hint', text: '可按全部字段组合筛选，支持数字区间与日期比较' })),
-    el('div', { class: 'pt-right' },
-      el('span', { class: 'pt-lab', text: '排序' }), sel, dirBtn,
-      btn(ICO.calc, '计算', '', 'proj-calc')));
+      btn(ICO.filter, n ? '筛选（' + n + '）' : '高级筛选', n ? 'btn-primary' : '', 'proj-filter'),
+      n ? el('div', { class: 'pf-chips' }, ...chips) : el('span', { class: 'pt-hint', text: '点击表头列名排序、漏斗筛选；支持全字段组合筛选与数字 / 日期比较' })),
+    el('div', { class: 'pt-right' }, btn(ICO.calc, '计算', '', 'proj-calc')));
+}
+/* 表头单列筛选弹窗：按该字段类型提供运算符与值，应用后写入 projView.conds */
+function openColFilter(k) {
+  const f = projFieldDef(k) || PROJECT_FILTER_FIELDS[0];
+  const exist = projView.conds.find(c => c.k === k);
+  const c = { k: f.k, op: exist ? exist.op : (PROJ_OPS[f.t] || PROJ_OPS.text)[0][0], v: exist ? exist.v : '' };
+  const ops = PROJ_OPS[f.t] || PROJ_OPS.text;
+  const opSel = el('select', { class: 'pf-op', 'aria-label': '筛选条件' },
+    ...ops.map(([v, l]) => el('option', { value: v, text: l, selected: v === c.op })));
+  const valOptions = () => {
+    const set = new Set(Array.isArray(f.o) ? f.o : []);
+    DB.projects.forEach(p => { const v = projFieldValue(p, f.k); if (v) set.add(v); });
+    return [...set].slice(0, 60);
+  };
+  let valNode;
+  const makeVal = () => {
+    const old = valNode;
+    const noVal = ['empty', 'notEmpty'].includes(c.op);
+    if (f.t === 'enum' || f.t === 'bool') {
+      const list = f.t === 'bool' ? ['是', '否'] : valOptions();
+      valNode = el('select', { class: 'pf-val', 'aria-label': '筛选值', disabled: noVal || null },
+        ...list.map(v => el('option', { value: v, text: v, selected: v === c.v })));
+      if (!list.includes(c.v) && c.v) valNode.append(el('option', { value: c.v, text: c.v, selected: true }));
+      else if (!c.v && list[0]) { c.v = list[0]; valNode.value = list[0]; }
+    } else {
+      valNode = el('input', { class: 'pf-val', type: f.t === 'num' ? 'number' : (f.t === 'date' ? 'date' : 'text'),
+        step: f.t === 'num' ? 'any' : null, placeholder: '输入筛选值',
+        'aria-label': '筛选值', value: c.v || '', disabled: noVal || null });
+    }
+    valNode.hidden = noVal;
+    if (old && old.parentNode) old.replaceWith(valNode);
+    valNode.addEventListener('input', () => { c.v = valNode.value; update(); });
+    valNode.addEventListener('change', () => { c.v = valNode.value; update(); });
+  };
+  const preview = el('div', { class: 'pf-preview', role: 'status', 'aria-live': 'polite' });
+  const update = () => {
+    const n = DB.projects.filter(p => matchProjCond(p, c)).length;
+    preview.textContent = '当前条件匹配 ' + n + ' / ' + DB.projects.length + ' 个项目';
+  };
+  opSel.addEventListener('change', () => { c.op = opSel.value; makeVal(); update(); });
+  makeVal(); update();
+  const form = el('form', { novalidate: true });
+  form.append(
+    el('p', { class: 'view-sub', style: { marginBottom: '10px' }, text: '按「' + f.l + '」筛选项目列表；数字支持大于 / 小于，日期支持不早于 / 不晚于。' }),
+    el('div', { class: 'pf-row' }, el('span', { class: 'pf-idx', text: '1' }),
+      el('span', { class: 'pf-field-static', text: f.l }), opSel, valNode),
+    preview,
+    el('div', { class: 'dlg-foot' },
+      el('button', { class: 'btn', type: 'button', text: '清除该列筛选',
+        onclick: () => { projView.conds = projView.conds.filter(x => x.k !== k); pageIndex = 0; closeDlg(); render(); toast('已清除「' + f.l + '」筛选'); } }),
+      el('button', { class: 'btn', type: 'button', text: '取消', onclick: closeDlg }),
+      el('button', { class: 'btn btn-primary', type: 'submit', text: '应用筛选' })));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    c.v = String(c.v == null ? '' : c.v).trim();
+    projView.conds = projView.conds.filter(x => x.k !== k);
+    if (['empty', 'notEmpty'].includes(c.op) || c.v !== '') projView.conds.push(c);
+    pageIndex = 0; closeDlg(); render();
+    toast('已按「' + f.l + '」筛选，命中 ' + projectFiltered().length + ' 个项目');
+  });
+  showDialog([
+    el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '筛选 · ' + f.l }),
+      el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
+    form]);
 }
 /* 高级筛选弹窗：多条件 AND，字段随类型切换运算符与输入控件 */
 function openProjectFilter() {
@@ -5420,7 +5758,16 @@ function taskNodes() {
   return { filterNodes, body: [tiles, el('div', { class: 'tlist' }, ...rows)] };
 }
 /* ---------- 日历（苹果日历风格：高格子、无圆圈日期、简约事件条） ---------- */
-function calShift(n) { calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + n, 1); render(); }
+function calShift(n) {
+  if (viewMode.schedule === 'week') calCursor = new Date(dayStart(dstr(calCursor)) + n * 7 * 86400000);
+  else calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + n, 1);
+  render();
+}
+/* 周视图：取指定日期所在周的周一 */
+function weekMonday(d) {
+  const t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  return new Date(t.getTime() - ((t.getDay() + 6) % 7) * 86400000);
+}
 function schKv(s) {
   const span = s.dateEnd && s.dateEnd > s.date;
   const rows = [
@@ -5504,6 +5851,78 @@ function openSchView(id) {
         ico(ICO.edit, 'sm'), el('span', { text: '编辑' })))
   ]);
 }
+/* 点击任务色块：与日程一致的信息弹窗（删除 / 关闭 / 编辑三按钮），不直接打开编辑界面 */
+function openTaskView(id) {
+  const t = DB.tasks.find(x => x.id === id);
+  if (!t) return;
+  const done = t.status === '已完成', over = isOverdue(t);
+  const color = over ? 'var(--danger)' : (done ? 'var(--ok)' : 'var(--accent)');
+  const cells = [
+    [ICO.calendarEnd, '截止时间', t.due || '未设'],
+    [ICO.alert, '优先级', t.priority || '中'],
+    [ICO.check, '状态', t.status || '待办'],
+    [ICO.user, '来源', t.source ? (t.source + (t.sourceName ? ' · ' + t.sourceName : '')) : ''],
+    [ICO.user, '关联领导', leaderText(t.leaders)],
+    [ICO.building, '关联项目', t.projectId ? nameOf(DB.projects, t.projectId) : ''],
+    [ICO.noteIcon, '执行记录', t.records]
+  ].filter(([, , v]) => v);
+  showDialog([
+    el('div', { class: 'dlg-head' },
+      el('h2', { id: 'dlgTitle', text: '任务信息' }),
+      el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
+    el('div', { class: 'sch-detail task-detail' + (done ? ' done' : '') + (over ? ' over' : ''), style: { '--c': color } },
+      el('div', { class: 'sch-hero' },
+        el('span', { class: 'sch-hero-ico', 'aria-hidden': 'true' }, ico(done ? ICO.checkCircle : ICO.task, 'lg')),
+        el('div', { class: 'sch-hero-main' },
+          el('div', { class: 'sch-hero-t', text: t.title || '未命名任务' }),
+          el('div', { class: 'sch-hero-m' },
+            el('span', { class: 'chip task-chip', text: done ? '任务 · 已完成' : (over ? '任务 · 已逾期' : '任务') }),
+            t.priority ? el('span', { class: 'chip', text: t.priority + '优先级' }) : null,
+            el('span', { class: 'sch-hero-time', text: '截止 ' + (t.due || '未设') })))),
+      el('div', { class: 'sch-grid' }, ...cells.map(([ic, l, v]) =>
+        el('div', { class: 'sch-cell' + (l === '执行记录' ? ' wide' : '') },
+          el('div', { class: 'sch-cell-l' }, ico(ic, 'sm'), el('span', { text: l })),
+          el('div', { class: 'sch-cell-v', text: v }))))),
+    el('div', { class: 'dlg-foot' },
+      el('button', { class: 'btn btn-danger', type: 'button', dataset: { act: 'delete-item', type: 'task', id: t.id } },
+        ico(ICO.trash, 'sm'), el('span', { text: '删除' })),
+      el('button', { class: 'btn', type: 'button', text: '关闭', onclick: closeDlg }),
+      el('button', { class: 'btn btn-primary', type: 'button',
+        onclick: () => { closeDlg(); openEditor('task', t.id); } },
+        ico(ICO.edit, 'sm'), el('span', { text: '编辑' })))
+  ]);
+}
+/* 10. 日历头部：年月右侧集成「显示内容」「行程类型」下拉 + 紧凑今天/左右键 */
+function calHeadBar() {
+  const y = calCursor.getFullYear(), m = calCursor.getMonth();
+  const isWeek = viewMode.schedule === 'week';
+  let title;
+  if (isWeek) {
+    const mon = weekMonday(calCursor), sun = new Date(dayStart(dstr(mon)) + 6 * 86400000);
+    title = mon.getFullYear() + ' 年 ' + (mon.getMonth() + 1) + ' 月 ' + mon.getDate() + ' 日 – ' +
+      (sun.getMonth() !== mon.getMonth() ? (sun.getMonth() + 1) + ' 月 ' : '') + sun.getDate() + ' 日';
+  } else title = y + ' 年 ' + (m + 1) + ' 月';
+  const kindSel = el('select', { 'aria-label': '日历显示内容', dataset: { filter: 'calKind' } },
+    el('option', { value: 'all', text: '全部', selected: calKind() === 'all' }),
+    el('option', { value: 'schedule', text: '仅行程', selected: calKind() === 'schedule' }),
+    el('option', { value: 'task', text: '仅任务', selected: calKind() === 'task' }));
+  const typeSel = el('select', { 'aria-label': '按行程类型筛选', dataset: { filter: 'type' } },
+    el('option', { value: '', text: '全部类型', selected: !filters.type }),
+    ...schTypes().map(t => el('option', { value: t.name, text: '● ' + t.name, selected: filters.type === t.name })));
+  typeSel.disabled = calKind() === 'task';
+  return el('div', { class: 'cal-head' },
+    el('strong', { class: 'cal-head-title', text: title }),
+    el('div', { class: 'cal-h-ctrl' },
+      el('label', { class: 'cal-h-sel' }, ico(ICO.layout, 'sm'), kindSel),
+      el('label', { class: 'cal-h-sel' }, ico(ICO.filter, 'sm'), typeSel),
+      el('div', { class: 'cal-h-nav' },
+        el('button', { class: 'btn', type: 'button', dataset: { act: 'cal-today' }, text: '今天' }),
+        el('button', { class: 'icon-btn', type: 'button', 'aria-label': isWeek ? '上一周' : '上个月',
+          title: isWeek ? '上一周' : '上个月', dataset: { act: 'cal-prev' } }, ico(ICO.prev)),
+        el('button', { class: 'icon-btn', type: 'button', 'aria-label': isWeek ? '下一周' : '下个月',
+          title: isWeek ? '下一周' : '下个月', dataset: { act: 'cal-next' } }, ico(ICO.next))),
+      el('div', { class: 'cal-h-manage' }, btn(ICO.palette, '', 'cal-manage', 'sch-types'))));
+}
 function renderCalendar() {
   const y = calCursor.getFullYear(), m = calCursor.getMonth();
   const days = new Date(y, m + 1, 0).getDate();
@@ -5540,28 +5959,127 @@ function renderCalendar() {
               el('span', { class: 'cs-move', text: (schTime(x) ? schTime(x) + ' ' : '') + (x.purpose || x.type) }))))),
       evs.length > 3 ? el('span', { class: 'cal-more', text: '另有 ' + (evs.length - 3) + ' 项' }) : null));
   }
-  return el('div', { class: 'cal' },
-    el('div', { class: 'cal-head' },
-      el('strong', { text: y + ' 年 ' + (m + 1) + ' 月' }),
-      el('button', { class: 'btn btn-sm', type: 'button', dataset: { act: 'cal-today' }, text: '今天' }),
-      el('button', { class: 'icon-btn', type: 'button', 'aria-label': '上个月', dataset: { act: 'cal-prev' },
-        style: { width: '40px', height: '40px', minWidth: '40px' } }, ico(ICO.prev)),
-      el('button', { class: 'icon-btn', type: 'button', 'aria-label': '下个月', dataset: { act: 'cal-next' },
-        style: { width: '40px', height: '40px', minWidth: '40px' } }, ico(ICO.next))),
+  return el('div', { class: 'cal' }, calHeadBar(),
     el('div', { class: 'cal-week' }, ...['一', '二', '三', '四', '五', '六', '日'].map(w => el('span', { text: w }))),
     el('div', { class: 'cal-grid' }, ...cells));
 }
+/* 日历周视图：左侧时间轴 + 当天列内上下点击 / 拖拽创建时间精确日程 */
+function renderWeekCalendar() {
+  const H = 60;                                   // 每小时高度（px），30 分钟 = 30px
+  const fmtMin = m => String(Math.floor(Math.min(1440, m) / 60) % 24).padStart(2, '0') + ':' +
+    String(Math.min(59, Math.max(0, m) % 60)).padStart(2, '0');
+  const mon = weekMonday(calCursor);
+  const days = Array.from({ length: 7 }, (_, i) => new Date(dayStart(dstr(mon)) + i * 86400000));
+  const today = dstr(now()), wd = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+  const head = el('div', { class: 'wcal-head' }, el('div', { class: 'wcal-corner' }),
+    ...days.map(d => {
+      const ds = dstr(d);
+      return el('button', { class: 'wcal-dayhead' + (ds === today ? ' today' : ''), type: 'button',
+        dataset: { act: 'cal-day', date: ds }, 'aria-label': ds + ' 查看当天全部安排', title: '查看当天全部安排' },
+        el('span', { class: 'wd', text: wd[(d.getDay() + 6) % 7] }),
+        el('span', { class: 'dn', text: String(d.getDate()) }));
+    }));
+  const allday = el('div', { class: 'wcal-allday' },
+    el('div', { class: 'wcal-allday-lab', text: '全天' }),
+    ...days.map(d => {
+      const ds = dstr(d), { schs, tasks } = calDayData(ds);
+      const items = [];
+      schs.filter(s => s.allDay === '是' || (s.dateEnd && s.dateEnd > s.date)).forEach(s =>
+        items.push(el('button', { class: 'wcal-allday-ev', type: 'button', style: { '--c': schColor(s.type) },
+          dataset: { act: 'cal-view', id: s.id }, title: '查看日程：' + (s.purpose || s.type) },
+          (s.purpose || s.type || '日程'))));
+      tasks.forEach(t => items.push(el('button', { class: 'wcal-allday-ev', type: 'button',
+        style: { '--c': isOverdue(t) ? 'var(--danger)' : (t.status === '已完成' ? 'var(--ok)' : 'var(--accent)') },
+        dataset: { act: 'cal-task', id: t.id }, title: '查看任务：' + t.title },
+        ico(ICO.task, 'sm'), ' 任务 · ' + t.title)));
+      return el('div', { class: 'wcal-allday-cell' }, ...items);
+    }));
+  const axis = el('div', { class: 'wcal-axis', style: { height: (24 * H) + 'px' } },
+    ...Array.from({ length: 24 }, (_, h) => el('span', { class: 'wcal-axis-t',
+      style: { top: (h * H) + 'px' }, text: String(h).padStart(2, '0') + ':00' })));
+  const cols = days.map(d => {
+    const ds = dstr(d), { schs, tasks } = calDayData(ds);
+    const col = el('div', { class: 'wcal-col' + (ds === today ? ' today' : ''),
+      style: { height: (24 * H) + 'px' }, dataset: { date: ds },
+      'aria-label': ds + ' 时间轴，点击或上下拖拽创建日程' });
+    for (let h = 0; h < 24; h++) {
+      col.append(el('div', { class: 'wcal-hr', style: { top: (h * H) + 'px' } }));
+      col.append(el('div', { class: 'wcal-hr half', style: { top: (h * H + H / 2) + 'px' } }));
+    }
+    if (ds === today) {
+      const n = new Date(), nm = n.getHours() * 60 + n.getMinutes();
+      col.append(el('div', { class: 'wcal-now', style: { top: (nm / 60 * H) + 'px' } }));
+    }
+    schs.filter(s => s.allDay !== '是' && !(s.dateEnd && s.dateEnd > s.date)).forEach(s => {
+      const a = schTime(s) || '09:00', b = s.timeEnd || '';
+      const [ah, am] = a.split(':').map(Number);
+      const st = Math.min(1440, Math.max(0, (ah || 0) * 60 + (am || 0)));
+      const end = b ? (() => { const [bh, bm] = b.split(':').map(Number); return Math.min(1440, Math.max(st + 30, (bh || 0) * 60 + (bm || 0))); })()
+        : Math.min(1440, st + 60);
+      const top = st / 60 * H, height = Math.max(24, (end - st) / 60 * H - 2);
+      col.append(el('button', { class: 'wcal-ev', type: 'button', style: { '--c': schColor(s.type),
+        top: Math.round(top) + 'px', height: Math.round(height) + 'px' },
+        dataset: { act: 'cal-view', id: s.id }, title: a + ' ' + (s.purpose || s.type) },
+        el('b', { text: a + ' ' + (s.purpose || s.type || '日程') }),
+        s.place ? el('small', { text: s.place }) : null));
+    });
+    /* 点击 / 上下拖拽列创建时间精确日程 */
+    let drag = null;
+    const minAt = clientY => {
+      const r = col.getBoundingClientRect();
+      const y = clientY - r.top;
+      return Math.max(0, Math.min(1440, Math.round(y / (H / 2)) * 30));
+    };
+    const showSel = (a, b) => {
+      let sel = $('.wcal-sel', col);
+      const lo = Math.min(a, b), hi = Math.max(a, b);
+      if (!sel) { sel = el('div', { class: 'wcal-sel' }); col.append(sel); }
+      sel.style.top = Math.round(lo / 60 * H) + 'px';
+      sel.style.height = Math.max(20, Math.round((hi - lo) / 60 * H)) + 'px';
+      sel.textContent = fmtMin(lo) + ' – ' + fmtMin(hi === lo ? Math.min(1440, lo + 60) : hi);
+    };
+    col.addEventListener('pointerdown', e => {
+      if (e.target.closest('.wcal-ev, .wcal-now')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      const m = minAt(e.clientY);
+      drag = { start: m, end: m, id: e.pointerId };
+      try { col.setPointerCapture(e.pointerId); } catch (err) {}
+      showSel(m, Math.min(1440, m + 30));
+      e.preventDefault();
+    });
+    col.addEventListener('pointermove', e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      drag.end = minAt(e.clientY);
+      showSel(drag.start, drag.end === drag.start ? Math.min(1440, drag.start + 30) : drag.end);
+    });
+    const finish = e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      const lo = Math.min(drag.start, drag.end), hi = Math.max(drag.start, drag.end);
+      const end = (hi <= lo || hi >= 1440) ? Math.min(1439, lo + 60) : hi;
+      drag = null;
+      const sel = $('.wcal-sel', col); if (sel) sel.remove();
+      openEditor('schedule', null, { date: ds, time: fmtMin(lo), timeEnd: fmtMin(end) });
+    };
+    col.addEventListener('pointerup', finish);
+    col.addEventListener('pointercancel', () => { drag = null; const sel = $('.wcal-sel', col); if (sel) sel.remove(); });
+    return col;
+  });
+  return el('div', { class: 'wcal' }, calHeadBar(),
+    el('div', { class: 'wcal-scroll' }, el('div', { class: 'wcal-inner' }, head, allday,
+      el('div', { class: 'wcal-body' }, axis, ...cols))),
+    el('div', { class: 'wcal-tip' }, ico(ICO.info, 'sm'),
+      el('span', { text: '在当天列中点击或上下拖拽即可创建精确到 30 分钟的日程；点击已有色块查看日程信息。' })));
+}
 function renderSchedule() {
-  const seg = segmented([['calendar', '日历'], ['list', '行程列表'], ['tasks', '任务']],
+  const seg = segmented([['calendar', '日历'], ['week', '周视图'], ['list', '行程列表'], ['tasks', '任务']],
     viewMode.schedule, 'switch-schedule');
   const top = scheduleTopBar(seg);
   if (viewMode.schedule === 'tasks') {
     const t = taskNodes();
     return [top, el('div', { class: 'cal-bar' }, ...t.filterNodes), ...t.body];
   }
-  if (viewMode.schedule === 'calendar') {
-    return [top, calFilterBar(), renderCalendar()];
-  }
+  if (viewMode.schedule === 'calendar') return [top, renderCalendar()];
+  if (viewMode.schedule === 'week') return [top, renderWeekCalendar()];
   const head = el('div', { class: 'cal-bar' },
     filterChips('行程类型', 'type', schTypes().map(t => [t.name, t.name, t.color]), filters.type));
   if (!DB.schedule.length) return [top, head,
@@ -6128,23 +6646,105 @@ function openImportPreview(head, raw, fname) {
   ], 'full');
   check();
 }
+/* 通讯录单位下拉选项：个人资料所在部门自动写入，表格下拉亦可直接新建 */
+const orgOptions = () => {
+  const set = new Set((DB.orgs || []).filter(Boolean));
+  (DB.contacts || []).forEach(c => { if (c && c.org && c.org.trim()) set.add(c.org.trim()); });
+  if (DB.profile && DB.profile.org && DB.profile.org.trim()) set.add(DB.profile.org.trim());
+  return [...set];
+};
+function addOrgOption(name) {
+  const v = String(name || '').trim();
+  if (!v || !Array.isArray(DB.orgs)) return false;
+  if (DB.orgs.includes(v)) return false;
+  DB.orgs.push(v); markDirty(); return true;
+}
+function openNewOrgDialog(after) {
+  const inp = el('input', { type: 'text', placeholder: '输入新单位名称', 'aria-label': '新单位名称' });
+  const ok = el('button', { class: 'btn btn-primary', type: 'button', text: '创建并选用' });
+  const submit = () => {
+    const v = inp.value.trim();
+    if (!v) return toast('请输入单位名称');
+    addOrgOption(v); closeDlg();
+    if (after) after(v);
+  };
+  ok.addEventListener('click', submit);
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+  showDialog([
+    el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '新建单位选项' }),
+      el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
+    el('p', { class: 'view-sub', text: '新单位会出现在通讯录所有单位的 dropdown 中，供其他联络人选用。' }),
+    el('div', { class: 'field' }, el('label', { for: 'newOrgInp', text: '单位名称' }), inp),
+    el('div', { class: 'dlg-foot' },
+      el('button', { class: 'btn', type: 'button', text: '取消', onclick: closeDlg }), ok)
+  ]);
+  setTimeout(() => inp.focus(), 60);
+}
+/* 通讯录字段校验：联系电话 / 手机 / 邮箱开启校验模式，输错即时提醒 */
+function contactFieldError(k, val) {
+  const v = String(val || '').trim();
+  if (!v) return '';
+  if (k === 'name') return '姓名不能为空';
+  if (k === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : '邮箱格式不正确，请检查 @ 与域名';
+  if (k === 'mobile') return /^1[3-9]\d{9}$/.test(v) ? '' : '手机号格式不正确，应为 11 位中国大陆手机号';
+  if (k === 'tel') return (/^[\d+\-()\s]{7,20}$/.test(v) && (v.match(/\d/g) || []).length >= 7)
+    ? '' : '联系电话格式不正确，请检查区号与号码（如 0755-12345678）';
+  return '';
+}
+function markInvalid(node, bad) {
+  if (!node) return;
+  node.classList.toggle('invalid', !!bad);
+  if (bad) node.setAttribute('aria-invalid', 'true'); else node.removeAttribute('aria-invalid');
+}
+/* 表格区域鼠标左右拖动滚动（触摸设备沿用原生横向滑动） */
+function bindHDrag(wrap) {
+  if (!wrap) return;
+  wrap.classList.add('h-drag');
+  let drag = null;
+  wrap.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (e.target.closest('input, select, button, textarea, a, .hscroll')) return;
+    drag = { sx: e.clientX, sl: wrap.scrollLeft, id: e.pointerId };
+    try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  wrap.addEventListener('pointermove', e => {
+    if (!drag || drag.id !== e.pointerId) return;
+    const dx = e.clientX - drag.sx;
+    if (Math.abs(dx) > 4) { wrap.classList.add('h-dragging'); wrap.scrollLeft = drag.sl - dx; }
+  });
+  const end = () => { drag = null; wrap.classList.remove('h-dragging'); };
+  wrap.addEventListener('pointerup', end);
+  wrap.addEventListener('pointercancel', end);
+}
 const CONTACT_COL_W = { org: 164, duty: 118, name: 124, tel: 122, mobile: 122, wechat: 96, email: 176, note: 150, category: 100 };
 /* 单元格内联保存：轻校验后直接写库并落盘，不整页重渲染，避免焦点与滚动跳动 */
 function saveContactCell(c, k, val, node) {
   const label = k === 'category' ? '分类' : ((CONTACT_FIELDS.find(([x]) => x === k) || [])[1] || k);
-  if (k === 'name' && !val) { toast('姓名不能为空'); return false; }
-  if (k === 'email' && val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) { toast('邮箱格式不正确'); return false; }
-  if ((k === 'tel' || k === 'mobile') && val && !/^[\d+\-()\s]{6,20}$/.test(val)) { toast('电话格式不正确'); return false; }
+  const err = contactFieldError(k, val);
+  if (err) { markInvalid(node, true); toast(label + '：' + err); return false; }
+  markInvalid(node, false);
   if ((c[k] || '') === val) return true;
   c[k] = val;
+  if (k === 'org') addOrgOption(val);
   addLog({ type: '联络', text: '更新联络人「' + c.name + '」' + label + '：' + (val || '（空）'), refName: c.name });
   markDirty();
   if (node) node.title = val || '';
   return true;
 }
-/* 联系人表格：单元格内直接编辑（输入框铺满单元格、不改变列宽，不挤压其他单元格） */
+/* 联系人表格：单元格内直接编辑；单位下拉选择 + 可新建；表头每列升序/降序 */
 function renderContactTable(list) {
   const cols = CONTACT_FIELDS.concat([['category', '分类']]);
+  const sortKey = contactSortKey(), sortDir = contactSortDir();
+  const thead = el('thead', {}, el('tr', {}, ...cols.map(([k, l]) => {
+    const on = sortKey === k;
+    const arrow = on ? (sortDir === 'desc' ? ICO.down : ICO.up) : ICO.sort;
+    return el('th', { scope: 'col', class: 'th-sort', 'aria-sort': on ? (sortDir === 'desc' ? 'descending' : 'ascending') : 'none' },
+      el('button', { class: 'th-sort-btn' + (on ? ' on' : ''), type: 'button',
+        dataset: { act: 'contact-col-sort', value: k },
+        title: '按「' + l + '」' + (on && sortDir === 'asc' ? '降序' : '升序') + '排列',
+        'aria-label': '按' + l + '排序' + (on ? (sortDir === 'desc' ? '，当前降序' : '，当前升序') : '') },
+        el('span', { text: l }), ico(arrow, 'sm')));
+  }), el('th', { scope: 'col', class: 'th-acts', text: '操作' })));
   const rows = list.map(c => {
     const cells = cols.map(([k]) => {
       const td = el('td', { class: 'c-edit' + (k === 'name' ? ' cell-title' : ''), dataset: { k } });
@@ -6156,18 +6756,36 @@ function renderContactTable(list) {
         return td;
       }
       const label = (CONTACT_FIELDS.find(([x]) => x === k) || [])[1] || k;
+      if (k === 'org') {
+        const listOpts = orgOptions();
+        const cur = String(c.org || '').trim();
+        if (cur && !listOpts.includes(cur)) listOpts.unshift(cur);
+        const sel = el('select', { class: 'cell-input org-select', 'aria-label': label + '（' + (c.name || '未命名') + '）' },
+          el('option', { value: '', text: '—' }),
+          ...listOpts.map(v => el('option', { value: v, text: v, selected: v === cur })),
+          el('option', { value: '__new__', class: 'org-new-opt', text: '＋ 新建单位…' }));
+        sel.addEventListener('change', () => {
+          if (sel.value === '__new__') {
+            sel.value = cur;
+            openNewOrgDialog(v => { saveContactCell(c, 'org', v, sel); });
+          } else saveContactCell(c, 'org', sel.value, sel);
+        });
+        td.append(sel);
+        return td;
+      }
       const inp = el('input', { class: 'cell-input', type: k === 'email' ? 'email' : ((k === 'tel' || k === 'mobile') ? 'tel' : 'text'),
         value: c[k] || '', title: c[k] || '', placeholder: '—', spellcheck: 'false', autocomplete: 'off',
         'aria-label': label + '（' + (c.name || '未命名') + '）' });
       inp.dataset.orig = c[k] || '';
       inp.addEventListener('focus', () => { inp.dataset.orig = c[k] || ''; });
+      inp.addEventListener('input', () => { if (contactFieldError(k, inp.value)) markInvalid(inp, false); });
       inp.addEventListener('keydown', e => {
         if (e.key === 'Enter') { e.preventDefault(); inp.blur(); }
-        else if (e.key === 'Escape') { e.preventDefault(); inp.value = inp.dataset.orig || ''; inp.blur(); }
+        else if (e.key === 'Escape') { e.preventDefault(); markInvalid(inp, false); inp.value = inp.dataset.orig || ''; inp.blur(); }
       });
       inp.addEventListener('blur', () => {
         const val = inp.value.trim();
-        if (!saveContactCell(c, k, val, inp)) inp.value = c[k] || '';
+        if (!saveContactCell(c, k, val, inp)) { /* 保留输入值，红框提示用户修正 */ }
         else inp.value = val;
       });
       td.append(inp);
@@ -6181,11 +6799,10 @@ function renderContactTable(list) {
           tAct(ICO.edit, '编辑', 'edit-item', c.id, { type: 'contact' }))));
   });
   return el('div', { class: 'table-wrap' }, el('table', { class: 'ptable contact-table' },
-    el('caption', { class: 'vh', text: '通讯录：点击单元格可直接编辑，回车或失焦保存，Esc 取消；最右侧固定为复制邮箱、复制电话、编辑' }),
+    el('caption', { class: 'vh', text: '通讯录：点击单元格可直接编辑，回车或失焦保存，Esc 取消；表头每列可升序/降序排序；单位下拉可选择或新建；右侧固定为复制邮箱、复制电话、编辑' }),
     el('colgroup', {}, ...cols.map(([k]) => el('col', { style: { width: (CONTACT_COL_W[k] || 110) + 'px' } })),
-      el('col', { style: { width: '152px' } })),
-    el('thead', {}, el('tr', {}, ...cols.map(([, l]) => el('th', { scope: 'col', text: l })),
-      el('th', { scope: 'col', class: 'th-acts', text: '操作' }))),
+      el('col', { style: { width: 'calc(var(--act-sz) * 3 + 28px)' } })),
+    thead,
     el('tbody', {}, ...rows)));
 }
 function openCatManage() {
@@ -6247,32 +6864,29 @@ function openCatManage() {
   ]);
 }
 function renderContacts() {
-  const sortSel = el('select', { id: 'contactSortSel', 'aria-label': '联络人排序字段' });
-  CONTACT_SORTS.forEach(([v, l]) => sortSel.append(el('option', { value: v, text: l })));
-  sortSel.value = contactSortKey();
-  const sortWrap = el('div', { class: 'contact-sort' },
-    el('span', { class: 'pt-lab', text: '排序' }), sortSel,
-    el('button', { class: 'proj-dir-btn', type: 'button',
-      'aria-label': contactSortDir() === 'desc' ? '当前降序，点击切换为升序' : '当前升序，点击切换为降序',
-      title: contactSortDir() === 'desc' ? '降序（点击切换升序）' : '升序（点击切换降序）',
-      dataset: { act: 'contact-sort-dir' } },
-      ico(contactSortDir() === 'desc' ? ICO.down : ICO.up),
-      el('span', { text: contactSortDir() === 'desc' ? '降序' : '升序' })));
   const head = viewBar([
     el('input', { type: 'search', placeholder: '搜索姓名 / 单位 / 职务', 'aria-label': '搜索联络人',
       spellcheck: 'false', autocomplete: 'off', dataset: { filter: 'q' } }),
-    selectFilter('category', '分类', catList(), filters.category),
-    sortWrap
+    selectFilter('category', '分类', catList(), filters.category)
   ], [btn(ICO.downloadFile, '导出 Excel', '', 'export-contact-xls'),
       btn(ICO.fileText, '导入模板', '', 'contact-template'),
       btn(ICO.upload, '批量上传通讯录', '', 'contacts-import'),
       btn(ICO.layout, '分类管理', '', 'cat-manage')]);
-  if (!DB.contacts.length) return [head, emptyState(ICO.contacts, '通讯录为空', '点击右上角「新建联络人」或「批量上传通讯录」，也可加载示例数据', demoActions())];
+  const banner = DB.isDemo ? el('div', { class: 'demo-banner', role: 'status' },
+    ico(ICO.alert, 'lg'),
+    el('div', { class: 'demo-banner-t' },
+      el('b', { text: '您当前正在使用示例数据，请不要上传个人数据。' })),
+    el('button', { class: 'demo-banner-btn', type: 'button', dataset: { act: 'demo-finish' },
+      text: '点击此处，开始正式使用' })) : null;
+  if (!DB.contacts.length) return [head, banner,
+    emptyState(ICO.contacts, '通讯录为空', '点击右上角「新建联络人」或「批量上传通讯录」，也可加载示例数据', demoActions())];
   const list = contactFiltered();
-  if (!list.length) return [head, emptyState(ICO.search, '没有匹配的联络人', '调整筛选条件', [])];
-  return [head,
-    el('p', { class: 'view-sub contact-tip', text: '可直接点击单元格修改：回车或失焦即保存，Esc 取消；右侧按钮可复制邮箱、复制电话或打开编辑弹窗。' }),
-    renderContactTable(list)];
+  if (!list.length) return [head, banner, emptyState(ICO.search, '没有匹配的联络人', '调整筛选条件', [])];
+  const table = renderContactTable(list);
+  bindHDrag(table);
+  return [head, banner,
+    el('p', { class: 'view-sub contact-tip', text: '点击单元格可直接编辑（单位下拉选择或新建，电话 / 手机 / 邮箱自动校验）；点击表头每列可升 / 降序排序；可左右滑动或拖动表格查看右侧信息。' }),
+    table, hScrollBar(table)];
 }
 
 /* ---------- 模块五：区情智库（列表式文档 + 全功能编辑 + 浏览器打开源文件） ---------- */
@@ -6329,8 +6943,15 @@ function openIntelTabRename() {
         if (t.k && docs) deleted.push({ k: t.k, n: docs });
         draw();
       });
+      const up = el('button', { class: 'icon-btn itag-move', type: 'button', 'aria-label': '上移标签：' + t.l,
+        title: '上移标签', disabled: i === 0 || null }, ico(ICO.up, 'sm'));
+      up.addEventListener('click', () => { [rows[i - 1], rows[i]] = [rows[i], rows[i - 1]]; draw(); });
+      const dn = el('button', { class: 'icon-btn itag-move', type: 'button', 'aria-label': '下移标签：' + t.l,
+        title: '下移标签', disabled: i === rows.length - 1 || null }, ico(ICO.down, 'sm'));
+      dn.addEventListener('click', () => { [rows[i + 1], rows[i]] = [rows[i], rows[i + 1]]; draw(); });
       return el('div', { class: 'itag-row' }, prev, icoSel, inp,
-        el('span', { class: 'itag-count', text: docs ? docs + ' 篇文档' : (t.isNew ? '新增标签' : '暂无文档') }), delBtn);
+        el('span', { class: 'itag-count', text: docs ? docs + ' 篇文档' : (t.isNew ? '新增标签' : '暂无文档') }),
+        up, dn, delBtn);
     }));
   };
   const addI = el('input', { type: 'text', placeholder: '输入新标签名称', 'aria-label': '新标签名称', maxlength: '20' });
@@ -6349,7 +6970,7 @@ function openIntelTabRename() {
   const form = el('form', { novalidate: true });
   form.append(
     el('p', { class: 'view-sub', style: { marginBottom: '10px' },
-      text: '每个标签可自定义名称与图标；可添加新标签或删除标签。删除仍有文档的标签需再点一次确认，标签下的文档会一并删除。' }),
+      text: '每个标签可自定义名称与图标，并用 ↑ / ↓ 调整显示顺序；可添加新标签或删除标签。删除仍有文档的标签需再点一次确认，标签下的文档会一并删除。' }),
     wrap,
     el('div', { class: 'itag-add' }, addI, addBtn),
     el('div', { class: 'dlg-foot' },
@@ -6427,7 +7048,8 @@ function renderIntelViewer() {
     el('div', { class: 'iv-bar' },
       btn(ICO.back, '返回区情列表', '', 'intel-view-back'),
       el('span', { class: 'iv-tab' }, ico(intelTabIcon(tab), 'sm'), el('span', { text: intelTabLabel(tab) })),
-      isFile ? btn(ICO.folder, '打开文件', 'btn-primary', 'intel-open-file', { id: d.id }) : null),
+      isFile ? btn(ICO.folder, '打开文件', 'btn-primary', 'intel-open-file', { id: d.id })
+        : btn(ICO.edit, '编辑文档', 'btn-primary', 'intel-edit-doc', { id: d.id })),
     el('header', { class: 'iv-head' },
       el('span', { class: 'iv-ico', 'aria-hidden': 'true' }, ico(intelDocIcon(d), 'lg')),
       el('div', { class: 'iv-title-wrap' },
@@ -6441,7 +7063,9 @@ function renderIntelViewer() {
             Math.max(1, Math.round((d.size || 0) / 1024)) + ' KB）。点击「打开文件」用浏览器自带查看器或本地软件查看。' }),
           btn(ICO.folder, '打开文件', 'btn-primary', 'intel-open-file', { id: d.id }))
       : el('div', { class: 'iv-body md-view' }, ...(d.content ? renderRichNodes(d.content) : [el('p', { class: 'view-sub', text: '（空文档）' })])),
-    el('p', { class: 'iv-note', text: '浏览页面仅展示文档内容，不支持编辑；如需修改请返回列表后点击该文档的「编辑」。' }));
+    el('p', { class: 'iv-note', text: isFile
+      ? '上传的源文件不支持在此编辑，请点击「打开文件」用本地软件修改后重新上传（仅 Markdown 自编文档支持编辑）。'
+      : '该文档为 Markdown 文档，点击上方「编辑文档」即可修改正文。' }));
 }
 const isFileDoc = d => d && d.kind === 'file';
 /* 区情文档：全页面编辑器（非弹窗），支持新建与编辑 */
@@ -6642,6 +7266,7 @@ function bindProfileAutoSave() {
       return;
     }
     Object.assign(P, n);
+    if (n.org) addOrgOption(n.org);
     syncProfileContact();
     addLog({ type: '系统', text: '自动保存个人资料并同步通讯录' });
     dirty = true; markDirty();
@@ -6691,6 +7316,89 @@ function openProfileCard() {
       el('button', { class: 'btn btn-primary', type: 'button', onclick: dl }, ico(ICO.download, 'sm'),
         el('span', { text: '下载名片（vCard）' })))]);
 }
+/* 12. 存储空间占用查询：浏览器本地存储 + 本地数据包（未加载 / 已加载） */
+const byteSize = str => { try { return new Blob([String(str)]).size; } catch (e) { return String(str || '').length; } };
+const fmtBytes = n => n < 1024 ? n + ' B'
+  : n < 1048576 ? (n / 1024).toFixed(1) + ' KB'
+  : (n / 1048576).toFixed(2) + ' MB';
+function storageStats() {
+  const ls = {};
+  let lsTotal = 0;
+  try {
+    for (const [k, v] of Object.entries(KEYS)) {
+      const raw = localStorage.getItem(v);
+      const b = raw ? byteSize(raw) : 0;
+      ls[k] = b; lsTotal += b;
+    }
+  } catch (e) {}
+  const dbStr = JSON.stringify(DB);
+  const parts = {
+    '项目（含文件与进展）': byteSize(JSON.stringify(DB.projects || [])),
+    '任务': byteSize(JSON.stringify(DB.tasks || [])),
+    '行程': byteSize(JSON.stringify(DB.schedule || [])),
+    '通讯录': byteSize(JSON.stringify(DB.contacts || [])),
+    '区情文档': byteSize(JSON.stringify(DB.intelDocs || [])),
+    '操作记录': byteSize(JSON.stringify(DB.logs || [])),
+    '个人资料与设置': byteSize(JSON.stringify(DB.profile || {})) + byteSize(JSON.stringify(DB.orgs || []))
+      + byteSize(JSON.stringify(DB.schTypes || [])) + byteSize(JSON.stringify(DB.intelTabsDef || []))
+      + byteSize(JSON.stringify(DB.cats || []))
+  };
+  /* 本地数据包按 writeToFS 的实际文件清单估算占用 */
+  const fsFiles = [];
+  (DB.projects || []).forEach(p => fsFiles.push([p.id + '.json', byteSize(JSON.stringify(p, null, 2))]));
+  [['tasks.json', DB.tasks], ['schedule.json', DB.schedule], ['contacts.json', DB.contacts],
+   ['logs.json', DB.logs], ['meta.json', DB.meta], ['profile.json', DB.profile || DEFAULT_PROFILE()],
+   ['cats.json', DB.cats || CATS.slice()], ['schTypes.json', DB.schTypes || DEFAULT_SCH_TYPES()],
+   ['intel/docs.json', DB.intelDocs || []], ['intel/tabs.json', DB.intelTabs || {}],
+   ['intel/tabsDef.json', DB.intelTabsDef || DEFAULT_INTEL_TABS()]]
+    .forEach(([n, v]) => fsFiles.push([n, byteSize(JSON.stringify(v, null, 2))]));
+  const fsTotal = fsFiles.reduce((a, [, b]) => a + b, 0);
+  return { ls, lsTotal, dbBytes: byteSize(dbStr), parts, fsFiles, fsTotal,
+    fsLoaded: storeMode === 'fs', mode: storeMode };
+}
+function renderStorageBox() {
+  const st = storageStats();
+  const row = (k, v) => el('div', { class: 'storage-row' }, el('span', { text: k }), el('b', { text: v }));
+  return [
+    el('div', { class: 'storage-top' },
+      el('div', { class: 'storage-big' },
+        el('b', { text: fmtBytes(st.lsTotal) }),
+        el('small', { text: '浏览器本地存储占用（' + (st.fsLoaded ? '已加载本地数据包' : '未加载本地数据包') + '）' })),
+      el('button', { class: 'btn btn-sm', type: 'button', dataset: { act: 'storage-refresh' } },
+        ico(ICO.refresh, 'sm'), el('span', { text: '重新检测' }))),
+    el('div', { class: 'storage-bar', id: 'storageBar' }, el('i', { style: { width: '100%' } })),
+    el('div', { class: 'storage-rows' },
+      row('业务数据（KEYS.real）', fmtBytes(st.ls.real || 0)),
+      row('启动备份（' + Math.floor((st.ls.backups || 0) / 1024) + 'KB 级）', fmtBytes(st.ls.backups || 0)),
+      row('示例标记 / 密码配置', fmtBytes((st.ls.demo || 0) + (st.ls.lock || 0))),
+      row('当前数据库总大小', fmtBytes(st.dbBytes)),
+      row('本地数据包状态', st.fsLoaded ? '已加载（本地文件夹）' : '未加载（浏览器存储）'),
+      row(st.fsLoaded ? '本地数据包写入占用' : '加载本地数据包预计占用', fmtBytes(st.fsTotal) + '（' + st.fsFiles.length + ' 文件）'),
+      el('span', { class: 'storage-note', id: 'storageQuota', text: st.fsLoaded
+        ? '本地数据包存于你选定的本地文件夹，占用操作系统磁盘空间，不占浏览器配额；浏览器存储仅保留偏好设置。'
+        : '当前未加载本地数据包，全部业务数据存于浏览器 localStorage；加载本地文件夹后数据按 JSON 文件写入磁盘，不占浏览器配额。' })),
+    el('div', { class: 'storage-rows' }, ...Object.entries(st.parts).map(([k, v]) => row(k, fmtBytes(v)))),
+    el('p', { class: 'storage-note', text: '说明：占用为 UTF-8 实际字节数（按当前数据实时计算）；本地数据包一栏按「连接本地文件夹」时写入的文件清单逐项统计。浏览器配额使用情况由下方「重新检测」尝试读取。' })
+  ];
+}
+function refreshStorageBox() {
+  const box = document.getElementById('storageBox');
+  if (!box) return;
+  if (navigator.storage && typeof navigator.storage.estimate === 'function') {
+    navigator.storage.estimate().then(est => {
+      const q = document.getElementById('storageQuota');
+      if (!q) return;
+      const usage = est && est.usage != null ? fmtBytes(est.usage) : '未知';
+      const quota = est && est.quota != null ? fmtBytes(est.quota) : '未知';
+      const pct = est && est.quota ? Math.min(100, (est.usage / est.quota) * 100) : 0;
+      const bar = document.getElementById('storageBar');
+      if (bar && est && est.quota) bar.firstElementChild.style.width = Math.max(2, pct).toFixed(1) + '%';
+      q.textContent = '浏览器存储配额：已用 ' + usage + ' / 总额 ' + quota +
+        (est && est.quota ? '（' + pct.toFixed(2) + '%）' : '') +
+        (storeMode === 'fs' ? ' · 本地数据包存于本地文件夹，占磁盘空间不占浏览器配额。' : ' · 当前未加载本地数据包，全部业务数据占浏览器存储。');
+    }).catch(() => {});
+  }
+}
 function renderSettings() {
   if (settingsSub === 'logs') {
     return [
@@ -6739,6 +7447,8 @@ function renderSettings() {
           el('button', { class: 'scale-stop', type: 'button', 'aria-pressed': String(Number(v) === cur),
             dataset: { act: 'set-scale-stop', value: v }, text: n + ' ' + Math.round(Number(v) * 100) + '%' }))));
     })()),
+    setInline(ICO.listCheck, '列表行高',
+      ...ROW_DENSITIES.map(([v, n, h]) => setChoice(ICO.listCheck, n + ' ' + h + 'px', v, rowDensity(), 'set-row-density'))),
     setBlockNote(ICO.user, '个人资料', '除头像外，昵称、单位、职务、电话、邮箱会同步创建 / 更新到通讯录',
       el('div', { class: 'profile-edit' },
         el('div', { class: 'pe-avatar' },
@@ -6768,16 +7478,19 @@ function renderSettings() {
         ...kv('自动保存', '改动后 800ms 防抖 · 每 30 秒定时 · 切后台 / 关闭页面立即写入')
       ]),
       setRow('立即保存', btn(ICO.save, '保存到当前数据源', '', 'save-now')),
-      setRow('本地文件夹', HAS_FS
-        ? [btn(ICO.folder, storeMode === 'fs' ? '更换文件夹' : '连接本地文件夹', '', 'connect-fs'),
-           storeMode === 'fs' ? btn(ICO.close, '断开同步', '', 'fs-disconnect') : null]
-        : '当前浏览器不支持直连本地文件夹，请用下方「数据包」导出 / 导入',
-        el('span', { class: 'set-tag' + (storeMode === 'fs' ? ' on' : ''),
-          text: storeMode === 'fs' ? '已连接' : (HAS_FS ? '未连接' : '不支持') })),
+      setRow('本地文件夹',
+        el('span', { class: 'fs-status ' + (storeMode === 'fs' ? 'on' : (HAS_FS ? 'off' : 'no')) },
+          ico(storeMode === 'fs' ? ICO.checkCircle : (HAS_FS ? ICO.closeCircle : ICO.alert), 'sm'),
+          el('span', { text: storeMode === 'fs' ? '已连接本地文件夹' : (HAS_FS ? '未连接本地文件夹' : '当前浏览器不支持直连') })),
+        el('div', { class: 'fs-btns' }, HAS_FS
+          ? [btn(ICO.folder, storeMode === 'fs' ? '更换文件夹' : '连接本地文件夹', '', 'connect-fs'),
+             storeMode === 'fs' ? btn(ICO.close, '断开同步', '', 'fs-disconnect') : null]
+          : el('span', { class: 'set-note', text: '请用下方「数据包」导出 / 导入' }))),
       setRow('数据包', btn(ICO.download, '导出', '', 'export'),
         btn(ICO.lock, '加密导出', '', 'export-encrypted'),
         btn(ICO.upload, '导入', '', 'import')),
       setRow('启动备份', btn(ICO.history, '查看与恢复（' + backups.length + ' 份）', '', 'backups')),
+      el('div', { id: 'storageBox' }, ...renderStorageBox()),
       el('p', { class: 'set-note', text: '本地文件夹（Chrome / Edge 桌面版支持）：选定目录后数据按 projects/*.json、tasks.json、schedule.json、contacts.json、intel/*.json 写入，改动双向同步；数据包为整份 JSON，可迁移或留档，「加密导出」用 AES-GCM 保护内容，导入时会自动识别加密包并提示输入密码。' })),
     setBlock(ICO.shield, '密码保护', '',
       setRow('启动密码', hasLock() ? '已开启 · 每次打开需输入密码' : '未开启',
@@ -7336,6 +8049,8 @@ function handleAct(n) {
     case 'task-status': filters.status = filters.status === v ? '' : v; return render();
     case 'set-accent': setPref(KEYS.accent, 'accent', v); return render();
     case 'set-scale-stop': applyScale(v); return render();
+    case 'set-row-density': applyRowDensity(v); return render();
+    case 'storage-refresh': refreshStorageBox(); return toast('已重新检测存储空间占用');
     case 'lock-set': return openLockSet();
     case 'export-encrypted': return openExportDialog();
     case 'butler': return openButler();
@@ -7355,6 +8070,11 @@ function handleAct(n) {
     case 'side-expand': if (!isMobile() && document.documentElement.classList.contains('side-collapsed')) toggleSide(); return;
     case 'col-pick': return openColPick();
     case 'proj-filter': return openProjectFilter();
+    case 'proj-head-sort':
+      if (projView.sort.k === v) projView.sort.dir = projView.sort.dir === 'desc' ? 'asc' : 'desc';
+      else { projView.sort.k = v; projView.sort.dir = 'asc'; }
+      pageIndex = 0; return render();
+    case 'proj-head-filter': return openColFilter(v);
     case 'proj-calc': return openProjectCalc();
     case 'proj-sort-dir':
       if (!projView.sort.k) return;
@@ -7422,6 +8142,16 @@ function handleAct(n) {
     case 'contact-sort-dir':
       filters.cdir = contactSortDir() === 'desc' ? 'asc' : 'desc';
       return render();
+    case 'contact-col-sort':
+      if (filters.csort === v) filters.cdir = contactSortDir() === 'desc' ? 'asc' : 'desc';
+      else { filters.csort = v; filters.cdir = 'asc'; }
+      return render();
+    case 'demo-finish':
+      return confirmAction('是否结束试用，这将删除所有示例数据', () => {
+        mutate(() => { DB = DEFAULT_DB(); }, null);
+        try { localStorage.removeItem(KEYS.demo); } catch (e) {}
+        toast('已结束试用，删除全部示例数据，进入正式版本');
+      });
     case 'set-filter':
       filters[n.dataset.key] = v || '';
       return render();
@@ -7540,7 +8270,7 @@ function handleAct(n) {
     }
     case 'cal-kind': filters.calKind = v || 'all'; return render();
     case 'cal-type': filters.type = (v && filters.type === v) ? '' : (v || ''); return render();
-    case 'cal-task': return openEditor('task', id);
+    case 'cal-task': return openTaskView(id);
     case 'sch-types': return openSchTypeManage();
     case 'cal-prev': return calShift(-1);
     case 'cal-next': return calShift(1);
@@ -7871,7 +8601,7 @@ async function setLockPassword(pw) {
   return c;
 }
 let booted = false;
-function bootApp() { if (booted) return; booted = true; loadAll(); readHash(); }
+function bootApp() { if (booted) return; booted = true; applyRowDensity(rowDensity()); loadAll(); readHash(); }
 function showLock() {
   let box = $('#lockScreen');
   if (!box) { box = el('div', { class: 'lock-screen', id: 'lockScreen', role: 'dialog',
