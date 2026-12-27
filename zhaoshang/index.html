@@ -1959,6 +1959,70 @@ button.pf-name { border: 0; background: none; padding: 0; cursor: pointer; }
   .att-pick-tip { flex: 1 1 100%; margin: 0; }
   .oplog-flow { max-height: 280px; }
 }
+
+/* ===================== 2026-12 迭代八（覆盖层：切换对比 / 字体美观 / 分页重设计 / 来源下拉） ===================== */
+/* ---- 3. 视图切换标签与轨道拉开对比（任务行程 + 项目看板/列表） ---- */
+.seg { background: var(--surface-2); padding: 3px;
+  box-shadow: inset 0 0 0 1px var(--border), inset 0 1px 2px rgba(0,0,0,.03); }
+.seg-btn { color: var(--text-2); font-weight: 500; }
+.seg-btn[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 600;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 38%, transparent); }
+:root[data-theme="dark"] .seg-btn[aria-pressed="true"] { color: #0e1624; }
+.fchip-group { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
+.fchip { color: var(--text-2); }
+.fchip.on { background: var(--accent-soft); color: var(--accent-text);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); font-weight: 600; box-shadow: none; }
+/* ---- 4. 全局字体美观度：placeholder 柔化缩小、筛选控件字号桌面收敛（移动端保留 16px 防缩放） ---- */
+::placeholder, .search-box input::placeholder { color: var(--text-3); font-size: calc(13px * var(--fs)); opacity: 1; }
+.view-filters select { font-weight: 500; }
+@media (min-width: 761px) {
+  .view-filters input, .view-filters select,
+  .view-filters .contact-sort .proj-dir-btn, .view-filters .contact-sort select {
+    font-size: calc(13.5px * var(--fs));
+  }
+}
+/* ---- 2. 任务来源下拉：带用途标签，与胶囊组风格一致 ---- */
+.fg-select-wrap { gap: 6px; }
+.fg-select { min-height: 40px; min-width: 116px; padding: 6px 28px 6px 10px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
+  color: var(--text); font-size: calc(13px * var(--fs)); font-weight: 500;
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b95a3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 9px center; background-size: 14px 14px; }
+@media (max-width: 600px) { .fg-select { font-size: 16px; } }
+/* ---- 5. 分页条重设计：三段式卡片化 ---- */
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin-top: 18px; margin-bottom: 0; padding: 10px 14px; border: 1px solid var(--border);
+  border-radius: 12px; background: var(--surface); font-size: calc(12.5px * var(--fs)); }
+.pager-left { display: inline-flex; align-items: center; gap: 8px; color: var(--text-2); }
+.pager-ico { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px;
+  background: var(--accent-soft); color: var(--accent-text); }
+.pager-total { color: var(--text); font-size: calc(13px * var(--fs)); }
+.pager-total b { font-size: calc(14px * var(--fs)); font-weight: 700; color: var(--accent-text); }
+.pager-sep { width: 1px; height: 14px; background: var(--border-strong); }
+.pager-info { color: var(--text-3); }
+.pager-right { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.pager-sizes { display: inline-flex; align-items: center; gap: 4px; }
+.pager-label { color: var(--text-3); font-size: calc(12px * var(--fs)); }
+.pager-size, .pager-nav-btn, .pager-num { display: inline-flex; align-items: center; justify-content: center;
+  min-width: 34px; height: 34px; padding: 0 7px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); color: var(--text-2); font-size: calc(12.5px * var(--fs)); font-weight: 500; }
+.pager-size[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft);
+  color: var(--accent-text); font-weight: 650; }
+.pager-nav { display: inline-flex; align-items: center; gap: 4px; }
+.pager-num.on { border-color: var(--accent); background: var(--accent); color: #fff; font-weight: 650; }
+:root[data-theme="dark"] .pager-num.on { color: #0e1624; }
+.pager-nav-btn:disabled { opacity: .38; cursor: not-allowed; }
+.pager-cur { min-width: 48px; text-align: center; color: var(--text-2); font-weight: 600; }
+@media (hover: hover) {
+  .pager-size:hover:not([aria-pressed="true"]), .pager-nav-btn:hover:not(:disabled),
+  .pager-num:hover:not(.on) { background: var(--surface-3); color: var(--text); }
+}
+@media (max-width: 600px) {
+  .pager { padding: 10px 12px; gap: 10px; }
+  .pager-right { width: 100%; justify-content: space-between; }
+  .pager-size, .pager-nav-btn, .pager-num { min-width: 40px; height: 40px; }
+}
 </style>
 </head>
 <body>
@@ -2870,7 +2934,7 @@ function segmented(items, cur, act) {
     ...items.map(([v, n]) => el('button', { class: 'seg-btn', type: 'button', 'aria-pressed': String(cur === v), dataset: { act, value: v }, text: n })));
 }
 function selectFilter(key, label, values, cur) {
-  const s = el('select', { 'aria-label': label, dataset: { filter: key }, style: { fontSize: '16px' } });
+  const s = el('select', { 'aria-label': label, dataset: { filter: key } });
   s.append(opts(values, cur || '', label === '全部' ? '全部' : '全部' + label));
   return s;
 }
@@ -3540,9 +3604,10 @@ function projectDetail(id) {
       el('button', { class: 'icon-btn', type: 'button', 'aria-label': '删除文件：' + f.name, title: '删除该文件',
         dataset: { act: 'proj-file-del', id: p.id, value: f.id } }, ico(ICO.trash, 'sm')))))
       : el('p', { class: 'view-sub', text: '暂无项目文件。支持上传任意格式文件，副本随项目保存在数据包中。' }),
-    pfiles.length > 5 ? el('button', { class: 'btn pd-file-more', type: 'button',
+    el('button', { class: 'btn pd-file-more', type: 'button',
       dataset: { act: 'proj-file-manage', id: p.id } },
-      ico(ICO.folder, 'sm'), el('span', { text: '查看全部 ' + pfiles.length + ' 个文件 · 项目文件管理' })) : null,
+      ico(ICO.folder, 'sm'), el('span', { text: pfiles.length > 5
+        ? ('查看全部 ' + pfiles.length + ' 个文件 · 项目文件管理') : '项目文件管理' })),
     pfiles.length ? el('p', { class: 'pd-file-note',
       text: '文件副本保存在项目数据包中（随导出 / 备份同步）；单个文件上限 2MB，项目文件总量建议不超过 4MB。' }) : null);
   /* ④ 右栏：项目操作记录，同步展示关联任务 / 行程信息 */
@@ -3715,19 +3780,32 @@ function saveColOrder(ks) {
 }
 function pageBar(total) {
   const pages = Math.max(1, Math.ceil(total / pageSize));
+  const cur = Math.min(pageIndex + 1, pages);
+  const nums = pages <= 7
+    ? Array.from({ length: pages }, (_, i) => el('button', {
+        class: 'pager-num' + (i === cur - 1 ? ' on' : ''), type: 'button',
+        'aria-label': '第 ' + (i + 1) + ' 页', 'aria-current': i === cur - 1 ? 'page' : null,
+        dataset: { act: 'page-goto', value: String(i) }, text: String(i + 1) }))
+    : [el('span', { class: 'pager-cur', text: cur + ' / ' + pages })];
   return el('div', { class: 'pager' },
-    el('span', { class: 'pager-info', text: '共 ' + total + ' 条 · 第 ' + (pageIndex + 1) + ' / ' + pages + ' 页' }),
-    el('div', { class: 'pager-sizes', role: 'group', 'aria-label': '每页展示条数' },
-      el('span', { class: 'pager-label', text: '每页' }),
-      ...[5, 10, 15, 20].map(n => el('button', { class: 'pager-size', type: 'button',
-        'aria-pressed': String(n === pageSize), 'aria-label': '每页 ' + n + ' 条',
-        dataset: { act: 'set-page-size', value: String(n) }, text: String(n) })),
-      el('span', { class: 'pager-label', text: '条' })),
-    el('div', { class: 'pager-nav' },
-      el('button', { class: 'icon-btn', type: 'button', 'aria-label': '上一页', title: '上一页',
-        dataset: { act: 'page-prev' }, disabled: pageIndex <= 0 }, ico(ICO.prev)),
-      el('button', { class: 'icon-btn', type: 'button', 'aria-label': '下一页', title: '下一页',
-        dataset: { act: 'page-next' }, disabled: pageIndex >= pages - 1 }, ico(ICO.next))));
+    el('div', { class: 'pager-left' },
+      el('span', { class: 'pager-ico', 'aria-hidden': 'true' }, ico(ICO.listCheck, 'sm')),
+      el('span', { class: 'pager-total' }, el('b', { text: String(total) }), el('span', { text: ' 条' })),
+      el('span', { class: 'pager-sep', 'aria-hidden': 'true' }),
+      el('span', { class: 'pager-info', text: '第 ' + cur + ' / ' + pages + ' 页' })),
+    el('div', { class: 'pager-right' },
+      el('div', { class: 'pager-sizes', role: 'group', 'aria-label': '每页展示条数' },
+        el('span', { class: 'pager-label', text: '每页' }),
+        ...[5, 10, 15, 20].map(n => el('button', { class: 'pager-size', type: 'button',
+          'aria-pressed': String(n === pageSize), 'aria-label': '每页 ' + n + ' 条',
+          dataset: { act: 'set-page-size', value: String(n) }, text: String(n) })),
+        el('span', { class: 'pager-label', text: '条' })),
+      el('nav', { class: 'pager-nav', 'aria-label': '分页导航' },
+        el('button', { class: 'pager-nav-btn', type: 'button', 'aria-label': '上一页', title: '上一页',
+          dataset: { act: 'page-prev' }, disabled: pageIndex <= 0 }, ico(ICO.prev, 'sm')),
+        ...nums,
+        el('button', { class: 'pager-nav-btn', type: 'button', 'aria-label': '下一页', title: '下一页',
+          dataset: { act: 'page-next' }, disabled: pageIndex >= pages - 1 }, ico(ICO.next, 'sm')))));
 }
 function renderProjectTable(list, cols) {
   if (!list.length) return emptyState(ICO.search, '没有匹配的项目', '调整搜索词或筛选条件', []);
@@ -5075,6 +5153,14 @@ function filterChips(lab, key, items, cur) {
       el('span', { text: l }))));
   return el('div', { class: 'fg fg-chips' }, el('span', { class: 'fg-lab', text: lab }), group);
 }
+/* 任务来源下拉：来源允许自定义输入，故用下拉列出默认来源 + 任务中已出现的全部来源 */
+function sourceFilter() {
+  const set = new Set(LEADERS);
+  (DB.tasks || []).forEach(t => { if (t.source) set.add(t.source); });
+  const s = selectFilter('source', '来源', [...set], filters.source);
+  s.classList.add('fg-select');
+  return el('div', { class: 'fg fg-select-wrap' }, el('span', { class: 'fg-lab', text: '来源' }), s);
+}
 /* 任务行程顶栏：视图切换 + 行程类型与颜色管理；搜索统一使用顶栏全局搜索框（避免两个搜索框） */
 const scheduleTopBar = seg => {
   const bar = viewBar([seg], [btn(ICO.palette, '类型与颜色', 'cal-manage', 'sch-types')]);
@@ -5083,7 +5169,7 @@ const scheduleTopBar = seg => {
 };
 function taskNodes() {
   const filterNodes = [
-    filterChips('来源', 'source', LEADERS, filters.source),
+    sourceFilter(),
     filterChips('优先级', 'priority', PRIOS.map(v => [v, v, (FILTER_CHIP_COLORS.priority || {})[v] || '']), filters.priority),
     filterChips('状态', 'status', STATUS.map(v => [v, v, (FILTER_CHIP_COLORS.status || {})[v] || '']), filters.status)];
   if (!DB.tasks.length) return { filterNodes,
@@ -5965,7 +6051,7 @@ function openCatManage() {
   ]);
 }
 function renderContacts() {
-  const sortSel = el('select', { id: 'contactSortSel', 'aria-label': '联络人排序字段', style: { fontSize: '16px' } });
+  const sortSel = el('select', { id: 'contactSortSel', 'aria-label': '联络人排序字段' });
   CONTACT_SORTS.forEach(([v, l]) => sortSel.append(el('option', { value: v, text: l })));
   sortSel.value = contactSortKey();
   const sortWrap = el('div', { class: 'contact-sort' },
@@ -7166,6 +7252,7 @@ function handleAct(n) {
       try { localStorage.setItem(KEYS.pageSize, String(pageSize)); } catch (e) {} return render();
     case 'page-prev': pageIndex = Math.max(0, pageIndex - 1); return render();
     case 'page-next': pageIndex += 1; return render();
+    case 'page-goto': pageIndex = Math.max(0, Number(v) || 0); return render();
     case 'col-reset': try { localStorage.setItem(KEYS.cols, DEFAULT_COLS.join(',')); } catch (e) {}
       pageIndex = 0; closeDlg(); return render();
     case 'export-logs': {
