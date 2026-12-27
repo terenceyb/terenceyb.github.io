@@ -2023,7 +2023,78 @@ button.pf-name { border: 0; background: none; padding: 0; cursor: pointer; }
   .pager-right { width: 100%; justify-content: space-between; }
   .pager-size, .pager-nav-btn, .pager-num { min-width: 40px; height: 40px; }
 }
+
+/* ===================== 2026-12 迭代九（覆盖层：关联领导高亮 / 企业搜索 / 变更状态锚定弹窗） ===================== */
+/* ---- 1.1 关联任务 / 行程中的关联领导：椭圆底色高亮 ---- */
+.rel-row .r-leaders { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.leader-pill { display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
+  padding: 2px 10px 2px 8px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 13%, var(--surface));
+  color: var(--accent-text); border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  font-size: calc(11.5px * var(--fs)); font-weight: 600; line-height: 1.5;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.leader-pill .ricon { font-size: calc(12px * var(--fs)); flex: none; }
+:root[data-theme="dark"] .leader-pill { background: color-mix(in srgb, var(--accent) 20%, var(--surface-2)); }
+/* ---- 1.2 投资方名称右侧「企业搜索」悬浮菜单 ---- */
+.inv-search-wrap { position: relative; display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.inv-name { word-break: break-word; }
+.inv-search-btn { display: inline-flex; align-items: center; gap: 5px; flex: none;
+  min-height: 28px; padding: 3px 9px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--border));
+  background: var(--accent-soft); color: var(--accent-text);
+  font-size: calc(11.5px * var(--fs)); font-weight: 600; white-space: nowrap; cursor: pointer; }
+.inv-search-btn .ricon { font-size: calc(12.5px * var(--fs)); }
+.inv-search-btn:disabled { opacity: .45; cursor: not-allowed; }
+@media (hover: hover) { .inv-search-btn:not(:disabled):hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  :root[data-theme="dark"] .inv-search-btn:not(:disabled):hover { color: #0e1624; } }
+.inv-search-btn:focus-visible { outline: none; box-shadow: var(--focus); }
+.inv-menu { position: fixed; top: 0; left: 0; z-index: 900; min-width: 262px;
+  padding: 6px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 11px; box-shadow: var(--shadow-2); display: flex; flex-direction: column; gap: 3px; }
+.inv-menu[hidden] { display: none; }
+.inv-menu-item { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
+  min-height: 44px; padding: 7px 9px; border: 0; border-radius: 8px; background: none;
+  color: var(--text); font: inherit; cursor: pointer; }
+.inv-menu-item > .ricon { margin-left: auto; color: var(--text-3); flex: none; font-size: calc(13px * var(--fs)); }
+.inv-mi-ico { display: inline-grid; place-items: center; width: 30px; height: 30px; flex: none;
+  border-radius: 8px; background: var(--accent-soft); color: var(--accent-text); }
+.inv-mi-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.inv-mi-t { font-size: calc(13px * var(--fs)); font-weight: 600; line-height: 1.3; }
+.inv-mi-s { font-size: calc(11px * var(--fs)); color: var(--text-3); line-height: 1.3; }
+@media (hover: hover) { .inv-menu-item:hover { background: var(--surface-2); }
+  .inv-menu-item:hover > .ricon { color: var(--accent-text); } }
+.inv-gsxt-msg { display: flex; align-items: center; gap: 8px; font-size: calc(14px * var(--fs));
+  font-weight: 600; color: var(--text); margin: 4px 0 10px; }
+.inv-gsxt-msg .ricon { color: var(--ok); font-size: calc(18px * var(--fs)); }
+/* ---- 2. 变更状态锚定弹窗（按钮下方） ---- */
+.stage-pop-wrap { position: fixed; inset: 0; z-index: 1200; pointer-events: none; }
+.stage-pop-mask { position: absolute; inset: 0; pointer-events: auto; background: transparent; }
+.stage-pop { position: fixed; pointer-events: auto; width: 268px; max-width: calc(100vw - 16px);
+  padding: 10px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; box-shadow: var(--shadow-2); animation: dlg-in .14s ease-out both; }
+.stage-pop-head { display: flex; align-items: center; gap: 8px; padding: 2px 4px 8px;
+  border-bottom: 1px solid var(--border); }
+.stage-pop-title { display: inline-flex; align-items: center; gap: 6px;
+  font-size: calc(13.5px * var(--fs)); font-weight: 650; color: var(--text); }
+.stage-pop-title .ricon { color: var(--accent); }
+.stage-pop-head .icon-btn { margin-left: auto; width: 30px; height: 30px; }
+.stage-pop-sub { padding: 8px 4px 6px; font-size: calc(11.5px * var(--fs));
+  color: var(--text-3); line-height: 1.45; word-break: break-word; }
+.stage-pop-list { display: flex; flex-direction: column; gap: 4px; max-height: 52vh; overflow: auto; }
+.stage-pop-opt { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
+  min-height: 40px; padding: 7px 10px; border: 1px solid transparent; border-radius: 8px;
+  background: none; color: var(--text); font-size: calc(13px * var(--fs)); font-weight: 550; cursor: pointer; }
+.stage-pop-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.stage-pop-check { margin-left: auto; color: var(--accent-text); flex: none; }
+.stage-pop-opt.on { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 38%, var(--border));
+  color: var(--accent-text); font-weight: 650; }
+@media (hover: hover) { .stage-pop-opt:hover:not(.on) { background: var(--surface-2); } }
+@media (max-width: 600px) {
+  .inv-menu { min-width: min(268px, calc(100vw - 40px)); }
+  .stage-pop { width: min(280px, calc(100vw - 16px)); }
+}
 </style>
+
 </head>
 <body>
 <div class="app">
@@ -2822,6 +2893,7 @@ function renderTop() {
   b.setAttribute('aria-label', '新建' + label + (r ? '（' + r.sub + '）' : ''));
 }
 function render() {
+  closeStagePopover();
   /* 5.1 视图上下文：进入详情 / 编辑 / 浏览 / 切换视图时回到顶部，返回时恢复原滚动位置 */
   const ctx = [curRoute, viewMode[curRoute] || '', detailId || '', settingsSub || '',
     intelEditing ? 'e:' + (intelEditing.id || 'new') : (intelViewing ? 'v:' + intelViewing.id : '')].join('|');
@@ -3636,7 +3708,7 @@ function projectDetail(id) {
       fld('更新时间', tstr(p.updated || p.created || now()), ICO.time)
     ]),
     archSec('投资方信息', ICO.building, 'c2', [
-      fld('投资方名称', p.investor, ICO.building),
+      fld('投资方名称', enterpriseSearchBox(p.investor), ICO.building),
       fld('企业性质', p.investorNature, ICO.shield, true),
       fld('投资方背景', p.investorBg, ICO.sparkle, true),
       fld('投资方基本情况', p.investorInfo, ICO.fileText, false, true)
@@ -3660,21 +3732,31 @@ function projectDetail(id) {
           : [el('p', { class: 'view-sub', text: '暂无协调部门，编辑项目可添加' })])),
       el('div', { class: 'card', style: { marginTop: '14px' } },
         cardTitle(ICO.listCheck, 'c1', '关联任务（' + tasks.length + '）'),
-        ...(tasks.length ? tasks.map(t => el('button', { class: 'rel-row', type: 'button',
+        ...(tasks.length ? tasks.map(t => {
+          const tLeader = leaderText(t.leaders) || ((t.source ? t.source + ' ' : '') + (t.sourceName || '')).trim();
+          return el('button', { class: 'rel-row', type: 'button',
             title: '点击编辑该任务', 'aria-label': '编辑任务：' + t.title,
             dataset: { act: 'edit-item', type: 'task', id: t.id } },
           el('span', { class: 'r-main' }, el('div', { class: 'r-title', text: t.title }),
-            el('div', { class: 'r-meta', text: t.status + ' · ' + (t.due || '无截止') })),
-          el('span', { class: 'r-edit', 'aria-hidden': 'true' }, ico(ICO.edit, 'sm'))))
+            el('div', { class: 'r-meta', text: t.status + ' · ' + (t.due || '无截止') }),
+            tLeader ? el('div', { class: 'r-leaders' },
+              el('span', { class: 'leader-pill' }, ico(ICO.user, 'sm'), el('span', { text: tLeader }))) : null),
+          el('span', { class: 'r-edit', 'aria-hidden': 'true' }, ico(ICO.edit, 'sm')));
+        })
           : [el('p', { class: 'view-sub', text: '暂无' })])),
       el('div', { class: 'card', style: { marginTop: '14px' } },
         cardTitle(ICO.calendar, 'c2', '关联行程（' + schs.length + '）'),
-        ...(schs.length ? schs.map(s => el('button', { class: 'rel-row', type: 'button',
+        ...(schs.length ? schs.map(s => {
+          const sLeader = leaderText(s.leaders);
+          return el('button', { class: 'rel-row', type: 'button',
             title: '点击编辑该行程', 'aria-label': '编辑行程：' + (s.purpose || s.type),
             dataset: { act: 'edit-item', type: 'schedule', id: s.id } },
           el('span', { class: 'r-main' }, el('div', { class: 'r-title', text: s.purpose || s.type }),
-            el('div', { class: 'r-meta', text: s.date + ' ' + schTime(s) + ' · ' + (s.place || '') })),
-          el('span', { class: 'r-edit', 'aria-hidden': 'true' }, ico(ICO.edit, 'sm'))))
+            el('div', { class: 'r-meta', text: s.date + ' ' + schTime(s) + ' · ' + (s.place || '') }),
+            sLeader ? el('div', { class: 'r-leaders' },
+              el('span', { class: 'leader-pill' }, ico(ICO.user, 'sm'), el('span', { text: sLeader }))) : null),
+          el('span', { class: 'r-edit', 'aria-hidden': 'true' }, ico(ICO.edit, 'sm')));
+        })
           : [el('p', { class: 'view-sub', text: '暂无' })]))));
 
   return [hero, el('div', { class: 'pd-layout' },
@@ -4991,18 +5073,132 @@ function openProgressAdd(id) {
   showDialog([el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '更新项目进展 · ' + p.name }),
     el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))), form], true);
 }
-/* 快捷：变更状态（阶段） */
-function openStageChange(id) {
+/* 投资方名称右侧「企业搜索」：悬浮展开企查查 / 天眼查 / 国家企业信用信息公示系统 */
+function copyTextSafe(text) {
+  return (async () => {
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; } } catch (e) {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = String(text || ''); ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.append(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove(); return ok;
+    } catch (e) { return false; }
+  })();
+}
+function enterpriseSearchBox(name) {
+  const q = String(name || '').trim();
+  const enc = encodeURIComponent(q);
+  const wrap = el('div', { class: 'inv-search-wrap' });
+  const nameEl = el('span', { class: 'inv-name', text: q || '—' });
+  const menu = el('div', { class: 'inv-menu', hidden: true, role: 'menu' });
+  const btn = el('button', { class: 'inv-search-btn', type: 'button', 'aria-haspopup': 'true',
+    'aria-expanded': 'false', disabled: !q,
+    title: q ? '企业搜索：企查查 / 天眼查 / 国家企业信用信息公示系统' : '请先填写投资方名称' },
+    ico(ICO.searchEye, 'sm'), el('span', { text: '企业搜索' }));
+  const hide = () => {
+    if (menu.hidden) return;
+    menu.hidden = true; btn.setAttribute('aria-expanded', 'false');
+    window.removeEventListener('scroll', hide, true);
+    window.removeEventListener('resize', hide);
+  };
+  const place = () => {
+    const r = btn.getBoundingClientRect();
+    const mw = menu.offsetWidth, mh = menu.offsetHeight;
+    let left = Math.max(8, Math.min(r.left, window.innerWidth - mw - 8));
+    let top = r.bottom;
+    if (top + mh > window.innerHeight - 8) top = Math.max(8, r.top - mh);
+    menu.style.left = Math.round(left) + 'px';
+    menu.style.top = Math.round(top) + 'px';
+  };
+  const show = () => {
+    if (!q) return;
+    menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); place();
+    window.addEventListener('scroll', hide, true);
+    window.addEventListener('resize', hide);
+  };
+  wrap.addEventListener('mouseenter', show);
+  wrap.addEventListener('mouseleave', hide);
+  btn.addEventListener('click', e => { e.stopPropagation(); menu.hidden ? show() : hide(); });
+  const item = (ic, title, sub, fn) => el('button', { class: 'inv-menu-item', type: 'button', role: 'menuitem',
+    onclick: () => { hide(); fn(); } },
+    el('span', { class: 'inv-mi-ico' }, ico(ic, 'sm')),
+    el('span', { class: 'inv-mi-text' }, el('span', { class: 'inv-mi-t', text: title }),
+      el('span', { class: 'inv-mi-s', text: sub })),
+    ico(ICO.arrowRight, 'sm'));
+  menu.append(
+    item(ICO.searchEye, '企查查', '按投资方名称检索企业', () =>
+      window.open('https://www.qcc.com/web/search?key=' + enc, '_blank', 'noopener,noreferrer')),
+    item(ICO.building, '天眼查', '按投资方名称检索企业', () =>
+      window.open('https://www.tianyancha.com/search?key=' + enc, '_blank', 'noopener,noreferrer')),
+    item(ICO.shield, '国家企业信用信息公示系统', '复制名称后跳转国家系统', async () => {
+      await copyTextSafe(q);
+      showDialog([
+        el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '正在跳转' })),
+        el('p', { class: 'inv-gsxt-msg' }, ico(ICO.checkCircle, 'sm'),
+          el('span', { text: '已复制投资方名称，正在跳转至国家系统' })),
+        el('p', { class: 'view-sub', text: '3 秒后自动打开国家企业信用信息公示系统，可将已复制的名称粘贴查询。' })
+      ]);
+      setTimeout(() => { closeDlg(); window.open('https://www.gsxt.gov.cn/index', '_blank', 'noopener,noreferrer'); }, 3000);
+    }));
+  wrap.append(nameEl, btn, menu);
+  return wrap;
+}
+
+/* 快捷：变更状态（阶段）——锚定在触发按钮下方，不居中 */
+let stagePopover = null;
+function closeStagePopover() {
+  if (!stagePopover) return;
+  if (stagePopover._onKey) document.removeEventListener('keydown', stagePopover._onKey);
+  if (stagePopover._place) {
+    window.removeEventListener('scroll', stagePopover._place, true);
+    window.removeEventListener('resize', stagePopover._place);
+  }
+  stagePopover.remove();
+  stagePopover = null;
+}
+function openStageChange(id, anchor) {
   const p = DB.projects.find(x => x.id === id);
   if (!p) return;
-  const pick = el('div', { class: 'radio-pick' }, ...STAGES.map(s =>
-    el('button', { type: 'button', 'aria-pressed': String(p.stage === s),
-      text: s, onclick: () => { closeDlg(); handleAct({ dataset: { act: 'set-stage', id: p.id, value: s } }); } })));
-  showDialog([el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '变更项目状态' }),
-    el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
-    el('p', { class: 'view-sub', style: { marginBottom: '14px' }, text: p.name + ' · 当前阶段：' + (p.stage || '未设阶段') + '（点击即生效）' }),
-    pick]);
+  closeStagePopover();
+  const mask = el('div', { class: 'stage-pop-mask' });
+  const pop = el('div', { class: 'stage-pop', role: 'dialog', 'aria-label': '变更项目状态' },
+    el('div', { class: 'stage-pop-head' },
+      el('span', { class: 'stage-pop-title' }, ico(ICO.swap, 'sm'), el('span', { text: '变更项目状态' })),
+      el('button', { class: 'icon-btn', type: 'button', 'aria-label': '关闭', onclick: closeStagePopover }, ico(ICO.close, 'sm'))),
+    el('div', { class: 'stage-pop-sub', text: p.name + ' · 当前：' + (p.stage || '未设阶段') }),
+    el('div', { class: 'stage-pop-list' }, ...STAGES.map((st, i) =>
+      el('button', { class: 'stage-pop-opt' + (p.stage === st ? ' on' : ''), type: 'button',
+        'aria-pressed': String(p.stage === st),
+        onclick: () => { closeStagePopover(); handleAct({ dataset: { act: 'set-stage', id: p.id, value: st } }); } },
+        el('span', { class: 'stage-pop-dot', style: { background: 'var(' + CARD_COLORS[i % CARD_COLORS.length] + ')' } }),
+        el('span', { text: st }),
+        p.stage === st ? el('span', { class: 'stage-pop-check' }, ico(ICO.check, 'sm')) : null))));
+  mask.addEventListener('click', closeStagePopover);
+  const wrap = el('div', { class: 'stage-pop-wrap' }, mask, pop);
+  document.body.append(wrap);
+  stagePopover = wrap;
+  const place = () => {
+    const r = (anchor && anchor.getBoundingClientRect && anchor.getBoundingClientRect().width)
+      ? anchor.getBoundingClientRect() : null;
+    const pw = pop.offsetWidth, ph = pop.offsetHeight;
+    const vw = window.innerWidth, vh = window.innerHeight, gap = 8, pad = 8;
+    let left = r ? r.left : (vw - pw) / 2;
+    let top = r ? r.bottom + gap : (vh - ph) / 2;
+    left = Math.max(pad, Math.min(left, vw - pw - pad));
+    if (top + ph > vh - pad && r) top = Math.max(pad, r.top - gap - ph);
+    pop.style.left = Math.round(left) + 'px';
+    pop.style.top = Math.round(top) + 'px';
+  };
+  const onKey = e => { if (e.key === 'Escape') closeStagePopover(); };
+  wrap._onKey = onKey; wrap._place = place;
+  document.addEventListener('keydown', onKey);
+  window.addEventListener('scroll', place, true);
+  window.addEventListener('resize', place);
+  requestAnimationFrame(place);
 }
+/* 快捷：变更状态（阶段） */
+
 
 /* ---------- 任务行程：任务（卡片式清单：完成勾选 / 优先级 / 截止 / 来源 / 关联项目） ---------- */
 /* 行程类型徽标（颜色随自定义类型变化） */
@@ -7221,7 +7417,7 @@ function handleAct(n) {
       }, { type: '项目', text: p.name + '：删除一条项目进展', projectId: p.id });
       toast('已删除该条进展');
     });
-    case 'stage-change': return openStageChange(id);
+    case 'stage-change': return openStageChange(id, n);
     case 'contacts-import': return openContactsImport();
     case 'contact-sort-dir':
       filters.cdir = contactSortDir() === 'desc' ? 'asc' : 'desc';
@@ -7411,6 +7607,7 @@ function bindEvents() {
     if (n) { handleAct(n); return; }
     if (!e.target.closest('.combo')) $$('.combo-panel').forEach(p => { p.hidden = true; });
     if (!e.target.closest('.menu-wrap')) $$('.menu').forEach(m => { m.hidden = true; });
+    if (!e.target.closest('.inv-search-wrap')) $$('.inv-menu').forEach(m => { m.hidden = true; });
     if (!e.target.closest('.search-box')) $('#searchResults').hidden = true;
   });
   // 下拉菜单在 mousedown 触发，即时响应（PRD 4.2）
