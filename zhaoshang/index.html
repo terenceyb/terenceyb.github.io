@@ -1755,6 +1755,109 @@ button.pf-name { border: 0; background: none; padding: 0; cursor: pointer; }
   .cal-manage { order: 2; margin-left: auto; }
   .cal-types { order: 3; flex: 1 1 100%; }
 }
+
+/* ===================== 2026-12 迭代六（覆盖层：分组筛选与移动端体验） ===================== */
+/* 操作列全宽度图标化：手机端也只显示图标，把横向空间让给内容列；触控目标 44×44 */
+.ptable.project-table thead th.th-acts, .ptable.project-table td.t-acts { width: 206px; min-width: 206px; max-width: 206px; }
+.project-table .t-acts-grid { display: grid; grid-template-columns: repeat(4, 44px); gap: 6px; min-width: 0; width: max-content; }
+.project-table .t-btn { width: 44px; min-width: 44px; max-width: 44px; padding: 0; min-height: 44px; overflow: hidden; }
+.project-table .t-btn > span { display: none; }
+.project-table .t-btn .ricon { font-size: calc(17px * var(--fs)); }
+.ptable.contact-table thead th.th-acts, .ptable.contact-table td.t-acts { width: 158px; min-width: 158px; max-width: 158px; }
+.contact-table .t-acts-grid { display: grid; grid-template-columns: repeat(3, 44px); gap: 6px; min-width: 0; width: max-content; }
+.contact-table .t-btn { width: 44px; min-width: 44px; max-width: 44px; padding: 0; min-height: 44px; overflow: hidden; }
+.contact-table .t-btn > span { display: none; }
+.contact-table .t-btn .ricon { font-size: calc(17px * var(--fs)); }
+/* 分组筛选器：明确标注每组用途 */
+.fg { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.fg-lab { font-size: calc(11.5px * var(--fs)); color: var(--text-3); white-space: nowrap; }
+.sch-top .view-filters { flex: 0 0 auto; }
+.cal-bar .fg { flex: 0 0 auto; }
+.cal-bar .fg .cal-types { flex: 1 1 auto; }
+.intel-editor #doc_type { min-height: 44px; padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: 9px; background: var(--surface); color: var(--text); font-size: 16px; }
+/* 区情标签栏：编辑标签入口常驻右侧，不随标签横向滚动被挤出视线 */
+.tabs .tab-rename { position: sticky; right: 0; z-index: 2; margin-left: auto;
+  background: var(--surface); box-shadow: -8px 0 10px var(--surface); }
+
+@media (max-width: 760px) {
+  /* 顶栏：触点宽松、文案精简 */
+  .topbar { gap: 6px; padding: 0 10px; }
+  .topbar .btn-primary { padding: 7px 10px; }
+  .save-state .src { display: none; }
+  /* 视图头：筛选与操作紧凑、间距一致 */
+  .view-head { gap: 8px; margin-bottom: 12px; }
+  .view-filters { gap: 6px; }
+  .head-actions { gap: 6px; }
+  .view-filters input, .view-filters select { min-height: 40px; }
+  /* 统计卡：手机端一行四列紧凑展示，减少首屏占用 */
+  .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stat { flex-direction: column; align-items: flex-start; gap: 5px; padding: 9px 8px; }
+  .stat + .stat::before, .stat:nth-child(even)::before { display: block; top: 10px; bottom: 10px; }
+  .stat:nth-child(n+3) { border-top: 0 !important; }
+  .stat .s-ico { width: 26px; height: 26px; border-radius: 7px; }
+  .stat .s-ico .ricon { font-size: calc(13px * var(--fs)); }
+  .stat .s-num { font-size: calc(17px * var(--fs)); }
+  .stat .s-lab { font-size: calc(10px * var(--fs)); margin-top: 1px; }
+  /* 任务行程：顶栏视图切换独占一行，分组筛选换行整齐 */
+  .sch-top .view-filters { width: auto; flex: 0 0 auto; }
+  .sch-top .head-actions { width: auto; margin-left: auto; }
+  /* 任务 / 行程统计条：手机端一行四列紧凑 */
+  .ov-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .ov-item { flex-direction: column; align-items: flex-start; gap: 5px; padding: 8px 7px; }
+  .ov-ico { width: 26px; height: 26px; border-radius: 7px; }
+  .ov-ico .ricon { font-size: calc(13px * var(--fs)); }
+  .ov-num { font-size: calc(17px * var(--fs)); }
+  .ov-lab { font-size: calc(10px * var(--fs)); }
+  .cal-bar { gap: 8px 10px; align-items: center; }
+  .cal-bar .fg { flex: 1 1 auto; }
+  .cal-bar .fg .cal-types { flex: 1 1 100%; }
+  .cal-kind-btn { min-height: 40px; padding: 5px 10px; }
+  .cal-type-chip { min-height: 36px; padding: 3px 9px; }
+  .cal-manage { min-height: 40px; }
+  /* 日历格子：保证色块可读与点击面积 */
+  .cal-cell { min-height: 68px; padding: 3px; }
+  .cal-ev, .cal-ev-ghost { padding: 2px 4px 2px 7px; font-size: calc(9.5px * var(--fs)); }
+  /* 项目工具条 / 排序 / 筛选 chip */
+  .proj-tools { gap: 8px; }
+  .pt-left, .pt-right { gap: 6px; }
+  .proj-sort-sel { max-width: 148px; }
+  .pt-lab, .pt-hint, .pf-chip { font-size: calc(11px * var(--fs)); }
+  /* 区情：标签图标常驻按钮、文档按钮均分一行 */
+  .tab { min-height: 44px; padding: 8px 12px; }
+  .tabs .tab-rename { min-height: 40px; padding: 6px 9px; }
+  .tabs .tab-rename > span { display: none; }
+  .doc-row { gap: 10px; padding: 10px 12px; }
+  .doc-ico { width: 40px; height: 40px; border-radius: 10px; }
+  .doc-acts { gap: 6px; }
+  .doc-acts .btn { flex: 1 1 0; min-height: 44px; padding: 6px 8px; }
+  .intel-viewer { padding: 14px 12px; }
+  .iv-bar > .btn:last-child { margin-left: 0; }
+  .iv-head { gap: 10px; }
+  .iv-title { font-size: calc(19px * var(--fs)); }
+  /* 项目详情操作按钮均分两行，不受挤压 */
+  .pd-hero-acts .btn { flex: 1 1 auto; min-height: 44px; }
+  .pd-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  /* 弹窗：底部按钮换行不遮挡、内容留边 */
+  .dialog-box.wide { width: calc(100vw - 16px); }
+  .dialog-box.full { padding: 14px 12px calc(20px + env(safe-area-inset-bottom)); }
+  .dlg-foot { flex-wrap: wrap; }
+  .dlg-foot .btn { min-height: 44px; }
+  .dialog-box.full .imp-wrap { max-height: calc(100dvh - 300px); }
+  .pf-rows .pf-row { gap: 6px; padding: 8px; }
+  .pf-rows .pf-row .pf-field, .pf-rows .pf-row .pf-op, .pf-rows .pf-row .pf-val { flex: 1 1 100%; }
+  .itag-row { gap: 6px; padding: 8px; }
+  .itag-ico-sel { flex: 1 1 130px; width: auto; }
+  .itag-count { display: none; }
+}
+@media (max-width: 440px) {
+  .stat { padding: 8px 6px; }
+  .stat .s-lab, .ov-lab { font-size: calc(9.5px * var(--fs)); }
+  .ov-num { font-size: calc(15px * var(--fs)); }
+  .cal-bar .fg-lab { font-size: calc(10.5px * var(--fs)); }
+  .contact-sort select { min-width: 92px; }
+  .toast { font-size: calc(12px * var(--fs)); }
+}
 </style>
 </head>
 <body>
@@ -1828,18 +1931,31 @@ const intelTabIcon = k => {
   const t = intelTabsList().find(x => x.k === k);
   return (t && t.ico) || 'ri-file-text-line';
 };
-/* 文档图标：上传文件按扩展名映射，自编文档按所属标签类型映射 */
+/* 文档图标：只依据「文档类型」映射，与所属标签图标无关
+   上传文件按扩展名，自编文档按 docType（文本文档 / 政策文件 / 调研报告 / 会议纪要 / 信息简报 / 资料汇编 / 数据报表 / 其他文档） */
 const FILE_EXT_ICO = { pdf:'ri-file-pdf-line', doc:'ri-file-word-line', docx:'ri-file-word-line',
   xls:'ri-file-excel-line', xlsx:'ri-file-excel-line', csv:'ri-file-excel-line',
   ppt:'ri-file-ppt-line', pptx:'ri-file-ppt-line', zip:'ri-file-zip-line', rar:'ri-file-zip-line', '7z':'ri-file-zip-line',
   png:'ri-image-line', jpg:'ri-image-line', jpeg:'ri-image-line', gif:'ri-image-line', webp:'ri-image-line', svg:'ri-image-line',
   mp4:'ri-video-line', mov:'ri-video-line', avi:'ri-video-line', mp3:'ri-music-line', wav:'ri-music-line',
   txt:'ri-file-text-line', md:'ri-file-text-line', json:'ri-file-text-line' };
+const INTEL_DOC_TYPES = [
+  ['doc',     '文本文档', 'ri-file-text-line'],
+  ['policy',  '政策文件', 'ri-government-line'],
+  ['report',  '调研报告', 'ri-file-chart-line'],
+  ['minutes', '会议纪要', 'ri-clipboard-line'],
+  ['news',    '信息简报', 'ri-newspaper-line'],
+  ['book',    '资料汇编', 'ri-book-open-line'],
+  ['data',    '数据报表', 'ri-file-excel-line'],
+  ['other',   '其他文档', 'ri-file-list-3-line']
+];
+const intelDocTypeName = k => (INTEL_DOC_TYPES.find(x => x[0] === k) || INTEL_DOC_TYPES[0])[1];
+const intelDocTypeIcon = k => (INTEL_DOC_TYPES.find(x => x[0] === k) || INTEL_DOC_TYPES[0])[2];
 const fileExt = name => { const m = String(name || '').toLowerCase().match(/\.([a-z0-9]+)$/); return m ? m[1] : ''; };
 const fileIcon = name => FILE_EXT_ICO[fileExt(name)] || ICO.file;
 const intelDocIcon = d => {
   if (d && d.kind === 'file') return fileIcon(d.fileName || d.title);
-  return intelTabIcon(d && d.tab);
+  return intelDocTypeIcon(d && d.docType);
 };
 /* 项目表单下拉口径（按 2026-12-21 修改要求） */
 const INVESTOR_NATURE = ['国有企业', '外资企业', '民营企业'];
@@ -2417,19 +2533,19 @@ function loadDemo() {
     { id:'ct_014', name:'（示例）冯经理', org:'海岳重工', duty:'投资发展部经理', category:'企业方', tel:'', mobile:'13800000014', wechat:'', email:'feng@example.com', note:'央企区域总部对接', projectIds:['proj_010'], lastContact:t-DAY*2 }
   ];
   d.intelDocs = [
-    { id:'doc_001', tab:'policy', kind:'doc', title:'重点政策（示例）', updated:t,
+    { id:'doc_001', tab:'policy', kind:'doc', docType:'policy', title:'重点政策（示例）', updated:t,
       content:'<h2>重点政策（示例）</h2><p><strong>制造业项目落地扶持</strong></p><ul><li>发文单位：区投资促进部门（示例）</li><li>有效期：至 2027-12（示例）</li><li>要点：按固定资产投资分档给予支持</li></ul><p>具体以正式文件为准。</p>' },
-    { id:'doc_002', tab:'policy', kind:'doc', title:'人才配套政策要点（示例）', updated:t-DAY,
+    { id:'doc_002', tab:'policy', kind:'doc', docType:'minutes', title:'人才配套政策要点（示例）', updated:t-DAY,
       content:'<h2>人才配套</h2><table><tr><th>事项</th><th>口径</th></tr><tr><td>人才公寓</td><td>按项目层级配租（示例）</td></tr><tr><td>子女入学</td><td>统筹协调（示例）</td></tr></table>' },
     { id:'doc_006', tab:'policy', kind:'file', title:'产业扶持政策原文（示例）.txt', fileName:'产业扶持政策原文（示例）.txt',
       fileType:'TXT', fileData: dataUrlText('产业扶持政策原文（示例）\n\n第一条 支持先进制造业项目落户，按投资额分档给予奖励。\n第二条 对重点项目给予用地、人才公寓等配套支持。\n'), size: 260, updated:t-DAY*2 },
-    { id:'doc_003', tab:'resource', kind:'doc', title:'资源禀赋（示例）', updated:t,
+    { id:'doc_003', tab:'resource', kind:'doc', docType:'report', title:'资源禀赋（示例）', updated:t,
       content:'# 资源禀赋（示例）\n\n## 土地\n- 连片产业用地约 XX 公顷（示例数据）。\n\n## 楼宇\n- 科创中心 A/B 座可租面积约 XX 万㎡（示例）。\n\n## 产业链\n- 高端装备、生物医药、集成电路三大方向已形成初步集聚（示例）。' },
-    { id:'doc_004', tab:'resource', kind:'doc', title:'载体空间清单（示例）', updated:t-DAY*2,
+    { id:'doc_004', tab:'resource', kind:'doc', docType:'data', title:'载体空间清单（示例）', updated:t-DAY*2,
       content:'<p>以下为示例载体，用于测试富文本表格与列表：</p><ol><li>临港智造园 A 区</li><li>科创中心 B 座</li><li>临港物流园 3 号地块</li></ol>' },
-    { id:'doc_005', tab:'overview', kind:'doc', title:'区内概况（示例）', updated:t,
+    { id:'doc_005', tab:'overview', kind:'doc', docType:'book', title:'区内概况（示例）', updated:t,
       content:'# 区内概况（示例）\n\n本区位于（示例）区域，交通便利，产业以先进制造与现代服务业为主。' },
-    { id:'doc_007', tab:'overview', kind:'doc', title:'重点产业布局（示例）', updated:t-DAY,
+    { id:'doc_007', tab:'overview', kind:'doc', docType:'news', title:'重点产业布局（示例）', updated:t-DAY,
       content:'<h2>重点产业布局（示例）</h2><p>高端装备、生物医药、集成电路、新能源为四大主导方向。</p><ul><li>东部片区：先进制造与物流</li><li>中心片区：科创研发与总部经济</li><li>西部片区：生物医药与新材料</li></ul>' }
   ];
   d.logs = [
@@ -2559,6 +2675,7 @@ function render() {
     window.scrollTo(0, y);
     requestAnimationFrame(() => window.scrollTo(0, y));
   }
+  fitGlobalSearch();
   initCounters($('#view'));
   layoutCalSpans();
   fitProgressList();
@@ -4115,7 +4232,7 @@ function renderBoard() {
   ], [viewMode.board === 'list' ? btn(ICO.listCheck, '选择字段', '', 'col-pick') : null,
       segmented([['kanban', '看板'], ['list', '列表']], viewMode.board, 'switch-board'),
       btn(ICO.downloadFile, '导出 Excel', '', 'export-project-xls')]);
-  if (!DB.projects.length) return [head, stats,
+  if (!DB.projects.length) return [head,
     emptyState(ICO.chart, '还没有项目', '点击右上角「新建项目」开始，或加载一份示例数据熟悉界面', demoActions())];
   const list = projectFiltered();
   if (viewMode.board === 'kanban') {
@@ -4135,7 +4252,7 @@ function renderBoard() {
   if (pageIndex >= pages) pageIndex = pages - 1;
   const table = renderProjectTable(sorted.slice(pageIndex * pageSize, (pageIndex + 1) * pageSize), visibleCols());
   const scroll = table && table.classList && table.classList.contains('table-wrap') ? hScrollBar(table) : null;
-  return [head, stats, projTools(), table, scroll, pageBar(sorted.length)];
+  return [head, projTools(), table, scroll, pageBar(sorted.length)];
 }
 
 /* ============================================================
@@ -4584,9 +4701,8 @@ function calFilterBar() {
       type: 'button', 'aria-pressed': String(filters.type === t.name), dataset: { act: 'cal-type', value: t.name },
       style: { '--c': t.color }, title: '只看「' + t.name + '」' },
       el('span', { class: 'ct-dot', 'aria-hidden': 'true' }), el('span', { text: t.name }))));
-  return el('div', { class: 'cal-bar' }, kinds, types,
-    el('button', { class: 'btn btn-sm cal-manage', type: 'button', dataset: { act: 'sch-types' },
-      title: '自定义行程类型名称与颜色' }, ico(ICO.palette, 'sm'), el('span', { text: '类型与颜色' })));
+  return el('div', { class: 'cal-bar' }, fg('显示内容', kinds),
+    types ? fg('行程类型', types) : null);
 }
 function openSchTypeManage() {
   let rows = schTypes().map(t => ({ orig: t.name, name: t.name, color: t.color || '#4e7cf6', ico: t.ico || ICO.calendar }));
@@ -4660,13 +4776,20 @@ function ovTile(icon, cls, num, label, act, val) {
         'aria-pressed': 'false', title: label + '：点击筛选' }, inner)
     : el('div', { class: 'ov-item' }, inner);
 }
+/* 分组筛选：为每组控件标明用途，不依赖直觉猜测 */
+const fg = (lab, ...nodes) => el('div', { class: 'fg' },
+  el('span', { class: 'fg-lab', text: lab }), ...nodes.filter(Boolean));
+/* 任务行程顶栏：视图切换 + 行程类型与颜色管理；搜索统一使用顶栏全局搜索框（避免两个搜索框） */
+const scheduleTopBar = seg => {
+  const bar = viewBar([seg], [btn(ICO.palette, '类型与颜色', 'cal-manage', 'sch-types')]);
+  bar.classList.add('sch-top');
+  return bar;
+};
 function taskNodes() {
   const filterNodes = [
-    el('input', { type: 'search', placeholder: '搜索任务标题 / 执行记录', 'aria-label': '搜索任务',
-      spellcheck: 'false', autocomplete: 'off', dataset: { filter: 'q' } }),
-    selectFilter('source', '来源', LEADERS, filters.source),
-    selectFilter('priority', '优先级', PRIOS, filters.priority),
-    selectFilter('status', '状态', STATUS, filters.status)];
+    fg('来源', selectFilter('source', '来源', LEADERS, filters.source)),
+    fg('优先级', selectFilter('priority', '优先级', PRIOS, filters.priority)),
+    fg('状态', selectFilter('status', '状态', STATUS, filters.status))];
   if (!DB.tasks.length) return { filterNodes,
     body: [emptyState(ICO.check, '还没有任务', '点击右上角「新建任务」承接一条领导指示，或加载示例数据', demoActions())] };
   const all = DB.tasks;
@@ -4853,23 +4976,17 @@ function renderCalendar() {
 function renderSchedule() {
   const seg = segmented([['calendar', '日历'], ['list', '行程列表'], ['tasks', '任务']],
     viewMode.schedule, 'switch-schedule');
+  const top = scheduleTopBar(seg);
   if (viewMode.schedule === 'tasks') {
     const t = taskNodes();
-    return [viewBar(t.filterNodes, [seg]), ...t.body];
+    return [top, el('div', { class: 'cal-bar' }, ...t.filterNodes), ...t.body];
   }
   if (viewMode.schedule === 'calendar') {
-    const head = viewBar([
-      el('input', { type: 'search', placeholder: '搜索行程 / 任务标题、地点、领导', 'aria-label': '搜索行程与任务',
-        spellcheck: 'false', autocomplete: 'off', dataset: { filter: 'q' } })
-    ], [seg]);
-    return [head, calFilterBar(), renderCalendar()];
+    return [top, calFilterBar(), renderCalendar()];
   }
-  const head = viewBar([
-    el('input', { type: 'search', placeholder: '搜索地点 / 目的 / 关联领导', 'aria-label': '搜索行程',
-      spellcheck: 'false', autocomplete: 'off', dataset: { filter: 'q' } }),
-    selectFilter('type', '类型', schTypeNames(), filters.type)
-  ], [seg]);
-  if (!DB.schedule.length) return [head,
+  const head = el('div', { class: 'cal-bar' },
+    fg('行程类型', selectFilter('type', '类型', schTypeNames(), filters.type)));
+  if (!DB.schedule.length) return [top, head,
     emptyState(ICO.calendar, '还没有行程', '点击右上角「新建行程」或在日历中点击日期新增，也可加载示例数据', demoActions())];
   const today = dstr(now());
   const d0 = new Date();
@@ -4883,7 +5000,7 @@ function renderSchedule() {
   const list = all.filter(s => (!filters.type || s.type === filters.type) &&
     (!filters.q || [s.place, s.purpose, leaderText(s.leaders), s.note].join(' ').toLowerCase().includes(filters.q.toLowerCase())))
     .slice().sort((a, b) => dayStart(a.date) - dayStart(b.date) || schSort(a, b));
-  if (!list.length) return [head, tiles, emptyState(ICO.search, '没有匹配的行程', '调整筛选条件或清空搜索词后再试', [])];
+  if (!list.length) return [top, head, tiles, emptyState(ICO.search, '没有匹配的行程', '调整筛选条件或清空搜索词后再试', [])];
   const groups = new Map();
   list.forEach(s => { const k = s.date; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); });
   const wd = ['日', '一', '二', '三', '四', '五', '六'];
@@ -4923,7 +5040,7 @@ function renderSchedule() {
             iconBtn(ICO.edit, '编辑行程', 'edit-item', s.id, { type: 'schedule' })));
       })));
   });
-  return [head, tiles, ...body];
+  return [top, head, tiles, ...body];
 }
 
 /* ---------- 模块四：联络通讯录（字段化表格 / 单元格内联编辑 / 批量导入） ---------- */
@@ -5274,8 +5391,8 @@ function parseContactGrid(text, fname) {
 }
 const rowInvalid = o => {
   if (!o.name) return '姓名为空';
-  const tel = (o.tel || '') + (o.mobile || '');
-  if (tel && !/^[\d+\-()\s]{6,20}$/.test(tel)) return '电话格式异常';
+  const phoneOk = s => !s || /^[\d+\-()\s]{6,20}$/.test(s);
+  if (!phoneOk(o.tel || '') || !phoneOk(o.mobile || '')) return '电话格式异常';
   if (o.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email)) return '邮箱格式异常';
   return '';
 };
@@ -5586,7 +5703,7 @@ function intelDocCard(d) {
   const tab = d.tab || 'policy';
   const meta = isFile
     ? (d.fileType || '源文件') + ' · ' + Math.max(1, Math.round((d.size || 0) / 1024)) + ' KB · 本地文件'
-    : '自编文档 · 更新 ' + dstr(d.updated || now());
+    : intelDocTypeName(d.docType) + ' · 更新 ' + dstr(d.updated || now());
   return el('article', { class: 'card doc-row', dataset: { act: 'intel-view', id: d.id } },
     el('span', { class: 'doc-ico', 'aria-hidden': 'true' }, ico(intelDocIcon(d), 'lg')),
     el('div', { class: 'doc-main' },
@@ -5729,7 +5846,7 @@ function renderIntelViewer() {
   const tab = d.tab || 'policy';
   const metaLine = isFile
     ? ((d.fileType || '源文件') + ' · ' + Math.max(1, Math.round((d.size || 0) / 1024)) + ' KB · 上传于 ' + dstr(d.updated || now()))
-    : ('更新于 ' + tstr(d.updated || now()));
+    : (intelDocTypeName(d.docType) + ' · 更新于 ' + tstr(d.updated || now()));
   return el('article', { class: 'intel-viewer card' },
     el('div', { class: 'iv-bar' },
       btn(ICO.back, '返回区情列表', '', 'intel-view-back'),
@@ -5758,6 +5875,12 @@ function renderIntelEditor() {
   if (id && !d) { intelEditing = null; return renderIntel(); }
   const titleI = el('input', { id: 'doc_title', type: 'text', required: true, placeholder: '文档标题',
     value: d ? (d.title || '') : '', spellcheck: 'false', autocomplete: 'off' });
+  const typeSel = el('select', { id: 'doc_type', 'aria-label': '文档类型' });
+  typeSel.append(...INTEL_DOC_TYPES.map(([k, l]) => el('option', { value: k, text: l })));
+  typeSel.value = (d && d.docType) || 'doc';
+  const typeIco = el('span', { class: 'ricon sm', 'aria-hidden': 'true' });
+  typeIco.className = 'ricon sm ' + intelDocTypeIcon(typeSel.value);
+  typeSel.addEventListener('change', () => { typeIco.className = 'ricon sm ' + intelDocTypeIcon(typeSel.value); });
   const ed = richEditor(d ? (d.content || '') : '');
   const saveBtn = btn(ICO.save, d ? '保存文档' : '创建文档', 'btn-primary', 'intel-doc-save');
   const fullBtn = el('button', { class: 'btn', type: 'button', dataset: { act: 'intel-fullscreen' },
@@ -5769,11 +5892,11 @@ function renderIntelEditor() {
     if (saveBtn.disabled) return;
     saveBtn.disabled = true;
     let savedId = d ? d.id : null;
-    if (d) mutate(() => { d.title = title; d.content = content; d.updated = now(); },
+    if (d) mutate(() => { d.title = title; d.docType = typeSel.value; d.content = content; d.updated = now(); },
       { type: '编辑', text: '更新区情文档《' + title + '》' });
     else {
       savedId = uid('doc');
-      mutate(() => DB.intelDocs.unshift({ id: savedId, tab: intelKey, kind: 'doc', title,
+      mutate(() => DB.intelDocs.unshift({ id: savedId, tab: intelKey, kind: 'doc', docType: typeSel.value, title,
         content, updated: now() }), { type: '编辑', text: '新建区情文档《' + title + '》' });
     }
     intelEditing = null; intelViewing = { id: savedId }; render();
@@ -5789,6 +5912,9 @@ function renderIntelEditor() {
       el('div', { class: 'field' },
         el('label', { for: 'doc_title' }, ico(ICO.fileText, 'sm'), el('span', { text: '文档标题 *' })),
         titleI),
+      el('div', { class: 'field' },
+        el('label', { for: 'doc_type' }, typeIco, el('span', { text: '文档类型（决定列表左侧图标，与标签无关）' })),
+        typeSel),
       el('div', { class: 'field grow' },
         el('label', {}, ico(ICO.edit, 'sm'), el('span', { text: '正文（全画幅编辑：标题、字号、颜色、对齐、列表、引用、表格、图片、链接、撤销重做）' })),
         ed.node)),
@@ -6552,6 +6678,12 @@ function renderView() {
 }
 
 /* ---------- 全局搜索 ---------- */
+const fitGlobalSearch = () => {
+  const inp = $('#globalSearch'); if (!inp) return;
+  inp.placeholder = curRoute === 'schedule'
+    ? (isMobile() ? '搜索行程 / 任务' : '搜索行程 / 任务标题、地点、领导')
+    : (isMobile() ? '搜索' : '全局搜索项目 / 任务 / 联络 / 区情');
+};
 function globalSearch(q) {
   const box = $('#searchResults');
   q = (q || '').trim().toLowerCase();
@@ -6560,7 +6692,7 @@ function globalSearch(q) {
   const add = (kind, route, title, sub, filter, mode) => out.push({ kind, route, title, sub, filter, mode });
   DB.projects.forEach(p => { if ([p.name,p.industry,p.carrier,p.note].join(' ').toLowerCase().includes(q)) add('项目','board',p.name,p.industry+' · '+p.stage,p.name); });
   DB.tasks.forEach(t => { if ([t.title,t.records,t.sourceName].join(' ').toLowerCase().includes(q)) add('任务','schedule',t.title,t.source+' · '+t.status,t.title,'tasks'); });
-  DB.schedule.forEach(s => { if ([s.purpose,s.place,leaderText(s.leaders),s.note].join(' ').toLowerCase().includes(q)) add('行程','schedule',s.purpose||s.type,s.date+' · '+(s.place||''),s.purpose||''); });
+  DB.schedule.forEach(s => { if ([s.type,s.purpose,s.place,leaderText(s.leaders),s.note].join(' ').toLowerCase().includes(q)) add('行程','schedule',s.purpose||s.type,s.date+' · '+(s.place||''),s.purpose||s.type||'','calendar'); });
   DB.contacts.forEach(c => { if ([c.name,c.org,c.duty].join(' ').toLowerCase().includes(q)) add('联络','contacts',c.name,c.org+' · '+c.category,c.name); });
   (DB.intelDocs||[]).forEach(d => { if ((d.title+' '+(d.content||'')+' '+(d.fileName||'')).toLowerCase().includes(q)) add('区情','intel','《'+d.title+'》命中','点击跳转查看',''); });
   DB.logs.forEach(l => { if (l.text.toLowerCase().includes(q)) add('操作记录','settings',l.text,l.type+' · '+tstr(l.ts),l.text); });
@@ -6815,9 +6947,10 @@ function handleAct(n) {
     case 'search-go': {
       $('#searchResults').hidden = true; $('#globalSearch').value = '';
       curRoute = n.dataset.route;
-      if (n.dataset.mode === 'tasks') viewMode.schedule = 'tasks';
+      if (n.dataset.mode) viewMode.schedule = n.dataset.mode;
       if (curRoute === 'intel') { intelEditing = null; intelViewing = null; }
       filters = v && curRoute !== 'settings' ? { q:v } : {};
+      if (curRoute === 'schedule') filters.calKind = 'all';
       $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('show');
       return render();
     }
@@ -6967,9 +7100,8 @@ function bindEvents() {
     if (document.getElementById('dlg').open && e.dataTransfer &&
       Array.from(e.dataTransfer.types || []).includes('Files') && !e.target.closest('.imp-drop')) e.preventDefault();
   });
-  const fitSearch = () => { $('#globalSearch').placeholder = isMobile() ? '搜索' : '全局搜索项目 / 任务 / 联络 / 区情'; };
-  fitSearch();
-  window.addEventListener('resize', () => { fitSearch(); layoutCalSpans(); fitProgressList();
+  fitGlobalSearch();
+  window.addEventListener('resize', () => { fitGlobalSearch(); layoutCalSpans(); fitProgressList();
     if (window.__hscrollSync) window.__hscrollSync(); });
   window.addEventListener('beforeunload', () => { if (dirty) { try { localStorage.setItem(KEYS.real, JSON.stringify(DB)); } catch (e) {} } });
 }
