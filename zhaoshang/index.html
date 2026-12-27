@@ -1261,6 +1261,129 @@ html.locked, html.locked body { overflow: hidden; }
 .cat-row .icon-btn:disabled { opacity: .32; cursor: not-allowed; }
 .cat-add { display: flex; gap: 8px; margin-top: 12px; }
 .cat-add input[type="text"] { flex: 1; min-width: 0; min-height: 42px; padding: 6px 10px; font-size: 15px; }
+
+/* ===================== 2026-12 迭代三 ===================== */
+/* 1.1 项目编辑：来源地与具体国家并排一行 */
+.field-pair { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px 14px;
+  grid-column: span 2; align-items: start; }
+.field-pair .field { min-width: 0; }
+.field input:disabled, .field select:disabled { background: var(--surface-2); color: var(--text-3);
+  cursor: not-allowed; opacity: .8; border-style: dashed; }
+@media (max-width: 760px) { .field-pair { grid-column: auto; grid-template-columns: 1fr; } }
+/* 1.2 项目进展编辑：默认只读预览，点编辑再展开 */
+.prog-view { padding: 2px 0; }
+.prog-view:empty::before { content: "（暂无内容）"; color: var(--text-3); font-size: calc(12px * var(--fs)); }
+.pg-edit { margin-top: 4px; }
+.sub-head .pg-seq { color: var(--text); font-weight: 600; }
+/* 2.1 详情进展：默认展示最近五条，溢出滚动 */
+.pd-progress-list { grid-auto-rows: max-content; }
+.pd-progress-more { font-size: calc(11px * var(--fs)); color: var(--text-3); margin-top: 8px;
+  text-align: center; }
+/* 2.2 重点项目卡片：仅保留 ★ 重点项目，放大 */
+.pd-key-field { display: inline-flex; align-items: center; gap: 8px; grid-column: 1 / -1;
+  justify-self: start; padding: 10px 16px; border-radius: 10px;
+  background: color-mix(in srgb, #f5b800 16%, var(--surface));
+  border: 1px solid color-mix(in srgb, #f5b800 45%, transparent); }
+.pd-key-field .ricon { color: #e0a000; font-size: calc(22px * var(--fs)); }
+.pd-key-field span { font-size: calc(16px * var(--fs)); font-weight: 700; color: var(--text); letter-spacing: .3px; }
+/* 2.3 详情字段标签放大 */
+.pd-field .pf-l { font-size: calc(13px * var(--fs)); font-weight: 600; color: var(--text-2); }
+/* 2.4 关联任务 / 行程可点击编辑 */
+.rel-row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  padding: 10px 8px; border: 0; border-bottom: 1px solid var(--border); background: none;
+  color: inherit; font: inherit; cursor: pointer; border-radius: 8px; }
+.rel-row:last-of-type { border-bottom: 0; }
+.rel-row:hover { background: var(--surface-2); }
+.rel-row:focus-visible { outline: none; box-shadow: var(--focus); }
+.rel-row .r-main { flex: 1; min-width: 0; }
+.rel-row .r-title { font-size: calc(14px * var(--fs)); font-weight: 600; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; }
+.rel-row .r-meta { font-size: calc(12px * var(--fs)); color: var(--text-3); margin-top: 2px; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; }
+.rel-row .r-edit { margin-left: auto; color: var(--text-3); flex: none; }
+/* 3 日历：滚动文本裁切区避开左侧颜色点；跨日程补颜色点 */
+.cs-clip { display: block; overflow: hidden; flex: 1 1 auto; min-width: 0; }
+.cs-clip .cs-track { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 28px;
+  white-space: nowrap; will-change: transform; }
+.cs-clip .cs-move { flex: 0 0 auto; }
+.cal-ev .cs-clip { height: 100%; display: flex; align-items: center; }
+.cal-span { display: flex; align-items: center; padding: 0; border-left: 0; }
+.cal-span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  flex: 0 0 auto; margin: 0 7px 0 9px; }
+.cal-span.t2::before { background: var(--s2); }
+.cal-span.t3::before { background: var(--s3); }
+.cal-span.t4::before { background: var(--s4); }
+.cal-span .cs-clip { height: 100%; display: flex; align-items: center; }
+.cal-span .cs-clip .cs-track { padding: 0 8px 0 0; }
+/* 4.2 区情标签栏：无需滚动条 */
+.tabs { overflow-y: hidden; scrollbar-width: none; -ms-overflow-style: none; align-items: center; }
+.tabs::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.tab-rename { margin-left: auto; color: var(--text-3); }
+.tab-rename .ricon { font-size: calc(15px * var(--fs)); }
+/* 4.1 区情编辑器：全画幅 + 全屏 */
+.intel-editor { max-width: none; margin: 0 calc(-1 * clamp(14px, 3vw, 30px));
+  display: flex; flex-direction: column; min-height: calc(100dvh - 170px); }
+.intel-editor .ie-bar { position: sticky; top: 60px; z-index: 7; background: var(--bg);
+  padding: 8px 0 10px; margin-bottom: 10px; }
+.intel-editor > .card { flex: 1 1 auto; display: flex; flex-direction: column; gap: 12px;
+  padding: 16px clamp(14px, 2vw, 26px); width: 100%; }
+.intel-editor .field { margin-bottom: 4px; }
+.intel-editor .field.grow { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.intel-editor .rich-editor { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.intel-editor .rich-ed { min-height: 48vh; max-height: none; flex: 1 1 auto; }
+.intel-editor.ie-full { position: fixed; inset: 0; z-index: 90; background: var(--bg);
+  padding: 14px clamp(14px, 2.5vw, 34px); overflow: auto; min-height: 0; margin: 0; }
+.intel-editor.ie-full .ie-bar { position: sticky; top: 0; }
+.intel-editor.ie-full > .card { min-height: 0; }
+.intel-editor.ie-full .rich-ed { min-height: calc(100dvh - 300px); }
+/* 富文本增强工具栏 */
+.rich-tools { flex-wrap: wrap; overflow-x: visible; scrollbar-width: none; }
+.rich-tools > * { flex: none; }
+.rich-tools .rich-tool.color-btn { position: relative; overflow: hidden; padding: 0 4px; gap: 2px; }
+.rich-tools .rich-color { width: 34px; height: 34px; padding: 0; border: 0; background: none; cursor: pointer; }
+.rich-tools .rich-sep { width: 1px; align-self: stretch; margin: 2px 2px; background: var(--border); }
+.rich-editor.rich-full { position: fixed; inset: 0; z-index: 95; background: var(--surface);
+  display: flex; flex-direction: column; padding: 0; border-radius: 0; }
+.rich-editor.rich-full .rich-tools { padding: 10px clamp(12px, 2vw, 24px); }
+.rich-editor.rich-full .rich-ed { flex: 1 1 auto; max-height: none; padding: 20px clamp(14px, 3vw, 48px);
+  font-size: calc(16px * var(--fs)); }
+.rich-editor.rich-full .char-count { right: clamp(14px, 3vw, 48px); }
+/* 5.1 通讯录操作列：桌面端仅图标 + 悬停提示 */
+@media (min-width: 761px) {
+  .ptable.contact-table thead th.th-acts, .ptable.contact-table td.t-acts {
+    width: 152px; min-width: 152px; max-width: 152px; }
+  .contact-table .t-acts-grid { grid-template-columns: repeat(3, 42px); gap: 6px; }
+  .contact-table .t-btn { width: 42px; min-width: 42px; max-width: 42px; padding: 0; min-height: 40px; }
+  .contact-table .t-btn > span { display: none; }
+  .contact-table .t-btn .ricon { font-size: calc(17px * var(--fs)); }
+}
+/* 6 设置页个人资料：三列、提示文字放标题右侧、自动保存 */
+.set-head-note { margin-left: auto; font-size: calc(11.5px * var(--fs)); color: var(--text-3);
+  line-height: 1.5; text-align: right; max-width: 62%; }
+.pe-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; gap: 12px 14px; }
+.pe-fields .field { gap: 6px; }
+.pe-fields .field label { margin-bottom: 2px; color: var(--text-2); }
+.pe-email-row { display: flex; align-items: center; gap: 8px; }
+.pe-email-row input { flex: 1; min-width: 0; }
+.pe-card-btn { min-height: 40px; padding: 0 12px; white-space: nowrap; }
+.pe-save-state { font-size: calc(11.5px * var(--fs)); color: var(--text-3); margin-left: 2px; }
+.pe-foot .pe-hint { font-size: calc(11.5px * var(--fs)); color: var(--text-3); }
+@media (max-width: 900px) {
+  .pe-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .set-head-note { max-width: 100%; text-align: left; margin-left: 0; width: 100%; }
+}
+@media (max-width: 600px) {
+  .pe-fields { grid-template-columns: 1fr; }
+}
+/* 7 个人名片弹窗 */
+.pcard { border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, var(--surface)), var(--surface));
+  display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
+.pcard img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid var(--surface);
+  box-shadow: var(--shadow-1); flex: none; }
+.pcard .pc-name { font-size: calc(18px * var(--fs)); font-weight: 700; }
+.pcard .pc-sub { font-size: calc(12.5px * var(--fs)); color: var(--text-2); margin-top: 2px; }
+.pcard .pc-line { font-size: calc(12.5px * var(--fs)); color: var(--text-2); margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -1310,6 +1433,11 @@ const CATS     = ['企业方', '载体方', '委办局', '本部门领导'];
 const SCH_TYPES= ['外勤', '出差', '会议', '调研'];
 const LEADERS  = ['科长', '副局长', '局长'];
 const INTEL_KEYS = [['policy', '政策条目'], ['resource', '资源禀赋'], ['overview', '区内概况']];
+/* 区情标签显示名：优先用用户自定义名称（DB.intelTabs），否则用默认名 */
+const intelTabLabel = k => {
+  const custom = DB && DB.intelTabs && typeof DB.intelTabs[k] === 'string' ? DB.intelTabs[k].trim() : '';
+  return custom || ((INTEL_KEYS.find(([x]) => x === k) || [])[1]) || k;
+};
 /* 项目表单下拉口径（按 2026-12-21 修改要求） */
 const INVESTOR_NATURE = ['国有企业', '外资企业', '民营企业'];
 const INVESTOR_BG = ['央企', '上市公司', '国家部委认定的行业领军企业', '全国性商协会发布的行业领军企业',
@@ -1437,7 +1565,7 @@ const DEFAULT_DB = () => ({
   profile: DEFAULT_PROFILE(),
   projects: [], tasks: [], schedule: [], contacts: [],
   intel: { policy: '', resource: '', overview: '' }, intelDocs: [],
-  cats: CATS.slice(),
+  intelTabs: {}, cats: CATS.slice(),
   logs: [], meta: { version: '1.1', lastSaved: 0 }, isDemo: false
 });
 /* 通讯录分类：内置四类为标准字段，允许用户追加自定义分类（存于 DB.cats） */
@@ -1623,7 +1751,8 @@ function applyImport(d) {
   try {
     if (!d || !Array.isArray(d.projects)) throw new Error('数据包格式不符');
     mutate(() => { DB = Object.assign(DEFAULT_DB(), d); DB.isDemo = false;
-      if (!Array.isArray(DB.cats) || !DB.cats.length) DB.cats = CATS.slice(); },
+      if (!Array.isArray(DB.cats) || !DB.cats.length) DB.cats = CATS.slice();
+      if (!DB.intelTabs || typeof DB.intelTabs !== 'object' || Array.isArray(DB.intelTabs)) DB.intelTabs = {}; },
            { type: '系统', text: '导入外部数据包' });
     toast('导入成功');
   } catch (e) { toast('导入失败：' + e.message); }
@@ -1659,6 +1788,7 @@ async function loadAll() {
     const raw = localStorage.getItem(KEYS.real);
     if (raw) DB = Object.assign(DEFAULT_DB(), JSON.parse(raw));
     if (!Array.isArray(DB.cats) || !DB.cats.length) DB.cats = CATS.slice();
+    if (!DB.intelTabs || typeof DB.intelTabs !== 'object' || Array.isArray(DB.intelTabs)) DB.intelTabs = {};
   } catch (e) { storeMode = 'memory'; toast('本地存储不可用，已降级为内存态（关闭页面将丢失）'); }
   const migrated = migrateIntel();      // 旧版三份 Markdown 文档迁移为多文档结构
   snapshot = JSON.stringify(DB);
@@ -1908,7 +2038,21 @@ function render() {
   $('#view').replaceChildren(...renderView().filter(Boolean));
   initCounters($('#view'));
   layoutCalSpans();
+  fitProgressList();
   bindMarquee($('#view'));
+  if (curRoute === 'settings' && !settingsSub) bindProfileAutoSave();
+}
+/* 详情页进展列表：默认只展示最近 fit 条，其余向下滚动查看（按实际排版高度裁切） */
+function fitProgressList() {
+  const list = $('.pd-progress-list');
+  if (!list) return;
+  const n = Number(list.dataset.fit || 5);
+  const items = list.children;
+  if (items.length <= n) { list.style.maxHeight = ''; list.style.overflowY = ''; return; }
+  const top = list.getBoundingClientRect().top + list.scrollTop;
+  const last = items[n - 1].getBoundingClientRect().bottom;
+  list.style.overflowY = 'auto';
+  list.style.maxHeight = Math.max(140, Math.ceil(last - top + 12)) + 'px';
 }
 /* 计数器：仅多行文本框与富文本编辑器计数；单行输入框不显示字数（2026-12 调整） */
 const COUNT_SEL = '.field textarea, .rich-ed';
@@ -2003,6 +2147,14 @@ function setBlock(icon, title, desc, ...kids) {
     el('div', { class: 'set-head' },
       el('span', { class: 'set-head-ico', 'aria-hidden':'true' }, ico(icon)),
       el('div', {}, el('h2', { class: 'set-title', text: title }), desc ? el('p', { class: 'set-desc', text: desc }) : null)),
+    ...kids);
+}
+function setBlockNote(icon, title, note, ...kids) {
+  return el('section', { class: 'card set-block' },
+    el('div', { class: 'set-head' },
+      el('span', { class: 'set-head-ico', 'aria-hidden': 'true' }, ico(icon)),
+      el('h2', { class: 'set-title', text: title }),
+      el('span', { class: 'set-head-note', text: note })),
     ...kids);
 }
 function setInline(icon, title, ...kids) {
@@ -2261,7 +2413,7 @@ function projectDetail(id) {
     el('div', { class: 'pd-progress-head' },
       el('h2', {}, ico(ICO.progress, 'sm'), el('span', { text: '项目进展（' + prog.length + '）' })),
       btn(ICO.add, '更新进展', 'btn-primary', 'progress-add', { id: p.id })),
-    prog.length ? el('div', { class: 'pd-progress-list' }, ...prog.map((g, i) =>
+    prog.length ? el('div', { class: 'pd-progress-list', dataset: { fit: '5' } }, ...prog.map((g, i) =>
       el('div', { class: 'prog-item' },
         el('div', { class: 'prog-meta' },
           el('span', { class: 'prog-time', text: tstr(g.ts) }),
@@ -2270,7 +2422,9 @@ function projectDetail(id) {
             title: '删除该条进展（需二次确认）',
             dataset: { act: 'progress-del', id: p.id, value: String(g.id || g.ts) } }, ico(ICO.trash, 'sm'))),
         renderRich(g.text))))
-      : el('p', { class: 'view-sub', text: '暂无进展，点「更新进展」记录第一条最新情况' }));
+      : el('p', { class: 'view-sub', text: '暂无进展，点「更新进展」记录第一条最新情况' }),
+    prog.length > 5 ? el('p', { class: 'pd-progress-more',
+      text: '共 ' + prog.length + ' 条 · 默认展示最近 5 条，向下滚动查看更早进展' }) : null);
   /* ③ 右栏：项目操作记录，与进展同列方便对照查看 */
   const logCard = el('section', { class: 'card' },
     cardTitle(ICO.history, 'c4', '项目操作记录（' + logs.length + ' 条）'),
@@ -2291,7 +2445,8 @@ function projectDetail(id) {
   /* ⑤ 左栏：项目档案（三个分区合并为一个模块） */
   const archive = el('section', { class: 'card pd-archive', style: { '--stage-c': stageC } },
     archSec('基本信息', ICO.info, 'c1', [
-      fld('重点项目', p.key ? '★ 重点项目' : '否', ICO.star, !!p.key),
+      ...(p.key ? [el('div', { class: 'pd-key-field', role: 'text', 'aria-label': '★ 重点项目' },
+        ico(ICO.star), el('span', { text: '重点项目' }))] : []),
       fld('项目阶段', p.stage, ICO.swap, true),
       fld('来源地', originText(p), ICO.map, true),
       fld('3+3+5产业', p.ind335, ICO.chart, true),
@@ -2323,15 +2478,21 @@ function projectDetail(id) {
           : [el('p', { class: 'view-sub', text: '暂无协调部门，编辑项目可添加' })])),
       el('div', { class: 'card', style: { marginTop: '14px' } },
         cardTitle(ICO.listCheck, 'c1', '关联任务（' + tasks.length + '）'),
-        ...(tasks.length ? tasks.map(t => el('div', { class: 'row', style: { padding: '10px 0' } },
+        ...(tasks.length ? tasks.map(t => el('button', { class: 'rel-row', type: 'button',
+            title: '点击编辑该任务', 'aria-label': '编辑任务：' + t.title,
+            dataset: { act: 'edit-item', type: 'task', id: t.id } },
           el('span', { class: 'r-main' }, el('div', { class: 'r-title', text: t.title }),
-            el('div', { class: 'r-meta', text: t.status + ' · ' + (t.due || '无截止') }))))
+            el('div', { class: 'r-meta', text: t.status + ' · ' + (t.due || '无截止') })),
+          el('span', { class: 'r-edit', 'aria-hidden': 'true' }, ico(ICO.edit, 'sm'))))
           : [el('p', { class: 'view-sub', text: '暂无' })])),
       el('div', { class: 'card', style: { marginTop: '14px' } },
         cardTitle(ICO.calendar, 'c2', '关联行程（' + schs.length + '）'),
-        ...(schs.length ? schs.map(s => el('div', { class: 'row', style: { padding: '10px 0' } },
+        ...(schs.length ? schs.map(s => el('button', { class: 'rel-row', type: 'button',
+            title: '点击编辑该行程', 'aria-label': '编辑行程：' + (s.purpose || s.type),
+            dataset: { act: 'edit-item', type: 'schedule', id: s.id } },
           el('span', { class: 'r-main' }, el('div', { class: 'r-title', text: s.purpose || s.type }),
-            el('div', { class: 'r-meta', text: s.date + ' ' + schTime(s) + ' · ' + (s.place || '') }))))
+            el('div', { class: 'r-meta', text: s.date + ' ' + schTime(s) + ' · ' + (s.place || '') })),
+          el('span', { class: 'r-edit', 'aria-hidden': 'true' }, ico(ICO.edit, 'sm'))))
           : [el('p', { class: 'view-sub', text: '暂无' })]))));
 
   return [hero, el('div', { class: 'pd-layout' },
@@ -2718,31 +2879,89 @@ function deptEditor(initial) {
       el('button', { class: 'mini-btn', type: 'button', text: '＋ 增加部门', onclick: () => list.append(deptCard({})) })));
   return { node, read: () => $$('.sub-card', list).map(c => c._read()).filter(d => d.name || d.contacts.length) };
 }
-/* 项目进展：可选时间（默认当前系统时间）+ Markdown 可视编辑（含图片）+ 随时增删 */
+/* 项目进展：序号「第 N 条进展」；默认只读预览，点「编辑」才展开时间与内容编辑 */
 function progressEditor(initial) {
   const list = el('div', { class: 'prog-list' });
-  const card = g => {
-    const dt = el('input', { id: 'pgt_' + (g.id || uid('t')), type: 'datetime-local',
-      'aria-label': '进展时间', value: dstrLocal(g.ts || now()) });
-    const ed = richEditor(g.text || '');
-    const item = el('div', { class: 'sub-card' },
-      el('div', { class: 'sub-head' }, ico(ICO.time), el('span', { text: '一条进展' }),
-        el('span', { class: 'sp' }, el('button', { class: 'mini-btn', type: 'button', text: '删除该进展',
-          onclick: () => item.remove() }))),
-      el('div', { class: 'field' }, el('label', { for: dt.id, text: '进展时间' }), dt),
-      el('div', { class: 'field' }, el('label', { text: '最新情况（Markdown 可视编辑，可插入图片）' }), ed.node));
-    item._read = () => ({ id: g.id || uid('pg'), ts: new Date(dt.value).getTime() || now(), text: ed.getValue().trim() });
-    initCounters(item);
+  const cards = [];
+  const renumber = () => {
+    cards.slice().sort((a, b) => a.ts() - b.ts())
+      .forEach((c, i) => { c.title.textContent = '第 ' + (i + 1) + ' 条进展'; });
+  };
+  const make = g => {
+    const id = g.id || uid('pg');
+    let tsVal = g.ts || now();
+    let textVal = g.text || '';
+    let editing = !textVal;              // 新建的空白进展直接进入编辑态
+    let dt = null, ed = null;
+    const title = el('span', { text: '第 1 条进展' });
+    const preview = el('div', { class: 'prog-view md-view' });
+    const editWrap = el('div', { class: 'pg-edit' });
+    const btnEdit = el('button', { class: 'mini-btn', type: 'button', text: '编辑', 'aria-expanded': 'false' });
+    const item = el('div', { class: 'sub-card' });
+
+    const buildEditor = () => {
+      if (dt) return;
+      dt = el('input', { id: 'pgt_' + uid('t'), type: 'datetime-local', 'aria-label': '进展时间', value: dstrLocal(tsVal) });
+      dt.addEventListener('change', () => renumber());
+      ed = richEditor(textVal);
+      editWrap.append(
+        el('div', { class: 'field' }, el('label', { for: dt.id, text: '进展时间' }), dt),
+        el('div', { class: 'field' }, el('label', { text: '最新情况（Markdown 可视编辑，可插入图片）' }), ed.node));
+      initCounters(editWrap);
+    };
+    const syncFromEditor = () => {
+      if (!ed) return;
+      textVal = ed.getValue();
+      tsVal = new Date(dt.value).getTime() || tsVal;
+    };
+    const setMode = on => {
+      editing = on;
+      if (on) {
+        buildEditor();
+        dt.value = dstrLocal(tsVal);
+        preview.hidden = true; editWrap.hidden = false;
+        btnEdit.textContent = '完成编辑'; btnEdit.setAttribute('aria-expanded', 'true');
+      } else {
+        syncFromEditor();
+        preview.replaceChildren(...renderRichNodes(textVal));
+        preview.hidden = false; editWrap.hidden = true;
+        btnEdit.textContent = '编辑'; btnEdit.setAttribute('aria-expanded', 'false');
+      }
+      renumber();
+    };
+    btnEdit.addEventListener('click', () => setMode(!editing));
+    const del = el('button', { class: 'mini-btn', type: 'button', text: '删除该进展' });
+    const rec = {
+      title,
+      ts: () => { if (editing && ed) syncFromEditor(); return tsVal; },
+      read: () => { if (editing && ed) syncFromEditor(); return { id, ts: tsVal, text: textVal.trim() }; }
+    };
+    del.addEventListener('click', () => {
+      const i = cards.indexOf(rec); if (i >= 0) cards.splice(i, 1);
+      item.remove(); renumber();
+    });
+    item.append(
+      el('div', { class: 'sub-head' }, ico(ICO.time), title, el('span', { class: 'sp' }, btnEdit, del)),
+      preview, editWrap);
+    preview.replaceChildren(...renderRichNodes(textVal));
+    preview.hidden = editing; editWrap.hidden = !editing;
+    if (editing) setMode(true);
+    item._read = rec.read;
+    cards.push(rec);
     return item;
   };
-  const gs = (initial || []).length ? initial : [{}];      // 默认给一条可填写的进展
-  gs.forEach(g => list.append(card(g)));
+  const gs = (initial || []).length ? initial : [{}];
+  gs.forEach(g => list.append(make(g)));
+  renumber();
   const node = el('div', {},
     el('div', { class: 'form-section' }, ico(ICO.progress), el('span', { text: '项目进展' }),
-      el('span', { class: 'hint', text: '时间默认为当前系统时间；可随时增加新进展、删除过往进展' })),
+      el('span', { class: 'hint', text: '时间默认为当前系统时间；默认只展示进展内容，点「编辑」可修改本条' })),
     list,
     el('div', { style: { marginTop: '10px' } },
-      el('button', { class: 'mini-btn', type: 'button', text: '＋ 增加一条进展', onclick: () => list.append(card({})) })));
+      el('button', { class: 'mini-btn', type: 'button', text: '＋ 增加一条进展', onclick: () => {
+        const c = make({}); list.append(c); renumber();
+        const b = c.querySelector('.sub-head .mini-btn'); if (b) b.focus();
+      } })));
   return { node, read: () => $$('.sub-card', list).map(c => c._read()).filter(g => g.text).sort((a, b) => b.ts - a.ts) };
 }
 function openProjectEditor(id) {
@@ -2758,8 +2977,9 @@ function openProjectEditor(id) {
     pf('name', '项目名称', 'text', { req: true, val: v('name'), full: true }),
     pf('key', '重点项目', 'checkbox', { val: d.key }),
     pf('stage', '项目阶段', 'select', { o: STAGES, val: v('stage'), req: true }),
-    pf('origin', '来源地', 'select', { o: PROVINCES, val: v('origin') }),
-    pf('originCountry', '具体国家（选择「海外」后填写）', 'text', { val: v('originCountry'), ph: '如：新加坡' }),
+    el('div', { class: 'field-pair' },
+      pf('origin', '来源地', 'select', { o: PROVINCES, val: v('origin') }),
+      pf('originCountry', '具体国家', 'text', { val: v('originCountry'), ph: '选择「海外」后填写，如：新加坡' })),
 
     el('div', { class: 'form-section' }, ico(ICO.building), el('span', { text: '投资方信息' })),
     pf('investor', '投资方名称', 'text', { val: v('investor') }),
@@ -2792,7 +3012,13 @@ function openProjectEditor(id) {
                           style: { marginRight: 'auto', color: 'var(--danger)' } }) : null, submit));
   /* 来源地 → 具体国家联动 */
   const orgSel = $('#pf_origin', grid), cnI = $('#pf_originCountry', grid);
-  const syncOrigin = () => { cnI.disabled = orgSel.value !== '海外'; if (cnI.disabled) cnI.value = ''; };
+  const syncOrigin = () => {
+    const off = orgSel.value !== '海外';
+    cnI.disabled = off;
+    cnI.setAttribute('aria-disabled', String(off));
+    cnI.title = off ? '来源地选择「海外」后才可填写具体国家' : '';
+    if (off) cnI.value = '';
+  };
   orgSel.addEventListener('change', syncOrigin); syncOrigin();
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -2968,8 +3194,8 @@ function renderCalendar() {
         : el('button', { class: 'cal-ev t' + (SCH_TYPES.indexOf(x.type) + 1), type: 'button',
             'aria-label': '查看日程：' + (x.purpose || x.type) + '，' + schTime(x), title: '点击查看该日程信息',
             dataset: { act: 'cal-view', id: x.id } },
-            el('span', { class: 'cs-track' },
-              el('span', { class: 'cs-move', text: (schTime(x) ? schTime(x) + ' ' : '') + (x.purpose || x.type) })))),
+            el('span', { class: 'cs-clip' }, el('span', { class: 'cs-track' },
+              el('span', { class: 'cs-move', text: (schTime(x) ? schTime(x) + ' ' : '') + (x.purpose || x.type) }))))),
       evs.length > 3 ? el('span', { class: 'cal-more', text: '另有 ' + (evs.length - 3) + ' 项' }) : null));
   }
   return el('div', { class: 'cal' },
@@ -3102,7 +3328,8 @@ async function unzipEntry(buf, name) {
     const nlen = dv.getUint16(off + 28, true), elen = dv.getUint16(off + 30, true), clen = dv.getUint16(off + 32, true);
     const nm = new TextDecoder().decode(u8.subarray(off + 46, off + 46 + nlen));
     const lho = dv.getUint32(off + 42, true);
-    if (nm === name) {
+    const hit = typeof name === 'string' ? nm === name : name.test(nm);
+    if (hit) {
       const ln = dv.getUint16(lho + 26, true), le = dv.getUint16(lho + 28, true);
       const data = u8.subarray(lho + 30 + ln + le, lho + 30 + ln + le + csize);
       if (method === 0) return new TextDecoder('utf-8').decode(data);
@@ -3124,7 +3351,8 @@ async function xlsxToGrid(buf) {
     shared = [...d.getElementsByTagName('si')].map(si =>
       [...si.getElementsByTagName('t')].map(t => t.textContent || '').join(''));
   }
-  const sh = await unzipEntry(buf, 'xl/worksheets/sheet1.xml');
+  let sh = await unzipEntry(buf, 'xl/worksheets/sheet1.xml');
+  if (!sh) sh = await unzipEntry(buf, /^xl\/worksheets\/sheet\d+\.xml$/i);
   if (!sh) throw new Error('xlsx 中未找到工作表，请另存为 CSV');
   const d = new DOMParser().parseFromString(sh, 'application/xml');
   const colIdx = r => { const m = /^([A-Z]+)/.exec(r || ''); if (!m) return 0;
@@ -3135,19 +3363,237 @@ async function xlsxToGrid(buf) {
       const v = c.getElementsByTagName('v')[0], t = c.getAttribute('t'), i = colIdx(c.getAttribute('r'));
       if (t === 'inlineStr') { arr[i] = [...c.getElementsByTagName('t')].map(x => x.textContent || '').join(''); return; }
       const raw = v ? v.textContent || '' : '';
-      arr[i] = t === 's' ? (shared[Number(raw)] || '') : raw;
+      let val = t === 's' ? (shared[Number(raw)] || '') : raw;
+      if (!t && /^-?\d+(\.\d+)?$/.test(val)) {
+        const num = Number(val);
+        if (Number.isFinite(num) && Math.abs(num) < 1e15) {
+          val = Number.isInteger(num) ? String(num) : String(num);
+        }
+      }
+      if (t === 'b') val = raw === '1' ? 'TRUE' : 'FALSE';
+      arr[i] = val;
     });
     return arr.map(x => String(x == null ? '' : x).trim());
   }));
 }
-/* 文件入口：自动嗅探 UTF-8 / GBK 编码、Excel XML、xlsx ZIP、CSV / TSV / JSON */
+/* ===== 旧版 Excel 97-2003（.xls 二进制：CFB 容器 + BIFF8）零依赖解析 ===== */
+function cfbStream(buf, wanted) {
+  const u8 = new Uint8Array(buf), dv = new DataView(buf);
+  if (u8.length < 512) return null;
+  const sig = [0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1];
+  for (let i = 0; i < 8; i++) if (u8[i] !== sig[i]) return null;
+  const secSize = 1 << dv.getUint16(30, true);
+  const miniSize = 1 << dv.getUint16(32, true);
+  const numFat = dv.getUint32(44, true);
+  const dirStart = dv.getUint32(48, true);
+  const miniCut = dv.getUint32(56, true);
+  const firstMiniFat = dv.getUint32(60, true);
+  const firstDifat = dv.getUint32(68, true);
+  const numDifat = dv.getUint32(72, true);
+  const END = s => s >= 0xFFFFFFFA;
+  const secOff = s => (s + 1) * secSize;
+  const difat = [];
+  for (let i = 0; i < 109; i++) { const s = dv.getUint32(76 + i * 4, true); if (!END(s)) difat.push(s); }
+  let ds = firstDifat;
+  for (let k = 0; k < numDifat && !END(ds); k++) {
+    const off = secOff(ds); if (off + secSize > u8.length) break;
+    const n = secSize / 4 - 1;
+    for (let i = 0; i < n; i++) { const s = dv.getUint32(off + i * 4, true); if (!END(s)) difat.push(s); }
+    ds = dv.getUint32(off + n * 4, true);
+  }
+  const fat = [];
+  difat.slice(0, numFat).forEach(s => {
+    const off = secOff(s); if (off + secSize > u8.length) return;
+    for (let i = 0; i < secSize / 4; i++) fat.push(dv.getUint32(off + i * 4, true));
+  });
+  const chainOf = (start, table) => {
+    const out = []; let s = start, guard = 0;
+    while (!END(s) && s < table.length && guard++ < 100000) { out.push(s); s = table[s]; }
+    return out;
+  };
+  const readBytes = (chain, size, unit, mini) => {
+    const out = [];
+    chain.forEach(s => {
+      const off = mini ? s * unit : (s + 1) * unit;
+      for (let i = 0; i < unit; i++) out.push(u8[off + i] || 0);
+    });
+    return size != null ? out.slice(0, size) : out;
+  };
+  const dirBytes = readBytes(chainOf(dirStart, fat), null, secSize, false);
+  const entries = [];
+  for (let off = 0; off + 128 <= dirBytes.length; off += 128) {
+    const nameLen = dirBytes[off + 64] | (dirBytes[off + 65] << 8);
+    let name = '';
+    for (let i = 0; i < Math.max(0, nameLen - 2); i += 2)
+      name += String.fromCharCode(dirBytes[off + i] | (dirBytes[off + i + 1] << 8));
+    const type = dirBytes[off + 66];
+    const start = (dirBytes[off + 116] | (dirBytes[off + 117] << 8) | (dirBytes[off + 118] << 16) | (dirBytes[off + 119] << 24)) >>> 0;
+    const size = (dirBytes[off + 120] | (dirBytes[off + 121] << 8) | (dirBytes[off + 122] << 16) | (dirBytes[off + 123] << 24)) >>> 0;
+    entries.push({ name, type, start, size });
+  }
+  const root = entries[0];
+  if (!root) return null;
+  const miniStream = readBytes(chainOf(root.start, fat), root.size, secSize, false);
+  const miniFat = [];
+  chainOf(firstMiniFat, fat).forEach(s => {
+    const off = (s + 1) * secSize;
+    for (let i = 0; i < secSize / 4; i++) miniFat.push(dv.getUint32(off + i * 4, true));
+  });
+  const target = entries.find(e => e.type === 2 && (e.name === wanted || e.name === 'Book'));
+  if (!target || !target.size) return null;
+  const bytes = target.size < miniCut
+    ? readBytes(chainOf(target.start, miniFat), target.size, miniSize, true)
+    : readBytes(chainOf(target.start, fat), target.size, secSize, false);
+  return new Uint8Array(bytes);
+}
+function xlsToGrid(buf) {
+  const stream = cfbStream(buf, 'Workbook');
+  if (!stream) throw new Error('旧版 .xls 解析失败：可另存为 .xlsx 或 CSV 再上传');
+  const dv = new DataView(stream.buffer, stream.byteOffset, stream.byteLength);
+  const recs = [];
+  let pos = 0;
+  while (pos + 4 <= stream.length) {
+    const id = dv.getUint16(pos, true), len = dv.getUint16(pos + 2, true);
+    const start = pos + 4, end = Math.min(stream.length, start + len);
+    recs.push({ id, start, end });
+    pos = start + len;
+    if (len === 0 && (id === 0 || pos > stream.length)) break;
+  }
+  /* 共享字符串表 SST + CONTINUE */
+  let sst = [];
+  const iSST = recs.findIndex(r => r.id === 0x00FC);
+  if (iSST >= 0) {
+    const chunks = [recs[iSST]];
+    for (let j = iSST + 1; j < recs.length && recs[j].id === 0x003C; j++) chunks.push(recs[j]);
+    const totalLen = chunks.reduce((n, r) => n + (r.end - r.start), 0);
+    const sb = new Uint8Array(totalLen);
+    const cont = new Set();
+    let o = 0;
+    chunks.forEach((r, i) => {
+      if (i > 0) cont.add(o);
+      sb.set(stream.subarray(r.start, r.end), o); o += r.end - r.start;
+    });
+    let p = 0;
+    const g16 = () => { const v = sb[p] | (sb[p + 1] << 8); p += 2; return v; };
+    const g32 = () => { const v = (sb[p] | (sb[p + 1] << 8) | (sb[p + 2] << 16) | (sb[p + 3] << 24)) >>> 0; p += 4; return v; };
+    g32(); const unique = g32();
+    for (let k = 0; k < unique && p < sb.length; k++) {
+      if (cont.has(p)) p++;
+      const cch = g16(); if (p > sb.length) break;
+      const flags = sb[p++];
+      let high = flags & 1;
+      const rich = (flags & 0x08) ? g16() : 0;
+      const ext = (flags & 0x04) ? g32() : 0;
+      let s = '';
+      for (let i = 0; i < cch; i++) {
+        if (cont.has(p)) { const fl = sb[p++]; high = fl & 1; }
+        if (p >= sb.length) break;
+        if (high) { s += String.fromCharCode(sb[p] | (sb[p + 1] << 8)); p += 2; }
+        else { s += String.fromCharCode(sb[p]); p += 1; }
+      }
+      for (let i = 0; i < rich * 4; i++) { if (cont.has(p)) p += 5; else p++; }
+      for (let i = 0; i < ext; i++) { if (cont.has(p)) p += 5; else p++; }
+      sst.push(s);
+    }
+  }
+  const rkNum = rk => {
+    let v;
+    if (rk & 2) v = (rk >> 2);
+    else { const b = new ArrayBuffer(8), d = new DataView(b); d.setUint32(0, 0, true); d.setUint32(4, rk & 0xFFFFFFFC, true); v = d.getFloat64(0, true); }
+    if (rk & 1) v /= 100;
+    return v;
+  };
+  const rows = new Map();
+  const put = (r, c, v) => {
+    const vv = String(v == null ? '' : v).trim();
+    if (!rows.has(r)) rows.set(r, new Map());
+    rows.get(r).set(c, vv);
+  };
+  let inSheet = false, done = false;
+  for (const rec of recs) {
+    const { id, start, end } = rec;
+    if (id === 0x0809) {
+      const dt = start + 2 <= end ? dv.getUint16(start + 2, true) : 0;
+      if (dt === 0x0010 && !inSheet) { inSheet = true; }
+      continue;
+    }
+    if (!inSheet) continue;
+    if (id === 0x000A) { done = true; break; }
+    if (id === 0x00FD && end - start >= 10) {
+      put(dv.getUint16(start, true), dv.getUint16(start + 2, true),
+        sst[dv.getUint32(start + 6, true)] || '');
+    } else if (id === 0x0204 && end - start >= 8) {
+      const r = dv.getUint16(start, true), c = dv.getUint16(start + 2, true);
+      const cch = dv.getUint16(start + 6, true), fl = stream[start + 8] || 0;
+      let sp = start + 9, str = '';
+      const high = fl & 1;
+      for (let i = 0; i < cch && sp < end; i++) {
+        if (high) { str += String.fromCharCode(dv.getUint16(sp, true)); sp += 2; }
+        else { str += String.fromCharCode(stream[sp]); sp += 1; }
+      }
+      put(r, c, str);
+    } else if (id === 0x0203 && end - start >= 14) {
+      put(dv.getUint16(start, true), dv.getUint16(start + 2, true), dv.getFloat64(start + 6, true));
+    } else if (id === 0x027E && end - start >= 10) {
+      put(dv.getUint16(start, true), dv.getUint16(start + 2, true), rkNum(dv.getUint32(start + 6, true)));
+    } else if (id === 0x00BD && end - start >= 6) {
+      const r = dv.getUint16(start, true), c0 = dv.getUint16(start + 2, true);
+      const n = Math.floor((end - start - 6) / 6);
+      for (let i = 0; i < n; i++) {
+        const off = start + 4 + i * 6;
+        put(r, c0 + i, rkNum(dv.getUint32(off + 2, true)));
+      }
+    } else if (id === 0x0006 && end - start >= 14) {
+      const r = dv.getUint16(start, true), c = dv.getUint16(start + 2, true);
+      if (!(stream[start + 12] === 0xFF && stream[start + 13] === 0xFF))
+        put(r, c, dv.getFloat64(start + 6, true));
+    }
+  }
+  if (!done && !rows.size) throw new Error('旧版 .xls 中未找到工作表数据，请另存为 .xlsx 或 CSV');
+  let maxR = 0, maxC = 0;
+  rows.forEach((m, r) => { maxR = Math.max(maxR, r); m.forEach((_, c) => { maxC = Math.max(maxC, c); }); });
+  const grid = [];
+  for (let r = 0; r <= maxR; r++) {
+    const line = new Array(maxC + 1).fill('');
+    const m = rows.get(r);
+    if (m) m.forEach((v, c) => { line[c] = v; });
+    grid.push(line);
+  }
+  return gridToContacts(grid);
+}
+/* HTML 表格（部分系统导出的 .xls 实为 HTML） */
+function htmlTableToContacts(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const tbl = [...doc.querySelectorAll('table')].sort((a, b) => b.rows.length - a.rows.length)[0];
+  if (!tbl || !tbl.rows.length) return null;
+  const grid = [...tbl.rows].map(tr => [...tr.cells].map(td =>
+    (td.textContent || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim()));
+  return gridToContacts(grid);
+}
+/* 文件入口：按文件魔数嗅探：xlsx(ZIP) / 旧版 xls(CFB) / SpreadsheetML / HTML 表格 / CSV / TSV / JSON */
 async function parseContactFile(f) {
   const buf = await f.arrayBuffer();
-  if (/\.xlsx$/i.test(f.name)) return xlsxToGrid(buf);
+  const u8 = new Uint8Array(buf);
+  if (u8.length >= 4 && u8[0] === 0x50 && u8[1] === 0x4B) {
+    try { return await xlsxToGrid(buf); }
+    catch (e) { throw new Error('xlsx 解析失败：' + e.message); }
+  }
+  if (u8.length >= 8 && u8[0] === 0xD0 && u8[1] === 0xCF && u8[2] === 0x11 && u8[3] === 0xE0) {
+    return xlsToGrid(buf);
+  }
   let text = '';
   try { text = new TextDecoder('utf-8').decode(buf); } catch (e) {}
   if (/\uFFFD/.test(text)) { try { text = new TextDecoder('gbk').decode(buf); } catch (e) {} }
-  return parseContactGrid(text.replace(/^\uFEFF/, ''), f.name);
+  text = text.replace(/^\uFEFF/, '');
+  const trimmed = text.trim();
+  if (/^<(!doctype|html|table|\?xml)/i.test(trimmed) || /<table[\s>]/i.test(trimmed)) {
+    if (/<Workbook|<\?mso-application/i.test(trimmed)) return parseSpreadsheetML(trimmed);
+    if (/<table[\s>]/i.test(trimmed)) {
+      const r = htmlTableToContacts(trimmed);
+      if (r) return r;
+    }
+  }
+  return parseContactGrid(text, f.name);
 }
 function parseContactGrid(text, fname) {
   const s = String(text || '').replace(/^\uFEFF/, '');
@@ -3399,6 +3845,37 @@ function intelDocCard(d) {
         : btn(ICO.edit, '编辑', 'btn-primary', 'intel-edit-doc', { id: d.id }),
       btn(ICO.trash, '删除', '', 'intel-del-doc', { id: d.id })));
 }
+/* 区情标签名称自定义：三个标签分别可改名，写入 DB.intelTabs 随数据包保存 */
+function openIntelTabRename() {
+  const inputs = INTEL_KEYS.map(([k]) => el('input', { id: 'itab_' + k, type: 'text',
+    value: intelTabLabel(k), maxlength: '12', spellcheck: 'false', autocomplete: 'off',
+    'aria-label': '标签名称：' + intelTabLabel(k) }));
+  const form = el('form', { novalidate: true });
+  form.append(
+    el('p', { class: 'view-sub', style: { marginBottom: '12px' },
+      text: '为三个区情标签自定义显示名称（最多 12 字）；留空则恢复默认名称。只改显示名，不影响已归档文档。' }),
+    ...INTEL_KEYS.map(([k], i) => el('div', { class: 'field', style: { marginBottom: '12px' } },
+      el('label', { for: 'itab_' + k, text: '标签 ' + (i + 1) + '（' + k + '）' }), inputs[i])),
+    el('div', { class: 'dlg-foot' },
+      el('button', { class: 'btn', type: 'button', text: '恢复默认', style: { marginRight: 'auto' },
+        onclick: () => { inputs.forEach((inp, i) => { inp.value = INTEL_KEYS[i][1]; }); } }),
+      el('button', { class: 'btn', type: 'button', text: '取消', onclick: closeDlg }),
+      el('button', { class: 'btn btn-primary', type: 'submit', text: '保存名称' })));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const map = {};
+    INTEL_KEYS.forEach(([k, def], i) => {
+      const v = inputs[i].value.trim().slice(0, 12);
+      if (v && v !== def) map[k] = v;
+    });
+    mutate(() => { DB.intelTabs = map; }, { type: '编辑', text: '自定义区情标签名称' });
+    closeDlg(); render(); toast('标签名称已更新');
+  });
+  showDialog([
+    el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '编辑区情标签名称' }),
+      el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
+    form]);
+}
 function renderIntel() {
   if (intelEditing) return [renderIntelEditor()];
   const head = viewBar([
@@ -3407,8 +3884,10 @@ function renderIntel() {
   ], [btn(ICO.add, '新建文档', 'btn-primary', 'new-intel-doc'),
       btn(ICO.upload, '上传本地文件', '', 'intel-upload')]);
   const tabs = el('div', { class: 'tabs', role: 'tablist', 'aria-label': '区情标签页' },
-    ...INTEL_KEYS.map(([k, n]) => el('button', { class: 'tab', role: 'tab', type: 'button',
-      'aria-selected': String(k === intelKey), dataset: { act: 'intel-tab', value: k }, text: n })));
+    ...INTEL_KEYS.map(([k]) => el('button', { class: 'tab', role: 'tab', type: 'button',
+      'aria-selected': String(k === intelKey), dataset: { act: 'intel-tab', value: k }, text: intelTabLabel(k) })),
+    el('button', { class: 'btn btn-sm tab-rename', type: 'button', dataset: { act: 'intel-tab-rename' },
+      title: '自定义标签名称', 'aria-label': '自定义标签名称' }, ico(ICO.edit, 'sm'), el('span', { text: '编辑标签' })));
   const q = (filters.iq || '').toLowerCase();
   const hits = q ? (DB.intelDocs || []).flatMap(d =>
     String(isFileDoc(d) ? (d.fileName || '') : (d.content || '')).split('\n')
@@ -3433,6 +3912,9 @@ function renderIntelEditor() {
     value: d ? (d.title || '') : '', spellcheck: 'false', autocomplete: 'off' });
   const ed = richEditor(d ? (d.content || '') : '');
   const saveBtn = btn(ICO.save, d ? '保存文档' : '创建文档', 'btn-primary', 'intel-doc-save');
+  const fullBtn = el('button', { class: 'btn', type: 'button', dataset: { act: 'intel-fullscreen' },
+    'aria-pressed': 'false', title: '全屏编辑', 'aria-label': '全屏编辑' },
+    ico('ri-fullscreen-line', 'sm'), el('span', { text: '全屏' }));
   const doSave = () => {
     const title = titleI.value.trim(), content = ed.getValue();
     if (!title) { toast('请填写文档标题'); titleI.focus(); return; }
@@ -3449,18 +3931,21 @@ function renderIntelEditor() {
     el('div', { class: 'ie-bar' },
       btn(ICO.back, '返回区情', '', 'intel-edit-cancel'),
       el('span', { class: 'ie-title', text: d ? '编辑区情文档' : '新建区情文档' }),
-      saveBtn),
+      fullBtn, saveBtn),
     el('div', { class: 'card' },
       el('div', { class: 'field' },
         el('label', { for: 'doc_title' }, ico(ICO.fileText, 'sm'), el('span', { text: '文档标题 *' })),
         titleI),
-      el('div', { class: 'field' },
-        el('label', {}, ico(ICO.edit, 'sm'), el('span', { text: '正文（全功能编辑：字号、加粗、斜体、链接、行高、图片、列表、表格）' })),
+      el('div', { class: 'field grow' },
+        el('label', {}, ico(ICO.edit, 'sm'), el('span', { text: '正文（全画幅编辑：标题、字号、颜色、对齐、列表、引用、表格、图片、链接、撤销重做）' })),
         ed.node)),
     el('div', { class: 'ie-foot' },
-      el('span', { class: 'ie-tip', text: '保存后写入数据包，随导出 / 备份 / 自检同步；返回不作保存。' }),
+      el('span', { class: 'ie-tip', text: '保存后写入数据包，随导出 / 备份 / 自检同步；返回不作保存。Ctrl/⌘ + S 可快速保存。' }),
       btn(ICO.close, '取消并返回', '', 'intel-edit-cancel')));
   form.addEventListener('submit', e => { e.preventDefault(); doSave(); });
+  form.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) { e.preventDefault(); doSave(); }
+  });
   /* 绑定保存按钮（顶部主按钮） */
   saveBtn.addEventListener('click', doSave);
   return form;
@@ -3541,6 +4026,78 @@ function opLogNodes() {
   ];
 }
 /* ---------- 设置：精简排版，原侧栏底部功能 + 操作记录 ---------- */
+let profileTimer = null;
+/* 个人资料：输入即自动保存（防抖），失焦立即保存；不重渲染以免打断输入 */
+function bindProfileAutoSave() {
+  const nameEl = document.getElementById('pe_name');
+  if (!nameEl) return;
+  const keys = ['name', 'org', 'duty', 'tel', 'email'];
+  const inputs = keys.map(k => document.getElementById('pe_' + k)).filter(Boolean);
+  const status = document.getElementById('peStatus');
+  const collect = () => {
+    const o = {};
+    keys.forEach(k => { const n = document.getElementById('pe_' + k); o[k] = n ? n.value.trim() : ''; });
+    o.name = o.name || 'Evan';
+    return o;
+  };
+  const save = () => {
+    if (!document.getElementById('pe_name')) return;     // 页面已切走
+    const P = DB.profile || (DB.profile = DEFAULT_PROFILE());
+    const n = collect();
+    if (keys.every(k => (P[k] || '') === n[k])) {
+      if (status) status.textContent = '已自动保存';
+      return;
+    }
+    Object.assign(P, n);
+    syncProfileContact();
+    addLog({ type: '系统', text: '自动保存个人资料并同步通讯录' });
+    dirty = true; markDirty();
+    const pn = document.querySelector('#sideFoot .p-name');
+    if (pn) pn.textContent = P.name;
+    if (status) status.textContent = '已自动保存 ' + new Date().toLocaleTimeString('zh-CN',
+      { hour12: false, hour: '2-digit', minute: '2-digit' });
+  };
+  inputs.forEach(n => {
+    n.addEventListener('input', () => {
+      if (status) status.textContent = '正在保存…';
+      clearTimeout(profileTimer);
+      profileTimer = setTimeout(save, 900);
+    });
+    n.addEventListener('change', () => { clearTimeout(profileTimer); save(); });
+  });
+  window.addEventListener('beforeunload', save, { once: true });
+}
+/* 个人名片：展示头像 / 昵称 / 单位职务 / 联系方式，可下载 vCard */
+function openProfileCard() {
+  const P = DB.profile || DEFAULT_PROFILE();
+  const sub = [P.org, P.duty].filter(Boolean).join(' · ');
+  const card = el('div', { class: 'pcard' },
+    el('img', { src: P.avatar || 'assets/avatar.svg?v=9751b6e2', alt: '个人头像', width: '72', height: '72' }),
+    el('div', {},
+      el('div', { class: 'pc-name', text: P.name || 'Evan' }),
+      sub ? el('div', { class: 'pc-sub', text: sub }) : null,
+      P.tel ? el('div', { class: 'pc-line', text: '电话：' + P.tel }) : null,
+      P.email ? el('div', { class: 'pc-line', text: '邮箱：' + P.email }) : null));
+  const dl = () => {
+    const esc = v => String(v || '').replace(/([\\,;\n])/g, '\\$1');
+    const lines = ['BEGIN:VCARD', 'VERSION:3.0', 'FN:' + esc(P.name || 'Evan'),
+      'ORG:' + esc(P.org), 'TITLE:' + esc(P.duty), 'TEL:' + esc(P.tel), 'EMAIL:' + esc(P.email), 'END:VCARD'];
+    const url = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/vcard;charset=utf-8' }));
+    const a = el('a', { href: url, download: (P.name || 'Evan') + '-名片.vcf' });
+    a.click(); setTimeout(() => URL.revokeObjectURL(url), 30000);
+    toast('已下载名片文件（.vcf）');
+  };
+  showDialog([
+    el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '个人名片' }),
+      el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
+    card,
+    el('p', { class: 'view-sub', style: { marginBottom: '14px' },
+      text: '名片信息取自个人资料（头像、昵称、单位、职务、电话、邮箱），资料修改后自动更新。' }),
+    el('div', { class: 'dlg-foot' },
+      el('button', { class: 'btn', type: 'button', text: '关闭', onclick: closeDlg }),
+      el('button', { class: 'btn btn-primary', type: 'button', onclick: dl }, ico(ICO.download, 'sm'),
+        el('span', { text: '下载名片（vCard）' })))]);
+}
 function renderSettings() {
   if (settingsSub === 'logs') {
     return [
@@ -3558,9 +4115,10 @@ function renderSettings() {
   const kv = (k, v, key) => [el('dt', { text: k }),
     el('dd', Object.assign({ text: v }, key ? { dataset: { k: key } } : {}))];
   const P = DB.profile || DEFAULT_PROFILE();
+  const peInput = (k, t) => el('input', { id: 'pe_' + k, type: t || 'text', value: P[k] || '',
+    spellcheck: 'false', autocomplete: 'off' });
   const pe = (k, l, t) => el('div', { class: 'field' },
-    el('label', { for: 'pe_' + k, text: l }),
-    el('input', { id: 'pe_' + k, type: t || 'text', value: P[k] || '', spellcheck: 'false', autocomplete: 'off' }));
+    el('label', { for: 'pe_' + k, text: l }), peInput(k, t));
 
   return [
     head,
@@ -3588,7 +4146,7 @@ function renderSettings() {
           el('button', { class: 'scale-stop', type: 'button', 'aria-pressed': String(Number(v) === cur),
             dataset: { act: 'set-scale-stop', value: v }, text: n + ' ' + Math.round(Number(v) * 100) + '%' }))));
     })()),
-    setBlock(ICO.user, '个人资料', '',
+    setBlockNote(ICO.user, '个人资料', '除头像外，昵称、单位、职务、电话、邮箱会同步创建 / 更新到通讯录',
       el('div', { class: 'profile-edit' },
         el('div', { class: 'pe-avatar' },
           el('div', { class: 'pe-avatar-act' },
@@ -3600,9 +4158,16 @@ function renderSettings() {
         el('div', { class: 'pe-right' },
           el('div', { class: 'pe-fields' },
             pe('name', '昵称', 'text'), pe('org', '所在单位', 'text'), pe('duty', '职务', 'text'),
-            pe('tel', '联系电话', 'tel'), pe('email', '邮箱', 'email')),
-          el('div', { class: 'pe-foot' }, btn(ICO.save, '保存资料', 'btn-primary', 'profile-save'),
-            el('span', { class: 'pe-tip', text: '除头像外，昵称、单位、职务、电话、邮箱会同步创建 / 更新到通讯录' }))))),
+            pe('tel', '联系电话', 'tel'),
+            el('div', { class: 'field' },
+              el('label', { for: 'pe_email', text: '邮箱' }),
+              el('div', { class: 'pe-email-row' }, peInput('email', 'email'),
+                el('button', { class: 'btn pe-card-btn', type: 'button', dataset: { act: 'profile-card' },
+                  title: '查看 / 下载个人名片', 'aria-label': '查看个人名片' },
+                  ico(ICO.user, 'sm'), el('span', { text: '名片' }))))),
+          el('div', { class: 'pe-foot' },
+            el('span', { class: 'pe-save-state', id: 'peStatus', role: 'status', 'aria-live': 'polite',
+              text: '修改后自动保存，无需手动提交' }))))),
     setBlock(ICO.folder, '数据源与同步', '',
       el('dl', { class: 'kv' }, ...[
         ...kv('数据源', storeMode === 'fs' ? '本地文件数据包（双向同步）' : storeMode === 'local' ? '浏览器本地存储' : '内存态（不持久）'),
@@ -3664,9 +4229,9 @@ function mdInline(s) {
    不用 innerHTML 拼接不可信数据；getValue 只读序列化编辑器内容。 */
 const RICH_TAGS = { P:1, BR:1, B:1, STRONG:1, I:1, EM:1, U:1, S:1, STRIKE:1, DIV:1, SPAN:1, FONT:1,
   H1:1, H2:1, H3:1, H4:1, UL:1, OL:1, LI:1, TABLE:1, THEAD:1, TBODY:1, TR:1, TH:1, TD:1,
-  BLOCKQUOTE:1, A:1, IMG:1, HR:1 };
+  BLOCKQUOTE:1, A:1, IMG:1, HR:1, SUB:1, SUP:1, CODE:1, PRE:1, DEL:1, INS:1 };
 const RICH_STYLES = ['font-size','font-weight','font-style','text-decoration','line-height',
-                     'text-align','list-style-type'];
+                     'text-align','list-style-type','color','background-color','padding-left','text-indent'];
 const RICH_DROP = { SCRIPT:1, STYLE:1, IFRAME:1, OBJECT:1, EMBED:1, SVG:1, LINK:1, META:1, FORM:1, INPUT:1 };
 /* 富文本安全渲染：DOMParser 得到 inert 文档，再按白名单用 DOM API 重建节点 */
 function richNodes(html) {
@@ -3705,7 +4270,7 @@ function richNodes(html) {
   };
   return walk(Array.from(doc.body.childNodes));
 }
-const RICH_TAG_RE = /<\/?(?:p|div|br|span|ul|ol|li|h[1-4]|b|strong|i|em|u|s|strike|a|table|thead|tbody|tr|th|td|font|img|blockquote|hr)\b/i;
+const RICH_TAG_RE = /<\/?(?:p|div|br|span|ul|ol|li|h[1-4]|b|strong|i|em|u|s|strike|a|table|thead|tbody|tr|th|td|font|img|blockquote|hr|sub|sup|code|pre|del|ins)\b/i;
 function renderRichNodes(text) {
   const s = String(text || '');
   return RICH_TAG_RE.test(s) ? richNodes(s) : mdNodes(s);   // 旧 Markdown 内容自动兼容
@@ -3735,34 +4300,54 @@ function richEditor(value) {
     'aria-multiline': 'true', 'aria-label': '正文编辑区', spellcheck: 'false',
     'data-placeholder': '在此输入正文内容，可用上方工具栏设置格式…' });
   ed.append(...renderRichNodes(value));
-  const exec = (cmd, val) => {
-    ed.focus();
-    try { document.execCommand('styleWithCSS', false, true); document.execCommand(cmd, false, val); }
-    catch (e) {}
-  };
+  let savedRange = null;
   const selRange = () => {
     const s = window.getSelection();
     if (!s || !s.rangeCount) return null;
     const r = s.getRangeAt(0);
     return ed.contains(r.commonAncestorContainer) ? r : null;
   };
+  const keepSel = () => { const r = selRange(); if (r) savedRange = r.cloneRange(); };
+  ['keyup', 'mouseup', 'input', 'blur'].forEach(ev => ed.addEventListener(ev, keepSel));
+  const ensureSel = () => {
+    let r = selRange();
+    if (r) return r;
+    ed.focus();
+    if (savedRange) {
+      const s = window.getSelection();
+      s.removeAllRanges(); s.addRange(savedRange);
+      return savedRange;
+    }
+    const nr = document.createRange();
+    nr.selectNodeContents(ed); nr.collapse(false);
+    const s = window.getSelection(); s.removeAllRanges(); s.addRange(nr);
+    return nr;
+  };
+  const exec = (cmd, val) => {
+    ensureSel();
+    try { document.execCommand('styleWithCSS', false, true); document.execCommand(cmd, false, val); }
+    catch (e) {}
+    keepSel();
+  };
   const insertNode = node => {
-    const r = selRange();
-    if (!r) { ed.append(node); return; }
+    const r = ensureSel();
     r.deleteContents(); r.insertNode(node);
     r.setStartAfter(node); r.collapse(true);
+    savedRange = r.cloneRange();
     const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
   };
-  const lineHeight = v => {
-    ed.focus();
-    const r = selRange();
-    if (!r) return;
+  const blockOf = () => {
+    const r = ensureSel();
     let n = r.startContainer; if (n.nodeType === 3) n = n.parentElement;
-    const block = n && n.closest ? n.closest('p,div,li,h1,h2,h3,h4,blockquote,td') : null;
+    return n && n.closest ? n.closest('p,div,li,h1,h2,h3,h4,blockquote,td') : null;
+  };
+  const lineHeight = v => {
+    ensureSel();
+    const block = blockOf();
     (block && ed.contains(block) ? block : ed).style.lineHeight = v;
   };
   const listStyle = v => {
-    const r = selRange(); if (!r) return;
+    const r = ensureSel();
     let n = r.startContainer; if (n.nodeType === 3) n = n.parentElement;
     const lst = n && n.closest ? n.closest('ul,ol') : null;
     if (lst) lst.style.listStyleType = v;
@@ -3770,14 +4355,14 @@ function richEditor(value) {
   };
   const insertTable = () => {
     // 每格放一个 <br> 保证 contenteditable 有可命中的行盒；CSS 再撑到 >=38px
-    const t = el('table', {}, el('tbody', {}, ...[0,1,2].map(() =>
-      el('tr', {}, ...[0,1,2].map(() => el('td', {}, el('br')))))));
+    const t = el('table', {}, el('tbody', {}, ...[0, 1, 2].map(() =>
+      el('tr', {}, ...[0, 1, 2].map(() => el('td', {}, el('br')))))));
     insertNode(t);
   };
   const addLink = () => {
     const url = linkI.value.trim();
     if (!/^(https?:|mailto:)/i.test(url)) return toast('请先填入 http(s):// 或 mailto: 链接地址');
-    const r = selRange();
+    const r = ensureSel();
     if (r && !r.collapsed) exec('createLink', url);
     else insertNode(el('a', { href: url, target: '_blank', rel: 'noopener noreferrer' },
       document.createTextNode(url)));
@@ -3786,43 +4371,90 @@ function richEditor(value) {
   const imgInput = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp,image/gif,image/bmp', hidden: true });
   imgInput.addEventListener('change', async () => {
     const f = imgInput.files && imgInput.files[0]; if (!f) return;
-    try { exec('insertImage', await fileToDataURL(f)); toast('已插入图片（压缩后随内容保存）'); }
-    catch (e) { toast('图片插入失败：' + e.message); }
+    try {
+      const src = await fileToDataURL(f);
+      insertNode(el('img', { src, alt: '图片' }));
+      keepSel();
+      toast('已插入图片（压缩后随内容保存）');
+    } catch (e) { toast('图片插入失败：' + e.message); }
     imgInput.value = '';
   });
   const tool = (label, title, fn, icoName) => el('button', { class: 'rich-tool', type: 'button',
     'aria-label': title, title, onclick: fn }, icoName ? ico(icoName, 'sm') : el('span', { text: label }));
   const picker = (aria, cls, options, onChange, def) => {
-    const s = el('select', { class: cls, 'aria-label': aria });
+    const s = el('select', { class: cls, 'aria-label': aria, title: aria });
     s.append(opts(options, def, null));
     s.addEventListener('change', () => onChange(s.value));
     return s;
   };
+  const colorTool = (title, cmd) => {
+    const inp = el('input', { type: 'color', class: 'rich-color', 'aria-label': title, title,
+      value: cmd === 'foreColor' ? '#d6407f' : '#fff3bf' });
+    inp.addEventListener('input', () => exec(cmd, inp.value));
+    return inp;
+  };
   const linkI = el('input', { type: 'url', class: 'rich-link', 'aria-label': '链接地址',
     placeholder: 'https://…', spellcheck: 'false', autocomplete: 'off' });
+  const sep = () => el('span', { class: 'rich-sep', 'aria-hidden': 'true' });
+  const fullBtn = el('button', { class: 'rich-tool', type: 'button', 'aria-label': '全屏编辑',
+    title: '全屏编辑 / 退出（Esc）', onclick: () => {
+      const on = editor.node.classList.toggle('rich-full');
+      fullBtn.setAttribute('aria-expanded', String(on));
+      fullBtn.replaceChildren(ico(on ? 'ri-fullscreen-exit-line' : 'ri-fullscreen-line', 'sm'));
+      if (on) { const r = ensureSel(); keepSel(); ed.focus(); }
+    } }, ico('ri-fullscreen-line', 'sm'));
   const tools = el('div', { class: 'rich-tools', role: 'toolbar', 'aria-label': '格式工具栏' },
-    picker('文字大小', 'rich-sel',
-      [['3','正常'],['2','小'],['5','大'],['7','特大']], v => exec('fontSize', v), '3'),
+    tool('↶', '撤销（Ctrl+Z）', () => exec('undo'), 'ri-arrow-go-back-line'),
+    tool('↷', '重做（Ctrl+Y）', () => exec('redo'), 'ri-arrow-go-forward-line'),
+    sep(),
     picker('段落格式', 'rich-sel',
-      [['p','正文'],['h2','标题'],['h3','小标题']], v => exec('formatBlock', v), 'p'),
+      [['p', '正文'], ['h1', '大标题'], ['h2', '标题'], ['h3', '小标题'], ['h4', '四级标题']],
+      v => exec('formatBlock', '<' + v + '>'), 'p'),
+    picker('文字大小', 'rich-sel',
+      [['2', '小'], ['3', '正常'], ['4', '较大'], ['5', '大'], ['6', '特大'], ['7', '最大']],
+      v => exec('fontSize', v), '3'),
+    sep(),
     tool('B', '加粗', () => exec('bold'), 'ri-bold'),
     tool('I', '斜体', () => exec('italic'), 'ri-italic'),
     tool('U', '下划线', () => exec('underline'), 'ri-underline'),
+    tool('S', '删除线', () => exec('strikeThrough'), 'ri-strikethrough'),
+    colorTool('文字颜色', 'foreColor'),
+    colorTool('背景高亮', 'hiliteColor'),
+    sep(),
+    tool('左', '左对齐', () => exec('justifyLeft'), 'ri-align-left'),
+    tool('中', '居中对齐', () => exec('justifyCenter'), 'ri-align-center'),
+    tool('右', '右对齐', () => exec('justifyRight'), 'ri-align-right'),
+    tool('↔', '行高 1.9', () => lineHeight('1.9'), 'ri-line-height'),
+    picker('行高', 'rich-sel', [['1.4', '紧凑'], ['1.7', '标准'], ['2', '宽松'], ['2.4', '很宽']], lineHeight, '1.7'),
+    sep(),
     tool('•', '无序列表', () => exec('insertUnorderedList'), 'ri-list-unordered'),
     tool('1.', '有序列表', () => exec('insertOrderedList'), 'ri-list-ordered'),
     picker('列表样式', 'rich-sel',
-      [['disc','圆点'],['circle','圆圈'],['square','方块'],['decimal','数字'],['lower-alpha','字母'],['lower-roman','罗马']],
+      [['disc', '圆点'], ['circle', '圆圈'], ['square', '方块'], ['decimal', '数字'], ['lower-alpha', '字母'], ['lower-roman', '罗马']],
       listStyle, 'disc'),
-    tool('↔', '行高', () => lineHeight('1.9'), 'ri-line-height'),
-    picker('行高', 'rich-sel', [['1.4','紧凑'],['1.7','标准'],['2','宽松'],['2.4','很宽']], lineHeight, '1.7'),
+    tool('→', '增加缩进', () => exec('indent'), 'ri-indent-increase'),
+    tool('←', '减少缩进', () => exec('outdent'), 'ri-indent-decrease'),
+    tool('❝', '引用', () => exec('formatBlock', '<blockquote>'), 'ri-double-quotes-l'),
+    tool('―', '分割线', () => insertNode(el('hr')), 'ri-separator'),
+    sep(),
     tool('▦', '插入表格', insertTable, 'ri-table-2'),
-    tool('▧', '插入图片', () => imgInput.click(), 'ri-image-add-line'),
+    tool('▧', '插入图片', () => { keepSel(); imgInput.click(); }, 'ri-image-add-line'),
     linkI, tool('链接', '插入超链接', addLink, 'ri-links-line'),
-    tool('⌫', '清除格式', () => exec('removeFormat'), 'ri-format-clear'));
-  return { node: el('div', { class: 'rich-editor' }, tools, ed, imgInput),
+    tool('✕', '取消链接', () => exec('unlink'), 'ri-link-unlink'),
+    tool('⌫', '清除格式', () => exec('removeFormat'), 'ri-format-clear'),
+    fullBtn);
+  const editor = { node: el('div', { class: 'rich-editor' }, tools, ed, imgInput),
     getValue: () => ed.innerHTML, focus: () => ed.focus() };
+  editor.node.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && editor.node.classList.contains('rich-full')) {
+      editor.node.classList.remove('rich-full');
+      fullBtn.setAttribute('aria-expanded', 'false');
+      fullBtn.replaceChildren(ico('ri-fullscreen-line', 'sm'));
+      e.stopPropagation();
+    }
+  });
+  return editor;
 }
-
 /* 图片压缩为 dataURL：长边 1200px、JPEG .82，控制本地存储占用 */
 function fileToDataURL(file) {
   return new Promise((resolve, reject) => {
@@ -4009,6 +4641,7 @@ function handleAct(n) {
     case 'export-encrypted': return openExportDialog();
     case 'butler': return openButler();
     case 'butler-cache': return toast('已清除 ' + clearSystemCache() + ' 项系统缓存（业务数据不受影响）');
+    case 'profile-card': return openProfileCard();
     case 'profile-save': {
       const P = DB.profile || (DB.profile = DEFAULT_PROFILE());
       const g = k => { const n = $('#pe_' + k); return n ? n.value.trim() : ''; };
@@ -4098,6 +4731,18 @@ function handleAct(n) {
       return openEditor(a.slice(4), null);
     case 'new-intel-doc': intelEditing = { id: null }; return render();
     case 'intel-tab': intelKey = v; intelEditing = null; return render();
+    case 'intel-tab-rename': return openIntelTabRename();
+    case 'intel-fullscreen': {
+      const box = n.closest('.intel-editor'); if (!box) return;
+      const on = box.classList.toggle('ie-full');
+      n.setAttribute('aria-pressed', String(on));
+      n.replaceChildren(ico(on ? 'ri-fullscreen-exit-line' : 'ri-fullscreen-line', 'sm'),
+        el('span', { text: on ? '退出全屏' : '全屏' }));
+      const lbl = n.getAttribute('aria-label') || '';
+      n.setAttribute('aria-label', on ? '退出全屏' : '全屏编辑');
+      n.title = on ? '退出全屏' : '全屏编辑';
+      return;
+    }
     case 'edit-item': return openEditor(n.dataset.type, id);
     case 'delete-item': {
       const type = n.dataset.type, coll = COLL[type];
@@ -4274,7 +4919,8 @@ function bindEvents() {
   window.addEventListener('hashchange', readHash);
   const fitSearch = () => { $('#globalSearch').placeholder = isMobile() ? '搜索' : '全局搜索项目 / 任务 / 联络 / 区情'; };
   fitSearch();
-  window.addEventListener('resize', () => { fitSearch(); layoutCalSpans(); if (window.__hscrollSync) window.__hscrollSync(); });
+  window.addEventListener('resize', () => { fitSearch(); layoutCalSpans(); fitProgressList();
+    if (window.__hscrollSync) window.__hscrollSync(); });
   window.addEventListener('beforeunload', () => { if (dirty) { try { localStorage.setItem(KEYS.real, JSON.stringify(DB)); } catch (e) {} } });
 }
 
@@ -4799,16 +5445,17 @@ const spanRange = s => {
   if (t1) return d1 + ' ' + t1 + '–' + d2;
   return d1 + '–' + d2;
 };
-/* 日程文字过长时，悬停 / 聚焦以无缝循环方式持续向左滚动展示（移开即复位） */
+/* 日程文字超出色块显示范围时，悬停 / 聚焦以无缝循环方式持续向左滚动（滚动区避开左侧颜色点） */
 function bindMarquee(root) {
   $$('.cal-ev, .cal-span', root || document).forEach(b => {
     if (b.dataset.marq === '1') return;
-    const track = b.querySelector('.cs-track');
+    const clip = b.querySelector('.cs-clip');
+    const track = clip && clip.querySelector('.cs-track');
     const mv = track && track.querySelector('.cs-move');
-    if (!track || !mv) return;
+    if (!clip || !track || !mv) return;
     b.dataset.marq = '1';
     let anim = null, clone = null;
-    const stop = () => {
+    const clear = () => {
       if (anim) { try { anim.cancel(); } catch (e) {} anim = null; }
       if (clone && clone.parentNode) clone.remove();
       clone = null;
@@ -4816,32 +5463,34 @@ function bindMarquee(root) {
     };
     const start = () => {
       if (anim) return;
-      const avail = b.clientWidth - 12;
-      const w = mv.getBoundingClientRect().width;
-      if (w <= avail + 2) return;                 // 未溢出则无需滚动
+      const avail = clip.clientWidth;
+      const w = Math.ceil(mv.getBoundingClientRect().width);
+      if (avail <= 0 || w <= avail + 2) return;      // 未超出可视范围则无需滚动
       const gap = 28;
       clone = mv.cloneNode(true);
       clone.classList.add('cs-clone');
       clone.setAttribute('aria-hidden', 'true');
       track.append(clone);
-      const total = w + gap;                      // 原内容宽 + 间隔：克隆紧跟其后，循环无缝
-      const dur = Math.max(2800, Math.round(total / 38 * 1000));   // 约 38px/s
+      const total = w + gap;                      // 原内容 + 间隔：克隆紧随其后，循环无缝
+      const dur = Math.max(2600, Math.round(total / 36 * 1000));   // 约 36px/s
       track.style.transform = 'translateX(0px)';
       anim = track.animate(
         [{ transform: 'translateX(0px)' }, { transform: 'translateX(-' + total + 'px)' }],
         { duration: dur, iterations: Infinity, easing: 'linear' });
     };
     b.addEventListener('mouseenter', start);
-    b.addEventListener('mouseleave', stop);
+    b.addEventListener('mouseleave', clear);
     b.addEventListener('focus', start);
-    b.addEventListener('blur', stop);
-    b.addEventListener('click', stop);
+    b.addEventListener('blur', clear);
+    b.addEventListener('click', clear);
+    b._marqueeStop = clear;
   });
 }
 function layoutCalSpans() {
   const grid = $('.cal-grid');
   if (!grid) return;
-  $$('.cal-span', grid).forEach(x => x.remove());
+  $$('.cal-span', grid).forEach(x => { if (x._marqueeStop) x._marqueeStop(); x.remove(); });
+  $$('.cal-ev', grid).forEach(x => { if (x._marqueeStop) x._marqueeStop(); });
   const cells = $$('.cal-cell', grid);
   if (!cells.length) return;
   const gr = grid.getBoundingClientRect();
@@ -4867,10 +5516,10 @@ function layoutCalSpans() {
         style: { top: (r0.top - gr.top) + 'px', height: r0.height + 'px',
                  left: (r0.left - gr.left) + 'px', width: (rz.right - r0.left) + 'px' }
       },
-        el('span', { class: 'cs-track' },
+        el('span', { class: 'cs-clip' }, el('span', { class: 'cs-track' },
           el('span', { class: 'cs-move' },
             el('span', { class: 'cs-range', text: spanRange(s) }),
-            el('span', { text: s.purpose || s.type })))));
+            el('span', { text: s.purpose || s.type }))))));
     });
   });
   bindMarquee(grid);
