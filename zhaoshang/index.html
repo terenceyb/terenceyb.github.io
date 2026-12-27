@@ -1517,6 +1517,244 @@ button.ov-item:focus-visible { box-shadow: var(--focus); border-radius: 12px; }
 .pe-email-row { flex-wrap: wrap; }
 .pe-email-row input { flex: 1 1 150px; min-width: 0; }
 @media (max-width: 600px) { .pe-fields .field-email { grid-column: auto; } }
+/* ===================== 2026-12 迭代五（覆盖层） ===================== */
+/* ---- 1.1 项目列表：筛选 / 排序 / 计算 工具条 ---- */
+.proj-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+.pt-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; min-width: 0; }
+.pt-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: none; }
+.pt-lab { font-size: calc(12px * var(--fs)); color: var(--text-3); white-space: nowrap; }
+.pt-hint { font-size: calc(11.5px * var(--fs)); color: var(--text-3); }
+.pf-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.pf-chip { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; padding: 2px 2px 2px 9px;
+  border-radius: 20px; background: var(--accent-soft); color: var(--accent-text);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); font-size: calc(11.5px * var(--fs)); }
+.pf-chip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-chip-x { width: 24px; height: 24px; min-width: 24px; flex: none; display: inline-grid; place-items: center;
+  border: 0; border-radius: 50%; background: transparent; color: inherit; }
+@media (hover: hover) { .pf-chip-x:hover { background: color-mix(in srgb, var(--accent) 20%, transparent); } }
+.proj-sort-sel, .contact-sort select { min-height: 40px; padding: 6px 30px 6px 10px; border: 1px solid var(--border);
+  border-radius: 8px; background-color: var(--surface); color: var(--text); appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b95a3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; background-size: 15px 15px; }
+.proj-sort-sel { max-width: 168px; }
+.proj-dir-btn { display: inline-flex; align-items: center; gap: 4px; flex: none; min-height: 40px; padding: 6px 12px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text-2);
+  font-size: calc(12px * var(--fs)); white-space: nowrap; }
+.proj-dir-btn:disabled { opacity: .45; cursor: not-allowed; }
+@media (hover: hover) { .proj-dir-btn:hover:not(:disabled) { background: var(--surface-3); } }
+.contact-sort { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.contact-sort select { min-width: 112px; }
+/* ---- 1.1 项目筛选弹窗（多条件 AND） ---- */
+.pf-rows { display: flex; flex-direction: column; gap: 8px; }
+.pf-rows .pf-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+.pf-idx { flex: none; width: 24px; height: 24px; display: inline-grid; place-items: center; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--border); font-size: calc(11px * var(--fs)); font-weight: 600; color: var(--text-3); }
+.pf-rows .pf-row select, .pf-rows .pf-row input { min-height: 40px; min-width: 0; padding: 6px 10px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 16px; color: var(--text); }
+.pf-rows .pf-row .pf-field { flex: 1 1 170px; }
+.pf-rows .pf-row .pf-op { flex: 1 1 128px; }
+.pf-rows .pf-row .pf-val { flex: 2 1 180px; }
+.pf-rows .pf-row .pf-rm { flex: none; }
+.pf-add-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.pf-preview { margin-top: 10px; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--surface-2); font-size: calc(12px * var(--fs)); color: var(--text-2); line-height: 1.55; }
+/* ---- 1.1 项目计算弹窗（字段统计 / 公式 / 日期） ---- */
+.calc-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-bottom: 12px;
+  border-radius: 10px; background: var(--surface-2); }
+.calc-tab { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; border: 0;
+  border-radius: 8px; background: none; color: var(--text-2); font-size: calc(12.5px * var(--fs)); }
+.calc-tab[aria-selected="true"] { background: var(--surface); color: var(--accent-text); font-weight: 600; box-shadow: var(--shadow-1); }
+.calc-body { display: flex; flex-direction: column; gap: 10px; }
+.calc-desc { font-size: calc(12px * var(--fs)); color: var(--text-3); line-height: 1.6; }
+.calc-ctl-row { display: flex; align-items: flex-end; gap: 10px 14px; flex-wrap: wrap; }
+.calc-ctl-row > label { display: flex; flex-direction: column; gap: 4px; flex: 1 1 150px; min-width: 0; max-width: 280px;
+  font-size: calc(11.5px * var(--fs)); color: var(--text-3); }
+.calc-ctl-row select, .calc-ctl-row input { width: 100%; min-width: 0; min-height: 40px; padding: 6px 10px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 16px; color: var(--text); }
+.calc-ctl-row input.calc-num { max-width: 128px; }
+.calc-expr { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 9px;
+  background: var(--surface); color: var(--text); font-size: 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+.calc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.calc-chip { min-height: 40px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 20px;
+  background: var(--surface-2); color: var(--text-2); font-size: calc(11.5px * var(--fs)); white-space: nowrap; }
+@media (hover: hover) { .calc-chip:hover { border-color: var(--accent); color: var(--accent-text); background: var(--accent-soft); } }
+.calc-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--surface-2); width: fit-content; }
+.calc-seg-btn { border: 0; background: none; min-height: 40px; padding: 5px 14px; border-radius: 7px;
+  font-size: calc(12px * var(--fs)); color: var(--text-2); }
+.calc-seg-btn[aria-pressed="true"] { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow-1); }
+.calc-date-box { display: flex; flex-direction: column; gap: 10px; }
+.calc-res { margin-top: 4px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
+.calc-res.err { border-color: var(--danger); background: var(--danger-soft); }
+.calc-res-lab { font-size: calc(12px * var(--fs)); color: var(--text-3); }
+.calc-res-val { font-size: clamp(22px, 3vw, 30px); font-weight: 700; line-height: 1.35; color: var(--accent-text);
+  font-variant-numeric: tabular-nums; word-break: break-word; }
+.calc-res.err .calc-res-val { color: var(--danger); }
+.calc-res-hint { margin-top: 4px; font-size: calc(11.5px * var(--fs)); color: var(--text-3); line-height: 1.55; }
+/* ---- 1.2 项目文件（详情右栏）与进展附件 ---- */
+.pd-file-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pf-list { display: flex; flex-direction: column; gap: 6px; }
+.pf-list .pf-row { display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 10px;
+  border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); }
+.pf-ico { flex: none; display: inline-flex; color: var(--accent-text); }
+.pf-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: calc(12.5px * var(--fs)); font-weight: 550; color: var(--text); text-align: left; }
+button.pf-name { border: 0; background: none; padding: 0; cursor: pointer; }
+@media (hover: hover) { button.pf-name:hover { color: var(--accent-text); text-decoration: underline; } }
+.pf-size { flex: none; font-size: calc(11.5px * var(--fs)); color: var(--text-3); white-space: nowrap; }
+.pf-list .icon-btn { flex: none; width: 36px; height: 36px; min-width: 36px; }
+.pd-file-note { margin-top: 10px; font-size: calc(11.5px * var(--fs)); color: var(--text-3); line-height: 1.55; }
+.prog-files { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.prog-files-lab { display: inline-flex; align-items: center; gap: 4px; font-size: calc(11.5px * var(--fs)); color: var(--text-3); }
+.prog-file { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; min-height: 36px; padding: 3px 9px;
+  border: 1px solid var(--border); border-radius: 7px; background: var(--surface); color: var(--text-2);
+  font-size: calc(11.5px * var(--fs)); }
+.prog-file > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 180px; }
+.prog-file.linked { border-style: dashed; border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: var(--accent-soft); color: var(--accent-text); }
+@media (hover: hover) { .prog-file:hover { border-color: var(--accent); color: var(--accent-text); } }
+.att-editor { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+.att-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.att-lab { display: inline-flex; align-items: center; gap: 6px; margin-right: auto;
+  font-size: calc(12px * var(--fs)); font-weight: 600; color: var(--text-2); }
+.att-acts { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.att-acts .mini-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 5px 11px;
+  border-style: solid; border-color: var(--border); background: var(--surface); }
+@media (hover: hover) { .att-acts .mini-btn:hover { border-color: var(--accent); color: var(--accent-text); background: var(--accent-soft); } }
+.att-list { display: flex; flex-direction: column; gap: 6px; }
+.att-row { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 2px 4px 2px 10px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: calc(12px * var(--fs)); }
+.att-row.linked { border-style: dashed; border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: var(--accent-soft); }
+.att-row > .ricon { flex: none; color: var(--text-3); }
+.att-row.linked > .ricon { color: var(--accent-text); }
+.att-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 550; }
+.att-meta { flex: none; font-size: calc(11px * var(--fs)); color: var(--text-3); white-space: nowrap; }
+.att-row .icon-btn { flex: none; width: 36px; height: 36px; min-width: 36px; border-color: transparent; background: transparent; }
+@media (max-width: 560px) { .att-meta { display: none; } }
+.att-empty { padding: 8px 10px; border: 1px dashed var(--border); border-radius: 8px; background: var(--surface);
+  font-size: calc(11.5px * var(--fs)); color: var(--text-3); text-align: center; line-height: 1.55; }
+.att-pick { display: flex; flex-direction: column; gap: 4px; padding: 6px; margin: 0; max-height: 190px; overflow: auto;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.att-pick[hidden] { display: none; }
+.att-pick-row { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 4px 6px; border-radius: 6px;
+  font-size: calc(12px * var(--fs)); cursor: pointer; }
+@media (hover: hover) { .att-pick-row:hover { background: var(--surface-2); } }
+.att-pick-row input[type="checkbox"] { flex: none; }
+.att-pick-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-open-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 6px 4px 14px; }
+.file-open-ico { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent-text); }
+.file-open-name { font-size: calc(14px * var(--fs)); font-weight: 650; line-height: 1.45; word-break: break-all; }
+.file-open-meta { font-size: calc(12px * var(--fs)); color: var(--text-3); }
+/* ---- 2.1 / 2.2 日历：筛选条、任务与行程色块、自定义类型 ---- */
+.cal-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin-bottom: 12px; }
+.cal-kinds { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--surface-2); flex: none; }
+.cal-kind-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 5px 12px; border: 0;
+  border-radius: 7px; background: none; color: var(--text-2); font-size: calc(12px * var(--fs)); }
+.cal-kind-btn[aria-pressed="true"] { background: var(--surface); color: var(--accent-text); font-weight: 600; box-shadow: var(--shadow-1); }
+.cal-types { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; }
+.cal-type-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 11px;
+  border: 1px solid var(--border); border-radius: 20px; background: var(--surface); color: var(--text-2);
+  font-size: calc(12px * var(--fs)); white-space: nowrap; }
+.cal-type-chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+.ct-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--accent)); flex: none; }
+.cal-manage { flex: none; }
+.cal-ev { background: color-mix(in srgb, var(--c, var(--accent)) 13%, var(--surface)); }
+.cal-ev::before { background: var(--c, var(--accent)); }
+@media (hover: hover) { .cal-ev:hover { background: color-mix(in srgb, var(--c, var(--accent)) 20%, var(--surface)); filter: none; } }
+.cal-ev.ev-task { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, var(--accent)) 45%, transparent); }
+.cal-ev.ev-task.over { box-shadow: inset 0 0 0 1px var(--danger); font-weight: 600; }
+.cal-ev.ev-task.done { opacity: .72; }
+.cal-ev.ev-task.done .cs-move { text-decoration: line-through; }
+.cal-span { border-left: 3px solid var(--c, var(--accent));
+  background: color-mix(in srgb, var(--c, var(--accent)) 15%, var(--surface)); color: var(--text); }
+.chip.sch-chip { background: color-mix(in srgb, var(--c, var(--accent)) 16%, var(--surface));
+  color: color-mix(in srgb, var(--c, var(--accent)) 70%, var(--text));
+  border-color: color-mix(in srgb, var(--c, var(--accent)) 28%, transparent); }
+.chip.task-chip { background: color-mix(in srgb, var(--c, var(--accent)) 14%, var(--surface));
+  color: var(--c, var(--accent)); border-color: color-mix(in srgb, var(--c, var(--accent)) 34%, transparent); }
+.task-day-item.done .sd-t { text-decoration: line-through; opacity: .65; }
+.task-day-item.over .sd-t { color: var(--danger); }
+.sct-list { display: flex; flex-direction: column; gap: 8px; }
+.sct-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--border);
+  border-radius: 10px; background: var(--surface-2); }
+.sct-row input[type="color"] { flex: none; width: 44px; height: 40px; padding: 2px; border: 1px solid var(--border);
+  border-radius: 9px; background: var(--surface); cursor: pointer; }
+.sct-row input[type="text"] { flex: 1; min-width: 0; min-height: 40px; padding: 6px 10px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--surface); font-size: 16px; color: var(--text); }
+.sct-count { flex: none; font-size: calc(11.5px * var(--fs)); color: var(--text-3); white-space: nowrap; }
+.sct-add { margin-top: 10px; }
+@media (max-width: 600px) { .sct-count { display: none; } }
+/* ---- 3.1 / 3.2 通讯录：拖拽上传区 + 全屏导入预览 ---- */
+.imp-drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  margin: 0 0 10px; padding: 22px 14px; border: 2px dashed var(--border-strong); border-radius: 12px;
+  background: var(--surface-2); text-align: center; cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease; }
+.imp-drop-ico { display: inline-flex; color: var(--accent); margin-bottom: 2px; }
+.imp-drop-t { font-size: calc(13.5px * var(--fs)); font-weight: 650; color: var(--text); }
+.imp-drop-s { font-size: calc(11.5px * var(--fs)); color: var(--text-3); line-height: 1.55; }
+.imp-drop.over { border-color: var(--accent); background: var(--accent-soft); }
+@media (hover: hover) { .imp-drop:hover { border-color: var(--accent); background: var(--accent-soft); } }
+.dialog-box.full .imp-wrap { max-height: calc(100dvh - 320px); min-height: 220px; }
+.dialog-box.full .dlg-foot.imp-foot { bottom: max(18px, env(safe-area-inset-bottom)); }
+/* ---- 4.1 ~ 4.3 区情：可点行 / 类型图标 / 标签增删 / 只读浏览页 ---- */
+.doc-row { cursor: pointer; }
+.doc-t.doc-t-btn { display: block; max-width: 100%; padding: 0; border: 0; background: none; text-align: left;
+  color: var(--text); cursor: pointer; }
+@media (hover: hover) { .doc-row:hover .doc-t-btn { color: var(--accent-text); } }
+.doc-m { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.doc-tab { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 20px;
+  background: var(--accent-soft); color: var(--accent-text); font-size: calc(11px * var(--fs)); white-space: nowrap; }
+.doc-meta { font-size: calc(11.5px * var(--fs)); color: var(--text-3); }
+.tab { display: inline-flex; align-items: center; gap: 6px; }
+.tab .ricon { font-size: calc(14px * var(--fs)); }
+.itag-rows { display: flex; flex-direction: column; gap: 8px; }
+.itag-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+.itag-ico-prev { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent-text); }
+.itag-ico-sel { flex: none; width: 116px; min-height: 40px; padding: 6px 8px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--surface); color: var(--text); font-size: calc(12.5px * var(--fs)); }
+.itag-row input[type="text"] { flex: 1 1 150px; min-width: 0; min-height: 40px; padding: 6px 10px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 16px; color: var(--text); }
+.itag-count { flex: none; font-size: calc(11.5px * var(--fs)); color: var(--text-3); white-space: nowrap; }
+.itag-del.confirm { color: var(--danger); border-color: var(--danger); background: var(--danger-soft); }
+.itag-add { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.itag-add input { flex: 1 1 200px; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: 9px; background: var(--surface); font-size: 16px; color: var(--text); }
+.intel-viewer { padding: 18px clamp(16px, 2.4vw, 26px); }
+.iv-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: 12px;
+  margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+.iv-tab { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 20px;
+  background: var(--accent-soft); color: var(--accent-text); font-size: calc(11.5px * var(--fs)); }
+.iv-bar > .btn:last-child { margin-left: auto; }
+.iv-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.iv-ico { flex: none; width: 52px; height: 52px; border-radius: 13px; display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent-text); }
+.iv-title-wrap { flex: 1; min-width: 0; }
+.iv-title { font-size: clamp(20px, 2.3vw, 26px); font-weight: 680; line-height: 1.3; letter-spacing: -.2px; word-break: break-word; }
+.iv-meta { margin-top: 4px; font-size: calc(12px * var(--fs)); color: var(--text-3); }
+.iv-body { padding: 4px 2px 6px; font-size: calc(14px * var(--fs)); line-height: 1.8; }
+.iv-file { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 30px 16px;
+  border: 1px dashed var(--border-strong); border-radius: 12px; background: var(--surface-2); text-align: center; }
+.iv-file-ico { display: inline-flex; color: var(--accent); }
+.iv-file-t { font-size: calc(14px * var(--fs)); font-weight: 650; word-break: break-all; }
+.iv-file .view-sub { max-width: 520px; line-height: 1.6; }
+.iv-note { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--border);
+  font-size: calc(11.5px * var(--fs)); color: var(--text-3); line-height: 1.55; }
+@media (max-width: 600px) {
+  .iv-head { align-items: flex-start; }
+  .iv-ico { width: 44px; height: 44px; border-radius: 11px; }
+  .pt-right { width: 100%; }
+  .proj-sort-sel { max-width: none; flex: 1 1 120px; }
+}
+@media (max-width: 760px) {
+  .cal-manage { order: 2; margin-left: auto; }
+  .cal-types { order: 3; flex: 1 1 100%; }
+}
 </style>
 </head>
 <body>
@@ -1563,13 +1801,45 @@ const STAGES   = ['线索', '在谈', '落地'];
 const PRIOS    = ['高', '中', '低'];
 const STATUS   = ['待办', '进行中', '已完成'];
 const CATS     = ['企业方', '载体方', '委办局', '本部门领导'];
-const SCH_TYPES= ['外勤', '出差', '会议', '调研'];
 const LEADERS  = ['科长', '副局长', '局长'];
 const INTEL_KEYS = [['policy', '政策条目'], ['resource', '资源禀赋'], ['overview', '区内概况']];
-/* 区情标签显示名：优先用用户自定义名称（DB.intelTabs），否则用默认名 */
+/* 区情标签：内置三类 + 用户自定义；标签定义存 DB.intelTabsDef（名称 / 图标），兼容旧版 DB.intelTabs */
+const INTEL_TAB_ICOS = [
+  ['ri-government-line', '政策文件'], ['ri-landscape-line', '资源土地'], ['ri-map-2-line', '区域概况'],
+  ['ri-file-text-line', '文档'], ['ri-book-open-line', '资料'], ['ri-building-2-line', '载体'],
+  ['ri-sticky-note-line', '笔记'], ['ri-star-line', '重点']
+];
+const DEFAULT_INTEL_TABS = () => ([
+  { k: 'policy', l: '政策条目', ico: 'ri-government-line' },
+  { k: 'resource', l: '资源禀赋', ico: 'ri-landscape-line' },
+  { k: 'overview', l: '区内概况', ico: 'ri-map-2-line' }
+]);
+function intelTabsList() {
+  const custom = (DB && DB.intelTabs && typeof DB.intelTabs === 'object') ? DB.intelTabs : {};
+  let defs = DB && Array.isArray(DB.intelTabsDef) ? DB.intelTabsDef.filter(t => t && t.k) : [];
+  if (!defs.length) defs = DEFAULT_INTEL_TABS().map(t => Object.assign({}, t, { l: custom[t.k] || t.l }));
+  return defs.map(t => ({ k: t.k, l: t.l || ((INTEL_KEYS.find(([x]) => x === t.k) || [])[1]) || t.k, ico: t.ico || 'ri-file-text-line' }));
+}
 const intelTabLabel = k => {
-  const custom = DB && DB.intelTabs && typeof DB.intelTabs[k] === 'string' ? DB.intelTabs[k].trim() : '';
-  return custom || ((INTEL_KEYS.find(([x]) => x === k) || [])[1]) || k;
+  const t = intelTabsList().find(x => x.k === k);
+  return (t && t.l) || ((INTEL_KEYS.find(([x]) => x === k) || [])[1]) || k;
+};
+const intelTabIcon = k => {
+  const t = intelTabsList().find(x => x.k === k);
+  return (t && t.ico) || 'ri-file-text-line';
+};
+/* 文档图标：上传文件按扩展名映射，自编文档按所属标签类型映射 */
+const FILE_EXT_ICO = { pdf:'ri-file-pdf-line', doc:'ri-file-word-line', docx:'ri-file-word-line',
+  xls:'ri-file-excel-line', xlsx:'ri-file-excel-line', csv:'ri-file-excel-line',
+  ppt:'ri-file-ppt-line', pptx:'ri-file-ppt-line', zip:'ri-file-zip-line', rar:'ri-file-zip-line', '7z':'ri-file-zip-line',
+  png:'ri-image-line', jpg:'ri-image-line', jpeg:'ri-image-line', gif:'ri-image-line', webp:'ri-image-line', svg:'ri-image-line',
+  mp4:'ri-video-line', mov:'ri-video-line', avi:'ri-video-line', mp3:'ri-music-line', wav:'ri-music-line',
+  txt:'ri-file-text-line', md:'ri-file-text-line', json:'ri-file-text-line' };
+const fileExt = name => { const m = String(name || '').toLowerCase().match(/\.([a-z0-9]+)$/); return m ? m[1] : ''; };
+const fileIcon = name => FILE_EXT_ICO[fileExt(name)] || ICO.file;
+const intelDocIcon = d => {
+  if (d && d.kind === 'file') return fileIcon(d.fileName || d.title);
+  return intelTabIcon(d && d.tab);
 };
 /* 项目表单下拉口径（按 2026-12-21 修改要求） */
 const INVESTOR_NATURE = ['国有企业', '外资企业', '民营企业'];
@@ -1636,8 +1906,20 @@ const ICO = {
   flight:'ri-flight-takeoff-line', meeting:'ri-presentation-line', survey:'ri-search-eye-line',
   field:'ri-run-line', calendarEnd:'ri-calendar-event-line', clockEnd:'ri-timer-line',
   smartphone:'ri-smartphone-line', noteIcon:'ri-sticky-note-line',
-  circle:'ri-checkbox-blank-circle-line', checkCircle:'ri-checkbox-circle-line'
+  circle:'ri-checkbox-blank-circle-line', checkCircle:'ri-checkbox-circle-line',
+  filter:'ri-filter-3-line', calc:'ri-calculator-line', sort:'ri-arrow-up-down-line',
+  up:'ri-arrow-up-line', down:'ri-arrow-down-line', folderAdd:'ri-folder-add-line',
+  checkSquare:'ri-checkbox-line', searchEye:'ri-search-eye-line', closeCircle:'ri-close-circle-line',
+  fileAdd:'ri-file-add-line', dragDrop:'ri-drag-drop-line'
 };
+/* 行程类型：默认四类 + 颜色 / 图标；用户可在日历中增删改（存 DB.schTypes） */
+const SCH_TYPE_COLORS = ['#4e7cf6', '#37b98b', '#e8a13a', '#b06fd6', '#e06a7c', '#4aa8c8', '#0ea5e9', '#65a30d', '#d97706', '#8b5cf6'];
+const DEFAULT_SCH_TYPES = () => ([
+  { name: '外勤', color: '#4e7cf6', ico: ICO.field },
+  { name: '出差', color: '#37b98b', ico: ICO.flight },
+  { name: '会议', color: '#e8a13a', ico: ICO.meeting },
+  { name: '调研', color: '#b06fd6', ico: ICO.survey }
+]);
 const ACCENTS = [['blue','默认蓝','#2f6bff'], ['violet','靛紫','#7756e8'], ['teal','青碧','#0e9f9f'],
                  ['green','竹绿','#1f9254'], ['amber','琥珀','#c2740a'], ['rose','玫红','#d6407f']];
 
@@ -1707,9 +1989,45 @@ const SCALE_STOPS = [['0.9', '紧凑'], ['1', '标准'], ['1.1', '宽松'], ['1.
 const DEFAULT_DB = () => ({
   profile: DEFAULT_PROFILE(),
   projects: [], tasks: [], schedule: [], contacts: [],
-  intelDocs: [], intelTabs: {}, cats: CATS.slice(),
-  logs: [], meta: { version: '1.2', lastSaved: 0 }, isDemo: false
+  intelDocs: [], intelTabs: {}, intelTabsDef: DEFAULT_INTEL_TABS(),
+  schTypes: DEFAULT_SCH_TYPES(),
+  cats: CATS.slice(),
+  logs: [], meta: { version: '1.3', lastSaved: 0 }, isDemo: false
 });
+/* 行程类型取值（兼容旧数据：缺失时回退默认四类） */
+const schTypes = () => (DB && Array.isArray(DB.schTypes) && DB.schTypes.length) ? DB.schTypes : DEFAULT_SCH_TYPES();
+const schTypeOf = name => schTypes().find(t => t.name === name) || { name: name || '行程', color: '#6b7a90', ico: ICO.calendar };
+const schColor = name => schTypeOf(name).color || '#4e7cf6';
+const schIcon = name => schTypeOf(name).ico || ICO.calendar;
+const schTypeNames = () => schTypes().map(t => t.name);
+/* 数据结构自检：补齐新字段（schTypes / intelTabsDef / 项目文件与进展附件） */
+function ensureSchema() {
+  if (!Array.isArray(DB.schedule)) DB.schedule = [];
+  if (!Array.isArray(DB.tasks)) DB.tasks = [];
+  if (!Array.isArray(DB.projects)) DB.projects = [];
+  if (!Array.isArray(DB.contacts)) DB.contacts = [];
+  let st = Array.isArray(DB.schTypes) ? DB.schTypes.filter(t => t && String(t.name || '').trim()) : [];
+  st = st.map(t => ({ name: String(t.name).trim(), color: /^#[0-9a-f]{6}$/i.test(t.color || '') ? t.color : '#4e7cf6',
+    ico: t.ico || ICO.calendar }));
+  if (!st.length) st = DEFAULT_SCH_TYPES();
+  DB.schedule.forEach(sc => { if (sc.type && !st.some(t => t.name === sc.type)) st.push({ name: sc.type, color: '#6b7a90', ico: ICO.calendar }); });
+  DB.schTypes = st;
+  let defs = Array.isArray(DB.intelTabsDef) ? DB.intelTabsDef.filter(t => t && t.k) : [];
+  if (!defs.length) defs = DEFAULT_INTEL_TABS().map(t => Object.assign({}, t,
+    { l: (DB.intelTabs && typeof DB.intelTabs[t.k] === 'string' && DB.intelTabs[t.k].trim()) || t.l }));
+  DB.intelTabsDef = defs.map(t => ({ k: String(t.k), l: String(t.l || '').trim().slice(0, 20) || '未命名标签', ico: t.ico || 'ri-file-text-line' }));
+  if (!DB.intelTabsDef.length) DB.intelTabsDef = DEFAULT_INTEL_TABS();
+  if (!DB.intelTabs || typeof DB.intelTabs !== 'object' || Array.isArray(DB.intelTabs)) DB.intelTabs = {};
+  if (!Array.isArray(DB.intelDocs)) DB.intelDocs = [];
+  const keys = DB.intelTabsDef.map(t => t.k);
+  DB.intelDocs.forEach(d => { if (!keys.includes(d.tab || 'policy')) d.tab = keys[0]; });
+  if (!keys.includes(intelKey)) intelKey = keys[0];
+  DB.projects.forEach(p => {
+    if (!Array.isArray(p.files)) p.files = [];
+    if (!Array.isArray(p.progress)) p.progress = [];
+    p.progress.forEach(g => { if (!Array.isArray(g.files)) g.files = []; if (!Array.isArray(g.fileRefs)) g.fileRefs = []; });
+  });
+}
 /* 通讯录分类：内置四类为标准字段，允许用户追加自定义分类（存于 DB.cats） */
 const BUILTIN_CATS = CATS.slice();
 const catList = () => {
@@ -1732,6 +2050,11 @@ let settingsSub = '';          // 设置页下级页面：'' | 'logs'
 let calCursor = new Date();
 let intelKey = 'policy';
 let intelEditing = null;          // null | { id: string|null } 区情全页面编辑器状态
+let intelViewing = null;          // null | { id: string } 区情只读浏览页面状态
+/* 5.1 页面滚动记忆：视图上下文变化时进入新页面回到顶部，返回时恢复之前位置 */
+let viewCtx = '', scrollMem = {};
+/* 1.1 项目列表：高级筛选条件 + 排序状态（跨渲染保留） */
+const projView = { conds: [], sort: { k: '', dir: 'asc' } };
 
 const STORE_LABEL = { fs: '本地数据包', local: '浏览器存储', memory: '内存态' };
 const STORE_NOTE = { fs: '已挂载本地目录，改动双向同步到 JSON / Markdown 文件',
@@ -1840,7 +2163,10 @@ async function loadFromFS() {
   d.intelDocs = (await readJSON(iDir, 'docs.json')) || [];
   d.intelTabs = (await readJSON(iDir, 'tabs.json')) || {};
   d.cats = (await readJSON(fsHandle, 'cats.json')) || d.cats;
+  d.schTypes = (await readJSON(fsHandle, 'schTypes.json')) || d.schTypes;
+  d.intelTabsDef = (await readJSON(iDir, 'tabsDef.json')) || d.intelTabsDef;
   DB = d;
+  ensureSchema();
 }
 async function writeToFS() {
   const pDir = await subDir(fsHandle, 'projects');
@@ -1856,6 +2182,8 @@ async function writeToFS() {
   await writeFile(iDir, 'docs.json', JSON.stringify(DB.intelDocs || [], null, 2));
   await writeFile(iDir, 'tabs.json', JSON.stringify(DB.intelTabs || {}, null, 2));
   await writeFile(fsHandle, 'cats.json', JSON.stringify(DB.cats || CATS.slice(), null, 2));
+  await writeFile(fsHandle, 'schTypes.json', JSON.stringify(DB.schTypes || DEFAULT_SCH_TYPES(), null, 2));
+  await writeFile(iDir, 'tabsDef.json', JSON.stringify(DB.intelTabsDef || DEFAULT_INTEL_TABS(), null, 2));
 }
 async function connectFS() {
   if (!HAS_FS) return toast('当前浏览器不支持直连本地目录，已使用「浏览器本地存储 + 导出/导入数据包」');
@@ -1892,7 +2220,8 @@ function applyImport(d) {
     if (!d || !Array.isArray(d.projects)) throw new Error('数据包格式不符');
     mutate(() => { DB = Object.assign(DEFAULT_DB(), d); DB.isDemo = false;
       if (!Array.isArray(DB.cats) || !DB.cats.length) DB.cats = CATS.slice();
-      if (!DB.intelTabs || typeof DB.intelTabs !== 'object' || Array.isArray(DB.intelTabs)) DB.intelTabs = {}; },
+      if (!DB.intelTabs || typeof DB.intelTabs !== 'object' || Array.isArray(DB.intelTabs)) DB.intelTabs = {};
+      ensureSchema(); },
            { type: '系统', text: '导入外部数据包' });
     toast('导入成功');
   } catch (e) { toast('导入失败：' + e.message); }
@@ -1930,6 +2259,7 @@ async function loadAll() {
     if (!Array.isArray(DB.cats) || !DB.cats.length) DB.cats = CATS.slice();
     if (!DB.intelTabs || typeof DB.intelTabs !== 'object' || Array.isArray(DB.intelTabs)) DB.intelTabs = {};
   } catch (e) { storeMode = 'memory'; toast('本地存储不可用，已降级为内存态（关闭页面将丢失）'); }
+  ensureSchema();
   const migrated = migrateIntel();      // 旧版三份 Markdown 文档迁移为多文档结构
   snapshot = JSON.stringify(DB);
   backup();                       // 每次启动生成一份时间戳备份
@@ -1956,28 +2286,38 @@ function loadDemo() {
   const sameWeek = (a, b) => Boolean(a && b) && new Date(a).getMonth() === today.getMonth();
   const spanA = sameWeek(wd(1), wd(3)) ? wd(1) : dd(1);
   const spanB = sameWeek(wd(1), wd(3)) ? wd(3) : dd(2);
+  const mkFile = (id, name, text) => ({ id, name, type: 'text/plain;charset=utf-8',
+    size: new Blob([text]).size, data: dataUrlText(text), addedAt: t - DAY });
   const P = (o) => Object.assign({ id: uid('proj'), key: false, stage: STAGES[0], origin: '江苏',
     originCountry: '', investorNature: '民营企业', investorBg: '以上都不是', investorInfo: '',
     biz: '', demand: '', tech: '', prospect: '', pros: '', ind335: '数字经济', indCat: '科技信息服务',
     investAmount: '', carrierPlan: '', revenue: '', tax: '', employ: '',
-    depts: [], progress: [], created: t - DAY * 30, updated: t - DAY }, o);
-  const pg = (text, ago) => ({ id: uid('pg'), ts: t - DAY * ago, text });
+    depts: [], progress: [], files: [], folderName: '', created: t - DAY * 30, updated: t - DAY }, o);
+  const pg = (text, ago, extra) => Object.assign({ id: uid('pg'), ts: t - DAY * ago, text, files: [], fileRefs: [] }, extra || {});
   const d = DEFAULT_DB();
   d.isDemo = true;
+  d.schTypes = DEFAULT_SCH_TYPES().concat([{ name: '接待', color: '#e06a7c', ico: ICO.team }]);
   d.profile = { name: 'Evan', avatar: '', org: '区投资促进部门', duty: '招商专员',
     tel: '0755-00000010', email: 'evan@example.com', contactId: 'ct_101' };
+  /* 项目文件示例（随项目保存在数据包中，可在详情「项目文件」打开 / 删除 / 同步本地文件夹） */
+  const f_yixiang = mkFile('pf_001a', '星澜项目投资意向书（示例）.txt',
+    '星澜智能制造基地投资意向书（示例）\n\n投资方：星澜智能集团\n拟投资金额：126000 万元\n拟用地：约 200 亩\n联系人：周经理（示例）\n');
+  const f_yongdi = mkFile('pf_001b', '用地需求清单（示例）.md',
+    '# 用地需求清单（示例）\n\n- 连片产业用地约 200 亩\n- 容积率不低于 1.8\n- 需配套人才公寓 200 套\n');
+  const f_waizi = mkFile('pf_004a', '曜芯外资备案材料清单（示例）.txt',
+    '曜芯半导体封测项目外资备案材料清单（示例）\n1. 外商投资信息报告\n2. 项目可行性研究报告\n3. 用地预审与选址意见\n');
   d.projects = [
-    P({ id:'proj_001', name:'星澜智能制造基地', investor:'星澜智能集团', stage:'在谈', key:true,
-      investorNature:'民营企业', investorBg:'中国500强', origin:'江苏',
+    P({ id:'proj_001', name:'星澜智能制造基地', investor:'星澜智能集团', stage:'在谈', key:true, origin:'江苏',
+      investorNature:'民营企业', investorBg:'中国500强',
       investorInfo:'投资方（或上溯第 2 层）星澜控股为上市公司；区域总部为二级总部。',
       biz:'建设高端装备智能制造基地，含研发中心与中试产线。', demand:'需连片产业用地约 200 亩及人才公寓配套。',
       tech:'拥有发明专利 86 项，参与 3 项行业标准制定。', prospect:'达产后预计年营收 18 亿元，带动上下游集聚。',
       pros:'优势：产业链带动强；风险：供地指标与环评周期较长。',
       ind335:'先进半导体材料', indCat:'高端装备', investAmount:126000, revenue:180000, tax:12000, employ:860,
-      carrierPlan:'临港智造园 A 区',
+      carrierPlan:'临港智造园 A 区', files:[f_yixiang, f_yongdi],
       depts:[{ name:'区自然资源局', contacts:[{ name:'（示例）李科', phone:'0755-00000002', contactId:'ct_003' }] },
              { name:'区生态环境部门', contacts:[{ name:'（示例）陈工', phone:'0755-00000003', contactId:'ct_005' }] }],
-      progress:[pg('**最新情况**：已完成二次实地踏勘，供地指标待自然资源局确认。', 1),
+      progress:[pg('**最新情况**：已完成第二次现场踏勘，供地指标待自然资源局确认；投资意向书与用地需求清单已归档。', 1, { fileRefs:['pf_001a','pf_001b'] }),
                 pg('与投资方召开视频会，明确用地需求与建设时序。', 6),
                 pg('<ul><li>通过行业协会获取项目线索</li><li>初步判断符合 3+3+5 产业方向</li></ul>', 20)] }),
     P({ id:'proj_002', name:'云启生物医药中试平台', investor:'云启生物', stage:'在谈', origin:'上海',
@@ -1998,8 +2338,8 @@ function loadDemo() {
       biz:'建设晶圆级封装与测试产线。', demand:'需稳定电力供应与高纯水配套。',
       tech:'掌握先进封装工艺，客户覆盖头部芯片设计企业。', prospect:'落地后可形成集成电路封测环节支撑。',
       pros:'优势：投资强度高；风险：外资备案与用地指标。', ind335:'先进半导体材料', indCat:'新一代信息技术',
-      investAmount:200000, revenue:260000, tax:21000, employ:1200, carrierPlan:'待定',
-      progress:[pg('**最新情况**：通过行业协会获取线索，尚未正式接触。', 5)] }),
+      investAmount:200000, revenue:260000, tax:21000, employ:1200, carrierPlan:'待定', files:[f_waizi],
+      progress:[pg('**最新情况**：通过行业协会获取线索，已收到外资备案材料清单。', 5, { fileRefs:['pf_004a'] })] }),
     P({ id:'proj_005', name:'绿能储能系统集成', investor:'绿能科技', stage:'落地', origin:'浙江',
       investorBg:'国家部委认定的行业领军企业', biz:'储能系统集成与电池模组组装。',
       demand:'需标准厂房约 3 万㎡。', tech:'拥有液冷储能专利 34 项。', prospect:'契合本区新能源产业方向。',
@@ -2007,26 +2347,43 @@ function loadDemo() {
       investAmount:65000, revenue:88000, tax:6400, employ:410, carrierPlan:'科创中心 A 座',
       progress:[pg('**最新情况**：装修进场，设备清单已提交。', 2)] }),
     P({ id:'proj_006', name:'数澜跨境数字服务', investor:'数澜科技', stage:'线索', origin:'北京',
-      ind335:'数字经济', indCat:'科技信息服务', investAmount:18000, revenue:24000, tax:1900, employ:180,
+      investorBg:'上市公司', ind335:'数字经济', indCat:'科技信息服务', investAmount:18000, revenue:24000, tax:1900, employ:180,
       biz:'跨境数据服务与合规咨询平台。', demand:'需办公载体与数据通道支持。',
       prospect:'可服务本区外贸企业数字化合规。', progress:[pg('初步接洽，等待企业方提供商业计划书。', 4)] }),
     P({ id:'proj_007', name:'辰星商业航天部件', investor:'辰星航天', stage:'在谈', origin:'中国香港',
+      investorNature:'民营企业', investorBg:'国家部委认定的行业领军企业',
       ind335:'商业航天', indCat:'航空航天', investAmount:96000, revenue:120000, tax:9800, employ:620,
-      carrierPlan:'临港智造园 B 区', biz:'火箭发动机精密部件制造。', demand:'需高规格厂房与 Special 工艺配套。',
+      carrierPlan:'临港智造园 B 区', biz:'火箭发动机精密部件制造。', demand:'需高规格厂房与特殊工艺配套。',
       tech:'具备宇航级精密加工能力。', prospect:'填补商业航天配套空白。',
       progress:[pg('**最新情况**：已完成首轮技术尽调，进入条款磋商。', 1)] }),
     P({ id:'proj_008', name:'轻舟低空物流示范', investor:'轻舟智能', stage:'在谈', origin:'四川',
-      ind335:'低空经济', indCat:'高端装备', investAmount:32000, revenue:41000, tax:3300, employ:260,
+      investorBg:'以上都不是', ind335:'低空经济', indCat:'高端装备', investAmount:32000, revenue:41000, tax:3300, employ:260,
       carrierPlan:'待定', biz:'无人机低空配送示范运营。', demand:'需起降点与空域协调。',
-      progress:[pg('与空管部门沟通示范空域可行性。', 7)] })
+      prospect:'可作为低空经济应用场景示范。', progress:[pg('与空管部门沟通示范空域可行性。', 7)] }),
+    P({ id:'proj_009', name:'安澜工业软件研发中心', investor:'安澜数科', stage:'在谈', origin:'湖北',
+      investorNature:'民营企业', investorBg:'上市公司', ind335:'科技服务', indCat:'科技信息服务',
+      investAmount:28000, revenue:36000, tax:2900, employ:240, carrierPlan:'科创中心 A 座',
+      biz:'工业互联网平台与工业软件研发中心。', demand:'需研发办公载体与算力补贴政策支持。',
+      tech:'拥有 42 项软件著作权，服务 3 家头部制造企业。', prospect:'补强本区工业软件短板。',
+      progress:[pg('**最新情况**：等待企业提交落地测算表，拟下周实地考察载体。', 3)] }),
+    P({ id:'proj_010', name:'海岳海洋装备总部', investor:'海岳重工', stage:'落地', origin:'山东',
+      investorNature:'国有企业', investorBg:'央企', key:true,
+      investorInfo:'投资方（或上溯第 1 层）海岳集团为央企；拟设区域总部（二级总部）。',
+      ind335:'科技服务', indCat:'高端装备', investAmount:150000, revenue:210000, tax:18000, employ:950,
+      carrierPlan:'临港智造园 C 区', biz:'海洋工程装备研发与区域结算总部。',
+      demand:'需沿江码头岸线与大件运输通道。', tech:'拥有国家级实验室与 120 项专利。',
+      prospect:'带动本区海工装备产业链升级。', progress:[pg('**最新情况**：已签约落地，正在推进岸线审批。', 4)] })
   ];
   d.tasks = [
     { id:'task_001', title:'整理星澜项目供地指标对比表', source:'副局长', sourceName:'（示例）王副局长', projectId:'proj_001', priority:'高', due:dd(2), status:'进行中', records:'已向自然资源局索要最新指标', created:t-DAY*3 },
     { id:'task_002', title:'起草云启生物医药项目接洽纪要', source:'科长', sourceName:'（示例）赵科', projectId:'proj_002', priority:'中', due:dd(-1), status:'待办', records:'', created:t-DAY*2 },
-    { id:'task_003', title:'汇总本周招商推进情况报局长', source:'局长', sourceName:'（示例）刘局', projectId:'', priority:'高', due:dd(1), status:'待办', records:'', created:t-DAY },
+    { id:'task_003', title:'汇总本周招商推进情况报局长', source:'局长', sourceName:'（示例）刘局', projectId:'', priority:'高', due:dd(0), status:'待办', records:'', created:t-DAY },
     { id:'task_004', title:'核对禾木冷链协议盖章版本', source:'副局长', sourceName:'（示例）王副局长', projectId:'proj_003', priority:'中', due:dd(-4), status:'已完成', records:'已核对无差异', created:t-DAY*6, doneAt:t-DAY*3 },
-    { id:'task_005', title:'准备曜芯半导体外资备案材料清单', source:'局长', sourceName:'（示例）刘局', projectId:'proj_004', priority:'高', due:dd(4), status:'进行中', records:'已梳理 6 项材料', created:t-DAY*2 },
-    { id:'task_006', title:'跟踪绿能储能设备进口进度', source:'科长', sourceName:'（示例）赵科', projectId:'proj_005', priority:'低', due:dd(8), status:'待办', records:'', created:t-DAY }
+    { id:'task_005', title:'准备曜芯半导体外资备案材料清单', source:'局长', sourceName:'（示例）刘局', projectId:'proj_004', priority:'高', due:dd(4), status:'进行中', records:'已梳理 6 项材料，清单已上传项目文件', created:t-DAY*2 },
+    { id:'task_006', title:'跟踪绿能储能设备进口进度', source:'科长', sourceName:'（示例）赵科', projectId:'proj_005', priority:'低', due:dd(8), status:'待办', records:'', created:t-DAY },
+    { id:'task_007', title:'联系安澜数科确认实地考察时间', source:'科长', sourceName:'（示例）赵科', projectId:'proj_009', priority:'中', due:dd(1), status:'进行中', records:'已发邀约邮件，等待回复', created:t-DAY },
+    { id:'task_008', title:'准备海岳海洋装备落地服务分工方案', source:'副局长', sourceName:'（示例）王副局长', projectId:'proj_010', priority:'高', due:dd(3), status:'待办', records:'', created:t-DAY*2 },
+    { id:'task_009', title:'更新区情政策条目中的人才公寓口径', source:'', sourceName:'', projectId:'', priority:'低', due:dd(6), status:'待办', records:'', created:t-DAY }
   ];
   d.schedule = [
     { id:'sch_001', type:'调研', date:dd(2), allDay:'否', time:'09:30', timeEnd:'11:30', place:'临港智造园 · 现场', leaders:'ct_101', projectId:'proj_001', purpose:'陪同走访踏勘供地地块', note:'需带测绘图' },
@@ -2036,12 +2393,15 @@ function loadDemo() {
     { id:'sch_005', type:'外勤', date:dd(3), allDay:'否', time:'10:00', timeEnd:'12:00', place:'科创中心 B 座', leaders:'ct_102', projectId:'proj_002', purpose:'陪同查看中试空间层高', note:'' },
     { id:'sch_006', type:'调研', date:dd(-2), allDay:'否', time:'15:00', timeEnd:'17:00', place:'临港物流园', leaders:'', projectId:'proj_003', purpose:'已落地项目回访', note:'已完成' },
     { id:'sch_007', type:'会议', date:dd(5), allDay:'否', time:'09:00', timeEnd:'10:30', place:'区投资促进部门 201', leaders:'ct_103', projectId:'proj_007', purpose:'商业航天部件项目技术尽调复盘', note:'' },
-    { id:'sch_008', type:'出差', date:dd(8), dateEnd:dd(9), allDay:'否', time:'07:30', timeEnd:'20:00', place:'（示例）邻省某市', leaders:'ct_101', projectId:'proj_008', purpose:'低空经济示范项目考察', note:'跨天日程示例 2' }
+    { id:'sch_008', type:'出差', date:dd(8), dateEnd:dd(9), allDay:'否', time:'07:30', timeEnd:'20:00', place:'（示例）邻省某市', leaders:'ct_101', projectId:'proj_008', purpose:'低空经济示范项目考察', note:'跨天日程示例 2' },
+    { id:'sch_009', type:'接待', date:dd(2), allDay:'否', time:'15:00', timeEnd:'16:30', place:'区投资促进部门 105 会客室', leaders:'ct_103', projectId:'proj_010', purpose:'接待海岳重工投资方来访（自定义类型示例）', note:'自定义「接待」类型与颜色示例' },
+    { id:'sch_010', type:'接待', date:dd(6), allDay:'否', time:'10:00', timeEnd:'11:30', place:'临港智造园 A 区', leaders:'ct_101', projectId:'proj_001', purpose:'接待星澜智能第二轮考察', note:'' },
+    { id:'sch_011', type:'外勤', date:dd(4), allDay:'否', time:'09:00', timeEnd:'11:00', place:'科创中心 A 座', leaders:'ct_102', projectId:'proj_009', purpose:'安澜数科落地载体实地核查', note:'' }
   ];
   d.contacts = [
     { id:'ct_101', name:'（示例）王副局长', org:'区投资促进部门', duty:'副局长', category:'本部门领导', tel:'0755-00000011', mobile:'13800000011', wechat:'', email:'wang@example.com', note:'分管项目推进', projectIds:['proj_001'], lastContact:t-DAY*2 },
     { id:'ct_102', name:'（示例）赵科', org:'区投资促进部门', duty:'科长', category:'本部门领导', tel:'0755-00000012', mobile:'', wechat:'', email:'zhao@example.com', note:'综合协调', projectIds:['proj_002'], lastContact:t-DAY },
-    { id:'ct_103', name:'（示例）刘局', org:'区投资促进部门', duty:'局长', category:'本部门领导', tel:'0755-00000013', mobile:'', wechat:'', email:'liu@example.com', note:'', projectIds:[], lastContact:0 },
+    { id:'ct_103', name:'（示例）刘局', org:'区投资促进部门', duty:'局长', category:'本部门领导', tel:'0755-00000013', mobile:'', wechat:'', email:'liu@example.com', note:'', projectIds:['proj_010'], lastContact:0 },
     { id:'ct_001', name:'（示例）周经理', org:'星澜智能', duty:'投资拓展负责人', category:'企业方', tel:'0755-00000001', mobile:'13800000001', wechat:'', email:'zhou@example.com', note:'项目对接人', projectIds:['proj_001'], lastContact:t-DAY*2 },
     { id:'ct_002', name:'（示例）招商部', org:'临港智造园', duty:'载体对接与空间统筹', category:'载体方', tel:'0755-00000000', mobile:'', wechat:'', email:'', note:'', projectIds:['proj_001','proj_005'], lastContact:t-DAY },
     { id:'ct_003', name:'（示例）李科', org:'区自然资源局', duty:'供地指标', category:'委办局', tel:'0755-00000002', mobile:'', wechat:'', email:'', note:'需协调部门', projectIds:['proj_001'], lastContact:t-DAY*5 },
@@ -2050,19 +2410,27 @@ function loadDemo() {
     { id:'ct_007', name:'（示例）郑主管', org:'禾木供应链', duty:'区域发展主管', category:'企业方', tel:'020-00000002', mobile:'', wechat:'', email:'', note:'', projectIds:['proj_003'], lastContact:t-DAY*6 },
     { id:'ct_008', name:'（示例）科创中心运营部', org:'科创中心', duty:'载体运营', category:'载体方', tel:'0755-00000004', mobile:'', wechat:'', email:'', note:'', projectIds:['proj_002','proj_005'], lastContact:t-DAY*2 },
     { id:'ct_009', name:'（示例）孙代表', org:'曜芯半导体', duty:'中国区代表', category:'企业方', tel:'', mobile:'13800000009', wechat:'', email:'sun@example.com', note:'海外项目联络人', projectIds:['proj_004'], lastContact:t-DAY*8 },
-    { id:'ct_010', name:'（示例）钱经理', org:'辰星航天', duty:'投资经理', category:'企业方', tel:'', mobile:'13800000010', wechat:'', email:'', note:'', projectIds:['proj_007'], lastContact:t-DAY*7 }
+    { id:'ct_010', name:'（示例）钱经理', org:'辰星航天', duty:'投资经理', category:'企业方', tel:'', mobile:'13800000010', wechat:'', email:'', note:'', projectIds:['proj_007'], lastContact:t-DAY*7 },
+    { id:'ct_011', name:'（示例）何处长', org:'区发展和改革部门', duty:'产业规划处', category:'委办局', tel:'0755-00000005', mobile:'', wechat:'', email:'he@example.com', note:'项目立项协调', projectIds:['proj_009','proj_010'], lastContact:t-DAY*3 },
+    { id:'ct_012', name:'（示例）林总', org:'安澜数科', duty:'副总裁', category:'企业方', tel:'027-00000001', mobile:'13800000012', wechat:'', email:'lin@example.com', note:'工业软件项目负责人', projectIds:['proj_009'], lastContact:t-DAY },
+    { id:'ct_013', name:'（示例）高主管', org:'临港物流园', duty:'招商运营主管', category:'载体方', tel:'0755-00000006', mobile:'13800000013', wechat:'', email:'gao@example.com', note:'物流用地对接', projectIds:['proj_003'], lastContact:t-DAY*4 },
+    { id:'ct_014', name:'（示例）冯经理', org:'海岳重工', duty:'投资发展部经理', category:'企业方', tel:'', mobile:'13800000014', wechat:'', email:'feng@example.com', note:'央企区域总部对接', projectIds:['proj_010'], lastContact:t-DAY*2 }
   ];
   d.intelDocs = [
     { id:'doc_001', tab:'policy', kind:'doc', title:'重点政策（示例）', updated:t,
       content:'<h2>重点政策（示例）</h2><p><strong>制造业项目落地扶持</strong></p><ul><li>发文单位：区投资促进部门（示例）</li><li>有效期：至 2027-12（示例）</li><li>要点：按固定资产投资分档给予支持</li></ul><p>具体以正式文件为准。</p>' },
     { id:'doc_002', tab:'policy', kind:'doc', title:'人才配套政策要点（示例）', updated:t-DAY,
       content:'<h2>人才配套</h2><table><tr><th>事项</th><th>口径</th></tr><tr><td>人才公寓</td><td>按项目层级配租（示例）</td></tr><tr><td>子女入学</td><td>统筹协调（示例）</td></tr></table>' },
+    { id:'doc_006', tab:'policy', kind:'file', title:'产业扶持政策原文（示例）.txt', fileName:'产业扶持政策原文（示例）.txt',
+      fileType:'TXT', fileData: dataUrlText('产业扶持政策原文（示例）\n\n第一条 支持先进制造业项目落户，按投资额分档给予奖励。\n第二条 对重点项目给予用地、人才公寓等配套支持。\n'), size: 260, updated:t-DAY*2 },
     { id:'doc_003', tab:'resource', kind:'doc', title:'资源禀赋（示例）', updated:t,
       content:'# 资源禀赋（示例）\n\n## 土地\n- 连片产业用地约 XX 公顷（示例数据）。\n\n## 楼宇\n- 科创中心 A/B 座可租面积约 XX 万㎡（示例）。\n\n## 产业链\n- 高端装备、生物医药、集成电路三大方向已形成初步集聚（示例）。' },
     { id:'doc_004', tab:'resource', kind:'doc', title:'载体空间清单（示例）', updated:t-DAY*2,
       content:'<p>以下为示例载体，用于测试富文本表格与列表：</p><ol><li>临港智造园 A 区</li><li>科创中心 B 座</li><li>临港物流园 3 号地块</li></ol>' },
     { id:'doc_005', tab:'overview', kind:'doc', title:'区内概况（示例）', updated:t,
-      content:'# 区内概况（示例）\n\n本区位于（示例）区域，交通便利，产业以先进制造与现代服务业为主。' }
+      content:'# 区内概况（示例）\n\n本区位于（示例）区域，交通便利，产业以先进制造与现代服务业为主。' },
+    { id:'doc_007', tab:'overview', kind:'doc', title:'重点产业布局（示例）', updated:t-DAY,
+      content:'<h2>重点产业布局（示例）</h2><p>高端装备、生物医药、集成电路、新能源为四大主导方向。</p><ul><li>东部片区：先进制造与物流</li><li>中心片区：科创研发与总部经济</li><li>西部片区：生物医药与新材料</li></ul>' }
   ];
   d.logs = [
     { id:uid('log'), ts:t-3600000*2, type:'指示', text:'副局长指示：整理星澜项目供地指标对比表', projectId:'proj_001', refName:'（示例）王副局长' },
@@ -2072,11 +2440,14 @@ function loadDemo() {
     { id:uid('log'), ts:t-DAY*4, type:'编辑', text:'更新项目：禾木冷链区域总部', projectId:'proj_003', refName:'' },
     { id:uid('log'), ts:t-DAY*5, type:'任务', text:'完成任务：核对禾木冷链协议盖章版本', projectId:'proj_003', refName:'' },
     { id:uid('log'), ts:t-DAY*6, type:'联络', text:'联络（示例）周经理：确认二次踏勘时间', projectId:'proj_001', refName:'（示例）周经理' },
-    { id:uid('log'), ts:t-DAY*7, type:'系统', text:'连接本地数据包自检', projectId:'', refName:'' }
+    { id:uid('log'), ts:t-DAY*7, type:'项目', text:'星澜智能制造基地：上传 2 个项目文件', projectId:'proj_001', refName:'' },
+    { id:uid('log'), ts:t-DAY*8, type:'系统', text:'更新行程类型与颜色（新增自定义类型「接待」）', projectId:'', refName:'' },
+    { id:uid('log'), ts:t-DAY*9, type:'编辑', text:'新建区情文档《重点产业布局（示例）》', projectId:'', refName:'' }
   ];
-  mutate(() => { DB = d; }, null);
+  mutate(() => { DB = d; ensureSchema(); }, null);
   try { localStorage.setItem(KEYS.demo, '1'); } catch (e) {}
-  toast('已载入全套示例数据：8 项目 / 6 任务 / 8 行程 / 12 联络人 / 5 文档 / 8 记录，覆盖全部功能');
+  toast('已载入示例数据：' + d.projects.length + ' 项目 / ' + d.tasks.length + ' 任务 / ' + d.schedule.length + ' 行程 / ' +
+    d.contacts.length + ' 联络人 / ' + d.intelDocs.length + ' 文档，覆盖筛选、计算、文件、日历等全部功能');
 }
 function clearAll() {
   mutate(() => { DB = DEFAULT_DB(); }, null);
@@ -2135,6 +2506,7 @@ function readHash() {
   settingsSub = '';
   filters = {};
   intelEditing = null;
+  intelViewing = null;
   render();
   $('#sidebar').classList.remove('open');
   $('#scrim').classList.remove('show');
@@ -2173,9 +2545,20 @@ function renderTop() {
   b.setAttribute('aria-label', '新建' + label + (r ? '（' + r.sub + '）' : ''));
 }
 function render() {
+  /* 5.1 视图上下文：进入详情 / 编辑 / 浏览 / 切换视图时回到顶部，返回时恢复原滚动位置 */
+  const ctx = [curRoute, viewMode[curRoute] || '', detailId || '', settingsSub || '',
+    intelEditing ? 'e:' + (intelEditing.id || 'new') : (intelViewing ? 'v:' + intelViewing.id : '')].join('|');
+  const prevCtx = viewCtx;
+  if (prevCtx && prevCtx !== ctx) scrollMem[prevCtx] = window.scrollY || 0;
   renderNav(); renderTop();
   const tip = document.getElementById('uiTip'); if (tip) tip.classList.remove('show');
   $('#view').replaceChildren(...renderView().filter(Boolean));
+  if (prevCtx !== ctx) {
+    viewCtx = ctx;
+    const y = scrollMem[ctx] || 0;
+    window.scrollTo(0, y);
+    requestAnimationFrame(() => window.scrollTo(0, y));
+  }
   initCounters($('#view'));
   layoutCalSpans();
   fitProgressList();
@@ -2342,7 +2725,7 @@ function fieldDefs(type) {
       { k:'records', l:'执行记录', t:'textarea', full:true }
     ];
     case 'schedule': return [
-      { k:'type', l:'类型', t:'select', o:SCH_TYPES },
+      { k:'type', l:'类型', t:'select', o:schTypeNames() },
       { k:'allDay', l:'全天日程', t:'select', o:['否','是'] },
       { k:'date', l:'开始日期', t:'date', req:true }, { k:'time', l:'开始时间', t:'time' },
       { k:'dateEnd', l:'结束日期（跨天）', t:'date' }, { k:'timeEnd', l:'结束时间', t:'time' },
@@ -2366,9 +2749,11 @@ function showDialog(nodes, mode) {
   box.className = 'dialog-box' + (full ? ' full' : (mode ? ' wide' : ''));
   d.classList.toggle('full', full);
   box.replaceChildren(...nodes);
+  box.scrollTop = 0;                              // 每次打开弹窗从顶部开始
   initCounters(box);
   if (typeof d.showModal === 'function') d.showModal();
   else d.setAttribute('open', '');
+  requestAnimationFrame(() => { box.scrollTop = 0; });
 }
 function closeDlg() { const d = $('#dlg'); if (typeof d.close === 'function') d.close(); else d.removeAttribute('open'); d.classList.remove('full'); }
 function confirmAction(text, onOk) {
@@ -2392,7 +2777,7 @@ function openEditor(type, id, prefill) {
   const data = Object.assign({}, item || {}, prefill || {});
   if (isNew) {
     if (type === 'task') { data.priority = '中'; data.status = '待办'; data.due = dstr(now() + 86400000 * 3); }
-    if (type === 'schedule') { data.type = data.type || '外勤'; data.date = data.date || dstr(now()); data.time = data.time || '09:00'; data.allDay = data.allDay || '否'; }
+    if (type === 'schedule') { data.type = data.type || schTypeNames()[0] || '外勤'; data.date = data.date || dstr(now()); data.time = data.time || '09:00'; data.allDay = data.allDay || '否'; }
     if (type === 'contact') data.category = catList()[0] || '企业方';
   }
   const form = el('form', { id:'editForm', novalidate: true, spellcheck:'false', autocomplete:'off' });
@@ -2491,6 +2876,195 @@ function openEditor(type, id, prefill) {
   // 移动端不自动聚焦（PRD 4.1）；桌面端也不抢焦点，保证键盘用户从弹窗起始位置开始
 }
 
+/* ---------- 1.2 项目文件与进展附件（任意格式，副本存入项目数据包） ---------- */
+const FILE_MAX = 2 * 1048576;
+const FILE_TOTAL = 4 * 1048576;
+const fmtSize = n => {
+  n = Number(n) || 0;
+  return n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(n < 10240 ? 1 : 0) + ' KB' : (n / 1048576).toFixed(2) + ' MB';
+};
+const cloneFiles = arr => (arr || []).filter(f => f && f.data).map(f => Object.assign({}, f));
+function projectFileBytes(p) {
+  let n = 0;
+  (p.files || []).forEach(f => { n += (f.data || '').length; });
+  (p.progress || []).forEach(g => (g.files || []).forEach(f => { n += (f.data || '').length; }));
+  return n;
+}
+const dataUrlText = txt => 'data:text/plain;charset=utf-8,' + encodeURIComponent(txt);
+async function downloadStoredFile(f) {
+  if (!f || !f.data) return toast('文件数据不存在');
+  try {
+    const url = URL.createObjectURL(await (await fetch(f.data)).blob());
+    const a = el('a', { href: url, download: f.name || '文件' });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    toast('已下载：' + (f.name || '文件'));
+  } catch (e) { toast('下载失败：' + e.message); }
+}
+async function openStoredFile(f) {
+  if (!f || !f.data) return toast('文件数据不存在');
+  let url;
+  try { url = URL.createObjectURL(await (await fetch(f.data)).blob()); }
+  catch (e) { return toast('打开失败：' + e.message); }
+  const ext = fileExt(f.name);
+  const browserOk = ['pdf','txt','csv','html','htm','png','jpg','jpeg','gif','webp','svg','json','md','mp3','mp4'].includes(ext);
+  const win = () => { const w = window.open(url, '_blank', 'noopener'); if (!w) toast('新窗口被拦截，请允许弹出窗口后重试，或直接下载'); };
+  const dl = () => { const a = el('a', { href: url, download: f.name || '文件' }); document.body.append(a); a.click(); a.remove(); };
+  if (browserOk) { win(); setTimeout(() => URL.revokeObjectURL(url), 120000); return; }
+  showDialog([
+    el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '打开文件' }),
+      el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
+    el('div', { class: 'file-open-card' },
+      el('span', { class: 'file-open-ico', 'aria-hidden': 'true' }, ico(fileIcon(f.name), 'lg')),
+      el('div', {}, el('div', { class: 'file-open-name', text: f.name || '未命名文件' }),
+        el('div', { class: 'file-open-meta', text: (f.type || ('格式 ' + (ext || '未知')) ) + ' · ' + fmtSize(f.size || (f.data ? Math.round(f.data.length * 0.75) : 0)) }))),
+    el('p', { class: 'view-sub', style: { margin: '12px 0 0' },
+      text: '浏览器通常无法直接预览 .' + (ext || '?') + ' 文件。可下载到本地后用对应软件打开，也可尝试用浏览器打开。' }),
+    el('div', { class: 'dlg-foot' },
+      el('button', { class: 'btn', type: 'button', text: '关闭', onclick: closeDlg }),
+      el('button', { class: 'btn', type: 'button', text: '用浏览器打开', onclick: () => { closeDlg(); win(); } }),
+      el('button', { class: 'btn btn-primary', type: 'button', text: '下载到本地', onclick: () => { closeDlg(); dl(); } }))
+  ]);
+  setTimeout(() => URL.revokeObjectURL(url), 120000);
+}
+/* 附件编辑器：本地上传 + 关联项目文件（用于项目进展） */
+function attachEditor(opts) {
+  opts = opts || {};
+  let files = cloneFiles(opts.files);
+  const projectFiles = opts.projectFiles || [];
+  let refs = (opts.refs || []).filter(id => projectFiles.some(f => f.id === id));
+  const node = el('div', { class: 'att-editor' });
+  const list = el('div', { class: 'att-list' });
+  const pickPanel = el('div', { class: 'att-pick', hidden: true });
+  const pickBtn = el('button', { class: 'mini-btn', type: 'button', 'aria-expanded': 'false' },
+    ico(ICO.link, 'sm'), el('span', { text: '关联项目文件' }));
+  const upBtn = el('button', { class: 'mini-btn', type: 'button' },
+    ico(ICO.upload, 'sm'), el('span', { text: '上传文件' }));
+  const draw = () => {
+    const rows = [];
+    files.forEach(f => rows.push(el('div', { class: 'att-row' },
+      ico(fileIcon(f.name), 'sm'), el('span', { class: 'att-name', text: f.name }),
+      el('span', { class: 'att-meta', text: '本地上传 · ' + fmtSize(f.size) }),
+      el('button', { class: 'icon-btn', type: 'button', 'aria-label': '移除附件：' + f.name, title: '移除该附件',
+        onclick: () => { files = files.filter(x => x.id !== f.id); draw(); } }, ico(ICO.close, 'sm')))));
+    refs.forEach(id => {
+      const f = projectFiles.find(x => x.id === id); if (!f) return;
+      rows.push(el('div', { class: 'att-row linked' },
+        ico(ICO.link, 'sm'), el('span', { class: 'att-name', text: f.name }),
+        el('span', { class: 'att-meta', text: '关联项目文件 · ' + fmtSize(f.size) }),
+        el('button', { class: 'icon-btn', type: 'button', 'aria-label': '取消关联：' + f.name, title: '取消关联（不会删除项目文件）',
+          onclick: () => { refs = refs.filter(x => x !== id); draw(); } }, ico(ICO.close, 'sm'))));
+    });
+    list.replaceChildren(...(rows.length ? rows : [el('div', { class: 'att-empty',
+      text: '暂无附件；可上传本地任意格式文件，或关联项目「项目文件」中已有文件' })]));
+    pickPanel.replaceChildren(...(projectFiles.length ? projectFiles.map(f => {
+      const cb = el('input', { type: 'checkbox', 'aria-label': '关联项目文件：' + f.name });
+      cb.checked = refs.includes(f.id);
+      cb.addEventListener('change', () => {
+        if (cb.checked) { if (!refs.includes(f.id)) refs.push(f.id); }
+        else refs = refs.filter(x => x !== f.id);
+        draw();
+      });
+      return el('label', { class: 'att-pick-row' }, cb, ico(fileIcon(f.name), 'sm'),
+        el('span', { class: 'att-pick-name', text: f.name }),
+        el('span', { class: 'att-meta', text: fmtSize(f.size) }));
+    }) : [el('div', { class: 'att-empty', text: '项目还没有上传文件，可先在项目详情「项目文件」中上传' })]));
+  };
+  upBtn.addEventListener('click', () => {
+    const inp = el('input', { type: 'file', multiple: true, hidden: true });
+    document.body.append(inp);
+    inp.addEventListener('change', async () => {
+      const picked = Array.from(inp.files || []); inp.remove();
+      if (!picked.length) return;
+      let total = files.reduce((sum, f) => sum + (f.data || '').length, 0);
+      let ok = 0, skipped = [];
+      for (const f of picked) {
+        if (f.size > FILE_MAX) { skipped.push(f.name + '（超过 2MB）'); continue; }
+        try {
+          const data = await readFileData(f, FILE_MAX);
+          if (total + data.length > FILE_TOTAL) { skipped.push(f.name + '（附件总量超 4MB）'); continue; }
+          total += data.length;
+          files.push({ id: uid('pf'), name: f.name, type: f.type || '', size: f.size, data, addedAt: now() });
+          ok++;
+        } catch (e) { skipped.push(f.name + '（' + e.message + '）'); }
+      }
+      draw();
+      if (ok) toast('已添加 ' + ok + ' 个附件');
+      if (skipped.length) toast('跳过 ' + skipped.length + ' 个：' + skipped.slice(0, 2).join('、'));
+    });
+    inp.click();
+  });
+  pickBtn.addEventListener('click', () => {
+    pickPanel.hidden = !pickPanel.hidden;
+    pickBtn.setAttribute('aria-expanded', String(!pickPanel.hidden));
+  });
+  node.append(
+    el('div', { class: 'att-head' },
+      el('span', { class: 'att-lab' }, ico(ICO.folder, 'sm'), el('span', { text: '附件（支持任意格式）' })),
+      el('span', { class: 'att-acts' }, upBtn, pickBtn)),
+    list, pickPanel);
+  draw();
+  return { node, read: () => ({ files: cloneFiles(files), fileRefs: refs.slice() }) };
+}
+/* 项目详情：进展条目的附件展示（本地上传 + 关联项目文件） */
+function progressFileChips(p, g) {
+  const chips = [];
+  (g.files || []).forEach(f => {
+    if (!f || !f.data) return;
+    chips.push(el('button', { class: 'prog-file', type: 'button', title: '打开附件：' + f.name,
+      dataset: { act: 'prog-file-open', pid: p.id, pgid: String(g.id || g.ts), fid: f.id } },
+      ico(fileIcon(f.name), 'sm'), el('span', { text: f.name })));
+  });
+  (g.fileRefs || []).forEach(fid => {
+    const f = (p.files || []).find(x => x.id === fid);
+    if (!f) return;
+    chips.push(el('button', { class: 'prog-file linked', type: 'button', title: '关联项目文件：' + f.name + '（点击打开）',
+      dataset: { act: 'proj-file-open', id: p.id, value: f.id } },
+      ico(ICO.link, 'sm'), el('span', { text: f.name })));
+  });
+  return chips.length ? el('div', { class: 'prog-files' },
+    el('span', { class: 'prog-files-lab' }, ico(ICO.folder, 'sm'), el('span', { text: '附件' })), ...chips) : null;
+}
+/* 打开项目文件夹：支持 File System Access 时选择目录并把项目文件副本写入；否则给出下载列表 */
+async function openProjectFolder(p) {
+  const files = p.files || [];
+  /* 调用时再探测：便于在受限环境 / 测试中稳定走下载降级路径 */
+  if (typeof window.showDirectoryPicker === 'function') {
+    try {
+      const root = await window.showDirectoryPicker({ mode: 'readwrite' });
+      const folderName = ('项目文件-' + (p.name || '未命名项目')).replace(/[\\/:*?"<>|]/g, '_').slice(0, 60);
+      const dir = await root.getDirectoryHandle(folderName, { create: true });
+      let ok = 0;
+      for (const f of files) {
+        try {
+          const blob = await (await fetch(f.data)).blob();
+          const fh = await dir.getFileHandle((f.name || ('file-' + f.id)).replace(/[\\/:*?"<>|]/g, '_'), { create: true });
+          const w = await fh.createWritable(); await w.write(blob); await w.close(); ok++;
+        } catch (e) { toast('写入失败：' + f.name + '（' + e.message + '）'); }
+      }
+      p.folderName = folderName;
+      mutate(() => {}, { type: '项目', text: p.name + '：打开项目文件夹「' + folderName + '」', projectId: p.id });
+      toast(ok ? ('已打开项目文件夹并同步 ' + ok + ' 个文件到「' + folderName + '」') : ('已打开项目文件夹「' + folderName + '」（项目暂无文件）'));
+    } catch (e) { if (e.name !== 'AbortError') toast('打开项目文件夹失败：' + e.message); }
+    return;
+  }
+  showDialog([
+    el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '项目文件夹 · ' + p.name }),
+      el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
+    el('p', { class: 'view-sub', style: { marginBottom: '10px' },
+      text: '当前浏览器不支持直接打开本地文件夹（需 Chrome / Edge 桌面版）。可逐个下载项目文件到本地文件夹：' }),
+    files.length ? el('div', { class: 'pf-list' }, ...files.map(f => el('div', { class: 'pf-row' },
+      el('span', { class: 'pf-ico', 'aria-hidden': 'true' }, ico(fileIcon(f.name), 'sm')),
+      el('span', { class: 'pf-name plain', text: f.name }),
+      el('span', { class: 'pf-size', text: fmtSize(f.size) }),
+      el('button', { class: 'btn btn-sm', type: 'button', onclick: () => downloadStoredFile(f) },
+        ico(ICO.download, 'sm'), el('span', { text: '下载' })))))
+      : el('p', { class: 'view-sub', text: '项目暂无文件，请先在详情页「项目文件」中上传。' }),
+    el('div', { class: 'dlg-foot' },
+      el('button', { class: 'btn', type: 'button', text: '关闭', onclick: closeDlg }))
+  ]);
+}
+
 /* ---------- 模块一：项目（看板 / 表格列表 / 详情） ---------- */
 /* ---------- 项目详情：按信息重要性分层，长内容栏目前置便于及时更新核查 ---------- */
 function projectDetail(id) {
@@ -2544,6 +3118,7 @@ function projectDetail(id) {
             title: '删除该条进展（需二次确认）',
             dataset: { act: 'progress-del', id: p.id, value: String(g.id || g.ts) } }, ico(ICO.trash, 'sm'))),
         renderRich(g.text),
+        progressFileChips(p, g),
         (g.depts || []).some(d => d && d.name) ? el('div', { class: 'prog-depts' }, ico(ICO.dept, 'sm'),
           el('span', { class: 'pg-dept-lab', text: '协调部门' }),
           ...(g.depts || []).filter(d => d && d.name).map(d => el('span', { class: 'dept-chip',
@@ -2551,7 +3126,27 @@ function projectDetail(id) {
       : el('p', { class: 'view-sub', text: '暂无进展，点「更新进展」记录第一条最新情况' }),
     prog.length > 5 ? el('p', { class: 'pd-progress-more',
       text: '共 ' + prog.length + ' 条 · 默认展示最近 5 条，向下滚动查看更早进展' }) : null);
-  /* ③ 右栏：项目操作记录，与进展同列方便对照查看 */
+  /* ③ 右栏：项目文件（位于项目进展与项目操作记录之间） */
+  const pfiles = p.files || [];
+  const fileCard = el('section', { class: 'card pd-files' },
+    el('div', { class: 'pd-progress-head' },
+      el('h2', {}, ico(ICO.folder, 'sm'), el('span', { text: '项目文件（' + pfiles.length + '）' })),
+      el('div', { class: 'pd-file-acts' },
+        btn(ICO.upload, '上传文件', '', 'proj-file-upload', { id: p.id }),
+        btn(ICO.folder, '打开项目文件夹', '', 'proj-folder-open', { id: p.id }))),
+    pfiles.length ? el('div', { class: 'pf-list' }, ...pfiles.map(f => el('div', { class: 'pf-row' },
+      el('span', { class: 'pf-ico', 'aria-hidden': 'true' }, ico(fileIcon(f.name), 'sm')),
+      el('button', { class: 'pf-name', type: 'button', title: f.name + ' · 点击打开 / 下载',
+        dataset: { act: 'proj-file-open', id: p.id, value: f.id }, text: f.name }),
+      el('span', { class: 'pf-size', text: fmtSize(f.size) }),
+      el('button', { class: 'icon-btn', type: 'button', 'aria-label': '下载文件：' + f.name, title: '下载到本地',
+        dataset: { act: 'proj-file-download', id: p.id, value: f.id } }, ico(ICO.download, 'sm')),
+      el('button', { class: 'icon-btn', type: 'button', 'aria-label': '删除文件：' + f.name, title: '删除该文件',
+        dataset: { act: 'proj-file-del', id: p.id, value: f.id } }, ico(ICO.trash, 'sm')))))
+      : el('p', { class: 'view-sub', text: '暂无项目文件。支持上传任意格式文件，副本随项目保存在数据包中。' }),
+    pfiles.length ? el('p', { class: 'pd-file-note',
+      text: '文件副本保存在项目数据包中（随导出 / 备份同步）；单个文件上限 2MB，项目文件总量建议不超过 4MB。' }) : null);
+  /* ④ 右栏：项目操作记录，与进展同列方便对照查看 */
   const logCard = el('section', { class: 'card' },
     cardTitle(ICO.history, 'c4', '项目操作记录（' + logs.length + ' 条）'),
     logs.length ? el('div', { class: 'oplog-list', style: { maxHeight: '320px', padding: '0 4px' } },
@@ -2625,7 +3220,7 @@ function projectDetail(id) {
     el('div', { class: 'pd-main' }, metrics,
       el('div', { class: 'section-title', text: '项目档案' }), archive,
       el('div', { class: 'section-title', text: '协调部门 / 关联任务 / 行程' }), related),
-    el('div', { class: 'pd-side' }, progressCard, logCard))];
+    el('div', { class: 'pd-side' }, progressCard, fileCard, logCard))];
 }
 
 /* 看板卡片：直观呈现基本信息，右下角为「详情/修改」入口 */
@@ -2907,12 +3502,603 @@ function openColPick() {
   showDialog([el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '自定义表格字段' }),
     el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))), form]);
 }
+/* ---------- 1.1 项目列表：全字段筛选 / 排序 / 数值与日期计算 ---------- */
+const PROJ_NUM_FIELDS = [['investAmount', '拟投资金额'], ['revenue', '预计营业收入'], ['tax', '预计缴税'],
+  ['employ', '预计用工人数'], ['fileCount', '项目文件数'], ['progCount', '进展条数']];
+const PROJECT_FILTER_FIELDS = [
+  { k:'name', l:'项目名称', t:'text' }, { k:'key', l:'重点项目', t:'bool' },
+  { k:'stage', l:'项目阶段', t:'enum', o:STAGES }, { k:'origin', l:'来源地', t:'enum', o:PROVINCES },
+  { k:'originCountry', l:'具体国家', t:'text' }, { k:'investor', l:'投资方名称', t:'text' },
+  { k:'investorNature', l:'投资方企业性质', t:'enum', o:INVESTOR_NATURE },
+  { k:'investorBg', l:'投资方背景', t:'enum', o:INVESTOR_BG }, { k:'investorInfo', l:'投资方基本情况', t:'text' },
+  { k:'biz', l:'拟落地业务', t:'text' }, { k:'demand', l:'投资方诉求', t:'text' },
+  { k:'tech', l:'技术（行业优势）', t:'text' }, { k:'prospect', l:'前景分析', t:'text' },
+  { k:'pros', l:'项目利弊分析', t:'text' }, { k:'ind335', l:'3+3+5产业', t:'enum', o:IND335 },
+  { k:'indCat', l:'产业类别', t:'enum', o:IND_CAT },
+  { k:'investAmount', l:'拟投资金额（万元）', t:'num' }, { k:'revenue', l:'预计营业收入（万元）', t:'num' },
+  { k:'tax', l:'预计缴税（万元）', t:'num' }, { k:'employ', l:'预计用工人数（人）', t:'num' },
+  { k:'carrierPlan', l:'拟落地载体', t:'text' },
+  { k:'latest', l:'最新进展', t:'text', get:p => plainMd((p.progress && p.progress[0] && p.progress[0].text) || '') },
+  { k:'created', l:'创建时间', t:'date', get:p => dstr(p.created || now()) },
+  { k:'updated', l:'更新时间', t:'date', get:p => dstr(p.updated || p.created || now()) },
+  { k:'fileCount', l:'项目文件数', t:'num', get:p => (p.files || []).length },
+  { k:'progCount', l:'进展条数', t:'num', get:p => (p.progress || []).length },
+  { k:'depts', l:'协调部门', t:'text', get:p => (p.depts || []).map(d => d.name).filter(Boolean).join('、') },
+  { k:'latestFile', l:'项目文件名', t:'text', get:p => (p.files || []).map(f => f.name).join(' ') }
+];
+const projFieldDef = k => PROJECT_FILTER_FIELDS.find(f => f.k === k);
+const PROJ_OPS = {
+  text: [['contains', '包含'], ['notContains', '不包含'], ['eq', '等于'], ['ne', '不等于'], ['empty', '为空'], ['notEmpty', '不为空']],
+  num: [['eq', '等于'], ['ne', '不等于'], ['gte', '大于等于'], ['lte', '小于等于'], ['gt', '大于'], ['lt', '小于'], ['empty', '为空'], ['notEmpty', '不为空']],
+  date: [['gte', '不早于'], ['lte', '不晚于'], ['eq', '等于'], ['ne', '不等于'], ['empty', '为空'], ['notEmpty', '不为空']],
+  enum: [['eq', '等于'], ['ne', '不等于'], ['contains', '包含'], ['empty', '为空'], ['notEmpty', '不为空']],
+  bool: [['eq', '等于'], ['ne', '不等于']]
+};
+const projOpLabel = (type, op) => ((PROJ_OPS[type] || []).find(([v]) => v === op) || ['', op])[1];
+function projFieldValue(p, k) {
+  const f = projFieldDef(k);
+  if (!f) return '';
+  if (f.get) return String(f.get(p) == null ? '' : f.get(p));
+  if (k === 'key') return p.key ? '是' : '否';
+  if (k === 'created') return dstr(p.created || now());
+  if (k === 'updated') return dstr(p.updated || p.created || now());
+  return p[k] == null ? '' : String(p[k]);
+}
+function matchProjCond(p, c) {
+  const f = projFieldDef(c.k);
+  if (!f) return true;
+  const raw = projFieldValue(p, c.k), val = raw.trim();
+  const q = c.v == null ? '' : String(c.v).trim();
+  if (c.op === 'empty') return !val;
+  if (c.op === 'notEmpty') return !!val;
+  if (c.op === 'contains') return val.toLowerCase().includes(q.toLowerCase());
+  if (c.op === 'notContains') return !val.toLowerCase().includes(q.toLowerCase());
+  if (f.t === 'num') {
+    if (val === '' || q === '') return false;
+    const a = Number(val), b = Number(q);
+    if (!isFinite(a) || !isFinite(b)) return false;
+    if (c.op === 'eq') return a === b;
+    if (c.op === 'ne') return a !== b;
+    if (c.op === 'gt') return a > b;
+    if (c.op === 'gte') return a >= b;
+    if (c.op === 'lt') return a < b;
+    if (c.op === 'lte') return a <= b;
+    return true;
+  }
+  if (c.op === 'eq') return val.toLowerCase() === q.toLowerCase();
+  if (c.op === 'ne') return val.toLowerCase() !== q.toLowerCase();
+  if (f.t === 'date') {
+    if (!val || !q) return false;
+    if (c.op === 'gte') return val >= q;
+    if (c.op === 'lte') return val <= q;
+  }
+  return true;
+}
+function sortProjectList(list) {
+  const k = projView.sort.k;
+  if (!k) return list;
+  const f = projFieldDef(k), dir = projView.sort.dir === 'desc' ? -1 : 1;
+  const weight = p => projFieldValue(p, k);
+  return list.slice().sort((a, b) => {
+    const x = weight(a), y = weight(b);
+    const ex = x === '' || x == null, ey = y === '' || y == null;
+    if (ex && ey) return 0;
+    if (ex) return 1;                       // 空值始终排在末尾
+    if (ey) return -1;
+    if (f && f.t === 'num') return (Number(x) - Number(y)) * dir;
+    if (f && f.t === 'bool') return ((x === '是' ? 1 : 0) - (y === '是' ? 1 : 0)) * dir;
+    if (f && f.t === 'date') return String(x).localeCompare(String(y)) * dir;
+    return String(x).localeCompare(String(y), 'zh-CN', { numeric: true }) * dir;
+  });
+}
 /* 列表口径：视图与 Excel 导出共用，保证导出内容 = 当前筛选结果 */
 const projectFiltered = () => DB.projects.filter(p => (!filters.stage || p.stage === filters.stage) &&
   (!filters.q || [p.name, p.investor, p.ind335, p.indCat, p.industry, plainMd((p.progress || []).map(g => g.text).join(' '))]
-    .join(' ').toLowerCase().includes(filters.q.toLowerCase())));
-const contactFiltered = () => DB.contacts.filter(c => (!filters.category || c.category === filters.category) &&
-  (!filters.q || CONTACT_FIELDS.map(([k]) => c[k]).join(' ').toLowerCase().includes(filters.q.toLowerCase())));
+    .join(' ').toLowerCase().includes(filters.q.toLowerCase())) &&
+  projView.conds.every(c => matchProjCond(p, c)));
+/* 列表工具条：筛选（生效条件摘要）/ 全字段排序 / 计算 */
+function projTools() {
+  const n = projView.conds.length;
+  const chips = projView.conds.map((c, i) => {
+    const f = projFieldDef(c.k); if (!f) return null;
+    const t = f.t, hasVal = !['empty', 'notEmpty'].includes(c.op);
+    return el('span', { class: 'pf-chip', title: f.l + ' ' + projOpLabel(t, c.op) + (hasVal ? ' ' + c.v : '') },
+      el('span', { text: f.l + ' ' + projOpLabel(t, c.op) + (hasVal ? ' ' + c.v : '') }),
+      el('button', { class: 'pf-chip-x', type: 'button', 'aria-label': '移除筛选条件：' + f.l,
+        dataset: { act: 'proj-cond-del', value: String(i) } }, ico(ICO.close, 'sm')));
+  }).filter(Boolean);
+  const sel = el('select', { id: 'projSortSel', class: 'proj-sort-sel', 'aria-label': '按字段排序', style: { fontSize: '16px' } });
+  sel.append(el('option', { value: '', text: '默认排序' }));
+  PROJECT_FILTER_FIELDS.forEach(f => sel.append(el('option', { value: f.k, text: f.l })));
+  sel.value = projView.sort.k || '';
+  const dirBtn = el('button', { class: 'proj-dir-btn', type: 'button',
+    'aria-label': projView.sort.dir === 'desc' ? '当前降序，点击切换为升序' : '当前升序，点击切换为降序',
+    title: projView.sort.dir === 'desc' ? '降序（点击切换升序）' : '升序（点击切换降序）',
+    dataset: { act: 'proj-sort-dir' }, disabled: !projView.sort.k || null },
+    ico(projView.sort.dir === 'desc' ? ICO.down : ICO.up), el('span', { text: projView.sort.dir === 'desc' ? '降序' : '升序' }));
+  return el('div', { class: 'proj-tools' },
+    el('div', { class: 'pt-left' },
+      btn(ICO.filter, n ? '筛选（' + n + '）' : '筛选', n ? 'btn-primary' : '', 'proj-filter'),
+      n ? el('div', { class: 'pf-chips' }, ...chips) : el('span', { class: 'pt-hint', text: '可按全部字段组合筛选，支持数字区间与日期比较' })),
+    el('div', { class: 'pt-right' },
+      el('span', { class: 'pt-lab', text: '排序' }), sel, dirBtn,
+      btn(ICO.calc, '计算', '', 'proj-calc')));
+}
+/* 高级筛选弹窗：多条件 AND，字段随类型切换运算符与输入控件 */
+function openProjectFilter() {
+  let conds = projView.conds.map(c => Object.assign({}, c));
+  const rows = el('div', { class: 'pf-rows' });
+  const preview = el('div', { class: 'pf-preview', role: 'status', 'aria-live': 'polite' });
+  const valueOptions = f => {
+    if (f.t === 'bool') return ['是', '否'];
+    if (Array.isArray(f.o) && f.o.length) {
+      const set = new Set(f.o);
+      DB.projects.forEach(p => { const v = projFieldValue(p, f.k); if (v) set.add(v); });
+      return [...set];
+    }
+    const set = new Set();
+    DB.projects.forEach(p => { const v = projFieldValue(p, f.k); if (v) set.add(v); });
+    return [...set].slice(0, 40);
+  };
+  const countMatch = () => DB.projects.filter(p => conds.every(c => matchProjCond(p, c))).length;
+  const updateCount = () => {
+    const n = countMatch();
+    preview.textContent = '当前条件匹配 ' + n + ' / ' + DB.projects.filter(p => (!filters.stage || p.stage === filters.stage) &&
+      (!filters.q || [p.name, p.investor, p.ind335, p.indCat].join(' ').toLowerCase().includes(filters.q.toLowerCase()))).length +
+      ' 个项目（点击「应用筛选」生效）';
+  };
+  const buildRow = (c, idx) => {
+    const f = projFieldDef(c.k) || PROJECT_FILTER_FIELDS[0];
+    const row = el('div', { class: 'pf-row' });
+    const fSel = el('select', { class: 'pf-field', 'aria-label': '筛选字段' });
+    PROJECT_FILTER_FIELDS.forEach(opt => fSel.append(el('option', { value: opt.k, text: opt.l })));
+    fSel.value = f.k;
+    const opSel = el('select', { class: 'pf-op', 'aria-label': '筛选条件' });
+    const fillOps = () => {
+      const ops = PROJ_OPS[f.t] || PROJ_OPS.text;
+      opSel.replaceChildren(...ops.map(([v, l]) => el('option', { value: v, text: l })));
+      if (!ops.some(([v]) => v === c.op)) c.op = ops[0][0];
+      opSel.value = c.op;
+    };
+    fillOps();
+    const noVal = () => ['empty', 'notEmpty'].includes(c.op);
+    let vNode;
+    const makeVal = () => {
+      if (f.t === 'enum' || f.t === 'bool') {
+        vNode = el('select', { class: 'pf-val', 'aria-label': '筛选值' });
+        const list = valueOptions(f);
+        list.forEach(v => vNode.append(el('option', { value: v, text: v })));
+        if (!list.includes(c.v) && c.v) vNode.append(el('option', { value: c.v, text: c.v }));
+        vNode.value = c.v || list[0] || '';
+        c.v = vNode.value;
+      } else {
+        vNode = el('input', { class: 'pf-val', type: f.t === 'num' ? 'number' : (f.t === 'date' ? 'date' : 'text'),
+          step: f.t === 'num' ? 'any' : null, placeholder: f.t === 'num' ? '输入数值' : (f.t === 'date' ? '' : '输入关键词'),
+          'aria-label': '筛选值', value: c.v || '' });
+      }
+      vNode.hidden = noVal();
+      vNode.disabled = noVal();
+      vNode.addEventListener('input', () => { c.v = vNode.value; updateCount(); });
+      vNode.addEventListener('change', () => { c.v = vNode.value; updateCount(); });
+    };
+    makeVal();
+    fSel.addEventListener('change', () => {
+      c.k = fSel.value; c.op = ''; c.v = '';
+      const ni = conds.indexOf(c); conds[ni] = c;
+      const nf = projFieldDef(c.k);
+      buildRowReplace(row, c, ni, nf);
+    });
+    opSel.addEventListener('change', () => {
+      c.op = opSel.value;
+      vNode.hidden = noVal(); vNode.disabled = noVal();
+      updateCount();
+    });
+    const rm = el('button', { class: 'icon-btn pf-rm', type: 'button', 'aria-label': '删除该筛选条件', title: '删除该筛选条件',
+      onclick: () => { conds.splice(conds.indexOf(c), 1); redraw(); } }, ico(ICO.trash, 'sm'));
+    row.append(el('span', { class: 'pf-idx', text: String(idx + 1) }), fSel, opSel, vNode, rm);
+    return row;
+  };
+  const buildRowReplace = (oldRow, c, idx, f) => {
+    const newRow = buildRow(c, idx);
+    oldRow.replaceWith(newRow);
+    updateCount();
+  };
+  const redraw = () => {
+    rows.replaceChildren(...(conds.length ? conds.map((c, i) => buildRow(c, i))
+      : [el('p', { class: 'view-sub', text: '暂无筛选条件，点下方「＋ 添加条件」按任意字段组合筛选' })]));
+    updateCount();
+  };
+  const addBtn = el('button', { class: 'btn btn-sm', type: 'button' },
+    ico(ICO.add, 'sm'), el('span', { text: '添加条件' }));
+  addBtn.addEventListener('click', () => {
+    conds.push({ k: 'stage', op: 'eq', v: STAGES[0] });
+    redraw();
+    const last = rows.lastElementChild && rows.lastElementChild.querySelector('.pf-field');
+    if (last) last.focus();
+  });
+  const form = el('form', { novalidate: true });
+  form.append(
+    el('p', { class: 'view-sub', style: { marginBottom: '10px' },
+      text: '按项目任意字段筛选，多个条件同时满足（AND）。数字字段支持大于 / 小于 / 等于，日期字段支持不早于 / 不晚于，文本支持包含。' }),
+    rows, preview,
+    el('div', { class: 'pf-add-row' }, addBtn,
+      el('button', { class: 'btn btn-sm', type: 'button', text: '清空全部条件',
+        onclick: () => { conds = []; redraw(); } })),
+    el('div', { class: 'dlg-foot' },
+      el('button', { class: 'btn', type: 'button', text: '取消', onclick: closeDlg }),
+      el('button', { class: 'btn', type: 'button', text: '清空并关闭',
+        onclick: () => { projView.conds = []; pageIndex = 0; closeDlg(); render(); toast('已清空筛选条件'); } }),
+      el('button', { class: 'btn btn-primary', type: 'submit', text: '应用筛选' })));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    conds.forEach(c => {
+      const f = projFieldDef(c.k);
+      if (f && f.t === 'num') c.v = String(c.v == null ? '' : c.v).trim();
+      else c.v = String(c.v == null ? '' : c.v).trim();
+    });
+    const valid = conds.filter(c => ['empty', 'notEmpty'].includes(c.op) || String(c.v || '') !== '');
+    projView.conds = valid;
+    pageIndex = 0; closeDlg(); render();
+    toast(valid.length ? '已应用 ' + valid.length + ' 个筛选条件，命中 ' + projectFiltered().length + ' 个项目' : '已清空筛选条件');
+  });
+  redraw();
+  showDialog([
+    el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '项目筛选 · 全字段' }),
+      el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
+    form], 'wide');
+}
+/* 数学表达式求值（自定义递归下降，不使用 eval）：支持 + - * / % ^ 括号与 [字段名] */
+function evalMathExpr(expr, scope) {
+  const tokens = [];
+  let i = 0;
+  const src = String(expr || '');
+  while (i < src.length) {
+    const c = src[i];
+    if (/\s/.test(c)) { i++; continue; }
+    if (c === '[') {
+      const j = src.indexOf(']', i);
+      if (j < 0) throw new Error('字段名缺少右方括号 ]');
+      const name = src.slice(i + 1, j).trim();
+      if (!(name in scope)) throw new Error('未识别的字段：' + name);
+      tokens.push({ t: 'num', v: Number(scope[name]) || 0 });
+      i = j + 1; continue;
+    }
+    if (/[0-9.]/.test(c)) {
+      let j = i;
+      while (j < src.length && /[0-9.]/.test(src[j])) j++;
+      const n = Number(src.slice(i, j));
+      if (!isFinite(n)) throw new Error('数字格式有误：' + src.slice(i, j));
+      tokens.push({ t: 'num', v: n }); i = j; continue;
+    }
+    if ('+-*/%^()'.includes(c)) { tokens.push({ t: c }); i++; continue; }
+    throw new Error('不支持的字符：「' + c + '」');
+  }
+  let p = 0;
+  const peek = () => tokens[p];
+  function parseExpr() {
+    let v = parseTerm();
+    while (peek() && (peek().t === '+' || peek().t === '-')) {
+      const op = tokens[p++].t, r = parseTerm();
+      v = op === '+' ? v + r : v - r;
+    }
+    return v;
+  }
+  function parseTerm() {
+    let v = parsePow();
+    while (peek() && (peek().t === '*' || peek().t === '/' || peek().t === '%')) {
+      const op = tokens[p++].t, r = parsePow();
+      if ((op === '/' || op === '%') && r === 0) throw new Error('除数不能为 0');
+      v = op === '*' ? v * r : (op === '/' ? v / r : v % r);
+    }
+    return v;
+  }
+  function parsePow() {
+    const v = parseUnary();
+    if (peek() && peek().t === '^') { p++; return Math.pow(v, parsePow()); }
+    return v;
+  }
+  function parseUnary() {
+    const tk = peek();
+    if (tk && tk.t === '-') { p++; return -parseUnary(); }
+    if (tk && tk.t === '+') { p++; return parseUnary(); }
+    return parsePrimary();
+  }
+  function parsePrimary() {
+    const tk = tokens[p++];
+    if (!tk) throw new Error('表达式不完整');
+    if (tk.t === 'num') return tk.v;
+    if (tk.t === '(') {
+      const v = parseExpr();
+      if (!peek() || peek().t !== ')') throw new Error('缺少右括号 )');
+      p++; return v;
+    }
+    throw new Error('表达式有误');
+  }
+  if (!tokens.length) throw new Error('请输入计算公式');
+  const val = parseExpr();
+  if (p < tokens.length) throw new Error('表达式有多余内容');
+  if (!isFinite(val)) throw new Error('计算结果无效');
+  return val;
+}
+const AGG_OPS = [['sum', '求和'], ['avg', '平均值'], ['max', '最大值'], ['min', '最小值'], ['median', '中位数'], ['count', '计数']];
+const AGG_LABEL = { sum: '求和', avg: '平均值', max: '最大值', min: '最小值', median: '中位数', count: '计数' };
+function aggNumbers(arr, op) {
+  const a = arr.filter(v => typeof v === 'number' && isFinite(v));
+  if (!a.length) return null;
+  if (op === 'count') return a.length;
+  if (op === 'sum') return a.reduce((x, y) => x + y, 0);
+  if (op === 'avg') return a.reduce((x, y) => x + y, 0) / a.length;
+  if (op === 'max') return Math.max.apply(null, a);
+  if (op === 'min') return Math.min.apply(null, a);
+  if (op === 'median') {
+    const b = a.slice().sort((x, y) => x - y), m = Math.floor(b.length / 2);
+    return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2;
+  }
+  return null;
+}
+const fmtCalcNum = v => v == null || !isFinite(v) ? '—'
+  : Number(v).toLocaleString('zh-CN', { maximumFractionDigits: 4 });
+function addDateOffset(baseStr, n, unit) {
+  const [y, m, d] = String(baseStr).split('-').map(Number);
+  const dt = new Date(y, (m || 1) - 1, d || 1);
+  if (unit === 'day') dt.setDate(dt.getDate() + n);
+  else if (unit === 'week') dt.setDate(dt.getDate() + n * 7);
+  else if (unit === 'month') {
+    const day = dt.getDate(); dt.setDate(1); dt.setMonth(dt.getMonth() + n);
+    const last = new Date(dt.getFullYear(), dt.getMonth() + 1, 0).getDate();
+    dt.setDate(Math.min(day, last));
+  } else if (unit === 'year') {
+    const day = dt.getDate(); dt.setDate(1); dt.setFullYear(dt.getFullYear() + n);
+    const last = new Date(dt.getFullYear(), dt.getMonth() + 1, 0).getDate();
+    dt.setDate(Math.min(day, last));
+  }
+  return dt;
+}
+/* 数值计算弹窗：字段统计 / 公式计算（金额与数学）/ 日期计算 */
+function openProjectCalc() {
+  const list = projectFiltered();
+  const scopeFor = p => {
+    const o = {};
+    PROJ_NUM_FIELDS.forEach(([k, l]) => { const n = Number(projFieldValue(p, k)); o[l] = isFinite(n) ? n : 0; o[k] = o[l]; });
+    return o;
+  };
+  const state = { tab: 'stat', statField: 'investAmount', statOp: 'sum', expr: '', exprAgg: 'sum',
+    dateMode: 'diff', dateField: 'updated', dateTarget: 'today', targetDate: dstr(now()),
+    baseDate: dstr(now()), offset: '30', unit: 'day' };
+  const tabsBar = el('div', { class: 'calc-tabs', role: 'tablist', 'aria-label': '计算类型' });
+  const body = el('div', { class: 'calc-body' });
+  const tabBtn = (v, label, ic) => el('button', { class: 'calc-tab', type: 'button', role: 'tab',
+    'aria-selected': String(state.tab === v), dataset: { act: 'calc-tab', value: v } },
+    ico(ic || ICO.calc, 'sm'), el('span', { text: label }));
+  const tabNodes = () => [tabBtn('stat', '字段统计', ICO.barChart), tabBtn('formula', '公式计算', ICO.calc), tabBtn('date', '日期计算', ICO.calendar)];
+  const drawTabs = () => tabsBar.replaceChildren(...tabNodes());
+  const resultBox = label => {
+    const val = el('div', { class: 'calc-res-val', text: '—' });
+    const hint = el('div', { class: 'calc-res-hint', text: '' });
+    const box = el('div', { class: 'calc-res' }, el('div', { class: 'calc-res-lab', text: label }), val, hint);
+    return { box, val, hint };
+  };
+  const drawStat = () => {
+    const fSel = el('select', { 'aria-label': '统计字段', style: { fontSize: '16px' } });
+    PROJ_NUM_FIELDS.forEach(([k, l]) => fSel.append(el('option', { value: k, text: l + '（' + (k === 'investAmount' || k === 'revenue' || k === 'tax' ? '万元' : k === 'employ' ? '人' : '个') + '）' })));
+    fSel.value = state.statField;
+    const oSel = el('select', { 'aria-label': '统计方式', style: { fontSize: '16px' } });
+    AGG_OPS.forEach(([v, l]) => oSel.append(el('option', { value: v, text: l })));
+    oSel.value = state.statOp;
+    const r = resultBox(AGG_LABEL[state.statOp] + ' · ' + (PROJ_NUM_FIELDS.find(([k]) => k === state.statField) || [])[1]);
+    const calc = () => {
+      const vals = list.map(p => {
+        const raw = projFieldValue(p, state.statField).replace(/,/g, '');
+        return raw === '' ? NaN : Number(raw);
+      });
+      const v = aggNumbers(vals, state.statOp);
+      const used = vals.filter(x => typeof x === 'number' && isFinite(x)).length;
+      r.val.textContent = state.statOp === 'count' ? String(v == null ? 0 : v) : fmtCalcNum(v);
+      r.hint.textContent = '基于当前筛选的 ' + list.length + ' 个项目 · 有效数值 ' + used + ' 条 · 空值不计入';
+    };
+    fSel.addEventListener('change', () => {
+      state.statField = fSel.value;
+      r.box.querySelector('.calc-res-lab').textContent = AGG_LABEL[state.statOp] + ' · ' + (PROJ_NUM_FIELDS.find(([k]) => k === state.statField) || [])[1];
+      calc();
+    });
+    oSel.addEventListener('change', () => {
+      state.statOp = oSel.value;
+      r.box.querySelector('.calc-res-lab').textContent = AGG_LABEL[state.statOp] + ' · ' + (PROJ_NUM_FIELDS.find(([k]) => k === state.statField) || [])[1];
+      calc();
+    });
+    body.replaceChildren(
+      el('p', { class: 'calc-desc', text: '对当前筛选结果中的数字字段做统计；金额单位万元，人数单位人。' }),
+      el('div', { class: 'calc-ctl-row' }, el('label', {}, el('span', { text: '字段' }), fSel), el('label', {}, el('span', { text: '方式' }), oSel)),
+      r.box);
+    calc();
+  };
+  const drawFormula = () => {
+    const inp = el('input', { type: 'text', class: 'calc-expr', value: state.expr,
+      placeholder: '例如：[拟投资金额] * 0.6 或 [预计营业收入] / [拟投资金额]', 'aria-label': '计算公式', spellcheck: 'false', autocomplete: 'off' });
+    const chips = el('div', { class: 'calc-chips' }, ...PROJ_NUM_FIELDS.map(([k, l]) =>
+      el('button', { class: 'calc-chip', type: 'button', text: '+' + l, title: '插入字段：' + l,
+        onclick: () => {
+          const token = '[' + l + ']';
+          const st = inp.selectionStart == null ? inp.value.length : inp.selectionStart;
+          const en = inp.selectionEnd == null ? st : inp.selectionEnd;
+          inp.value = inp.value.slice(0, st) + token + inp.value.slice(en);
+          state.expr = inp.value;
+          inp.focus();
+          inp.setSelectionRange(st + token.length, st + token.length);
+          calc();
+        } })));
+    const agSel = el('select', { 'aria-label': '逐行结果汇总方式', style: { fontSize: '16px' } });
+    [['sum', '逐行计算后求和'], ['avg', '逐行计算后求平均'], ['max', '逐行计算后取最大'], ['min', '逐行计算后取最小'], ['count', '有效行数']]
+      .forEach(([v, l]) => agSel.append(el('option', { value: v, text: l })));
+    agSel.value = state.exprAgg;
+    const r = resultBox('公式计算结果');
+    const calc = () => {
+      state.expr = inp.value;
+      const expr = inp.value.trim();
+      if (!expr) { r.val.textContent = '—'; r.hint.textContent = '输入公式或点击上方字段插入，支持 + - * / % ^ 与括号'; r.box.classList.remove('err'); return; }
+      try {
+        const hasField = /\[/.test(expr);
+        if (!hasField) {
+          const v = evalMathExpr(expr, {});
+          r.val.textContent = fmtCalcNum(v);
+          r.hint.textContent = '纯数字表达式，直接计算一次；' + (state.exprAgg === 'count' ? '' : '如需按项目逐行计算，请插入 [字段名]');
+          r.box.classList.remove('err');
+          return;
+        }
+        const vals = [], bad = [];
+        list.forEach(p => {
+          try { vals.push(evalMathExpr(expr, scopeFor(p))); }
+          catch (e) { bad.push(e.message); }
+        });
+        if (!vals.length) throw new Error(bad[0] || '当前筛选结果为空，无法计算');
+        const v = aggNumbers(vals, state.exprAgg === 'count' ? 'count' : state.exprAgg);
+        r.val.textContent = fmtCalcNum(v);
+        r.hint.textContent = '基于当前筛选的 ' + list.length + ' 个项目' + (bad.length ? '（' + bad.length + ' 行无法计算，已跳过）' : '') +
+          ' · ' + (state.exprAgg === 'count' ? '有效行数' : AGG_LABEL[state.exprAgg]);
+        r.box.classList.remove('err');
+      } catch (e) {
+        r.val.textContent = '—';
+        r.hint.textContent = '公式错误：' + e.message;
+        r.box.classList.add('err');
+      }
+    };
+    inp.addEventListener('input', calc);
+    agSel.addEventListener('change', () => { state.exprAgg = agSel.value; calc(); });
+    body.replaceChildren(
+      el('p', { class: 'calc-desc', text: '用 [字段名] 引用每个项目的数字字段，支持加减乘除、百分比、乘方与括号；可对逐行结果求和 / 平均 / 最大 / 最小。' }),
+      inp, chips,
+      el('div', { class: 'calc-ctl-row' }, el('label', {}, el('span', { text: '汇总' }), agSel)),
+      r.box);
+    calc();
+  };
+  const drawDate = () => {
+    const modeBar = el('div', { class: 'calc-seg' },
+      ...[['diff', '日期差'], ['add', '日期推算']].map(([v, l]) =>
+        el('button', { type: 'button', class: 'calc-seg-btn', 'aria-pressed': String(state.dateMode === v),
+          dataset: { act: 'calc-date-mode', value: v }, text: l })));
+    const box = el('div', { class: 'calc-date-box' });
+    const r = resultBox(state.dateMode === 'diff' ? '相差天数统计' : '推算结果日期');
+    const drawDateBody = () => {
+      box.replaceChildren();
+      if (state.dateMode === 'diff') {
+        const fSel = el('select', { 'aria-label': '日期字段', style: { fontSize: '16px' } });
+        [['updated', '更新时间'], ['created', '创建时间']].forEach(([v, l]) => fSel.append(el('option', { value: v, text: l })));
+        fSel.value = state.dateField;
+        const tSel = el('select', { 'aria-label': '对比日期', style: { fontSize: '16px' } });
+        [['today', '今天'], ['custom', '指定日期']].forEach(([v, l]) => tSel.append(el('option', { value: v, text: l })));
+        tSel.value = state.dateTarget;
+        const dInp = el('input', { type: 'date', value: state.targetDate, 'aria-label': '指定对比日期' });
+        dInp.disabled = state.dateTarget !== 'custom';
+        const calc = () => {
+          const target = state.dateTarget === 'today' ? dstr(now()) : state.targetDate;
+          const base = dayStart(target);
+          const diffs = list.map(p => {
+            const s = state.dateField === 'created' ? dstr(p.created || now()) : dstr(p.updated || p.created || now());
+            return Math.round((dayStart(s) - base) / 86400000);
+          });
+          if (!diffs.length) { r.val.textContent = '—'; r.hint.textContent = '当前筛选结果为空'; return; }
+          const avg = diffs.reduce((a, b) => a + b, 0) / diffs.length;
+          const max = Math.max.apply(null, diffs), min = Math.min.apply(null, diffs);
+          const sign = n => (n > 0 ? '+' : '') + n + ' 天';
+          r.val.textContent = (avg > 0 ? '+' : '') + avg.toFixed(1) + ' 天';
+          r.hint.textContent = '相对 ' + target + '：' + list.length + ' 个项目，平均 ' + (avg > 0 ? '+' : '') + avg.toFixed(1) +
+            ' 天 · 最长 ' + sign(max) + ' · 最短 ' + sign(min) + '（负数表示早于对比日期）';
+        };
+        fSel.addEventListener('change', () => { state.dateField = fSel.value; calc(); });
+        tSel.addEventListener('change', () => { state.dateTarget = tSel.value; dInp.disabled = tSel.value !== 'custom'; calc(); });
+        dInp.addEventListener('change', () => { state.targetDate = dInp.value || dstr(now()); calc(); });
+        box.append(el('div', { class: 'calc-ctl-row' },
+          el('label', {}, el('span', { text: '项目日期' }), fSel),
+          el('label', {}, el('span', { text: '对比' }), tSel),
+          el('label', {}, el('span', { text: '日期' }), dInp)));
+        r.box.querySelector('.calc-res-lab').textContent = '相差天数统计';
+        body.replaceChildren(
+          el('p', { class: 'calc-desc', text: '统计当前筛选项目中「更新时间 / 创建时间」与指定日期相差的天数（平均 / 最长 / 最短）。' }),
+          modeBar, box, r.box);
+        calc();
+      } else {
+        const base = el('input', { type: 'date', value: state.baseDate, 'aria-label': '基准日期' });
+        const num = el('input', { type: 'number', step: '1', value: state.offset, 'aria-label': '偏移数量', class: 'calc-num' });
+        const unit = el('select', { 'aria-label': '偏移单位', style: { fontSize: '16px' } });
+        [['day', '天'], ['week', '周'], ['month', '月'], ['year', '年']].forEach(([v, l]) => unit.append(el('option', { value: v, text: l })));
+        unit.value = state.unit;
+        const calc = () => {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(base.value)) { r.val.textContent = '—'; r.hint.textContent = '请选择有效的基准日期'; return; }
+          const n = Number(num.value);
+          if (!isFinite(n)) { r.val.textContent = '—'; r.hint.textContent = '请输入有效的数字'; return; }
+          const dt = addDateOffset(base.value, Math.trunc(n), unit.value);
+          const wd = ['日', '一', '二', '三', '四', '五', '六'][dt.getDay()];
+          const diff = Math.round((dayStart(dstr(dt.getTime())) - dayStart(base.value)) / 86400000);
+          r.val.textContent = dstr(dt.getTime()) + ' · 周' + wd;
+          r.hint.textContent = base.value + ' ' + (n >= 0 ? '+' : '') + n + ' ' + ({ day: '天', week: '周', month: '月', year: '年' }[unit.value]) +
+            ' = ' + dstr(dt.getTime()) + '（相差 ' + diff + ' 天）';
+        };
+        base.addEventListener('change', () => { state.baseDate = base.value; calc(); });
+        num.addEventListener('input', () => { state.offset = num.value; calc(); });
+        unit.addEventListener('change', () => { state.unit = unit.value; calc(); });
+        box.append(el('div', { class: 'calc-ctl-row' },
+          el('label', {}, el('span', { text: '基准日期' }), base),
+          el('label', {}, el('span', { text: '偏移' }), num),
+          el('label', {}, el('span', { text: '单位' }), unit)));
+        r.box.querySelector('.calc-res-lab').textContent = '推算结果日期';
+        body.replaceChildren(
+          el('p', { class: 'calc-desc', text: '以指定日期为基准，增加或减少天 / 周 / 月 / 年，得到结果日期（自动处理月末与闰年）。' }),
+          modeBar, box, r.box);
+        calc();
+      }
+    };
+    modeBar.addEventListener('click', e => {
+      const b = e.target.closest('[data-act="calc-date-mode"]');
+      if (!b) return;
+      state.dateMode = b.dataset.value;
+      drawDate();
+    });
+    drawDateBody();
+  };
+  const draw = () => {
+    drawTabs();
+    if (state.tab === 'stat') drawStat();
+    else if (state.tab === 'formula') drawFormula();
+    else drawDate();
+  };
+  tabsBar.addEventListener('click', e => {
+    const b = e.target.closest('[data-act="calc-tab"]');
+    if (!b) return;
+    state.tab = b.dataset.value;
+    draw();
+  });
+  draw();
+  showDialog([
+    el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '项目计算 · 金额 / 公式 / 日期' }),
+      el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
+    el('p', { class: 'view-sub', style: { marginBottom: '10px' },
+      text: '计算基于当前筛选结果：共 ' + list.length + ' 个项目' + (projView.conds.length ? '（已应用 ' + projView.conds.length + ' 个筛选条件）' : '') + '。' }),
+    tabsBar, body,
+    el('div', { class: 'dlg-foot' },
+      el('button', { class: 'btn', type: 'button', text: '关闭', onclick: closeDlg }))
+  ], 'wide');
+}
+const CONTACT_SORTS = [['name', '姓名'], ['org', '单位'], ['duty', '职务'], ['category', '分类'],
+  ['tel', '联系电话'], ['email', '邮箱'], ['lastContact', '最近联络']];
+const contactSortKey = () => filters.csort || 'name';
+const contactSortDir = () => filters.cdir || 'asc';
+const contactFiltered = () => {
+  const list = DB.contacts.filter(c => (!filters.category || c.category === filters.category) &&
+    (!filters.q || CONTACT_FIELDS.map(([k]) => c[k]).join(' ').toLowerCase().includes(filters.q.toLowerCase())));
+  const k = contactSortKey(), dir = contactSortDir() === 'desc' ? -1 : 1;
+  return list.slice().sort((a, b) => {
+    if (k === 'lastContact') {
+      const x = Number(a.lastContact) || 0, y = Number(b.lastContact) || 0;
+      if (x === y) return 0;
+      return (x - y) * dir;
+    }
+    const x = String(a[k] || ''), y = String(b[k] || '');
+    if (!x && !y) return 0;
+    if (!x) return 1;
+    if (!y) return -1;
+    return x.localeCompare(y, 'zh-CN', { numeric: true }) * dir;
+  });
+};
 
 function renderBoard() {
   if (detailId) return projectDetail(detailId);
@@ -2944,11 +4130,12 @@ function renderBoard() {
     });
     return [head, stats, el('div', { class: 'kanban' }, ...cols)];
   }
-  const pages = Math.max(1, Math.ceil(list.length / pageSize));
+  const sorted = sortProjectList(list);
+  const pages = Math.max(1, Math.ceil(sorted.length / pageSize));
   if (pageIndex >= pages) pageIndex = pages - 1;
-  const table = renderProjectTable(list.slice(pageIndex * pageSize, (pageIndex + 1) * pageSize), visibleCols());
+  const table = renderProjectTable(sorted.slice(pageIndex * pageSize, (pageIndex + 1) * pageSize), visibleCols());
   const scroll = table && table.classList && table.classList.contains('table-wrap') ? hScrollBar(table) : null;
-  return [head, stats, table, scroll, pageBar(list.length)];
+  return [head, stats, projTools(), table, scroll, pageBar(sorted.length)];
 }
 
 /* ============================================================
@@ -3087,7 +4274,7 @@ function deptEditor(initial, opt) {
   return { node, read: () => $$('.sub-card', list).map(c => c._read()).filter(d => d.name || d.contacts.length) };
 }
 /* 项目进展：序号「第 N 条进展」；默认只读预览，点「编辑」展开时间 / 内容 / 本条协调部门 */
-function progressEditor(initial) {
+function progressEditor(initial, projectFiles) {
   const list = el('div', { class: 'prog-list' });
   const cards = [];
   const renumber = () => {
@@ -3101,8 +4288,10 @@ function progressEditor(initial) {
     let tsVal = g.ts || now();
     let textVal = g.text || '';
     let deptsVal = (g.depts || []).map(d => Object.assign({}, d, { contacts: (d.contacts || []).map(c => Object.assign({}, c)) }));
+    let filesVal = cloneFiles(g.files || []);
+    let refsVal = (g.fileRefs || []).filter(id => (projectFiles || []).some(f => f.id === id));
     let editing = !textVal;              // 新建的空白进展直接进入编辑态
-    let dt = null, ed = null, de = null;
+    let dt = null, ed = null, de = null, att = null;
     const title = el('span', { text: '第 1 条进展' });
     const preview = el('div', { class: 'prog-view md-view' });
     const previewDepts = el('div', { class: 'prog-depts', hidden: true });
@@ -3122,9 +4311,12 @@ function progressEditor(initial) {
       ed = richEditor(textVal);
       de = deptEditor(deptsVal, { optional: true });
       de.node.classList.add('pg-dept-editor');
+      att = attachEditor({ files: filesVal, refs: refsVal, projectFiles: projectFiles || [] });
+      att.node.classList.add('pg-att-editor');
       editWrap.append(
         el('div', { class: 'field' }, el('label', { for: dt.id, text: '进展时间' }), dt),
         el('div', { class: 'field' }, el('label', { text: '最新情况（Markdown 可视编辑，可插入图片）' }), ed.node),
+        att.node,
         de.node);
       initCounters(editWrap);
     };
@@ -3143,6 +4335,7 @@ function progressEditor(initial) {
       } else {
         syncFromEditor();
         if (de) deptsVal = de.read();
+        if (att) { const ar = att.read(); filesVal = ar.files; refsVal = ar.fileRefs; }
         preview.replaceChildren(...renderRichNodes(textVal));
         drawDepts(deptsVal);
         preview.hidden = false; editWrap.hidden = true;
@@ -3156,8 +4349,9 @@ function progressEditor(initial) {
       title,
       ts: () => { if (editing && ed) syncFromEditor(); return tsVal; },
       read: () => {
-        if (editing && ed) syncFromEditor();
-        return { id, ts: tsVal, text: textVal.trim(), depts: de ? de.read() : deptsVal };
+        if (editing) { if (ed) syncFromEditor(); if (att) { const ar = att.read(); filesVal = ar.files; refsVal = ar.fileRefs; } }
+        return { id, ts: tsVal, text: textVal.trim(), depts: de ? de.read() : deptsVal,
+          files: filesVal, fileRefs: refsVal };
       }
     };
     del.addEventListener('click', () => {
@@ -3195,7 +4389,7 @@ function openProjectEditor(id) {
   const d = Object.assign({}, item || {});
   if (!item) { d.stage = STAGES[0]; d.key = false; }
   const v = k => d[k] == null ? '' : d[k];
-  const de = deptEditor(d.depts || []), pe = progressEditor(d.progress || []);
+  const de = deptEditor(d.depts || []), pe = progressEditor(d.progress || [], d.files || []);
   const form = el('form', { id: 'projectForm', novalidate: true, spellcheck: 'false', autocomplete: 'off' });
   const grid = el('div', { class: 'form-grid' });
   grid.append(
@@ -3293,10 +4487,13 @@ function openProgressAdd(id) {
   const ed = richEditor('');
   const de = deptEditor([], { optional: true });
   de.node.classList.add('pg-dept-editor');
+  const att = attachEditor({ files: [], refs: [], projectFiles: p.files || [] });
+  att.node.classList.add('pg-att-editor');
   const form = el('form', { novalidate: true, spellcheck: 'false', autocomplete: 'off' });
   const save = el('button', { class: 'btn btn-primary', type: 'submit', text: '保存进展' });
   form.append(el('div', { class: 'field' }, el('label', { for: 'pg_time', text: '进展时间（默认当前系统时间）' }), dt),
     el('div', { class: 'field' }, el('label', { text: '最新情况（Markdown 可视编辑，可插入图片）' }), ed.node),
+    att.node,
     de.node,
     el('div', { class: 'dlg-foot' }, el('button', { class: 'btn', type: 'button', text: '取消', onclick: closeDlg }), save));
   form.addEventListener('submit', e => {
@@ -3304,10 +4501,12 @@ function openProgressAdd(id) {
     if (!ed.getValue().trim()) return toast('请填写最新情况');
     save.disabled = true;
     const deptList = de.read();
+    const attRes = att.read();
     let added = 0;
     mutate(() => {
       p.progress = p.progress || [];
-      p.progress.unshift({ id: uid('pg'), ts: new Date(dt.value).getTime() || now(), text: ed.getValue().trim(), depts: deptList });
+      p.progress.unshift({ id: uid('pg'), ts: new Date(dt.value).getTime() || now(), text: ed.getValue().trim(),
+        depts: deptList, files: attRes.files, fileRefs: attRes.fileRefs });
       p.depts = mergeDepts(p.depts || [], [{ depts: deptList }]);
       added = syncDeptContacts(p.depts);
       p.updated = now();
@@ -3332,7 +4531,127 @@ function openStageChange(id) {
 }
 
 /* ---------- 任务行程：任务（卡片式清单：完成勾选 / 优先级 / 截止 / 来源 / 关联项目） ---------- */
-const SCH_ICO = { 外勤: ICO.field, 出差: ICO.flight, 会议: ICO.meeting, 调研: ICO.survey };
+/* 行程类型徽标（颜色随自定义类型变化） */
+const schChip = (type, cls) => el('span', { class: 'chip sch-chip' + (cls ? ' ' + cls : ''), style: { '--c': schColor(type) }, text: type || '行程' });
+/* ---------- 2.1 / 2.2 日历：行程与任务同步展示 + 类型 / 内容筛选 + 自定义类型 ---------- */
+const calKind = () => filters.calKind || 'all';
+function calBaseTasks() {
+  const q = (filters.q || '').toLowerCase();
+  return (DB.tasks || []).filter(t => t.due && (!q || [t.title, t.records, t.sourceName, t.source].join(' ').toLowerCase().includes(q)));
+}
+function calBaseSchedules() {
+  const q = (filters.q || '').toLowerCase();
+  return (DB.schedule || []).filter(s => (!filters.type || s.type === filters.type) &&
+    (!q || [s.place, s.purpose, leaderText(s.leaders), s.note, s.type].join(' ').toLowerCase().includes(q)));
+}
+function calDayData(ds) {
+  const kind = calKind();
+  const schs = kind === 'task' ? [] : calBaseSchedules().filter(x => schCovers(x, ds)).slice().sort(schSort);
+  const tasks = kind === 'schedule' ? [] : calBaseTasks().filter(t => t.due === ds)
+    .slice().sort((a, b) => (a.status === '已完成' ? 1 : 0) - (b.status === '已完成' ? 1 : 0)
+      || (isOverdue(b) ? 1 : 0) - (isOverdue(a) ? 1 : 0) || String(a.priority || '').localeCompare(String(b.priority || '')));
+  return { schs, tasks };
+}
+const taskCalColor = t => t.status === '已完成' ? 'var(--ok)' : (isOverdue(t) ? 'var(--danger)' : 'var(--accent)');
+function taskDayItem(t) {
+  const done = t.status === '已完成', over = isOverdue(t);
+  return el('div', { class: 'sch-day-item task-day-item' + (done ? ' done' : '') + (over ? ' over' : ''),
+    style: { '--c': over ? 'var(--danger)' : (done ? 'var(--ok)' : 'var(--accent)') } },
+    el('div', { class: 'sd-top' },
+      el('span', { class: 'sd-ico', 'aria-hidden': 'true' }, ico(done ? ICO.checkCircle : ICO.task, 'sm')),
+      el('span', { class: 'chip task-chip', text: done ? '任务 · 已完成' : (over ? '任务 · 已逾期' : '任务') }),
+      el('span', { class: 'sd-t', text: t.title }),
+      el('button', { class: 'icon-btn', type: 'button', 'aria-label': '编辑任务：' + t.title, title: '编辑该任务',
+        onclick: () => { closeDlg(); openEditor('task', t.id); } }, ico(ICO.edit))),
+    el('div', { class: 'sd-meta' },
+      el('span', {}, ico(ICO.calendarEnd, 'sm'), el('span', { text: '截止 ' + (t.due || '未设') })),
+      t.priority ? el('span', {}, ico(ICO.alert, 'sm'), el('span', { text: t.priority + '优先级' })) : null,
+      t.source ? el('span', {}, ico(ICO.user, 'sm'), el('span', { text: (t.source || '') + (t.sourceName ? ' · ' + t.sourceName : '') })) : null,
+      t.records ? el('span', {}, ico(ICO.noteIcon, 'sm'), el('span', { text: t.records })) : null));
+}
+/* 日历筛选条：内容（全部 / 行程 / 任务）+ 行程类型色点筛选 + 类型管理 */
+function calFilterBar() {
+  const kind = calKind();
+  const kinds = el('div', { class: 'cal-kinds', role: 'group', 'aria-label': '日历显示内容' },
+    ...[['all', '全部'], ['schedule', '行程'], ['task', '任务']].map(([v, l]) =>
+      el('button', { class: 'cal-kind-btn', type: 'button', 'aria-pressed': String(kind === v),
+        dataset: { act: 'cal-kind', value: v } }, ico(v === 'all' ? ICO.layout : (v === 'task' ? ICO.task : ICO.calendar), 'sm'),
+        el('span', { text: l }))));
+  const types = kind === 'task' ? null : el('div', { class: 'cal-types', role: 'group', 'aria-label': '按行程类型筛选' },
+    el('button', { class: 'cal-type-chip' + (!filters.type ? ' on' : ''), type: 'button',
+      'aria-pressed': String(!filters.type), dataset: { act: 'cal-type', value: '' }, text: '全部类型' }),
+    ...schTypes().map(t => el('button', { class: 'cal-type-chip' + (filters.type === t.name ? ' on' : ''),
+      type: 'button', 'aria-pressed': String(filters.type === t.name), dataset: { act: 'cal-type', value: t.name },
+      style: { '--c': t.color }, title: '只看「' + t.name + '」' },
+      el('span', { class: 'ct-dot', 'aria-hidden': 'true' }), el('span', { text: t.name }))));
+  return el('div', { class: 'cal-bar' }, kinds, types,
+    el('button', { class: 'btn btn-sm cal-manage', type: 'button', dataset: { act: 'sch-types' },
+      title: '自定义行程类型名称与颜色' }, ico(ICO.palette, 'sm'), el('span', { text: '类型与颜色' })));
+}
+function openSchTypeManage() {
+  let rows = schTypes().map(t => ({ orig: t.name, name: t.name, color: t.color || '#4e7cf6', ico: t.ico || ICO.calendar }));
+  const removedOrig = [];                    // 被删除类型的原名称（用于保存时把相关行程改归首个类型）
+  const icons = [ICO.calendar, ICO.field, ICO.flight, ICO.meeting, ICO.survey, ICO.star, ICO.team, ICO.chat];
+  const list = el('div', { class: 'sct-list' });
+  const draw = () => {
+    list.replaceChildren(...rows.map((r, i) => {
+      const nameI = el('input', { type: 'text', value: r.name, maxlength: '10', 'aria-label': '行程类型名称', placeholder: '类型名称' });
+      nameI.addEventListener('input', () => { r.name = nameI.value; });
+      const colI = el('input', { type: 'color', value: r.color, 'aria-label': '类型颜色', title: '点击选择颜色' });
+      colI.addEventListener('input', () => { r.color = colI.value; });
+      const count = DB.schedule.filter(s => s.type === r.orig).length;
+      const del = el('button', { class: 'icon-btn', type: 'button', 'aria-label': '删除类型：' + r.name,
+        title: rows.length <= 1 ? '至少保留一个行程类型' : '删除该类型',
+        disabled: rows.length <= 1 || null,
+        onclick: () => { if (rows[i].orig) removedOrig.push(rows[i].orig); rows.splice(i, 1); draw(); } }, ico(ICO.trash, 'sm'));
+      return el('div', { class: 'sct-row' }, colI, nameI,
+        el('span', { class: 'sct-count', text: count ? count + ' 条行程使用' : '未使用' }), del);
+    }));
+  };
+  const addBtn = el('button', { class: 'btn btn-sm', type: 'button' }, ico(ICO.add, 'sm'), el('span', { text: '新增行程类型' }));
+  addBtn.addEventListener('click', () => {
+    if (rows.length >= 12) return toast('最多支持 12 个行程类型');
+    rows.push({ orig: null, name: '新类型' + (rows.length + 1), color: SCH_TYPE_COLORS[rows.length % SCH_TYPE_COLORS.length], ico: icons[rows.length % icons.length] });
+    draw();
+    const ins = $$('.sct-row input[type="text"]', list); if (ins.length) { ins[ins.length - 1].focus(); ins[ins.length - 1].select(); }
+  });
+  const form = el('form', { novalidate: true });
+  form.append(
+    el('p', { class: 'view-sub', style: { marginBottom: '10px' },
+      text: '自定义行程类型名称与颜色（色块可点击选任意颜色）。删除正在使用的类型时，相关行程会自动改归第一个类型。' }),
+    list,
+    el('div', { class: 'sct-add' }, addBtn),
+    el('div', { class: 'dlg-foot' },
+      el('button', { class: 'btn', type: 'button', text: '取消', onclick: closeDlg }),
+      el('button', { class: 'btn btn-primary', type: 'submit', text: '保存类型' })));
+  draw();
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const clean = rows.map(r => ({ orig: r.orig, name: String(r.name || '').trim().slice(0, 10), color: r.color || '#4e7cf6', ico: r.ico || ICO.calendar }));
+    if (!clean.length) return toast('至少保留一个行程类型');
+    if (clean.some(r => !r.name)) return toast('类型名称不能为空');
+    if (new Set(clean.map(r => r.name)).size !== clean.length) return toast('类型名称不能重复');
+    const fallback = clean[0].name;
+    let moved = 0;
+    mutate(() => {
+      const renames = new Map(clean.filter(r => r.orig && r.orig !== r.name).map(r => [r.orig, r.name]));
+      /* 被删且未被其他保留类型沿用原名的类型：相关行程改归首个类型 */
+      const deletedOrig = removedOrig.filter(o => !clean.some(r => r.name === o));
+      DB.schedule.forEach(s => {
+        if (renames.has(s.type)) s.type = renames.get(s.type);
+        else if (deletedOrig.includes(s.type)) { s.type = fallback; moved++; }
+      });
+      DB.schTypes = clean.map(r => ({ name: r.name, color: r.color, ico: r.ico }));
+      if (filters.type && !DB.schTypes.some(t => t.name === filters.type)) filters.type = '';
+    }, { type: '系统', text: '更新行程类型与颜色（共 ' + clean.length + ' 类）' });
+    closeDlg(); render();
+    toast('行程类型已保存' + (moved ? '，' + moved + ' 条行程改归「' + fallback + '」' : ''));
+  });
+  showDialog([
+    el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '行程类型与颜色' }),
+      el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
+    form], 'wide');
+}
 function ovTile(icon, cls, num, label, act, val) {
   const inner = [el('span', { class: 'ov-ico ' + (cls || ''), 'aria-hidden': 'true' }, ico(icon, 'sm')),
     el('div', { class: 'ov-body' }, el('b', { class: 'ov-num', text: String(num) }), el('span', { class: 'ov-lab', text: label }))];
@@ -3414,11 +4733,10 @@ function schKv(s) {
     .flatMap(([k, v]) => [el('dt', { text: k }), el('dd', { text: v })]));
 }
 function schDayItem(s) {
-  const ti = SCH_TYPES.indexOf(s.type);
-  return el('div', { class: 'sch-day-item', style: { '--c': 'var(--s' + ((ti < 0 ? 0 : ti) + 1) + ')' } },
+  return el('div', { class: 'sch-day-item', style: { '--c': schColor(s.type) } },
     el('div', { class: 'sd-top' },
-      el('span', { class: 'sd-ico', 'aria-hidden': 'true' }, ico(SCH_ICO[s.type] || ICO.calendar, 'sm')),
-      el('span', { class: 'chip s' + (ti + 1), text: s.type || '行程' }),
+      el('span', { class: 'sd-ico', 'aria-hidden': 'true' }, ico(schIcon(s.type), 'sm')),
+      schChip(s.type),
       el('span', { class: 'sd-t', text: s.purpose || s.type || '未命名日程' }),
       el('button', { class: 'icon-btn', type: 'button', 'aria-label': '编辑日程：' + (s.purpose || s.type), title: '编辑该日程',
         onclick: () => { closeDlg(); openEditor('schedule', s.id); } }, ico(ICO.edit))),
@@ -3427,15 +4745,16 @@ function schDayItem(s) {
       s.place ? el('span', {}, ico(ICO.map, 'sm'), el('span', { text: s.place })) : null,
       s.leaders ? el('span', {}, ico(ICO.user, 'sm'), el('span', { text: leaderText(s.leaders) })) : null));
 }
-/* 点击日期所在框：显示当天所有日程的具体安排 */
+/* 点击日期所在框：显示当天所有行程与到期任务（遵循当前日历筛选） */
 function openDayPanel(ds) {
-  const evs = DB.schedule.filter(x => schCovers(x, ds)).slice().sort(schSort);
+  const { schs, tasks } = calDayData(ds);
+  const total = schs.length + tasks.length;
   showDialog([
     el('div', { class: 'dlg-head' },
-      el('h2', { id: 'dlgTitle', text: ds + ' 日程安排（' + evs.length + ' 项）' }),
+      el('h2', { id: 'dlgTitle', text: ds + ' 日程与任务（' + total + ' 项）' }),
       el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
-    evs.length ? el('div', { class: 'sch-day-list' }, ...evs.map(schDayItem))
-      : el('p', { class: 'view-sub', text: '当天暂无日程安排，可点「新增当天日程」或日历右上角的加号添加' }),
+    total ? el('div', { class: 'sch-day-list' }, ...schs.map(schDayItem), ...tasks.map(taskDayItem))
+      : el('p', { class: 'view-sub', text: '当天暂无日程或到期任务，可点「新增当天日程」或到「任务」中新建' }),
     el('div', { class: 'dlg-foot' },
       el('button', { class: 'btn', type: 'button', text: '关闭', onclick: closeDlg }),
       el('button', { class: 'btn btn-primary', type: 'button', text: '＋ 新增当天日程',
@@ -3446,7 +4765,6 @@ function openDayPanel(ds) {
 function openSchView(id) {
   const s = DB.schedule.find(x => x.id === id);
   if (!s) return;
-  const ti = SCH_TYPES.indexOf(s.type);
   const span = s.dateEnd && s.dateEnd > s.date;
   const timeTxt = s.allDay === '是'
     ? ('全天' + (span ? ' · ' + s.date + ' 至 ' + s.dateEnd : ' · ' + s.date))
@@ -3463,13 +4781,13 @@ function openSchView(id) {
     el('div', { class: 'dlg-head' },
       el('h2', { id: 'dlgTitle', text: '日程信息' }),
       el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
-    el('div', { class: 'sch-detail', style: { '--c': 'var(--s' + ((ti < 0 ? 0 : ti) + 1) + ')' } },
+    el('div', { class: 'sch-detail', style: { '--c': schColor(s.type) } },
       el('div', { class: 'sch-hero' },
-        el('span', { class: 'sch-hero-ico', 'aria-hidden': 'true' }, ico(SCH_ICO[s.type] || ICO.calendar, 'lg')),
+        el('span', { class: 'sch-hero-ico', 'aria-hidden': 'true' }, ico(schIcon(s.type), 'lg')),
         el('div', { class: 'sch-hero-main' },
           el('div', { class: 'sch-hero-t', text: s.purpose || s.type || '未命名日程' }),
           el('div', { class: 'sch-hero-m' },
-            el('span', { class: 'chip s' + (ti + 1), text: s.type || '行程' }),
+            schChip(s.type),
             span ? el('span', { class: 'chip', text: '跨天' }) : (s.allDay === '是' ? el('span', { class: 'chip', text: '全天' }) : null),
             el('span', { class: 'sch-hero-time', text: timeTxt })))),
       el('div', { class: 'sch-grid' }, ...cells.map(([ic, l, v]) =>
@@ -3494,19 +4812,29 @@ function renderCalendar() {
   const cells = [];
   for (let i = 0; i < total; i++) {
     const d = new Date(y, m, 1 - start + i), ds = dstr(d.getTime()), out = d.getMonth() !== m;
-    const evs = DB.schedule.filter(x => schCovers(x, ds)).slice().sort(schSort);
+    const { schs, tasks } = calDayData(ds);
+    const evs = schs.map(s => ({ kind: 'sch', s })).concat(tasks.map(t => ({ kind: 'task', t })));
+    const shown = evs.slice(0, 3);
     cells.push(el('div', { class: 'cal-cell' + (out ? ' out' : '') + (ds === today ? ' today' : ''),
       dataset: { act: 'cal-day', date: ds },
-      'aria-label': ds + '，' + evs.length + ' 项行程，点击查看当天全部安排' },
+      'aria-label': ds + '，' + schs.length + ' 项行程、' + tasks.length + ' 项任务，点击查看当天全部安排' },
       el('div', { class: 'cal-daytop' },
         el('span', { class: 'd-num', text: String(d.getDate()) }),
         el('button', { class: 'cal-add-btn', type: 'button', dataset: { act: 'cal-add', date: ds },
           'aria-label': ds + ' 新增日程', title: '新增当天日程' }, ico(ICO.add, 'sm'))),
-      ...evs.slice(0, 3).map(x => (x.dateEnd && x.dateEnd > x.date)
+      ...shown.map(({ kind, s: x, t }) => kind === 'task'
+        ? el('button', { class: 'cal-ev ev-task' + (t.status === '已完成' ? ' done' : '') + (isOverdue(t) ? ' over' : ''),
+            type: 'button',
+            'aria-label': '查看 / 编辑任务：' + t.title + (isOverdue(t) ? '（已逾期）' : ''),
+            title: '截止 ' + t.due + ' · ' + (t.status || '待办') + ' · 点击编辑任务',
+            dataset: { act: 'cal-task', id: t.id }, style: { '--c': isOverdue(t) ? 'var(--danger)' : (t.status === '已完成' ? 'var(--ok)' : 'var(--accent)') } },
+            el('span', { class: 'cs-clip' }, el('span', { class: 'cs-track' },
+              el('span', { class: 'cs-move', text: '任务 · ' + t.title }))))
+        : (x.dateEnd && x.dateEnd > x.date)
         ? el('span', { class: 'cal-ev-ghost', dataset: { spanId: x.id }, 'aria-hidden': 'true' })
-        : el('button', { class: 'cal-ev t' + (SCH_TYPES.indexOf(x.type) + 1), type: 'button',
+        : el('button', { class: 'cal-ev ev-sch', type: 'button',
             'aria-label': '查看日程：' + (x.purpose || x.type) + '，' + schTime(x), title: '点击查看该日程信息',
-            dataset: { act: 'cal-view', id: x.id } },
+            dataset: { act: 'cal-view', id: x.id }, style: { '--c': schColor(x.type) } },
             el('span', { class: 'cs-clip' }, el('span', { class: 'cs-track' },
               el('span', { class: 'cs-move', text: (schTime(x) ? schTime(x) + ' ' : '') + (x.purpose || x.type) }))))),
       evs.length > 3 ? el('span', { class: 'cal-more', text: '另有 ' + (evs.length - 3) + ' 项' }) : null));
@@ -3529,14 +4857,20 @@ function renderSchedule() {
     const t = taskNodes();
     return [viewBar(t.filterNodes, [seg]), ...t.body];
   }
+  if (viewMode.schedule === 'calendar') {
+    const head = viewBar([
+      el('input', { type: 'search', placeholder: '搜索行程 / 任务标题、地点、领导', 'aria-label': '搜索行程与任务',
+        spellcheck: 'false', autocomplete: 'off', dataset: { filter: 'q' } })
+    ], [seg]);
+    return [head, calFilterBar(), renderCalendar()];
+  }
   const head = viewBar([
     el('input', { type: 'search', placeholder: '搜索地点 / 目的 / 关联领导', 'aria-label': '搜索行程',
       spellcheck: 'false', autocomplete: 'off', dataset: { filter: 'q' } }),
-    selectFilter('type', '类型', SCH_TYPES, filters.type)
+    selectFilter('type', '类型', schTypeNames(), filters.type)
   ], [seg]);
-  if (!DB.schedule.length && viewMode.schedule === 'list') return [head,
+  if (!DB.schedule.length) return [head,
     emptyState(ICO.calendar, '还没有行程', '点击右上角「新建行程」或在日历中点击日期新增，也可加载示例数据', demoActions())];
-  if (viewMode.schedule === 'calendar') return [head, renderCalendar()];
   const today = dstr(now());
   const d0 = new Date();
   const mon = dstr(new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() - ((d0.getDay() + 6) % 7)).getTime());
@@ -3567,19 +4901,18 @@ function renderSchedule() {
         el('button', { class: 'mini-btn ag-add', type: 'button', 'aria-label': ds + ' 新增当天日程',
           dataset: { act: 'cal-add', date: ds } }, ico(ICO.add, 'sm'), el('span', { text: '新增' }))),
       el('div', { class: 'ag-items' }, ...items.map(s => {
-        const ti = SCH_TYPES.indexOf(s.type);
         const span = s.dateEnd && s.dateEnd > s.date;
         const t1 = s.allDay === '是' ? '全天' : (s.time || '未设时');
         const t2 = s.allDay === '是' ? '当日' : (span ? '至 ' + String(s.dateEnd).slice(5) + (s.timeEnd ? ' ' + s.timeEnd : '') : ('至 ' + (s.timeEnd || '—')));
         return el('div', { class: 'ag-item', tabindex: '0', dataset: { row: '1' },
-          style: { '--c': 'var(--s' + ((ti < 0 ? 0 : ti) + 1) + ')' } },
+          style: { '--c': schColor(s.type) } },
           el('div', { class: 'ag-time' }, el('span', { class: 'ag-t1', text: t1 }), el('span', { class: 'ag-t2', text: t2 })),
           el('div', { class: 'ag-main' },
             el('div', { class: 'ag-title' },
-              el('span', { class: 'ag-ico', 'aria-hidden': 'true' }, ico(SCH_ICO[s.type] || ICO.calendar, 'sm')),
+              el('span', { class: 'ag-ico', 'aria-hidden': 'true' }, ico(schIcon(s.type), 'sm')),
               el('span', { class: 'ag-name', text: s.purpose || s.type || '未命名日程' }),
               span ? el('span', { class: 'chip', text: '跨天' }) : null,
-              el('span', { class: 'chip s' + (ti + 1), text: s.type || '行程' })),
+              schChip(s.type)),
             el('div', { class: 'ag-meta' },
               s.place ? el('span', {}, ico(ICO.map, 'sm'), el('span', { text: s.place })) : null,
               s.leaders ? el('span', {}, ico(ICO.user, 'sm'), el('span', { text: leaderText(s.leaders) })) : null,
@@ -3968,6 +5301,12 @@ function openContactsImport() {
     if (!g.rows.length) { status.textContent = '未解析到数据行，请检查文件内容'; return; }
     openImportPreview(g.head, g.rows, name);
   };
+  const handleFile = async f => {
+    if (!f) return;
+    status.textContent = '正在解析 ' + f.name + ' …';
+    try { preview(await parseContactFile(f), f.name); }
+    catch (e) { status.textContent = '解析失败：' + e.message + '；可先「下载导入模板」对齐表头，或直接粘贴表格数据'; }
+  };
   const pick = () => {
     const inp = el('input', { type: 'file', hidden: true,
       accept: '.csv,.tsv,.txt,.json,.xls,.xlsx,text/csv,text/plain,application/json' });
@@ -3975,16 +5314,39 @@ function openContactsImport() {
     inp.addEventListener('change', async () => {
       const f = inp.files && inp.files[0];
       inp.remove();
-      if (!f) return;
-      status.textContent = '正在解析 ' + f.name + ' …';
-      try { preview(await parseContactFile(f), f.name); }
-      catch (e) { status.textContent = '解析失败：' + e.message + '；可先「下载导入模板」对齐表头，或直接粘贴表格数据'; }
+      handleFile(f);
     });
     inp.click();
   };
+  const drop = el('div', { class: 'imp-drop', tabindex: '0', role: 'button',
+    'aria-label': '拖拽文件到此处上传，或按回车选择本地文件' },
+    el('span', { class: 'imp-drop-ico', 'aria-hidden': 'true' }, ico(ICO.uploadFile, 'lg')),
+    el('div', { class: 'imp-drop-t', text: '拖拽文件到此处上传' }),
+    el('div', { class: 'imp-drop-s', text: '支持 CSV / TSV / TXT / JSON / Excel（.xls / .xlsx），或点击选择文件' }));
+  drop.addEventListener('click', pick);
+  drop.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
+  });
+  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => {
+    e.preventDefault(); e.stopPropagation();
+    drop.classList.add('over');
+    if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+  }));
+  ['dragleave', 'dragend'].forEach(ev => drop.addEventListener(ev, e => {
+    if (ev === 'dragleave' && e.relatedTarget && drop.contains(e.relatedTarget)) return;
+    drop.classList.remove('over');
+  }));
+  drop.addEventListener('drop', e => {
+    e.preventDefault(); e.stopPropagation();
+    drop.classList.remove('over');
+    const fs = e.dataTransfer && e.dataTransfer.files;
+    if (fs && fs.length) handleFile(fs[0]);
+    else status.textContent = '未检测到可读取的文件，请重新拖拽';
+  });
   showDialog([
     el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '批量上传通讯录' }),
       el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
+    drop,
     el('div', { class: 'imp-entry' },
       el('button', { class: 'btn btn-primary', type: 'button', onclick: pick },
         ico(ICO.upload, 'sm'), el('span', { text: '选择本地文件' })),
@@ -4062,13 +5424,13 @@ function openImportPreview(head, raw, fname) {
       el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
     el('p', { class: 'view-sub', text: '来源：' + fname + '，共 ' + raw.length + ' 行。可直接修改单元格、用表头下拉对齐字段、删除多余行；校验不合规的行会标红且不导入，合规行全部写入。' }),
     el('div', { class: 'imp-wrap' }, tbl), status,
-    el('div', { class: 'dlg-foot' },
+    el('div', { class: 'dlg-foot imp-foot' },
       el('button', { class: 'btn', type: 'button', text: '下载模板',
         style: { marginRight: 'auto' }, onclick: downloadContactTemplate }),
       el('button', { class: 'btn', type: 'button', text: '删除不合规行',
         onclick: () => { $$('tbody tr.bad', tbl).forEach(tr => tr.remove()); check(); } }),
       el('button', { class: 'btn', type: 'button', text: '取消', onclick: closeDlg }), submit)
-  ], 'wide');
+  ], 'full');
   check();
 }
 const CONTACT_COL_W = { org: 164, duty: 118, name: 124, tel: 122, mobile: 122, wechat: 96, email: 176, note: 150, category: 100 };
@@ -4190,10 +5552,22 @@ function openCatManage() {
   ]);
 }
 function renderContacts() {
+  const sortSel = el('select', { id: 'contactSortSel', 'aria-label': '联络人排序字段', style: { fontSize: '16px' } });
+  CONTACT_SORTS.forEach(([v, l]) => sortSel.append(el('option', { value: v, text: l })));
+  sortSel.value = contactSortKey();
+  const sortWrap = el('div', { class: 'contact-sort' },
+    el('span', { class: 'pt-lab', text: '排序' }), sortSel,
+    el('button', { class: 'proj-dir-btn', type: 'button',
+      'aria-label': contactSortDir() === 'desc' ? '当前降序，点击切换为升序' : '当前升序，点击切换为降序',
+      title: contactSortDir() === 'desc' ? '降序（点击切换升序）' : '升序（点击切换降序）',
+      dataset: { act: 'contact-sort-dir' } },
+      ico(contactSortDir() === 'desc' ? ICO.down : ICO.up),
+      el('span', { text: contactSortDir() === 'desc' ? '降序' : '升序' })));
   const head = viewBar([
     el('input', { type: 'search', placeholder: '搜索姓名 / 单位 / 职务', 'aria-label': '搜索联络人',
       spellcheck: 'false', autocomplete: 'off', dataset: { filter: 'q' } }),
-    selectFilter('category', '分类', catList(), filters.category)
+    selectFilter('category', '分类', catList(), filters.category),
+    sortWrap
   ], [btn(ICO.downloadFile, '导出 Excel', '', 'export-contact-xls'),
       btn(ICO.fileText, '导入模板', '', 'contact-template'),
       btn(ICO.upload, '批量上传通讯录', '', 'contacts-import'),
@@ -4209,69 +5583,136 @@ function renderContacts() {
 /* ---------- 模块五：区情智库（列表式文档 + 全功能编辑 + 浏览器打开源文件） ---------- */
 function intelDocCard(d) {
   const isFile = d.kind === 'file';
+  const tab = d.tab || 'policy';
   const meta = isFile
     ? (d.fileType || '源文件') + ' · ' + Math.max(1, Math.round((d.size || 0) / 1024)) + ' KB · 本地文件'
     : '自编文档 · 更新 ' + dstr(d.updated || now());
-  return el('article', { class: 'card doc-row' },
-    el('span', { class: 'doc-ico', 'aria-hidden': 'true' }, ico(isFile ? ICO.fileText : ICO.file, 'lg')),
+  return el('article', { class: 'card doc-row', dataset: { act: 'intel-view', id: d.id } },
+    el('span', { class: 'doc-ico', 'aria-hidden': 'true' }, ico(intelDocIcon(d), 'lg')),
     el('div', { class: 'doc-main' },
-      el('div', { class: 'doc-t', text: d.title || '未命名文档' }),
-      el('div', { class: 'doc-m', text: meta }),
+      el('button', { class: 'doc-t doc-t-btn', type: 'button', dataset: { act: 'intel-view', id: d.id },
+        title: '浏览文档：' + (d.title || '未命名文档'), text: d.title || '未命名文档' }),
+      el('div', { class: 'doc-m' },
+        el('span', { class: 'doc-tab' }, ico(intelTabIcon(tab), 'sm'), el('span', { text: intelTabLabel(tab) })),
+        el('span', { class: 'doc-meta', text: meta })),
       isFile ? null : el('div', { class: 'doc-brief', text: plainMd(d.content || '').slice(0, 100) || '（空文档）' })),
     el('div', { class: 'doc-acts' },
-      isFile ? btn(ICO.eye, '打开', 'btn-primary', 'intel-open-file', { id: d.id })
-        : btn(ICO.edit, '编辑', 'btn-primary', 'intel-edit-doc', { id: d.id }),
+      btn(ICO.eye, '浏览', 'btn-primary', 'intel-view', { id: d.id }),
+      isFile ? btn(ICO.folder, '打开', '', 'intel-open-file', { id: d.id })
+        : btn(ICO.edit, '编辑', '', 'intel-edit-doc', { id: d.id }),
       btn(ICO.trash, '删除', '', 'intel-del-doc', { id: d.id })));
 }
 /* 区情标签名称自定义：三个标签分别可改名，写入 DB.intelTabs 随数据包保存 */
 function openIntelTabRename() {
-  const inputs = INTEL_KEYS.map(([k]) => el('input', { id: 'itab_' + k, type: 'text',
-    value: intelTabLabel(k), maxlength: '12', spellcheck: 'false', autocomplete: 'off',
-    'aria-label': '标签名称：' + intelTabLabel(k) }));
+  let rows = intelTabsList().map(t => ({ k: t.k, l: t.l, ico: t.ico || 'ri-file-text-line', isNew: false }));
+  const deleted = [];
+  const wrap = el('div', { class: 'itag-rows' });
+  const draw = () => {
+    wrap.replaceChildren(...rows.map((t, i) => {
+      const docs = DB.intelDocs.filter(d => (d.tab || 'policy') === t.k).length;
+      const prev = el('span', { class: 'itag-ico-prev', 'aria-hidden': 'true' }, ico(t.ico || 'ri-file-text-line', 'sm'));
+      const icoSel = el('select', { 'aria-label': '标签图标：' + t.l, class: 'itag-ico-sel' });
+      INTEL_TAB_ICOS.forEach(([v, l]) => icoSel.append(el('option', { value: v, text: l })));
+      icoSel.value = t.ico || INTEL_TAB_ICOS[0][0];
+      icoSel.addEventListener('change', () => {
+        t.ico = icoSel.value;
+        prev.replaceChildren(ico(t.ico, 'sm'));
+      });
+      const inp = el('input', { type: 'text', value: t.l, maxlength: '20', 'aria-label': '标签名称：' + t.l, placeholder: '标签名称' });
+      inp.addEventListener('input', () => { t.l = inp.value; });
+      const delBtn = el('button', { class: 'icon-btn itag-del', type: 'button', 'aria-label': '删除标签：' + t.l,
+        title: rows.length <= 1 ? '至少保留一个标签' : (docs ? '删除该标签与其中文档' : '删除该标签'),
+        disabled: rows.length <= 1 || null }, ico(ICO.trash, 'sm'));
+      delBtn.addEventListener('click', () => {
+        if (rows.length <= 1) return toast('至少保留一个标签');
+        if (docs && delBtn.dataset.confirm !== '1') {
+          delBtn.dataset.confirm = '1';
+          delBtn.classList.add('confirm');
+          delBtn.title = '再次点击确认删除标签及其 ' + docs + ' 篇文档';
+          toast('该标签下有 ' + docs + ' 篇文档，再点一次将一并删除');
+          return;
+        }
+        rows.splice(i, 1);
+        if (t.k && docs) deleted.push({ k: t.k, n: docs });
+        draw();
+      });
+      return el('div', { class: 'itag-row' }, prev, icoSel, inp,
+        el('span', { class: 'itag-count', text: docs ? docs + ' 篇文档' : (t.isNew ? '新增标签' : '暂无文档') }), delBtn);
+    }));
+  };
+  const addI = el('input', { type: 'text', placeholder: '输入新标签名称', 'aria-label': '新标签名称', maxlength: '20' });
+  const addBtn = el('button', { class: 'btn btn-sm', type: 'button' }, ico(ICO.add, 'sm'), el('span', { text: '添加标签' }));
+  addBtn.addEventListener('click', () => {
+    const v = addI.value.trim();
+    if (!v) return toast('请输入标签名称');
+    if (rows.some(t => t.l === v)) return toast('标签名称已存在：' + v);
+    rows.push({ k: 'tab_' + uid('t').slice(-8), l: v, ico: 'ri-file-text-line', isNew: true });
+    addI.value = '';
+    draw();
+    const ins = $$('.itag-row input[type="text"]', wrap);
+    if (ins.length) { ins[ins.length - 1].focus(); ins[ins.length - 1].select(); }
+  });
+  addI.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addBtn.click(); } });
   const form = el('form', { novalidate: true });
   form.append(
-    el('p', { class: 'view-sub', style: { marginBottom: '12px' },
-      text: '为三个区情标签自定义显示名称（最多 12 字）；留空则恢复默认名称。只改显示名，不影响已归档文档。' }),
-    ...INTEL_KEYS.map(([k], i) => el('div', { class: 'field', style: { marginBottom: '12px' } },
-      el('label', { for: 'itab_' + k, text: '标签 ' + (i + 1) + '（' + k + '）' }), inputs[i])),
+    el('p', { class: 'view-sub', style: { marginBottom: '10px' },
+      text: '每个标签可自定义名称与图标；可添加新标签或删除标签。删除仍有文档的标签需再点一次确认，标签下的文档会一并删除。' }),
+    wrap,
+    el('div', { class: 'itag-add' }, addI, addBtn),
     el('div', { class: 'dlg-foot' },
-      el('button', { class: 'btn', type: 'button', text: '恢复默认', style: { marginRight: 'auto' },
-        onclick: () => { inputs.forEach((inp, i) => { inp.value = INTEL_KEYS[i][1]; }); } }),
       el('button', { class: 'btn', type: 'button', text: '取消', onclick: closeDlg }),
-      el('button', { class: 'btn btn-primary', type: 'submit', text: '保存名称' })));
+      el('button', { class: 'btn btn-primary', type: 'submit', text: '保存标签' })));
+  draw();
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const map = {};
-    INTEL_KEYS.forEach(([k, def], i) => {
-      const v = inputs[i].value.trim().slice(0, 12);
-      if (v && v !== def) map[k] = v;
-    });
-    mutate(() => { DB.intelTabs = map; }, { type: '编辑', text: '自定义区情标签名称' });
-    closeDlg(); render(); toast('标签名称已更新');
+    const clean = rows.map(t => ({ k: t.k, l: String(t.l || '').trim().slice(0, 20), ico: t.ico || 'ri-file-text-line' }));
+    if (!clean.length) return toast('至少保留一个标签');
+    if (clean.some(t => !t.l)) return toast('标签名称不能为空');
+    if (new Set(clean.map(t => t.l)).size !== clean.length) return toast('标签名称不能重复');
+    const delKeys = new Set(deleted.filter(x => !clean.some(t => t.k === x.k)).map(x => x.k));
+    let removedDocs = 0;
+    mutate(() => {
+      DB.intelTabsDef = clean;
+      DB.intelTabs = {};
+      clean.forEach(t => { if (['policy', 'resource', 'overview'].includes(t.k)) DB.intelTabs[t.k] = t.l; });
+      if (delKeys.size) {
+        const before = DB.intelDocs.length;
+        DB.intelDocs = DB.intelDocs.filter(d => !delKeys.has(d.tab || 'policy'));
+        removedDocs = before - DB.intelDocs.length;
+      }
+      if (!DB.intelTabsDef.some(t => t.k === intelKey)) intelKey = DB.intelTabsDef[0].k;
+    }, { type: '编辑', text: '更新区情标签（共 ' + clean.length + ' 个' + (removedDocs ? '，删除 ' + removedDocs + ' 篇文档' : '') + '）' });
+    closeDlg(); render();
+    toast('区情标签已保存' + (removedDocs ? '，已删除 ' + removedDocs + ' 篇文档' : ''));
   });
   showDialog([
-    el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '编辑区情标签名称' }),
+    el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '编辑区情标签' }),
       el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
-    form]);
+    form], 'wide');
 }
 function renderIntel() {
   if (intelEditing) return [renderIntelEditor()];
+  if (intelViewing) return [renderIntelViewer()];
+  const tabsDef = intelTabsList();
+  if (!tabsDef.some(t => t.k === intelKey)) intelKey = tabsDef[0].k;
   const head = viewBar([
     el('input', { type: 'search', placeholder: '全文检索全部区情文档与文件名', 'aria-label': '区情全文检索',
       spellcheck: 'false', autocomplete: 'off', dataset: { filter: 'iq' } })
   ], [btn(ICO.add, '新建文档', 'btn-primary', 'new-intel-doc'),
       btn(ICO.upload, '上传本地文件', '', 'intel-upload')]);
   const tabs = el('div', { class: 'tabs', role: 'tablist', 'aria-label': '区情标签页' },
-    ...INTEL_KEYS.map(([k]) => el('button', { class: 'tab', role: 'tab', type: 'button',
-      'aria-selected': String(k === intelKey), dataset: { act: 'intel-tab', value: k }, text: intelTabLabel(k) })),
+    ...tabsDef.map(t => el('button', { class: 'tab', role: 'tab', type: 'button',
+      'aria-selected': String(t.k === intelKey), dataset: { act: 'intel-tab', value: t.k } },
+      ico(t.ico || 'ri-file-text-line', 'sm'), el('span', { text: t.l }))),
     el('button', { class: 'btn btn-sm tab-rename', type: 'button', dataset: { act: 'intel-tab-rename' },
-      title: '自定义标签名称', 'aria-label': '自定义标签名称' }, ico(ICO.edit, 'sm'), el('span', { text: '编辑标签' })));
+      title: '增删改标签与图标', 'aria-label': '编辑区情标签' }, ico(ICO.edit, 'sm'), el('span', { text: '编辑标签' })));
   const q = (filters.iq || '').toLowerCase();
   const hits = q ? (DB.intelDocs || []).flatMap(d =>
-    String(isFileDoc(d) ? (d.fileName || '') : (d.content || '')).split('\n')
+    String(isFileDoc(d) ? (d.fileName || '') : plainMd(d.content || '')).split('\n')
       .filter(l => l.toLowerCase().includes(q))
-      .map(l => el('button', { class: 'sr-item', type: 'button', dataset: { act: 'intel-tab', value: d.tab || 'policy' },
-        text: l.trim().slice(0, 120) }, el('small', { text: '来自《' + (d.title || '文档') + '》' })))) : [];
+      .map(l => el('button', { class: 'sr-item', type: 'button', dataset: { act: 'intel-view', id: d.id, value: d.tab || 'policy' },
+        text: l.trim().slice(0, 120), title: '点击浏览《' + (d.title || '文档') + '》' },
+        el('small', { text: '来自《' + (d.title || '文档') + '》' })))) : [];
   const docs = intelDocsOf(intelKey);
   return [head, tabs,
     hits.length ? el('div', { class: 'section-title', text: '全文检索命中 ' + hits.length + ' 行' }) : null,
@@ -4279,6 +5720,35 @@ function renderIntel() {
     el('div', { class: 'section-title', text: '本标签页文档（' + docs.length + '）' }),
     docs.length ? el('div', { class: 'doc-list' }, ...docs.map(intelDocCard))
       : emptyState(ICO.book, '该标签页还没有文档', '点击右上角「新建文档」或「上传本地文件」开始沉淀区情资料', [])];
+}
+/* 4.1 区情文档只读浏览页（仅展示，不提供编辑） */
+function renderIntelViewer() {
+  const d = DB.intelDocs.find(x => x.id === (intelViewing && intelViewing.id));
+  if (!d) { intelViewing = null; return renderIntel(); }
+  const isFile = d.kind === 'file';
+  const tab = d.tab || 'policy';
+  const metaLine = isFile
+    ? ((d.fileType || '源文件') + ' · ' + Math.max(1, Math.round((d.size || 0) / 1024)) + ' KB · 上传于 ' + dstr(d.updated || now()))
+    : ('更新于 ' + tstr(d.updated || now()));
+  return el('article', { class: 'intel-viewer card' },
+    el('div', { class: 'iv-bar' },
+      btn(ICO.back, '返回区情列表', '', 'intel-view-back'),
+      el('span', { class: 'iv-tab' }, ico(intelTabIcon(tab), 'sm'), el('span', { text: intelTabLabel(tab) })),
+      isFile ? btn(ICO.folder, '打开文件', 'btn-primary', 'intel-open-file', { id: d.id }) : null),
+    el('header', { class: 'iv-head' },
+      el('span', { class: 'iv-ico', 'aria-hidden': 'true' }, ico(intelDocIcon(d), 'lg')),
+      el('div', { class: 'iv-title-wrap' },
+        el('h1', { class: 'iv-title', text: d.title || '未命名文档' }),
+        el('div', { class: 'iv-meta', text: metaLine + ' · 只读浏览模式' }))),
+    isFile
+      ? el('div', { class: 'iv-file' },
+          el('span', { class: 'iv-file-ico', 'aria-hidden': 'true' }, ico(intelDocIcon(d), 'lg')),
+          el('div', { class: 'iv-file-t', text: d.fileName || d.title }),
+          el('p', { class: 'view-sub', text: '该文档为上传的本地源文件（' + (d.fileType || '未知格式') + '，' +
+            Math.max(1, Math.round((d.size || 0) / 1024)) + ' KB）。点击「打开文件」用浏览器自带查看器或本地软件查看。' }),
+          btn(ICO.folder, '打开文件', 'btn-primary', 'intel-open-file', { id: d.id }))
+      : el('div', { class: 'iv-body md-view' }, ...(d.content ? renderRichNodes(d.content) : [el('p', { class: 'view-sub', text: '（空文档）' })])),
+    el('p', { class: 'iv-note', text: '浏览页面仅展示文档内容，不支持编辑；如需修改请返回列表后点击该文档的「编辑」。' }));
 }
 const isFileDoc = d => d && d.kind === 'file';
 /* 区情文档：全页面编辑器（非弹窗），支持新建与编辑 */
@@ -4298,11 +5768,16 @@ function renderIntelEditor() {
     if (!title) { toast('请填写文档标题'); titleI.focus(); return; }
     if (saveBtn.disabled) return;
     saveBtn.disabled = true;
+    let savedId = d ? d.id : null;
     if (d) mutate(() => { d.title = title; d.content = content; d.updated = now(); },
       { type: '编辑', text: '更新区情文档《' + title + '》' });
-    else mutate(() => DB.intelDocs.unshift({ id: uid('doc'), tab: intelKey, kind: 'doc', title,
-      content, updated: now() }), { type: '编辑', text: '新建区情文档《' + title + '》' });
-    intelEditing = null; render(); toast(d ? '文档已保存并写入数据包' : '文档已创建并写入数据包');
+    else {
+      savedId = uid('doc');
+      mutate(() => DB.intelDocs.unshift({ id: savedId, tab: intelKey, kind: 'doc', title,
+        content, updated: now() }), { type: '编辑', text: '新建区情文档《' + title + '》' });
+    }
+    intelEditing = null; intelViewing = { id: savedId }; render();
+    toast((d ? '文档已保存并写入数据包' : '文档已创建并写入数据包') + '，已打开浏览页面');
   };
   const form = el('form', { class: 'intel-editor', novalidate: true, spellcheck: 'false', autocomplete: 'off' });
   form.append(
@@ -5029,10 +6504,10 @@ const intelDocsOf = tab => (DB.intelDocs || []).filter(d => (d.tab || 'policy') 
 function migrateIntel() {
   if (!Array.isArray(DB.intelDocs)) DB.intelDocs = [];
   let n = 0;
-  INTEL_KEYS.forEach(([k, label]) => {
+  intelTabsList().forEach(({ k, l }) => {
     const txt = (DB.intel && DB.intel[k]) || '';
     if (txt && !DB.intelDocs.some(d => d.migrated === k)) {
-      DB.intelDocs.push({ id: uid('doc'), tab: k, title: label + '（原有文档）', kind: 'doc',
+      DB.intelDocs.push({ id: uid('doc'), tab: k, title: l + '（原有文档）', kind: 'doc',
         content: txt, updated: now(), migrated: k });
       n++;
     }
@@ -5133,7 +6608,74 @@ function handleAct(n) {
     case 'save-now': dirty = true; saveNow(); return render();
     case 'side-expand': if (!isMobile() && document.documentElement.classList.contains('side-collapsed')) toggleSide(); return;
     case 'col-pick': return openColPick();
+    case 'proj-filter': return openProjectFilter();
+    case 'proj-calc': return openProjectCalc();
+    case 'proj-sort-dir':
+      if (!projView.sort.k) return;
+      projView.sort.dir = projView.sort.dir === 'desc' ? 'asc' : 'desc';
+      return render();
+    case 'proj-cond-del': {
+      projView.conds.splice(Number(v), 1); pageIndex = 0; render();
+      return toast(projView.conds.length ? '已移除筛选条件' : '已清空筛选条件');
+    }
     case 'progress-add': return openProgressAdd(id);
+    case 'proj-file-upload': {
+      const p = DB.projects.find(x => x.id === id); if (!p) return;
+      const inp = el('input', { type: 'file', multiple: true, hidden: true });
+      document.body.append(inp);
+      inp.addEventListener('change', async () => {
+        const picked = Array.from(inp.files || []); inp.remove();
+        if (!picked.length) return;
+        let used = projectFileBytes(p), added = [], skip = [];
+        for (const f of picked) {
+          if (f.size > FILE_MAX) { skip.push(f.name + '（超过 2MB）'); continue; }
+          try {
+            const data = await readFileData(f, FILE_MAX);
+            if (used + data.length > FILE_TOTAL) { skip.push(f.name + '（项目文件总量超 4MB）'); continue; }
+            used += data.length;
+            added.push({ id: uid('pf'), name: f.name, type: f.type || '', size: f.size, data, addedAt: now() });
+          } catch (e) { skip.push(f.name + '（' + e.message + '）'); }
+        }
+        if (added.length) mutate(() => {
+          p.files = (p.files || []).concat(added); p.updated = now();
+        }, { type: '项目', text: p.name + '：上传 ' + added.length + ' 个项目文件', projectId: p.id });
+        if (skip.length) toast('已添加 ' + added.length + ' 个；跳过 ' + skip.length + ' 个：' + skip.slice(0, 2).join('、'));
+        else if (added.length) toast('已上传 ' + added.length + ' 个项目文件，副本已保存到项目数据包');
+      });
+      inp.click(); return;
+    }
+    case 'proj-file-open': {
+      const p = DB.projects.find(x => x.id === id); if (!p) return;
+      const f = (p.files || []).find(x => x.id === v); if (!f) return toast('文件不存在或已删除');
+      return openStoredFile(f);
+    }
+    case 'proj-file-download': {
+      const p = DB.projects.find(x => x.id === id); if (!p) return;
+      const f = (p.files || []).find(x => x.id === v); if (!f) return toast('文件不存在或已删除');
+      return downloadStoredFile(f);
+    }
+    case 'prog-file-open': {
+      const p = DB.projects.find(x => x.id === n.dataset.pid); if (!p) return;
+      const g = (p.progress || []).find(x => String(x.id || x.ts) === n.dataset.pgid); if (!g) return toast('该进展不存在');
+      const f = (g.files || []).find(x => x.id === n.dataset.fid); if (!f) return toast('附件不存在');
+      return openStoredFile(f);
+    }
+    case 'proj-folder-open': {
+      const p = DB.projects.find(x => x.id === id); if (!p) return;
+      return openProjectFolder(p);
+    }
+    case 'proj-file-del': {
+      const p = DB.projects.find(x => x.id === id); if (!p) return;
+      const f = (p.files || []).find(x => x.id === v); if (!f) return;
+      return confirmAction('确定删除项目文件「' + f.name + '」？项目进展中引用该文件的关联也会一并移除，此操作不可撤销。', () => {
+        mutate(() => {
+          p.files = (p.files || []).filter(x => x.id !== v);
+          (p.progress || []).forEach(g => { g.fileRefs = (g.fileRefs || []).filter(x => x !== v); });
+          p.updated = now();
+        }, { type: '项目', text: p.name + '：删除项目文件 ' + f.name, projectId: p.id });
+        toast('已删除项目文件：' + f.name);
+      });
+    }
     case 'progress-del': return confirmAction('确定删除该条项目进展？删除后不可撤销（可从启动备份恢复数据）。', () => {
       const p = DB.projects.find(x => x.id === id);
       if (!p) return;
@@ -5145,12 +6687,23 @@ function handleAct(n) {
     });
     case 'stage-change': return openStageChange(id);
     case 'contacts-import': return openContactsImport();
+    case 'contact-sort-dir':
+      filters.cdir = contactSortDir() === 'desc' ? 'asc' : 'desc';
+      return render();
     case 'cat-manage': return openCatManage();
     case 'contact-template': return downloadContactTemplate();
     case 'export-project-xls': return exportExcel('project');
     case 'export-contact-xls': return exportExcel('contact');
     case 'intel-upload': return intelUpload();
-    case 'intel-edit-doc': intelEditing = { id }; return render();
+    case 'intel-view': {
+      const d = DB.intelDocs.find(x => x.id === id);
+      if (!d) return toast('文档不存在或已删除');
+      if (v && intelTabsList().some(t => t.k === v)) intelKey = v;
+      else if (d.tab) intelKey = d.tab;
+      intelViewing = { id }; intelEditing = null; return render();
+    }
+    case 'intel-view-back': intelViewing = null; return render();
+    case 'intel-edit-doc': intelViewing = null; intelEditing = { id }; return render();
     case 'intel-edit-cancel': intelEditing = null; return render();
     case 'intel-open-file': return openIntelFile(id);
     case 'intel-del-doc': return confirmAction('确定删除该区情文档？相关流水会保留。', () =>
@@ -5205,8 +6758,8 @@ function handleAct(n) {
     case 'restore': closeDlg(); return restoreBackup(Number(v));
     case 'new-project': case 'new-task': case 'new-schedule': case 'new-contact':
       return openEditor(a.slice(4), null);
-    case 'new-intel-doc': intelEditing = { id: null }; return render();
-    case 'intel-tab': intelKey = v; intelEditing = null; return render();
+    case 'new-intel-doc': intelViewing = null; intelEditing = { id: null }; return render();
+    case 'intel-tab': intelKey = v; intelEditing = null; intelViewing = null; return render();
     case 'intel-tab-rename': return openIntelTabRename();
     case 'intel-fullscreen': {
       const box = n.closest('.intel-editor'); if (!box) return;
@@ -5249,6 +6802,10 @@ function handleAct(n) {
         catch (e) { toast('复制失败，请手动选择号码'); }
       })(); return;
     }
+    case 'cal-kind': filters.calKind = v || 'all'; return render();
+    case 'cal-type': filters.type = (v && filters.type === v) ? '' : (v || ''); return render();
+    case 'cal-task': return openEditor('task', id);
+    case 'sch-types': return openSchTypeManage();
     case 'cal-prev': return calShift(-1);
     case 'cal-next': return calShift(1);
     case 'cal-today': calCursor = new Date(); return render();
@@ -5259,6 +6816,7 @@ function handleAct(n) {
       $('#searchResults').hidden = true; $('#globalSearch').value = '';
       curRoute = n.dataset.route;
       if (n.dataset.mode === 'tasks') viewMode.schedule = 'tasks';
+      if (curRoute === 'intel') { intelEditing = null; intelViewing = null; }
       filters = v && curRoute !== 'settings' ? { q:v } : {};
       $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('show');
       return render();
@@ -5324,6 +6882,14 @@ function bindEvents() {
     if (m) m.hidden = !m.hidden;
   });
   document.addEventListener('change', e => {
+    if (e.target.id === 'projSortSel') {
+      projView.sort.k = e.target.value;
+      if (!projView.sort.k) projView.sort.dir = 'asc';
+      pageIndex = 0; render(); return;
+    }
+    if (e.target.id === 'contactSortSel') {
+      filters.csort = e.target.value; render(); return;
+    }
     const k = e.target.dataset && e.target.dataset.filter;
     if (k) { filters[k] = e.target.value; renderKeepFocus(); }
   });
@@ -5392,6 +6958,15 @@ function bindEvents() {
   });
   $('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') closeDlg(); });
   window.addEventListener('hashchange', readHash);
+  /* 拖拽文件到弹窗空白处时阻止浏览器直接打开文件 */
+  document.addEventListener('dragover', e => {
+    if (document.getElementById('dlg').open && e.dataTransfer &&
+      Array.from(e.dataTransfer.types || []).includes('Files')) e.preventDefault();
+  });
+  document.addEventListener('drop', e => {
+    if (document.getElementById('dlg').open && e.dataTransfer &&
+      Array.from(e.dataTransfer.types || []).includes('Files') && !e.target.closest('.imp-drop')) e.preventDefault();
+  });
   const fitSearch = () => { $('#globalSearch').placeholder = isMobile() ? '搜索' : '全局搜索项目 / 任务 / 联络 / 区情'; };
   fitSearch();
   window.addEventListener('resize', () => { fitSearch(); layoutCalSpans(); fitProgressList();
@@ -5854,7 +7429,7 @@ function exportExcel(kind) {
         const v = c.get(p); return v instanceof Node ? (v.textContent || '') : v;
       }])
     : CONTACT_FIELDS.concat([['category', '分类']]).map(([k, l]) => [l, c => c[k] || '—']);
-  const list = isP ? projectFiltered() : contactFiltered();
+  const list = isP ? sortProjectList(projectFiltered()) : contactFiltered();
   const row = cells => '<Row>' + cells.map(v => '<Cell><Data ss:Type="String">' + xmlEsc(v) + '</Data></Cell>').join('') + '</Row>';
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<?mso-application progid="Excel.Sheet"?>\n' +
@@ -5936,7 +7511,7 @@ function layoutCalSpans() {
   const gr = grid.getBoundingClientRect();
   const rows = [];
   cells.forEach((c, i) => { const r = Math.floor(i / 7), col = i % 7; (rows[r] = rows[r] || [])[col] = c; });
-  const spans = DB.schedule.filter(s => s.dateEnd && s.dateEnd > s.date);
+  const spans = calKind() === 'task' ? [] : calBaseSchedules().filter(s => s.dateEnd && s.dateEnd > s.date);
   spans.forEach(s => {
     rows.forEach(row => {
       if (!row) return;
@@ -5949,11 +7524,11 @@ function layoutCalSpans() {
       if (!g0 || !gz) return;                  // 未在首屏占位（超过 3 条）则不绘制
       const r0 = g0.getBoundingClientRect(), rz = gz.getBoundingClientRect();
       grid.append(el('button', {
-        class: 'cal-span t' + (SCH_TYPES.indexOf(s.type) + 1), type: 'button',
+        class: 'cal-span ev-sch', type: 'button',
         'aria-label': '查看跨天日程：' + (s.purpose || s.type) + '（' + s.date + ' 至 ' + s.dateEnd + '）',
         title: s.date + ' 至 ' + s.dateEnd + ' · 点击查看该日程信息',
         dataset: { act: 'cal-view', id: s.id },
-        style: { top: (r0.top - gr.top) + 'px', height: r0.height + 'px',
+        style: { '--c': schColor(s.type), top: (r0.top - gr.top) + 'px', height: r0.height + 'px',
                  left: (r0.left - gr.left) + 'px', width: (rz.right - r0.left) + 'px' }
       },
         el('span', { class: 'cs-clip' }, el('span', { class: 'cs-track' },
