@@ -426,7 +426,7 @@ html[data-theme="dark"] .kan-card { border-left-color: var(--accent); }
 .sub-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: calc(12px * var(--fs)); color: var(--text-2); }
 .sub-head .sp { margin-left: auto; display: flex; gap: 6px; }
 .mini-btn { min-height: 36px; padding: 4px 10px; border: 1px dashed var(--border-strong); border-radius: 8px; background: none; color: var(--accent-text); font-size: calc(12px * var(--fs)); }
-/* ===================== 旧版 Markdown 编辑器已由富文本编辑器取代（保留 md-view 渲染样式） ===================== */
+/* 富文本渲染辅助样式 */
 .md-view img { max-width: 100%; border-radius: 8px; margin: 6px 0; display: block; }
 .md-view strong { font-weight: 700; }
 /* ===================== 项目详情 ===================== */
@@ -1889,43 +1889,6 @@ button.pf-name { border: 0; background: none; padding: 0; cursor: pointer; }
 .prog-files-lab { font-size: calc(10.5px * var(--fs)); }
 .prog-file { min-height: 26px; padding: 1px 6px 1px 9px; gap: 6px; font-size: calc(11px * var(--fs)); border-radius: 7px; }
 .prog-file .ricon { font-size: calc(12px * var(--fs)); }
-/* ---- 1.3 项目文件卡片（最多 5 个）与管理入口 ---- */
-.pf-list .pf-row .pf-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.pf-list .pf-row .pf-name { max-width: 100%; }
-.pf-meta { font-size: calc(10.5px * var(--fs)); color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pd-file-more { width: 100%; margin-top: 8px; min-height: 40px; justify-content: center; }
-/* ---- 1.3 项目文件管理页（全屏） ---- */
-.pfm { display: flex; flex-direction: column; gap: 12px; }
-.pfm-bar { display: flex; flex-direction: column; gap: 10px; }
-.pfm-bar-top, .pfm-bar-filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.pfm-bar-top { justify-content: space-between; }
-.pfm-bar-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.pfm-search, .pfm-cat { min-height: 40px; padding: 6px 10px; border: 1px solid var(--border);
-  border-radius: 8px; background: var(--surface); color: var(--text); font-size: 16px; }
-.pfm-search { flex: 1 1 220px; min-width: 0; }
-.pfm-cat { flex: none; max-width: 180px; }
-.pfm-count { margin-left: auto; font-size: calc(12px * var(--fs)); color: var(--text-3); white-space: nowrap; }
-.pfm-list { display: flex; flex-direction: column; gap: 8px; }
-.pfm-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px;
-  border: 1px solid var(--border); border-radius: 11px; background: var(--surface-2); }
-.pfm-ico { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
-  background: var(--accent-soft); color: var(--accent-text); }
-.pfm-main { flex: 1; min-width: 0; }
-.pfm-name { border: 0; background: none; padding: 0; font-size: calc(13.5px * var(--fs)); font-weight: 600;
-  color: var(--text); text-align: left; word-break: break-all; cursor: pointer; }
-@media (hover: hover) { .pfm-name:hover { color: var(--accent-text); text-decoration: underline; } }
-.pfm-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
-.pfm-cat-tag, .pfm-tag { padding: 1px 8px; border-radius: 20px; font-size: calc(11px * var(--fs)); white-space: nowrap; }
-.pfm-cat-tag { background: var(--accent-soft); color: var(--accent-text); }
-.pfm-tag { background: var(--surface-3); color: var(--text-2); }
-.pfm-meta { font-size: calc(11px * var(--fs)); color: var(--text-3); }
-.pfm-desc { margin-top: 5px; font-size: calc(11.5px * var(--fs)); color: var(--text-3); line-height: 1.5; word-break: break-word; }
-.pfm-acts { flex: none; display: flex; gap: 6px; flex-wrap: wrap; }
-.pfm-acts .btn { min-height: 38px; padding: 5px 10px; }
-/* ---- 1.3 进展关联文件：搜索筛选 + 一次多选面板 ---- */
-.att-picker { display: flex; flex-direction: column; gap: 8px; padding: 10px; margin-top: 2px;
-  border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); }
-.att-picker[hidden] { display: none; }
 .att-pick-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .att-pick-search { flex: 1 1 200px; min-width: 0; min-height: 40px; padding: 6px 10px;
   border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--text); font-size: 16px; }
@@ -1950,14 +1913,6 @@ button.pf-name { border: 0; background: none; padding: 0; cursor: pointer; }
 .combo-tip { padding: 6px 10px; border-bottom: 1px solid var(--border);
   font-size: calc(11px * var(--fs)); color: var(--text-3); }
 @media (max-width: 760px) {
-  .pfm-bar-top { align-items: stretch; }
-  .pfm-bar-top > .btn { align-self: flex-start; }
-  .pfm-row { flex-wrap: wrap; gap: 8px; padding: 10px; }
-  .pfm-acts { width: 100%; }
-  .pfm-acts .btn { flex: 1 1 0; justify-content: center; min-height: 40px; }
-  .pfm-count { margin-left: 0; flex: 1 1 100%; }
-  .att-pick-search, .att-pick-cat { flex: 1 1 100%; }
-  .att-pick-tip { flex: 1 1 100%; margin: 0; }
   .oplog-flow { max-height: 280px; }
 }
 
@@ -2144,14 +2099,6 @@ button.pf-name { border: 0; background: none; padding: 0; cursor: pointer; }
 .table-wrap.h-drag { touch-action: pan-y; }
 .table-wrap.h-dragging { cursor: grabbing; user-select: none; }
 .contact-table td.c-edit .cell-input { cursor: text; }
-.demo-banner { display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-  margin-bottom: 14px; padding: 11px 14px; border: 1px solid color-mix(in srgb, var(--warn, #e8a13a) 45%, var(--border));
-  border-radius: 12px; background: color-mix(in srgb, var(--warn, #e8a13a) 11%, var(--surface)); }
-.demo-banner > .ricon { font-size: calc(20px * var(--fs)); color: var(--warn, #e8a13a); flex: none; }
-.demo-banner-t { flex: 1 1 240px; font-size: calc(13px * var(--fs)); color: var(--text); line-height: 1.5; }
-.demo-banner-btn { flex: none; min-height: 36px; padding: 6px 12px; border: 0; border-radius: 8px;
-  background: var(--warn, #e8a13a); color: #fff; font-size: calc(12.5px * var(--fs)); font-weight: 650; cursor: pointer; }
-.demo-banner-btn:focus-visible { outline: none; box-shadow: var(--focus); }
 /* ---- 1. 任务信息卡（与日程信息弹窗同构） ---- */
 .sch-detail.task-detail .sch-hero { --c: var(--accent); }
 .sch-detail.task-detail.done .sch-hero { --c: var(--ok); }
@@ -2232,27 +2179,6 @@ button.pf-name { border: 0; background: none; padding: 0; cursor: pointer; }
   .wcal-head, .wcal-allday, .wcal-body { grid-template-columns: 44px repeat(7, minmax(0, 1fr)); }
   .wcal-dayhead .dn { width: 26px; height: 26px; font-size: calc(12px * var(--fs)); }
 }
-/* ---- 3. 项目文件管理：行内信息展示 / 折叠 / 顶部编辑按钮 ---- */
-.pfm-acts .btn { min-height: 34px; padding: 4px 9px; font-size: calc(12px * var(--fs)); }
-.pfm-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 14px; margin-top: 7px; }
-.pfm-info-item { display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: calc(11.5px * var(--fs)); }
-.pfm-info-k { flex: none; color: var(--text-3); }
-.pfm-info-v { color: var(--text); word-break: break-word; }
-.pfm-desc-box { margin-top: 6px; padding: 2px 0 2px 9px; border: 0; border-left: 2px solid var(--accent);
-  font-size: calc(11.5px * var(--fs)); line-height: 1.55; color: var(--text-2); word-break: break-word; }
-.pfm-desc-box.empty { border-left-color: var(--border); color: var(--text-3); }
-.pfm-desc-box.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.pfm-desc-toggle { margin-left: 6px; border: 0; background: none; color: var(--accent-text);
-  font-size: calc(11px * var(--fs)); font-weight: 600; cursor: pointer; padding: 0 2px; }
-.pfm-edit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px 12px; margin-top: 8px; }
-.pfm-edit-grid .field { margin: 0; }
-.pfm-edit-grid .field label { font-size: calc(11px * var(--fs)); color: var(--text-3); margin-bottom: 3px; }
-.pfm-edit-grid input, .pfm-edit-grid textarea { width: 100%; min-height: 34px; padding: 5px 8px;
-  border: 1px solid var(--border); border-radius: 7px; background: var(--surface);
-  color: var(--text); font: inherit; font-size: calc(12px * var(--fs)); }
-.pfm-edit-grid textarea { min-height: 56px; resize: vertical; }
-.pfm-edit-foot { display: flex; gap: 8px; margin-top: 8px; }
-.pfm-edit-foot .btn { min-height: 32px; padding: 4px 10px; font-size: calc(12px * var(--fs)); }
 /* ---- 4. 通讯录单位下拉 + 新建选项 ---- */
 .cell-input.org-select { cursor: pointer; }
 .org-new-opt { font-weight: 700; color: var(--accent-text); }
@@ -2284,17 +2210,9 @@ button.pf-name { border: 0; background: none; padding: 0; cursor: pointer; }
 /* ---- 迭代十补充：标签排序按钮 / 单列筛选静态字段名 ---- */
 .itag-move { width: 30px; height: 30px; flex: none; }
 .itag-move .ricon { font-size: calc(13px * var(--fs)); }
-.pf-field-static { flex: none; min-width: 96px; padding: 6px 8px; border-radius: 8px;
-  background: var(--surface-2); color: var(--text-2); font-size: calc(12.5px * var(--fs)); font-weight: 600; }
-@media (max-width: 760px) {
-  .pf-field-static { flex: 1 1 100%; }
-  .demo-banner { padding: 10px; }
-  .demo-banner-t { flex: 1 1 100%; font-size: calc(12px * var(--fs)); }
-  .demo-banner-btn { width: 100%; }
-  .pfm-edit-grid { grid-template-columns: 1fr; }
-}
 
-/* ===================== 2026-12 迭代十一（覆盖层：看板强化 / 详情 2×3 / 附件统一 / 三态排序 / 全局示例横幅 / 设置二级页 / 列宽拖动） ===================== */
+
+/* ===================== 2026-12 迭代十一（覆盖层：看板强化 / 详情 2×3 / 附件统一 / 三态排序 / 设置二级页 / 列宽拖动） ===================== */
 /* ---- 1.1 看板卡片：最新进展与更新时间强化 ---- */
 .kan-card .k-latest { display: flex; flex-direction: column; gap: 5px; margin: 10px 12px 0 14px; padding: 9px 11px;
   border-radius: 9px; border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
@@ -2402,23 +2320,6 @@ button.pf-name { border: 0; background: none; padding: 0; cursor: pointer; }
 .wcal-ev { overflow: hidden; }
 .wcal-ev b, .wcal-ev small { white-space: normal; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .wcal-ev.task-ev { border-left-style: dashed; }
-/* ---- 3.1 示例数据提示全局置顶 ---- */
-#globalDemoBanner.demo-banner { position: fixed; left: 0; right: 0; top: 0; z-index: 1100; display: flex; align-items: center;
-  gap: 10px; flex-wrap: wrap; margin: 0; padding: 9px 16px; border: 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--warn, #e8a13a) 50%, var(--border)); border-radius: 0;
-  background: color-mix(in srgb, var(--warn, #e8a13a) 14%, var(--surface)); box-shadow: 0 3px 14px rgba(20,30,50,.09); }
-#globalDemoBanner[hidden] { display: none; }
-.app { padding-top: 0; }
-body.has-demo-banner .app { padding-top: 52px; }
-@media (max-width: 760px) { body.has-demo-banner .app { padding-top: 86px; } }
-#globalDemoBanner > .ricon { font-size: calc(19px * var(--fs)); color: var(--warn, #e8a13a); flex: none; }
-#globalDemoBanner .gdm-t { flex: 1 1 260px; font-size: calc(13px * var(--fs)); color: var(--text); line-height: 1.45; }
-#globalDemoBanner .demo-banner-btn { min-height: 32px; padding: 4px 12px; }
-@media (max-width: 760px) {
-  #globalDemoBanner { padding: 8px 10px; }
-  #globalDemoBanner .gdm-t { flex: 1 1 100%; font-size: calc(12px * var(--fs)); }
-  #globalDemoBanner .demo-banner-btn { width: 100%; min-height: 34px; }
-}
 /* ---- 3.3 排序三态箭头 ---- */
 .th-sort-btn .sort-tri { display: inline-flex; flex-direction: column; line-height: 0; }
 /* ---- 3.5 通讯录批量编辑 ---- */
@@ -2512,17 +2413,6 @@ body.col-resizing { cursor: col-resize !important; user-select: none; }
 .batch-float[hidden] { display: none; }
 .batch-float b { color: var(--accent-text); }
 @media (max-width: 600px) { .batch-float { bottom: 74px; justify-content: center; } }
-/* 4 示例数据提示：左下角侧边栏用户信息上方 */
-#globalDemoBanner.demo-banner { position: static; inset: auto; z-index: auto; width: auto;
-  margin: 0 8px 10px; padding: 9px 10px; flex-direction: column; align-items: stretch; gap: 7px;
-  border-radius: 10px; border: 1px solid color-mix(in srgb, var(--warn, #e8a13a) 42%, var(--border));
-  background: color-mix(in srgb, var(--warn, #e8a13a) 12%, var(--surface)); }
-#globalDemoBanner > .ricon { font-size: calc(16px * var(--fs)); align-self: flex-start; }
-#globalDemoBanner .gdm-t { flex: none; font-size: calc(11px * var(--fs)); line-height: 1.45; }
-#globalDemoBanner .demo-banner-btn { width: 100%; min-height: 30px; padding: 4px 8px;
-  font-size: calc(11px * var(--fs)); }
-body.has-demo-banner .app { padding-top: 0; }
-@media (max-width: 760px) { body.has-demo-banner .app { padding-top: 0; } }
 /* 日历头部日期按钮：与右侧筛选胶囊统一风格，消除浏览器默认黑色粗边框；放大年月字号 */
 .cal-head .cal-head-title { border: 1px solid var(--border); border-radius: 9px;
   background: var(--surface-2); color: var(--text); padding: 5px 14px; min-height: 38px;
@@ -2892,6 +2782,34 @@ select { border-radius: 9px; }
   border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2);
   font-size: calc(11.5px * var(--fs)); color: var(--text-2); }
 
+
+/* ===================== 2026-12 迭代二十（覆盖层：全页面 UI 对齐与美观度） ===================== */
+/* 普通弹窗底栏吸底：长表单（更新进展、单位管理等）保存按钮始终完整可见 */
+.dialog-box:not(.full) .dlg-foot {
+  position: sticky; bottom: -20px; z-index: 6;
+  margin: 16px -20px -20px; padding: 12px 20px 16px;
+  background: var(--surface); border-top: 1px solid var(--border);
+  border-bottom-left-radius: 14px; border-bottom-right-radius: 14px;
+}
+.dialog-box:not(.full) .dlg-foot.imp-foot { bottom: -20px; }
+/* 快捷键二级页「修改步骤」列表与卡片视觉均衡 */
+.sc-help-steps { margin: 6px 0 0; padding-left: 20px; color: var(--text-2);
+  font-size: calc(12.5px * var(--fs)); line-height: 1.8; }
+.sc-help-steps li + li { margin-top: 3px; }
+.sc-help-tips-row { align-items: center; }
+/* 数据与同步安全说明卡片行距 */
+.fs-v4-note p { margin: 6px 0 0; line-height: 1.65; }
+.fs-v4-note > b { display: block; margin-bottom: 4px; color: var(--text); font-size: calc(13px * var(--fs)); }
+/* 移动端周视图窄列：事件标题单行省略，隐藏次要时间，避免文字堆叠 */
+@media (max-width: 760px) {
+  .wcal-ev { padding: 3px 4px; }
+  .wcal-ev b { white-space: nowrap; display: block; overflow: hidden; text-overflow: ellipsis;
+    -webkit-line-clamp: unset; font-size: calc(10.5px * var(--fs)); }
+  .wcal-ev small { display: none; }
+  .cal-ev { padding: 2px 4px 2px 6px; font-size: calc(9.5px * var(--fs)); min-height: 26px; }
+  .dialog-box:not(.full) .dlg-foot { margin: 12px -14px -14px; padding: 10px 14px 12px; }
+  .dialog-box:not(.full) { padding: 14px; }
+}
 </style>
 
 </head>
@@ -2942,7 +2860,7 @@ const STATUS   = ['待办', '进行中', '已完成'];
 const CATS     = ['企业方', '载体方', '委办局', '本部门领导'];
 const LEADERS  = ['科长', '副局长', '局长'];
 const INTEL_KEYS = [['policy', '政策条目'], ['resource', '资源禀赋'], ['overview', '区内概况']];
-/* 区情标签：内置三类 + 用户自定义；标签定义存 DB.intelTabsDef（名称 / 图标），兼容旧版 DB.intelTabs */
+/* 区情标签：内置三类 + 用户自定义；标签定义存 DB.intelTabsDef（名称 / 图标） */
 const INTEL_TAB_ICOS = [
   ['ri-government-line', '政策文件'], ['ri-landscape-line', '资源土地'], ['ri-map-2-line', '区域概况'],
   ['ri-file-text-line', '文档'], ['ri-book-open-line', '资料'], ['ri-building-2-line', '载体'],
@@ -3014,9 +2932,9 @@ const leaderText = x => {
   const c = DB.contacts.find(v => v.id === x);
   return c ? leaderLabel(c) : String(x);
 };
-const CONTACT_FIELDS = [['org','单位'],['duty','职务'],['name','姓名'],['tel','联系电话'],
+const CONTACT_FIELDS = [['name','姓名'],['org','单位'],['duty','职务'],['tel','联系电话'],
                         ['mobile','手机'],['wechat','微信'],['email','邮箱'],['note','备注']];
-const KEYS = { real: 'wb.real.v1', demo: 'wb.demo.v1', theme: 'wb.theme.v1', backups: 'wb.backups.v1',
+const KEYS = { real: 'wb.real.v1', theme: 'wb.theme.v1', backups: 'wb.backups.v1',
                accent: 'wb.accent.v1', scale: 'wb.scale.v1', themeMode: 'wb.themeMode.v1',
                cols: 'wb.cols.v1', side: 'wb.side.v1', pageSize: 'wb.pageSize.v1',
                lock: 'wb.lock.v1', rowDensity: 'wb.rowDensity.v1',
@@ -3125,7 +3043,7 @@ const tstr = t => { const d = new Date(t); return dstr(t) + ' ' + String(d.getHo
 const dayStart = s => { const [y,m,d] = String(s).split('-').map(Number); return new Date(y, (m||1)-1, d||1).getTime(); };
 const isOverdue = t => t && t.status !== '已完成' && t.due && dayStart(t.due) < dayStart(dstr(now()));
 const nameOf = (arr, id) => (arr.find(x => x.id === id) || {}).name || '';
-/* 3 任务 / 行程可关联多个项目：统一读取 projectIds（兼容旧数据的单 projectId） */
+/* 任务 / 行程可关联多个项目：统一读取 projectIds */
 const projIdsOf = x => {
   if (!x) return [];
   if (Array.isArray(x.projectIds) && x.projectIds.length) return x.projectIds.filter(Boolean);
@@ -3169,15 +3087,15 @@ const DEFAULT_DB = () => ({
   intelDocs: [], intelTabs: {}, intelTabsDef: DEFAULT_INTEL_TABS(),
   schTypes: DEFAULT_SCH_TYPES(),
   cats: CATS.slice(), orgs: [],
-  logs: [], meta: { version: '1.3', lastSaved: 0 }, isDemo: false
+  logs: [], meta: { version: '1.3', lastSaved: 0 }
 });
-/* 行程类型取值（兼容旧数据：缺失时回退默认四类） */
+/* 行程类型取值 */
 const schTypes = () => (DB && Array.isArray(DB.schTypes) && DB.schTypes.length) ? DB.schTypes : DEFAULT_SCH_TYPES();
 const schTypeOf = name => schTypes().find(t => t.name === name) || { name: name || '行程', color: '#6b7a90', ico: ICO.calendar };
 const schColor = name => schTypeOf(name).color || '#4e7cf6';
 const schIcon = name => schTypeOf(name).ico || ICO.calendar;
 const schTypeNames = () => schTypes().map(t => t.name);
-/* 数据结构自检：补齐新字段（schTypes / intelTabsDef / 项目文件与进展附件） */
+/* 数据结构自检：补齐新字段并归一化多项目关联 */
 function ensureSchema() {
   if (!Array.isArray(DB.schedule)) DB.schedule = [];
   if (!Array.isArray(DB.tasks)) DB.tasks = [];
@@ -3207,23 +3125,6 @@ function ensureSchema() {
     if (!Array.isArray(p.progress)) p.progress = [];
     ['talkTime', 'landTime', 'pauseTime', 'source'].forEach(k => { if (p[k] == null) p[k] = ''; });
     if (p.sourceRef && (!p.sourceRef.type || !p.sourceRef.id)) p.sourceRef = null;
-    /* 旧版「项目文件」与进展关联引用迁移为当次进展独立附件，保证历史数据不丢失 */
-    const legacy = Array.isArray(p.files) ? p.files.filter(f => f && f.data) : [];
-    p.progress.forEach(g => {
-      if (!Array.isArray(g.files)) g.files = [];
-      const refs = Array.isArray(g.fileRefs) ? g.fileRefs : [];
-      refs.forEach(fid => {
-        const f = legacy.find(x => x.id === fid);
-        if (f && !g.files.some(x => x.id === f.id)) g.files.push(Object.assign({}, f));
-      });
-      delete g.fileRefs;
-    });
-    if (legacy.length && p.progress.length) {
-      const used = {};
-      p.progress.forEach(g => (g.files || []).forEach(f => { used[f.id] = 1; }));
-      legacy.forEach(f => { if (!used[f.id]) p.progress[0].files.push(Object.assign({}, f)); });
-    }
-    delete p.files; delete p.folderName;
     if (!Array.isArray(p.contacts)) p.contacts = [];
   });
   /* 3 任务 / 行程：统一成 projectIds 数组（旧数据由 projectId 迁移） */
@@ -3369,7 +3270,8 @@ function backup() {
     localStorage.setItem(KEYS.backups, JSON.stringify(arr.slice(0, 5)));   // 保留最近 5 份
   } catch (e) { /* 配额不足时忽略备份，不影响主流程 */ }
 }
-function restoreBackup(i) {
+async function restoreBackup(i) {
+  await fsBackup('restore', true);
   try {
     const arr = JSON.parse(localStorage.getItem(KEYS.backups) || '[]');
     if (!arr[i]) return toast('该备份不存在');
@@ -3378,30 +3280,38 @@ function restoreBackup(i) {
   } catch (e) { toast('恢复失败：' + e.message); }
 }
 
-/* ---------- 本地文件数据包（渐进增强：标准化目录 + 附件独立存放 + 兼容旧结构） ---------- */
+/* ---------- 本地文件数据包 v4（语义目录 · 附件原格式直出 · 防误删保护） ----------
+   设计约定：
+   1) 挂载根目录即数据包根，仅识别带「数据包索引.json」且 app/schema 匹配的本应用数据包；
+   2) 项目进展附件以原始文件名与原始二进制格式存放在对应项目的「进展附件/第N次进展-日期/」目录，
+      用户双击即可用本机默认软件打开，不经 base64 文本或改名；
+   3) 本应用绝不自动删除挂载目录中的任何文件；覆盖/导入/清空前自动生成轻量元数据快照到「安全备份/」；
+      需要清理失效附件时须用户显式确认，且采用「移动到安全备份/已移除附件/」而非直接抹除。
+   4) 不兼容旧版 data/ 或 v3 结构，挂载时明确拒绝非本版本数据包。 */
 const HAS_FS = typeof window.showDirectoryPicker === 'function';
-const FS_SCHEMA_VER = 3;
-const FS_DATA_DIR = 'data';
-const FS_ATT_DIR = 'attachments';
-/* v3 语义目录：打开挂载文件夹即可看懂每类数据的存放位置；旧 data/ 与根目录结构继续兼容读取 */
+const FS_SCHEMA_VER = 4;
+const FS_APP_TAG = '招商业务工作台';
+const FS_INDEX = '数据包索引.json';
 const FS = {
   readme: '使用说明.txt',
-  projects: '01-项目档案',
-  atts: '02-进展附件',
-  files: {
-    tasks: '03-业务清单/任务.json',
-    schedule: '03-业务清单/行程.json',
-    contacts: '03-业务清单/通讯录.json',
-    logs: '03-业务清单/操作记录.json',
-    meta: '04-系统配置/系统元信息.json',
-    profile: '04-系统配置/个人资料.json',
-    cats: '04-系统配置/单位选项.json',
-    schTypes: '04-系统配置/行程类型.json',
-    intelDocs: '05-区情资料/区情文档.json',
-    intelTabs: '05-区情资料/标签配置.json',
-    intelTabsDef: '05-区情资料/标签定义.json'
-  }
+  projects: '项目档案',
+  tasks: '业务清单/任务.json',
+  schedule: '业务清单/行程.json',
+  contacts: '业务清单/通讯录.json',
+  logs: '业务清单/操作记录.json',
+  meta: '系统配置/系统元信息.json',
+  profile: '系统配置/个人资料.json',
+  cats: '系统配置/单位选项.json',
+  schTypes: '系统配置/行程类型.json',
+  intelDocs: '区情资料/区情文档.json',
+  intelTabs: '区情资料/标签配置.json',
+  intelTabsDef: '区情资料/标签定义.json',
+  backup: '安全备份'
 };
+const FS_SAFE_PREFIX = ['项目档案/', '业务清单/', '系统配置/', '区情资料/', '安全备份/',
+  '数据包索引.json', '使用说明.txt'];
+const isSafeFSPath = p => typeof p === 'string' && !p.includes('..') && !p.startsWith('/') &&
+  FS_SAFE_PREFIX.some(x => p === x || p.startsWith(x));
 async function readPathJSON(root, rel) {
   try {
     const parts = rel.split('/'), fname = parts.pop();
@@ -3423,25 +3333,18 @@ async function readJSON(dir, name) {
   try { return JSON.parse(await (await dir.getFileHandle(name)).getFile().then(f => f.text())); }
   catch (e) { return null; }
 }
-async function readText(dir, name) {
-  try { return await (await dir.getFileHandle(name)).getFile().then(f => f.text()); }
-  catch (e) { return ''; }
-}
 async function writeFile(dir, name, content) {
   const fh = await dir.getFileHandle(name, { create: true });
   const w = await fh.createWritable();
   await w.write(content); await w.close();
 }
 async function subDir(root, name) { return await root.getDirectoryHandle(name, { create: true }); }
-async function dirExists(root, name) {
-  try { await root.getDirectoryHandle(name); return true; } catch (e) { return false; }
-}
 async function ensureDirPath(root, path) {
   let cur = root;
   for (const seg of path.split('/').filter(Boolean)) cur = await subDir(cur, seg);
   return cur;
 }
-const safeFsName = s => String(s || 'file').replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').slice(0, 90);
+const safeFsName = s => String(s || 'file').replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').replace(/^\.+/, '_').slice(0, 88) || 'file';
 function dataUrlToBytes(u) {
   const str = String(u || ''), i = str.indexOf(',');
   if (i < 0) return null;
@@ -3457,24 +3360,40 @@ function bytesToDataUrl(bytes, mime) {
   for (let k = 0; k < bytes.length; k += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(k, k + 8192));
   return 'data:' + (mime || 'application/octet-stream') + ';base64,' + btoa(bin);
 }
-/* 构造 v3 语义目录包（相对挂载目录）：
-   使用说明.txt / manifest.json /
-   01-项目档案/<项目名>__<ID>.json /
-   02-进展附件/<项目名>__<ID>/第N次进展_时间/<原始文件名> /
-   03-业务清单/任务·行程·通讯录·操作记录.json /
-   04-系统配置/个人资料·系统元信息·单位选项·行程类型.json /
-   05-区情资料/区情文档·标签配置·标签定义.json */
-const fsProjName = p => safeFsName(String(p.name || '未命名项目') + '__' + p.id);
+/* v4 目录命名：项目按顺序编号，文件夹名即项目名；进展按序号 + 日期命名 */
+const fsProjDir = (p, idx, used) => {
+  let base = String(idx + 1).padStart(2, '0') + '-' + safeFsName(p.name || '未命名项目');
+  if (used.has(base)) base += '__' + safeFsName(p.id || 'p');
+  used.add(base);
+  return base;
+};
+const fsProgDir = (g, gi, used) => {
+  let base = '第' + (gi + 1) + '次进展-' + safeFsName(dstr(g.ts || now()));
+  if (used.has(base)) base += '-' + safeFsName(String(g.id || '').slice(-6));
+  used.add(base);
+  return base;
+};
+/* 构造 v4 数据包：
+   使用说明.txt / 数据包索引.json /
+   项目档案/01-项目名/项目信息.json + 进展附件/第N次进展-日期/<原始文件名> /
+   业务清单/任务·行程·通讯录·操作记录.json /
+   系统配置/个人资料·系统元信息·单位选项·行程类型.json /
+   区情资料/区情文档·标签配置·标签定义.json /
+   安全备份/<操作>-时间戳.json（仅元数据，附件仍留原处） */
 function buildFSPayload() {
   const entries = [], atts = [];
   const push = (path, obj) => entries.push({ path, data: JSON.stringify(obj, null, 2) });
-  DB.projects.forEach(p => {
+  const usedProj = new Set();
+  DB.projects.forEach((p, pi) => {
     const light = Object.assign({}, p);
-    const pdir = fsProjName(p);
+    const pdir = fsProjDir(p, pi, usedProj);
+    const attachRoot = FS.projects + '/' + pdir + '/进展附件';
+    light.attachRoot = attachRoot;
+    const usedProg = new Set();
     light.progress = (p.progress || []).map((g, gi) => {
       const lg = Object.assign({}, g);
+      const gdir = fsProgDir(g, gi, usedProg);
       const used = new Set();
-      const gdir = safeFsName('第' + (gi + 1) + '次进展_' + String(g.id || g.ts || '').replace(/[: ]/g, '-'));
       lg.files = (g.files || []).map(f => {
         const out = Object.assign({}, f);
         if (f.data) {
@@ -3484,7 +3403,7 @@ function buildFSPayload() {
             nm = safeFsName((f.name || '附件').replace(/\.[^.]+$/, '') + '__' + f.id + (m ? m[1] : ''));
           }
           used.add(nm);
-          const path = FS.atts + '/' + pdir + '/' + gdir + '/' + nm;
+          const path = attachRoot + '/' + gdir + '/' + nm;
           const bytes = dataUrlToBytes(f.data);
           if (bytes) { atts.push({ path, data: bytes }); out.ref = path; }
           delete out.data;
@@ -3493,30 +3412,31 @@ function buildFSPayload() {
       });
       return lg;
     });
-    push(FS.projects + '/' + pdir + '.json', light);
+    push(FS.projects + '/' + pdir + '/项目信息.json', light);
   });
-  push(FS.files.tasks, DB.tasks);
-  push(FS.files.schedule, DB.schedule);
-  push(FS.files.contacts, DB.contacts);
-  push(FS.files.logs, DB.logs);
-  push(FS.files.meta, DB.meta);
-  push(FS.files.profile, DB.profile || DEFAULT_PROFILE());
-  push(FS.files.cats, DB.cats || CATS.slice());
-  push(FS.files.schTypes, DB.schTypes || DEFAULT_SCH_TYPES());
-  push(FS.files.intelDocs, DB.intelDocs || []);
-  push(FS.files.intelTabs, DB.intelTabs || {});
-  push(FS.files.intelTabsDef, DB.intelTabsDef || DEFAULT_INTEL_TABS());
+  push(FS.tasks, DB.tasks);
+  push(FS.schedule, DB.schedule);
+  push(FS.contacts, DB.contacts);
+  push(FS.logs, DB.logs);
+  push(FS.meta, DB.meta);
+  push(FS.profile, DB.profile || DEFAULT_PROFILE());
+  push(FS.cats, DB.cats || CATS.slice());
+  push(FS.schTypes, DB.schTypes || DEFAULT_SCH_TYPES());
+  push(FS.intelDocs, DB.intelDocs || []);
+  push(FS.intelTabs, DB.intelTabs || {});
+  push(FS.intelTabsDef, DB.intelTabsDef || DEFAULT_INTEL_TABS());
   entries.push(...atts);
-  push('manifest.json', {
-    app: '招商业务工作台', schema: FS_SCHEMA_VER, generatedAt: now(),
+  push(FS_INDEX, {
+    app: FS_APP_TAG, schema: FS_SCHEMA_VER, generatedAt: now(),
     structure: {
-      '使用说明.txt': '面向用户的目录说明与跨设备挂载步骤',
-      'manifest.json': '程序索引、版本与数据条数',
-      '01-项目档案/': '每个项目一个 JSON 文件，仅项目元数据与进展文字',
-      '02-进展附件/': '按 项目 / 第N次进展 分目录存放原始附件二进制，可直接打开查看',
-      '03-业务清单/': '任务、行程、通讯录、操作记录 JSON',
-      '04-系统配置/': '个人资料、系统元信息、单位选项、行程类型 JSON',
-      '05-区情资料/': '区情文档与标签配置 JSON'
+      '使用说明.txt': '目录释义、跨设备挂载与安全说明',
+      '数据包索引.json': '程序签名、版本与数据计数（请勿手动修改）',
+      '项目档案/': '每个项目独立文件夹：<序号>-<项目名>/项目信息.json + 进展附件/',
+      '项目档案/*/进展附件/第N次进展-日期/': '当次进展上传的附件，保留原始文件名与格式，可直接打开',
+      '业务清单/': '任务、行程、通讯录、操作记录 JSON',
+      '系统配置/': '个人资料、系统元信息、单位选项、行程类型 JSON',
+      '区情资料/': '区情文档与标签配置 JSON',
+      '安全备份/': '覆盖/导入/清空前的元数据快照与已移除附件归档，不占业务目录'
     },
     counts: {
       projects: (DB.projects || []).length, tasks: (DB.tasks || []).length,
@@ -3526,92 +3446,106 @@ function buildFSPayload() {
     }
   });
   entries.push({ path: FS.readme, data: [
-    '招商业务工作台 · 本地数据文件夹使用说明',
+    '招商业务工作台 · 本地数据包 v4 使用说明',
     '========================================',
     '',
-    '【如何挂载】在 Chrome / Edge 打开工作台 → 设置 → 数据与同步 → 连接本地文件夹，选择本文件夹即可自动双向同步。',
-    '【跨设备使用】将整个文件夹完整拷贝到另一台设备，同样选择本文件夹挂载；或导出离线包 ZIP，解压后双击 index.html 即可使用全部数据。',
+    '【挂载】Chrome / Edge → 设置 → 数据与同步 → 连接本地文件夹，选择本文件夹即可自动双向同步。',
+    '【跨设备】将整个文件夹完整拷贝到另一台设备后同样挂载；或用「导出离线包」得到 ZIP，解压后双击 index.html 即可运行并挂载该目录。',
     '',
     '【目录说明】',
-    '  使用说明.txt     本说明文件',
-    '  manifest.json    程序索引（版本、数据条数、目录说明），无需手动修改',
-    '  01-项目档案/     每个项目一个 JSON 文件，保存项目元数据与进展文字',
-    '  02-进展附件/     按「项目 / 第N次进展」分目录存放原始附件，可直接双击打开查看',
-    '  03-业务清单/     任务、行程、通讯录、操作记录 JSON',
-    '  04-系统配置/     个人资料、系统元信息、单位选项、行程类型 JSON',
-    '  05-区情资料/     区情文档与标签配置 JSON',
+    '  使用说明.txt       本说明文件',
+    '  数据包索引.json     程序签名、版本与数据计数（程序使用，请勿修改或删除）',
+    '  项目档案/          每个项目一个文件夹，目录名即「序号-项目名称」',
+    '    ├─ 项目信息.json  项目元数据与历次进展文字（不含附件正文）',
+    '    └─ 进展附件/      按「第N次进展-日期」分目录，直接存放原格式附件，双击即可用本机软件打开',
+    '  业务清单/          任务、行程、通讯录、操作记录',
+    '  系统配置/          个人资料、系统元信息、单位选项、行程类型',
+    '  区情资料/          区情文档与标签配置',
+    '  安全备份/          覆盖、导入或清空前的元数据快照；已移除附件归档于此',
     '',
-    '【兼容说明】旧版 data/ 目录仍可正常读取；确认不需要后可自行删除旧 data/ 目录备份。',
-    '【注意事项】请勿重命名或移动文件夹内部文件，否则附件可能无法对应到所属进展。'
+    '【数据安全】',
+    '  1. 程序只识别带有本版本「数据包索引.json」的文件夹，不会把普通文件夹当数据包写入。',
+    '  2. 程序不会自动删除本文件夹中的任何文件；删除附件后原文件仍保留在磁盘，需清理时可手动删除，或使用「整理已移除附件」将其归档到 安全备份/。',
+    '  3. 每次覆盖、导入或清空数据前，会自动把元数据快照写入 安全备份/（最多保留 10 份），附件本体仍在原位置，可随时恢复。',
+    '  4. 请勿手动重命名或移动「项目档案/」内的附件，否则程序无法将其对应回所属进展。'
   ].join('\n') });
   return entries;
 }
+async function verifyFSPack(root) {
+  const idx = await readPathJSON(root, FS_INDEX);
+  if (!idx || idx.app !== FS_APP_TAG || Number(idx.schema) !== FS_SCHEMA_VER)
+    throw new Error('该文件夹不是本工作台 v' + FS_SCHEMA_VER + ' 数据包（缺少或版本不符的「' + FS_INDEX + '」）。为保护你的文件，已取消挂载。');
+  return idx;
+}
+async function fsIsEmpty(root) {
+  try { for await (const _ of root.entries()) return false; return true; } catch (e) { return false; }
+}
+/* 轻量元数据快照：附件正文不重复备份（原格式文件仍在磁盘且不会被自动删除） */
+const stripAttData = db => {
+  const c = JSON.parse(JSON.stringify(db));
+  (c.projects || []).forEach(p => (p.progress || []).forEach(g => (g.files || []).forEach(f => { delete f.data; })));
+  (c.intelDocs || []).forEach(d => { delete d.fileData; });
+  return c;
+};
+const FS_BACKUP_TAGS = new Map();
+async function fsBackup(tag, force) {
+  if (!fsHandle || storeMode !== 'fs') return;
+  const last = FS_BACKUP_TAGS.get(tag) || 0;
+  if (!force && now() - last < 60000) return;
+  FS_BACKUP_TAGS.set(tag, now());
+  const bdir = await ensureDirPath(fsHandle, FS.backup);
+  const stamp = dstr(now()).replace(/-/g, '') + '-' + String(now() % 1000000).padStart(6, '0');
+  const name = safeFsName(tag) + '-' + stamp + '.json';
+  await writeFile(bdir, name, JSON.stringify({ app: FS_APP_TAG, backupAt: now(), tag, db: stripAttData(DB) }, null, 2));
+  /* 仅清理本程序按固定格式生成的旧快照，最多保留 10 份，绝不动其它文件 */
+  const mine = [];
+  for await (const [fn, fh] of bdir.entries()) {
+    if (fh.kind === 'file' && /^(init|save|import|clear|restore|disconnect|prune)-\d{8}-\d{6}\.json$/.test(fn))
+      mine.push({ fn, t: fh.lastModified || 0 });
+  }
+  mine.sort((a, b) => b.t - a.t);
+  for (const x of mine.slice(10)) { try { await bdir.removeEntry(x.fn); } catch (_) {} }
+}
+async function hydrateAttFromFS() {
+  for (const p of (DB.projects || [])) for (const g of (p.progress || [])) for (const f of (g.files || [])) {
+    if (!f.ref || !isSafeFSPath(f.ref)) continue;
+    const bytes = await readPathBytes(fsHandle, f.ref);
+    if (bytes) f.data = bytesToDataUrl(new Uint8Array(bytes), f.type);
+  }
+}
 async function loadFromFS() {
+  await verifyFSPack(fsHandle);
   const d = DEFAULT_DB();
-  const hasNew = await dirExists(fsHandle, FS.projects);
-  let base, pDir;
-  if (hasNew) pDir = await subDir(fsHandle, FS.projects);
-  else if (await dirExists(fsHandle, FS_DATA_DIR)) { base = await subDir(fsHandle, FS_DATA_DIR); pDir = await subDir(base, 'projects'); }
-  else { base = fsHandle; pDir = await subDir(base, 'projects'); }
-  for await (const [name, h] of pDir.entries()) {
-    if (h.kind === 'file' && name.endsWith('.json')) {
-      try { const p = JSON.parse(await h.getFile().then(f => f.text())); if (p && p.id) d.projects.push(p); } catch (_) {}
-    }
+  const pRoot = await subDir(fsHandle, FS.projects);
+  for await (const [pname, ph] of pRoot.entries()) {
+    if (ph.kind !== 'directory') continue;
+    const p = await readJSON(ph, '项目信息.json');
+    if (p && p.id) d.projects.push(p);
   }
-  const rj = name => hasNew ? readPathJSON(fsHandle, name) : readJSON(base, name);
-  d.tasks    = (await rj(FS.files.tasks)) || [];
-  d.schedule = (await rj(FS.files.schedule)) || [];
-  d.contacts = (await rj(FS.files.contacts)) || [];
-  d.logs     = (await rj(FS.files.logs)) || [];
-  d.meta     = (await rj(FS.files.meta)) || d.meta;
-  d.profile  = Object.assign(DEFAULT_PROFILE(), (await rj(FS.files.profile)) || {});
-  d.cats     = (await rj(FS.files.cats)) || d.cats;
-  d.schTypes = (await rj(FS.files.schTypes)) || d.schTypes;
-  if (hasNew) {
-    d.intelDocs   = (await rj(FS.files.intelDocs)) || [];
-    d.intelTabs   = (await rj(FS.files.intelTabs)) || {};
-    d.intelTabsDef = (await rj(FS.files.intelTabsDef)) || d.intelTabsDef;
-    /* v3：按项目 JSON 中的 ref 精确还原附件（目录可读、文件名即原名） */
-    for (const p of d.projects) for (const g of (p.progress || [])) for (const f of (g.files || [])) {
-      if (!f.ref) continue;
-      const bytes = await readPathBytes(fsHandle, f.ref);
-      if (bytes) f.data = bytesToDataUrl(bytes, f.type);
-    }
-  } else {
-    const iDir = await subDir(base, 'intel');
-    d.intelDocs = (await readJSON(iDir, 'docs.json')) || [];
-    d.intelTabs = (await readJSON(iDir, 'tabs.json')) || {};
-    d.intelTabsDef = (await readJSON(iDir, 'tabsDef.json')) || d.intelTabsDef;
-    const attDir = await subDir(base, FS_ATT_DIR);
-    for await (const [pid, ph] of attDir.entries()) {
-      if (ph.kind !== 'directory') continue;
-      const p = d.projects.find(x => x.id === pid); if (!p) continue;
-      for await (const [pgid, gh] of ph.entries()) {
-        if (gh.kind !== 'directory') continue;
-        const g = (p.progress || []).find(x => String(x.id || x.ts) === pgid); if (!g) continue;
-        for await (const [fname, fh] of gh.entries()) {
-          if (fh.kind !== 'file') continue;
-          const fid = fname.split('__')[0];
-          const f = (g.files || []).find(x => x.id === fid); if (!f) continue;
-          const bytes = new Uint8Array(await (await fh.getFile()).arrayBuffer());
-          f.data = bytesToDataUrl(bytes, f.type);
-        }
-      }
-    }
-  }
+  d.tasks      = (await readPathJSON(fsHandle, FS.tasks)) || [];
+  d.schedule   = (await readPathJSON(fsHandle, FS.schedule)) || [];
+  d.contacts   = (await readPathJSON(fsHandle, FS.contacts)) || [];
+  d.logs       = (await readPathJSON(fsHandle, FS.logs)) || [];
+  d.meta       = (await readPathJSON(fsHandle, FS.meta)) || d.meta;
+  d.profile    = Object.assign(DEFAULT_PROFILE(), (await readPathJSON(fsHandle, FS.profile)) || {});
+  d.cats       = (await readPathJSON(fsHandle, FS.cats)) || d.cats;
+  d.schTypes   = (await readPathJSON(fsHandle, FS.schTypes)) || d.schTypes;
+  d.intelDocs  = (await readPathJSON(fsHandle, FS.intelDocs)) || [];
+  d.intelTabs  = (await readPathJSON(fsHandle, FS.intelTabs)) || {};
+  d.intelTabsDef = (await readPathJSON(fsHandle, FS.intelTabsDef)) || d.intelTabsDef;
   DB = d;
   ensureSchema();
+  await hydrateAttFromFS();
 }
 async function writeToFS() {
   const entries = buildFSPayload();
-  const attPrefix = FS.atts + '/';
-  const attSet = new Set(entries.filter(e => e.path.startsWith(attPrefix)).map(e => e.path));
+  await fsBackup('save');
   for (const e of entries) {
-    const parts = e.path.split('/');
-    const fname = parts.pop();
+    if (!isSafeFSPath(e.path)) throw new Error('拒绝写入越界路径：' + e.path);
+    const parts = e.path.split('/'), fname = parts.pop();
     const dir = await ensureDirPath(fsHandle, parts.join('/'));
     const bytes = typeof e.data === 'string' ? new TextEncoder().encode(e.data) : e.data;
-    if (e.path.startsWith(attPrefix)) {
+    if (e.path.includes('/进展附件/')) {
       try {
         const ex = await dir.getFileHandle(fname);
         if ((await ex.getFile()).size === bytes.length) continue;   // 附件未变则跳过写入
@@ -3619,34 +3553,71 @@ async function writeToFS() {
     }
     await writeFile(dir, fname, bytes);
   }
-  /* 清理本应用 v3 附件目录内已删除的附件，避免同步残留；旧 data/ 目录保留不删 */
-  if (await dirExists(fsHandle, FS.atts)) {
-    const attRoot = await fsHandle.getDirectoryHandle(FS.atts);
-    for await (const [pid, ph] of attRoot.entries()) {
-      if (ph.kind !== 'directory') continue;
-      for await (const [pgid, gh] of ph.entries()) {
-        if (gh.kind !== 'directory') continue;
-        for await (const [fname] of gh.entries()) {
-          if (!attSet.has(attPrefix + pid + '/' + pgid + '/' + fname)) {
-            try { await gh.removeEntry(fname); } catch (_) {}
-          }
-        }
-      }
+  /* 注意：此处绝不调用 removeEntry 删除任何业务文件或附件，防止误删用户数据 */
+}
+/* 显式「整理已移除附件」：仅将不再被项目引用的附件移动到 安全备份/已移除附件/，并先备份 */
+async function pruneRemovedAttachments() {
+  if (!fsHandle || storeMode !== 'fs') return toast('请先连接本地文件夹');
+  const entries = buildFSPayload();
+  const attSet = new Set(entries.filter(e => e.path.includes('/进展附件/')).map(e => e.path));
+  const removed = [];
+  const pRoot = await subDir(fsHandle, FS.projects);
+  const scan = async (dir, prefix) => {
+    for await (const [name, h] of dir.entries()) {
+      const path = prefix + '/' + name;
+      if (h.kind === 'directory') await scan(h, path);
+      else if (path.includes('/进展附件/') && !attSet.has(path)) removed.push({ dir, name, path });
     }
-  }
+  };
+  await scan(pRoot, FS.projects);
+  if (!removed.length) return toast('没有需要整理的失效附件，磁盘上的附件均已对应到进展');
+  return await confirmAction('发现 ' + removed.length + ' 个不再被项目进展引用的附件文件。确认将它们移动到「安全备份/已移除附件/」归档吗？原位置会被移走，但不会直接删除。', async () => {
+    await fsBackup('prune', true);
+    let ok = 0;
+    for (const r of removed) {
+      const destRel = FS.backup + '/已移除附件/' + r.path;
+      const parts = destRel.split('/'), fname = parts.pop();
+      const destDir = await ensureDirPath(fsHandle, parts.join('/'));
+      try {
+        const bytes = new Uint8Array(await (await r.dir.getFileHandle(r.name)).getFile().then(f => f.arrayBuffer()));
+        await writeFile(destDir, fname, bytes);
+        await r.dir.removeEntry(r.name);
+        ok++;
+      } catch (e) {}
+    }
+    toast('已归档 ' + ok + ' 个失效附件到「安全备份/已移除附件/」，未直接删除');
+  });
 }
 async function connectFS() {
   if (!HAS_FS) return toast('当前浏览器不支持直连本地目录，已使用「浏览器本地存储 + 导出/导入数据包」');
+  let h;
+  try { h = await window.showDirectoryPicker({ mode: 'readwrite' }); }
+  catch (e) { if (e.name !== 'AbortError') toast('目录授权失败：' + e.message); return; }
   try {
-    fsHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+    fsHandle = h;
+    await verifyFSPack(h);
     await loadFromFS();
     storeMode = 'fs';
     snapshot = JSON.stringify(DB);
     dirty = false;
     setSaveState('saved');
     render();
-    toast('已连接本地文件夹（01-项目档案 / 02-进展附件 等语义目录），改动将自动双向同步');
-  } catch (e) { if (e.name !== 'AbortError') toast('目录授权失败：' + e.message); }
+    toast('已连接本工作台 v' + FS_SCHEMA_VER + ' 数据包，附件以原格式存放在项目档案内，改动自动双向同步');
+  } catch (e) {
+    fsHandle = null;
+    if (await fsIsEmpty(h)) {
+      return confirmAction('所选文件夹为空，是否在此初始化本工作台 v' + FS_SCHEMA_VER + ' 数据包？（仅创建规范目录与索引，不改动其它位置）', async () => {
+        fsHandle = h; storeMode = 'fs';
+        DB = DEFAULT_DB(); ensureSchema();
+        await writeToFS();
+        await fsBackup('init', true);
+        snapshot = JSON.stringify(DB); dirty = false; setSaveState('saved');
+        render();
+        toast('已在本文件夹初始化 v' + FS_SCHEMA_VER + ' 数据包，可载入示例数据或新建项目');
+      });
+    }
+    toast(e.message || '挂载失败');
+  }
 }
 /* 极简 ZIP（store 模式 + UTF-8 文件名）：零依赖导出完整离线包，可拷贝至任意设备解压使用 */
 const CRC_TBL = (() => { const t = new Uint32Array(256);
@@ -3687,7 +3658,7 @@ function exportOfflinePack() {
   const a = el('a', { href: URL.createObjectURL(blob), download: '招商工作台-离线包-' + dstr(now()) + '.zip' });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-  toast('已导出完整离线包（含程序、数据与 ' + entries.filter(e => e.path.includes('/' + FS_ATT_DIR + '/')).length + ' 个附件），解压后挂载 data 目录即可跨设备使用');
+  toast('已导出完整离线包（含程序、v' + FS_SCHEMA_VER + ' 数据包与 ' + entries.filter(e => e.path.includes('/进展附件/')).length + ' 个原格式附件），解压后双击 index.html 并挂载该目录即可跨设备使用');
 }
 function exportPack() {
   const blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' });
@@ -3706,10 +3677,11 @@ function importPack(file) {
   };
   r.readAsText(file);
 }
-function applyImport(d) {
+async function applyImport(d) {
   try {
+    await fsBackup('import', true);
     if (!d || !Array.isArray(d.projects)) throw new Error('数据包格式不符');
-    mutate(() => { DB = Object.assign(DEFAULT_DB(), d); DB.isDemo = false;
+    mutate(() => { DB = Object.assign(DEFAULT_DB(), d);
       if (!Array.isArray(DB.cats) || !DB.cats.length) DB.cats = CATS.slice();
       if (!DB.intelTabs || typeof DB.intelTabs !== 'object' || Array.isArray(DB.intelTabs)) DB.intelTabs = {};
       ensureSchema(); },
@@ -3767,184 +3739,193 @@ async function loadAll() {
   if (migrated) { dirty = true; saveNow(); }              // 迁移结果立即落盘
 }
 
-/* ---------- 示例数据（显式加载，与真实数据分 key / 打标） ---------- */
+/* ---------- 全新示例数据（显式载入，虚构脱敏） ---------- */
 function loadDemo() {
   const t = now(), DAY = 86400000;
   const dd = n => dstr(t + DAY * n);
-  const today = new Date(t), dow = (today.getDay() + 6) % 7;                 // 0 = 周一
+  const today = new Date(t), dow = (today.getDay() + 6) % 7;
   const mon = new Date(today.getFullYear(), today.getMonth(), today.getDate() - dow);
   const wd = n => dstr(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + n).getTime());
   const sameWeek = (a, b) => Boolean(a && b) && new Date(a).getMonth() === today.getMonth();
   const spanA = sameWeek(wd(1), wd(3)) ? wd(1) : dd(1);
   const spanB = sameWeek(wd(1), wd(3)) ? wd(3) : dd(2);
-  const mkFile = (id, name, text) => ({ id, name, type: 'text/plain;charset=utf-8',
-    size: new Blob([text]).size, data: dataUrlText(text), addedAt: t - DAY });
+  const mkFile = (id, name, mime, text) => ({ id, name, type: mime,
+    size: new Blob([text]).size, data: 'data:' + mime + ';base64,' + btoa(unescape(encodeURIComponent(text))), addedAt: t - DAY });
   const P = (o) => {
     const st = (o && o.stage) || STAGES[0];
-    return Object.assign({ id: uid('proj'), key: false, stage: STAGES[0], origin: '江苏',
+    return Object.assign({ id: uid('proj'), key: false, stage: STAGES[0], origin: '浙江',
       originCountry: '', investorNature: '民营企业', investorBg: '以上都不是', investorInfo: '',
       biz: '', demand: '', tech: '', prospect: '', pros: '', ind335: '数字经济', indCat: '科技信息服务',
       investAmount: '', carrierPlan: '', revenue: '', tax: '', employ: '',
       talkTime: '', landTime: '', pauseTime: '', source: '', sourceRef: null,
-      depts: [], progress: [], contacts: [], created: t - DAY * 30, updated: t - DAY }, o, {
-      talkTime: (o && o.talkTime) || (['在谈', '落地', '暂停'].includes(st) ? dstrLocal(t - DAY * 12) : ''),
-      landTime: (o && o.landTime) || (st === '落地' ? dstrLocal(t - DAY * 3) : ''),
-      pauseTime: (o && o.pauseTime) || (st === '暂停' ? dstrLocal(t - DAY * 2) : '')
+      depts: [], progress: [], contacts: [], created: t - DAY * 28, updated: t - DAY }, o, {
+      talkTime: (o && o.talkTime) || (['在谈', '落地', '暂停'].includes(st) ? dstr(t - DAY * 11) : ''),
+      landTime: (o && o.landTime) || (st === '落地' ? dstr(t - DAY * 4) : ''),
+      pauseTime: (o && o.pauseTime) || (st === '暂停' ? dstr(t - DAY * 2) : '')
     });
   };
   const pg = (text, ago, extra) => Object.assign({ id: uid('pg'), ts: t - DAY * ago, text, files: [] }, extra || {});
   const d = DEFAULT_DB();
-  d.isDemo = true;
   d.schTypes = DEFAULT_SCH_TYPES().concat([{ name: '接待', color: '#e06a7c', ico: ICO.team }]);
   d.profile = { name: 'Evan', avatar: '', org: '区投资促进部门', duty: '招商专员',
     tel: '0755-00000010', email: 'evan@example.com', contactId: 'ct_101' };
   d.projects = [
-    P({ id:'proj_001', name:'星澜智能制造基地', investor:'星澜智能集团', stage:'在谈', key:true, origin:'江苏',
+    P({ id:'proj_001', name:'云屿空港冷链枢纽', investor:'云屿港务集团', stage:'在谈', key:true, origin:'福建',
       investorNature:'民营企业', investorBg:'中国500强',
-      investorInfo:'投资方（或上溯第 2 层）星澜控股为上市公司；区域总部为二级总部。',
-      biz:'建设高端装备智能制造基地，含研发中心与中试产线。', demand:'需连片产业用地约 200 亩及人才公寓配套。',
-      tech:'拥有发明专利 86 项，参与 3 项行业标准制定。', prospect:'达产后预计年营收 18 亿元，带动上下游集聚。',
-      pros:'优势：产业链带动强；风险：供地指标与环评周期较长。',
-      ind335:'先进半导体材料', indCat:'高端装备', investAmount:126000, revenue:180000, tax:12000, employ:860,
-      carrierPlan:'临港智造园 A 区',
-      depts:[{ name:'区自然资源局', contacts:[{ name:'（示例）李科', phone:'0755-00000002', contactId:'ct_003' }] },
-             { name:'区生态环境部门', contacts:[{ name:'（示例）陈工', phone:'0755-00000003', contactId:'ct_005' }] }],
-      progress:[pg('**最新情况**：已完成第二次现场踏勘，供地指标待自然资源局确认；投资意向书与用地需求清单已归档。', 1, { fileRefs:['pf_001a','pf_001b'] }),
-                pg('与投资方召开视频会，明确用地需求与建设时序。', 6),
-                pg('<ul><li>通过行业协会获取项目线索</li><li>初步判断符合 3+3+5 产业方向</li></ul>', 20)] }),
-    P({ id:'proj_002', name:'云启生物医药中试平台', investor:'云启生物', stage:'在谈', origin:'上海',
-      investorNature:'民营企业', investorBg:'知名基金', biz:'建设 GMP 中试平台与检测实验室。',
-      demand:'关注中试空间层高、蒸汽与危废处置通道。', tech:'核心团队来自知名药企，具备 12 项在研管线。',
-      prospect:'可补齐本区生物医药中试环节短板。', pros:'优势：补链；风险：环评审批不确定。',
-      ind335:'生物医药', indCat:'生物医药及医疗器械', investAmount:42000, revenue:56000, tax:4800, employ:320,
-      carrierPlan:'科创中心 B 座', progress:[pg('**最新情况**：企业方关注 GMP 中试空间与环评通道。', 2)] }),
-    P({ id:'proj_003', name:'禾木冷链区域总部', investor:'禾木供应链', stage:'落地', origin:'广东',
-      investorBg:'中国民营500强', biz:'建设区域冷链分拨中心与结算总部。', demand:'需临近高速出口的物流用地。',
-      tech:'自研冷链温控调度系统，覆盖 200+ 网点。', prospect:'辐射周边城市群，年周转量约 60 万吨。',
-      pros:'优势：已过会；风险：无重大风险。', ind335:'商贸航运', indCat:'现代物流',
-      investAmount:80000, revenue:96000, tax:7200, employ:540, carrierPlan:'临港物流园 3 号地块',
-      progress:[pg('**最新情况**：协议条款已过会并完成盖章。', 3), pg('完成选址确认与条款会商。', 12)] }),
-    P({ id:'proj_004', name:'曜芯半导体封测项目', investor:'曜芯半导体', stage:'线索', key:true, origin:'海外',
-      originCountry:'新加坡', investorNature:'外资企业', investorBg:'世界500强',
-      investorInfo:'投资方（或上溯第 1 层）曜芯国际为外企；拟设中国区三级总部。',
-      biz:'建设晶圆级封装与测试产线。', demand:'需稳定电力供应与高纯水配套。',
-      tech:'掌握先进封装工艺，客户覆盖头部芯片设计企业。', prospect:'落地后可形成集成电路封测环节支撑。',
-      pros:'优势：投资强度高；风险：外资备案与用地指标。', ind335:'先进半导体材料', indCat:'新一代信息技术',
-      investAmount:200000, revenue:260000, tax:21000, employ:1200, carrierPlan:'待定',
-      progress:[pg('**最新情况**：通过行业协会获取线索，已收到外资备案材料清单。', 5, { fileRefs:['pf_004a'] })] }),
-    P({ id:'proj_005', name:'绿能储能系统集成', investor:'绿能科技', stage:'落地', origin:'浙江',
-      investorBg:'国家部委认定的行业领军企业', biz:'储能系统集成与电池模组组装。',
-      demand:'需标准厂房约 3 万㎡。', tech:'拥有液冷储能专利 34 项。', prospect:'契合本区新能源产业方向。',
-      pros:'优势：厂房已落实；风险：设备进口周期。', ind335:'其他', indCat:'新能源',
-      investAmount:65000, revenue:88000, tax:6400, employ:410, carrierPlan:'科创中心 A 座',
-      progress:[pg('**最新情况**：装修进场，设备清单已提交。', 2)] }),
-    P({ id:'proj_006', name:'数澜跨境数字服务', investor:'数澜科技', stage:'线索', origin:'北京',
-      investorBg:'上市公司', ind335:'数字经济', indCat:'科技信息服务', investAmount:18000, revenue:24000, tax:1900, employ:180,
-      biz:'跨境数据服务与合规咨询平台。', demand:'需办公载体与数据通道支持。',
-      prospect:'可服务本区外贸企业数字化合规。', progress:[pg('初步接洽，等待企业方提供商业计划书。', 4)] }),
-    P({ id:'proj_007', name:'辰星商业航天部件', investor:'辰星航天', stage:'在谈', origin:'中国香港',
+      investorInfo:'投资方（或上溯第 2 层）云屿控股为上市公司；拟设区域总部为二级总部。',
+      biz:'建设临近空港的温控仓储与跨境生鲜分拨中心。', demand:'需约 180 亩物流用地及冷库专线供电。',
+      tech:'自研全程温控溯源系统，服务 120 余家冷链客户。', prospect:'达产后年周转量约 45 万吨，带动空港冷链集聚。',
+      pros:'优势：与空港货源协同强；风险：供地节奏与环评周期。',
+      ind335:'商贸航运', indCat:'现代物流', investAmount:118000, revenue:152000, tax:10500, employ:720,
+      carrierPlan:'空港物流园 B 区',
+      depts:[{ name:'区自然资源局', contacts:[{ name:'（示例）林科长', phone:'0755-00000002', contactId:'ct_003' }] },
+             { name:'区生态环境部门', contacts:[{ name:'（示例）许工', phone:'0755-00000003', contactId:'ct_005' }] }],
+      contacts:[{ id:'ct_001', name:'（示例）唐经理', org:'云屿港务集团', duty:'投资拓展负责人', tel:'0592-00000001', mobile:'13800000001', email:'tang@example.com' }],
+      progress:[pg('**最新情况**：完成空港地块二次踏勘，供地指标待自然资源局反馈；用地需求清单与踏勘纪要已归档。', 1,
+        { files:[mkFile('pf_001a', '用地需求清单.csv', 'text/csv;charset=utf-8', '指标,数值,单位\n用地面积,180,亩\n冷库容量,12,万吨\n专线供电,35,千伏\n'),
+                 mkFile('pf_001b', '踏勘纪要.txt', 'text/plain;charset=utf-8', '空港冷链枢纽踏勘纪要（示例）\n1. 地块地势平整，临近货运通道。\n2. 需预留扩建与查验场地。\n')] }),
+                pg('与投资方召开线上会，明确冷库层高与查验区布局。', 6),
+                pg('<ul><li>通过行业协会获取项目线索</li><li>初判契合 3+3+5 商贸航运方向</li></ul>', 19)] }),
+    P({ id:'proj_002', name:'瀚海合成生物制造基地', investor:'瀚海生物科技', stage:'在谈', origin:'上海',
+      investorNature:'民营企业', investorBg:'知名基金', biz:'合成生物发酵与绿色化学品中试放大。',
+      demand:'需蒸汽、高纯水与危废处置配套。', tech:'核心团队来自知名科研院所，具备 9 项在研管线。',
+      prospect:'补齐本区生物制造中试环节。', pros:'优势：技术壁垒高；风险：环评审批周期。',
+      ind335:'生物医药', indCat:'生物医药及医疗器械', investAmount:46000, revenue:62000, tax:5100, employ:340,
+      carrierPlan:'科创中心 B 座', contacts:[{ id:'ct_006', name:'（示例）邵总监', org:'瀚海生物科技', duty:'战略发展总监', tel:'021-00000001', mobile:'13800000006', email:'shao@example.com' }],
+      progress:[pg('**最新情况**：企业方关注发酵中试载体层高与蒸汽接入条件。', 2)] }),
+    P({ id:'proj_003', name:'启明智能网联测试中心', investor:'启明汽车研究院', stage:'落地', origin:'广东',
+      investorBg:'中国民营500强', biz:'建设智能网联封闭测试场与仿真实验室。', demand:'需靠近高速出口的测试场地。',
+      tech:'具备 L4 级自动驾驶测试资质与仿真平台。', prospect:'服务区域整车与零部件企业测试需求。',
+      pros:'优势：已过会；风险：无重大风险。', ind335:'汽车制造', indCat:'智能网联汽车',
+      investAmount:83000, revenue:99000, tax:7400, employ:510, carrierPlan:'智造园 3 号地块',
+      progress:[pg('**最新情况**：投资协议已完成签章，测试场围栏施工启动。', 3), pg('完成选址确认与条款会商。', 11)] }),
+    P({ id:'proj_004', name:'曜石先进陶瓷材料', investor:'曜石新材料', stage:'线索', key:true, origin:'海外',
+      originCountry:'日本', investorNature:'外资企业', investorBg:'世界500强',
+      investorInfo:'投资方（或上溯第 1 层）曜石株式会社为外企；拟设中国区三级总部。',
+      biz:'高纯氮化硅陶瓷基板与精密结构件量产。', demand:'需稳定电力、高纯水与洁净厂房。',
+      tech:'掌握烧结与精密加工工艺，客户覆盖头部功率器件厂。', prospect:'支撑本区第三代半导体配套。',
+      pros:'优势：投资强度高；风险：外资备案与用能指标。', ind335:'先进半导体材料', indCat:'新一代信息技术',
+      investAmount:186000, revenue:240000, tax:19500, employ:1050, carrierPlan:'待定',
+      progress:[pg('**最新情况**：经行业协会引荐获取线索，已收到外资备案材料清单。', 5,
+        { files:[mkFile('pf_004a', '外资备案材料清单.html', 'text/html;charset=utf-8',
+          '<!DOCTYPE html><meta charset="utf-8"><h2>外资备案材料清单（示例）</h2><ol><li>投资方主体证明</li><li>章程与董事会决议</li><li>项目可行性说明</li><li>用能与环境评估表</li></ol>')] })] }),
+    P({ id:'proj_005', name:'风梧海上风电运维总部', investor:'风梧新能源', stage:'落地', origin:'山东',
+      investorNature:'国有企业', investorBg:'央企', biz:'海上风电场运维调度与备件基地。',
+      demand:'需临近码头岸线与大件运输通道。', tech:'拥有海上运维船队与远程状态监测平台。',
+      prospect:'服务周边海上风电集群。', pros:'优势：岸线已落实；风险：码头审批。',
+      ind335:'新能源', indCat:'新能源', investAmount:142000, revenue:196000, tax:16200, employ:880,
+      carrierPlan:'临港智造园 C 区', progress:[pg('**最新情况**：已签约落地，正在办理岸线使用审批。', 4)] }),
+    P({ id:'proj_006', name:'拾光数字文旅平台', investor:'拾光文化科技', stage:'线索', origin:'北京',
+      investorBg:'上市公司', ind335:'数字经济', indCat:'科技信息服务', investAmount:16000, revenue:22000, tax:1700, employ:150,
+      biz:'沉浸式文旅内容与票务数据中台。', demand:'需办公载体与文旅场景协同。',
+      prospect:'可联动本区文旅资源提升消费转化。', progress:[pg('初次接洽，等待企业提交商业计划书。', 4)] }),
+    P({ id:'proj_007', name:'星弦低空飞行器总装', investor:'星弦航空科技', stage:'在谈', origin:'四川',
       investorNature:'民营企业', investorBg:'国家部委认定的行业领军企业',
-      ind335:'商业航天', indCat:'航空航天', investAmount:96000, revenue:120000, tax:9800, employ:620,
-      carrierPlan:'临港智造园 B 区', biz:'火箭发动机精密部件制造。', demand:'需高规格厂房与特殊工艺配套。',
-      tech:'具备宇航级精密加工能力。', prospect:'填补商业航天配套空白。',
+      ind335:'低空经济', indCat:'航空航天', investAmount:92000, revenue:118000, tax:9200, employ:580,
+      carrierPlan:'临港智造园 A 区', biz:'轻型电动垂直起降飞行器总装与试飞。', demand:'需高规格厂房与低空试飞空域。',
+      tech:'具备适航取证经验与飞控自研能力。', prospect:'填补区域低空制造整机环节空白。',
       progress:[pg('**最新情况**：已完成首轮技术尽调，进入条款磋商。', 1)] }),
-    P({ id:'proj_008', name:'轻舟低空物流示范', investor:'轻舟智能', stage:'在谈', origin:'四川',
-      investorBg:'以上都不是', ind335:'低空经济', indCat:'高端装备', investAmount:32000, revenue:41000, tax:3300, employ:260,
-      carrierPlan:'待定', biz:'无人机低空配送示范运营。', demand:'需起降点与空域协调。',
-      prospect:'可作为低空经济应用场景示范。', progress:[pg('与空管部门沟通示范空域可行性。', 7)] }),
-    P({ id:'proj_009', name:'安澜工业软件研发中心', investor:'安澜数科', stage:'在谈', origin:'湖北',
+    P({ id:'proj_008', name:'青禾功能农业产业园', investor:'青禾农业集团', stage:'在谈', origin:'湖北',
+      investorBg:'以上都不是', ind335:'现代农业', indCat:'食品与农产品加工', investAmount:29000, revenue:38000, tax:2800, employ:230,
+      carrierPlan:'待定', biz:'功能农产品精深加工与冷链配送。', demand:'需农业用地与加工厂房配套。',
+      prospect:'可作为区内外农产品加工示范。', progress:[pg('与农业农村部门沟通用地与加工许可可行性。', 7)] }),
+    P({ id:'proj_009', name:'澜图工业检测仪器', investor:'澜图精测', stage:'在谈', origin:'江苏',
       investorNature:'民营企业', investorBg:'上市公司', ind335:'科技服务', indCat:'科技信息服务',
-      investAmount:28000, revenue:36000, tax:2900, employ:240, carrierPlan:'科创中心 A 座',
-      biz:'工业互联网平台与工业软件研发中心。', demand:'需研发办公载体与算力补贴政策支持。',
-      tech:'拥有 42 项软件著作权，服务 3 家头部制造企业。', prospect:'补强本区工业软件短板。',
-      progress:[pg('**最新情况**：等待企业提交落地测算表，拟下周实地考察载体。', 3)] }),
-    P({ id:'proj_010', name:'海岳海洋装备总部', investor:'海岳重工', stage:'落地', origin:'山东',
+      investAmount:31000, revenue:42000, tax:3600, employ:270, carrierPlan:'科创中心 A 座',
+      biz:'在线工业视觉检测设备与算法平台研发。', demand:'需研发办公载体与算力补贴支持。',
+      tech:'拥有 38 项发明专利，服务 4 家头部制造企业。', prospect:'补强本区工业检测短板。',
+      progress:[pg('**最新情况**：企业已提交落地测算表，拟下周实地考察载体。', 3)] }),
+    P({ id:'proj_010', name:'恒岳特种钢材深加工', investor:'恒岳冶金', stage:'落地', origin:'河北',
       investorNature:'国有企业', investorBg:'央企', key:true,
-      investorInfo:'投资方（或上溯第 1 层）海岳集团为央企；拟设区域总部（二级总部）。',
-      ind335:'科技服务', indCat:'高端装备', investAmount:150000, revenue:210000, tax:18000, employ:950,
-      carrierPlan:'临港智造园 C 区', biz:'海洋工程装备研发与区域结算总部。',
-      demand:'需沿江码头岸线与大件运输通道。', tech:'拥有国家级实验室与 120 项专利。',
-      prospect:'带动本区海工装备产业链升级。', progress:[pg('**最新情况**：已签约落地，正在推进岸线审批。', 4)] })
+      investorInfo:'投资方（或上溯第 1 层）恒岳集团为央企；拟设区域总部（二级总部）。',
+      ind335:'新材料', indCat:'先进金属材料', investAmount:156000, revenue:215000, tax:17600, employ:920,
+      carrierPlan:'临港智造园 B 区', biz:'特种合金钢材精深加工与区域结算总部。',
+      demand:'需大件物流与专用供电。', tech:'拥有国家级检测中心与 96 项专利。',
+      prospect:'带动本区高端金属材料产业链升级。', progress:[pg('**最新情况**：协议已签约，设备基础施工启动。', 4)] })
   ];
   d.tasks = [
-    { id:'task_001', title:'整理星澜项目供地指标对比表', source:'副局长', sourceName:'（示例）王副局长', projectId:'proj_001', priority:'高', due:dd(2), status:'进行中', records:'已向自然资源局索要最新指标', created:t-DAY*3 },
-    { id:'task_002', title:'起草云启生物医药项目接洽纪要', source:'科长', sourceName:'（示例）赵科', projectId:'proj_002', priority:'中', due:dd(-1), status:'待办', records:'', created:t-DAY*2 },
-    { id:'task_003', title:'汇总本周招商推进情况报局长', source:'局长', sourceName:'（示例）刘局', projectId:'', priority:'高', due:dd(0), status:'待办', records:'', created:t-DAY },
-    { id:'task_004', title:'核对禾木冷链协议盖章版本', source:'副局长', sourceName:'（示例）王副局长', projectId:'proj_003', priority:'中', due:dd(-4), status:'已完成', records:'已核对无差异', created:t-DAY*6, doneAt:t-DAY*3 },
-    { id:'task_005', title:'准备曜芯半导体外资备案材料清单', source:'局长', sourceName:'（示例）刘局', projectId:'proj_004', priority:'高', due:dd(4), status:'进行中', records:'已梳理 6 项材料，清单已附至本次进展', created:t-DAY*2 },
-    { id:'task_006', title:'跟踪绿能储能设备进口进度', source:'科长', sourceName:'（示例）赵科', projectId:'proj_005', priority:'低', due:dd(8), status:'待办', records:'', created:t-DAY },
-    { id:'task_007', title:'联系安澜数科确认实地考察时间', source:'科长', sourceName:'（示例）赵科', projectId:'proj_009', priority:'中', due:dd(1), status:'进行中', records:'已发邀约邮件，等待回复', created:t-DAY },
-    { id:'task_008', title:'准备海岳海洋装备落地服务分工方案', source:'副局长', sourceName:'（示例）王副局长', projectId:'proj_010', priority:'高', due:dd(3), status:'待办', records:'', created:t-DAY*2 },
-    { id:'task_009', title:'更新区情政策条目中的人才公寓口径', source:'', sourceName:'', projectId:'', priority:'低', due:dd(6), status:'待办', records:'', created:t-DAY }
+    { id:'task_001', title:'整理云屿空港供地指标与冷库专线测算', source:'副局长', sourceName:'（示例）陈副局长', projectIds:['proj_001'], projectId:'proj_001', priority:'高', due:dd(2), status:'进行中', records:'已向自然资源局索要最新指标', created:t-DAY*3 },
+    { id:'task_002', title:'起草瀚海合成生物项目接洽纪要', source:'科长', sourceName:'（示例）邹科', projectIds:['proj_002'], projectId:'proj_002', priority:'中', due:dd(-1), status:'待办', records:'', created:t-DAY*2 },
+    { id:'task_003', title:'汇总本周招商推进情况报局长', source:'局长', sourceName:'（示例）宋局', projectIds:['proj_001','proj_007','proj_010'], projectId:'proj_001', priority:'高', due:dd(0), status:'待办', records:'', created:t-DAY },
+    { id:'task_004', title:'核对启明智能网联协议盖章版本', source:'副局长', sourceName:'（示例）陈副局长', projectIds:['proj_003'], projectId:'proj_003', priority:'中', due:dd(-4), status:'已完成', records:'已核对无差异', created:t-DAY*6, doneAt:t-DAY*3 },
+    { id:'task_005', title:'准备曜石新材料外资备案材料清单', source:'局长', sourceName:'（示例）宋局', projectIds:['proj_004'], projectId:'proj_004', priority:'高', due:dd(4), status:'进行中', records:'已梳理 4 项材料，清单已附至本次进展', created:t-DAY*2 },
+    { id:'task_006', title:'跟踪风梧海风码头岸线审批', source:'科长', sourceName:'（示例）邹科', projectIds:['proj_005'], projectId:'proj_005', priority:'低', due:dd(8), status:'待办', records:'', created:t-DAY },
+    { id:'task_007', title:'联系澜图精测确认实地考察时间', source:'科长', sourceName:'（示例）邹科', projectIds:['proj_009'], projectId:'proj_009', priority:'中', due:dd(1), status:'进行中', records:'已发邀约邮件，等待回复', created:t-DAY },
+    { id:'task_008', title:'准备恒岳冶金落地服务分工方案', source:'副局长', sourceName:'（示例）陈副局长', projectIds:['proj_010'], projectId:'proj_010', priority:'高', due:dd(3), status:'待办', records:'', created:t-DAY*2 },
+    { id:'task_009', title:'更新区情政策条目中的人才公寓口径', source:'', sourceName:'', projectIds:[], projectId:'', priority:'低', due:dd(6), status:'待办', records:'', created:t-DAY }
   ];
   d.schedule = [
-    { id:'sch_001', type:'调研', date:dd(2), allDay:'否', time:'09:30', timeEnd:'11:30', place:'临港智造园 · 现场', leaders:'ct_101', projectId:'proj_001', purpose:'陪同走访踏勘供地地块', note:'需带测绘图' },
-    { id:'sch_002', type:'会议', date:dd(0), allDay:'否', time:'14:00', timeEnd:'15:30', place:'区政务中心 302', leaders:'ct_102', projectId:'proj_003', purpose:'协议条款会商', note:'' },
-    { id:'sch_003', type:'出差', date:spanA, dateEnd:spanB, allDay:'否', time:'08:00', timeEnd:'18:00', place:'（示例）外地某市', leaders:'ct_103', projectId:'proj_004', purpose:'赴外地走访目标企业（跨天完整色块示例）', note:'两天一夜；跨天日程在日历上显示为一条连续色块' },
-    { id:'sch_004', type:'会议', date:dd(1), allDay:'是', time:'', timeEnd:'', place:'区会议中心', leaders:'ct_101', projectId:'', purpose:'全区招商工作例会（全天）', note:'全天日程示例' },
-    { id:'sch_005', type:'外勤', date:dd(3), allDay:'否', time:'10:00', timeEnd:'12:00', place:'科创中心 B 座', leaders:'ct_102', projectId:'proj_002', purpose:'陪同查看中试空间层高', note:'' },
-    { id:'sch_006', type:'调研', date:dd(-2), allDay:'否', time:'15:00', timeEnd:'17:00', place:'临港物流园', leaders:'', projectId:'proj_003', purpose:'已落地项目回访', note:'已完成' },
-    { id:'sch_007', type:'会议', date:dd(5), allDay:'否', time:'09:00', timeEnd:'10:30', place:'区投资促进部门 201', leaders:'ct_103', projectId:'proj_007', purpose:'商业航天部件项目技术尽调复盘', note:'' },
-    { id:'sch_008', type:'出差', date:dd(8), dateEnd:dd(9), allDay:'否', time:'07:30', timeEnd:'20:00', place:'（示例）邻省某市', leaders:'ct_101', projectId:'proj_008', purpose:'低空经济示范项目考察', note:'跨天日程示例 2' },
-    { id:'sch_009', type:'接待', date:dd(2), allDay:'否', time:'15:00', timeEnd:'16:30', place:'区投资促进部门 105 会客室', leaders:'ct_103', projectId:'proj_010', purpose:'接待海岳重工投资方来访（自定义类型示例）', note:'自定义「接待」类型与颜色示例' },
-    { id:'sch_010', type:'接待', date:dd(6), allDay:'否', time:'10:00', timeEnd:'11:30', place:'临港智造园 A 区', leaders:'ct_101', projectId:'proj_001', purpose:'接待星澜智能第二轮考察', note:'' },
-    { id:'sch_011', type:'外勤', date:dd(4), allDay:'否', time:'09:00', timeEnd:'11:00', place:'科创中心 A 座', leaders:'ct_102', projectId:'proj_009', purpose:'安澜数科落地载体实地核查', note:'' }
+    { id:'sch_001', type:'调研', date:dd(2), allDay:'否', time:'09:30', timeEnd:'11:30', place:'空港物流园 · 现场', leaders:'ct_101', projectIds:['proj_001'], projectId:'proj_001', purpose:'陪同走访踏勘冷链地块', note:'需带测绘图' },
+    { id:'sch_002', type:'会议', date:dd(0), allDay:'否', time:'14:00', timeEnd:'15:30', place:'区政务中心 302', leaders:'ct_102', projectIds:['proj_003'], projectId:'proj_003', purpose:'启明项目测试场条款会商', note:'' },
+    { id:'sch_003', type:'出差', date:spanA, dateEnd:spanB, allDay:'否', time:'08:00', timeEnd:'18:00', place:'（示例）外地某市', leaders:'ct_103', projectIds:['proj_004','proj_007'], projectId:'proj_004', purpose:'赴外地走访目标企业（跨天完整色块与多项目关联示例）', note:'两天一夜；跨天日程在日历上显示为一条连续色块' },
+    { id:'sch_004', type:'会议', date:dd(1), allDay:'是', time:'', timeEnd:'', place:'区会议中心', leaders:'ct_101', projectIds:[], projectId:'', purpose:'全区招商工作例会（全天）', note:'全天日程示例' },
+    { id:'sch_005', type:'外勤', date:dd(3), allDay:'否', time:'10:00', timeEnd:'12:00', place:'科创中心 B 座', leaders:'ct_102', projectIds:['proj_002'], projectId:'proj_002', purpose:'陪同查看合成生物中试空间层高', note:'' },
+    { id:'sch_006', type:'调研', date:dd(-2), allDay:'否', time:'15:00', timeEnd:'17:00', place:'智造园 3 号地块', leaders:'', projectIds:['proj_003'], projectId:'proj_003', purpose:'已落地项目回访', note:'已完成' },
+    { id:'sch_007', type:'会议', date:dd(5), allDay:'否', time:'09:00', timeEnd:'10:30', place:'区投资促进部门 201', leaders:'ct_103', projectIds:['proj_007','proj_008'], projectId:'proj_007', purpose:'低空经济与功能农业项目专题复盘', note:'' },
+    { id:'sch_008', type:'出差', date:dd(8), dateEnd:dd(9), allDay:'否', time:'07:30', timeEnd:'20:00', place:'（示例）邻省某市', leaders:'ct_101', projectIds:['proj_009'], projectId:'proj_009', purpose:'工业检测仪器企业考察', note:'跨天日程示例 2' },
+    { id:'sch_009', type:'接待', date:dd(2), allDay:'否', time:'15:00', timeEnd:'16:30', place:'区投资促进部门 105 会客室', leaders:'ct_103', projectIds:['proj_010'], projectId:'proj_010', purpose:'接待恒岳冶金投资方来访（自定义类型示例）', note:'自定义「接待」类型与颜色示例' },
+    { id:'sch_010', type:'接待', date:dd(6), allDay:'否', time:'10:00', timeEnd:'11:30', place:'空港物流园 B 区', leaders:'ct_101', projectIds:['proj_001'], projectId:'proj_001', purpose:'接待云屿港务第二轮考察', note:'' },
+    { id:'sch_011', type:'外勤', date:dd(4), allDay:'否', time:'09:00', timeEnd:'11:00', place:'科创中心 A 座', leaders:'ct_102', projectIds:['proj_009'], projectId:'proj_009', purpose:'澜图精测落地载体实地核查', note:'' }
   ];
   d.contacts = [
-    { id:'ct_101', name:'（示例）王副局长', org:'区投资促进部门', duty:'副局长', category:'本部门领导', tel:'0755-00000011', mobile:'13800000011', wechat:'', email:'wang@example.com', note:'分管项目推进', projectIds:['proj_001'], lastContact:t-DAY*2 },
-    { id:'ct_102', name:'（示例）赵科', org:'区投资促进部门', duty:'科长', category:'本部门领导', tel:'0755-00000012', mobile:'', wechat:'', email:'zhao@example.com', note:'综合协调', projectIds:['proj_002'], lastContact:t-DAY },
-    { id:'ct_103', name:'（示例）刘局', org:'区投资促进部门', duty:'局长', category:'本部门领导', tel:'0755-00000013', mobile:'', wechat:'', email:'liu@example.com', note:'', projectIds:['proj_010'], lastContact:0 },
-    { id:'ct_001', name:'（示例）周经理', org:'星澜智能', duty:'投资拓展负责人', category:'企业方', tel:'0755-00000001', mobile:'13800000001', wechat:'', email:'zhou@example.com', note:'项目对接人', projectIds:['proj_001'], lastContact:t-DAY*2 },
-    { id:'ct_002', name:'（示例）招商部', org:'临港智造园', duty:'载体对接与空间统筹', category:'载体方', tel:'0755-00000000', mobile:'', wechat:'', email:'', note:'', projectIds:['proj_001','proj_005'], lastContact:t-DAY },
-    { id:'ct_003', name:'（示例）李科', org:'区自然资源局', duty:'供地指标', category:'委办局', tel:'0755-00000002', mobile:'', wechat:'', email:'', note:'需协调部门', projectIds:['proj_001'], lastContact:t-DAY*5 },
-    { id:'ct_005', name:'（示例）陈工', org:'区生态环境部门', duty:'环评审批', category:'委办局', tel:'0755-00000003', mobile:'', wechat:'', email:'', note:'需协调部门', projectIds:['proj_001'], lastContact:t-DAY*4 },
-    { id:'ct_006', name:'（示例）吴总监', org:'云启生物', duty:'战略发展总监', category:'企业方', tel:'021-00000001', mobile:'13800000006', wechat:'', email:'wu@example.com', note:'', projectIds:['proj_002'], lastContact:t-DAY*3 },
-    { id:'ct_007', name:'（示例）郑主管', org:'禾木供应链', duty:'区域发展主管', category:'企业方', tel:'020-00000002', mobile:'', wechat:'', email:'', note:'', projectIds:['proj_003'], lastContact:t-DAY*6 },
-    { id:'ct_008', name:'（示例）科创中心运营部', org:'科创中心', duty:'载体运营', category:'载体方', tel:'0755-00000004', mobile:'', wechat:'', email:'', note:'', projectIds:['proj_002','proj_005'], lastContact:t-DAY*2 },
-    { id:'ct_009', name:'（示例）孙代表', org:'曜芯半导体', duty:'中国区代表', category:'企业方', tel:'', mobile:'13800000009', wechat:'', email:'sun@example.com', note:'海外项目联络人', projectIds:['proj_004'], lastContact:t-DAY*8 },
-    { id:'ct_010', name:'（示例）钱经理', org:'辰星航天', duty:'投资经理', category:'企业方', tel:'', mobile:'13800000010', wechat:'', email:'', note:'', projectIds:['proj_007'], lastContact:t-DAY*7 },
-    { id:'ct_011', name:'（示例）何处长', org:'区发展和改革部门', duty:'产业规划处', category:'委办局', tel:'0755-00000005', mobile:'', wechat:'', email:'he@example.com', note:'项目立项协调', projectIds:['proj_009','proj_010'], lastContact:t-DAY*3 },
-    { id:'ct_012', name:'（示例）林总', org:'安澜数科', duty:'副总裁', category:'企业方', tel:'027-00000001', mobile:'13800000012', wechat:'', email:'lin@example.com', note:'工业软件项目负责人', projectIds:['proj_009'], lastContact:t-DAY },
-    { id:'ct_013', name:'（示例）高主管', org:'临港物流园', duty:'招商运营主管', category:'载体方', tel:'0755-00000006', mobile:'13800000013', wechat:'', email:'gao@example.com', note:'物流用地对接', projectIds:['proj_003'], lastContact:t-DAY*4 },
-    { id:'ct_014', name:'（示例）冯经理', org:'海岳重工', duty:'投资发展部经理', category:'企业方', tel:'', mobile:'13800000014', wechat:'', email:'feng@example.com', note:'央企区域总部对接', projectIds:['proj_010'], lastContact:t-DAY*2 }
+    { id:'ct_101', name:'（示例）陈副局长', org:'区投资促进部门', duty:'副局长', category:'本部门领导', tel:'0755-00000011', mobile:'13800000011', email:'chen@example.com', note:'分管项目推进', projectIds:['proj_001'], lastContact:t-DAY*2 },
+    { id:'ct_102', name:'（示例）邹科', org:'区投资促进部门', duty:'科长', category:'本部门领导', tel:'0755-00000012', mobile:'', email:'zou@example.com', note:'综合协调', projectIds:['proj_002'], lastContact:t-DAY },
+    { id:'ct_103', name:'（示例）宋局', org:'区投资促进部门', duty:'局长', category:'本部门领导', tel:'0755-00000013', mobile:'', email:'song@example.com', note:'', projectIds:['proj_010'], lastContact:0 },
+    { id:'ct_001', name:'（示例）唐经理', org:'云屿港务集团', duty:'投资拓展负责人', category:'企业方', tel:'0592-00000001', mobile:'13800000001', wechat:'', email:'tang@example.com', note:'项目对接人', projectIds:['proj_001'], lastContact:t-DAY*2 },
+    { id:'ct_002', name:'（示例）空港招商部', org:'空港物流园', duty:'载体对接与空间统筹', category:'载体方', tel:'0755-00000000', mobile:'', email:'', note:'', projectIds:['proj_001','proj_005'], lastContact:t-DAY },
+    { id:'ct_003', name:'（示例）林科长', org:'区自然资源局', duty:'供地指标', category:'委办局', tel:'0755-00000002', mobile:'', email:'', note:'需协调部门', projectIds:['proj_001'], lastContact:t-DAY*5 },
+    { id:'ct_005', name:'（示例）许工', org:'区生态环境部门', duty:'环评审批', category:'委办局', tel:'0755-00000003', mobile:'', email:'', note:'需协调部门', projectIds:['proj_001'], lastContact:t-DAY*4 },
+    { id:'ct_006', name:'（示例）邵总监', org:'瀚海生物科技', duty:'战略发展总监', category:'企业方', tel:'021-00000001', mobile:'13800000006', email:'shao@example.com', note:'', projectIds:['proj_002'], lastContact:t-DAY*3 },
+    { id:'ct_007', name:'（示例）程主管', org:'启明汽车研究院', duty:'区域发展主管', category:'企业方', tel:'020-00000002', mobile:'', email:'', note:'', projectIds:['proj_003'], lastContact:t-DAY*6 },
+    { id:'ct_008', name:'（示例）科创中心运营部', org:'科创中心', duty:'载体运营', category:'载体方', tel:'0755-00000004', mobile:'', email:'', note:'', projectIds:['proj_002','proj_009'], lastContact:t-DAY*2 },
+    { id:'ct_009', name:'（示例）藤原代表', org:'曜石新材料', duty:'中国区代表', category:'企业方', tel:'', mobile:'13800000009', email:'fujiwara@example.com', note:'海外项目联络人', projectIds:['proj_004'], lastContact:t-DAY*8 },
+    { id:'ct_010', name:'（示例）黎经理', org:'星弦航空科技', duty:'投资经理', category:'企业方', tel:'', mobile:'13800000010', email:'', note:'', projectIds:['proj_007'], lastContact:t-DAY*7 },
+    { id:'ct_011', name:'（示例）何处长', org:'区发展和改革部门', duty:'产业规划处', category:'委办局', tel:'0755-00000005', mobile:'', email:'he@example.com', note:'项目立项协调', projectIds:['proj_009','proj_010'], lastContact:t-DAY*3 },
+    { id:'ct_012', name:'（示例）施总', org:'澜图精测', duty:'副总裁', category:'企业方', tel:'025-00000001', mobile:'13800000012', email:'shi@example.com', note:'检测仪器项目负责人', projectIds:['proj_009'], lastContact:t-DAY },
+    { id:'ct_013', name:'（示例）蒋主管', org:'智造园运营部', duty:'招商运营主管', category:'载体方', tel:'0755-00000006', mobile:'13800000013', email:'jiang@example.com', note:'物流与厂房对接', projectIds:['proj_003'], lastContact:t-DAY*4 },
+    { id:'ct_014', name:'（示例）魏经理', org:'恒岳冶金', duty:'投资发展部经理', category:'企业方', tel:'', mobile:'13800000014', email:'wei@example.com', note:'央企区域总部对接', projectIds:['proj_010'], lastContact:t-DAY*2 }
   ];
   d.intelDocs = [
-    { id:'doc_001', tab:'policy', kind:'doc', docType:'policy', title:'重点政策（示例）', updated:t,
-      content:'<h2>重点政策（示例）</h2><p><strong>制造业项目落地扶持</strong></p><ul><li>发文单位：区投资促进部门（示例）</li><li>有效期：至 2027-12（示例）</li><li>要点：按固定资产投资分档给予支持</li></ul><p>具体以正式文件为准。</p>' },
-    { id:'doc_002', tab:'policy', kind:'doc', docType:'minutes', title:'人才配套政策要点（示例）', updated:t-DAY,
+    { id:'doc_001', tab:'policy', kind:'doc', docType:'policy', title:'产业扶持政策要点（示例）', updated:t,
+      content:'<h2>产业扶持政策要点（示例）</h2><p><strong>先进制造业落地支持</strong></p><ul><li>发文单位：区投资促进部门（示例）</li><li>有效期：至 2028-06（示例）</li><li>要点：按固定资产投资分档给予支持</li></ul><p>具体口径以正式文件为准。</p>' },
+    { id:'doc_002', tab:'policy', kind:'doc', docType:'minutes', title:'人才配套口径（示例）', updated:t-DAY,
       content:'<h2>人才配套</h2><table><tr><th>事项</th><th>口径</th></tr><tr><td>人才公寓</td><td>按项目层级配租（示例）</td></tr><tr><td>子女入学</td><td>统筹协调（示例）</td></tr></table>' },
     { id:'doc_006', tab:'policy', kind:'file', title:'产业扶持政策原文（示例）.txt', fileName:'产业扶持政策原文（示例）.txt',
       fileType:'TXT', fileData: dataUrlText('产业扶持政策原文（示例）\n\n第一条 支持先进制造业项目落户，按投资额分档给予奖励。\n第二条 对重点项目给予用地、人才公寓等配套支持。\n'), size: 260, updated:t-DAY*2 },
-    { id:'doc_003', tab:'resource', kind:'doc', docType:'report', title:'资源禀赋（示例）', updated:t,
-      content:'# 资源禀赋（示例）\n\n## 土地\n- 连片产业用地约 XX 公顷（示例数据）。\n\n## 楼宇\n- 科创中心 A/B 座可租面积约 XX 万㎡（示例）。\n\n## 产业链\n- 高端装备、生物医药、集成电路三大方向已形成初步集聚（示例）。' },
-    { id:'doc_004', tab:'resource', kind:'doc', docType:'data', title:'载体空间清单（示例）', updated:t-DAY*2,
-      content:'<p>以下为示例载体，用于测试富文本表格与列表：</p><ol><li>临港智造园 A 区</li><li>科创中心 B 座</li><li>临港物流园 3 号地块</li></ol>' },
+    { id:'doc_003', tab:'resource', kind:'doc', docType:'report', title:'载体与土地资源（示例）', updated:t,
+      content:'<h2>载体与土地资源（示例）</h2><ul><li>连片产业用地约 XX 公顷（示例）</li><li>科创中心 A/B 座可租面积约 XX 万㎡（示例）</li><li>高端装备、生物制造、低空经济已形成初步集聚（示例）</li></ul>' },
+    { id:'doc_004', tab:'resource', kind:'doc', docType:'data', title:'重点载体清单（示例）', updated:t-DAY*2,
+      content:'<p>以下为示例载体，用于测试富文本表格与列表：</p><ol><li>空港物流园 B 区</li><li>科创中心 B 座</li><li>智造园 3 号地块</li></ol>' },
     { id:'doc_005', tab:'overview', kind:'doc', docType:'book', title:'区内概况（示例）', updated:t,
-      content:'# 区内概况（示例）\n\n本区位于（示例）区域，交通便利，产业以先进制造与现代服务业为主。' },
-    { id:'doc_007', tab:'overview', kind:'doc', docType:'news', title:'重点产业布局（示例）', updated:t-DAY,
-      content:'<h2>重点产业布局（示例）</h2><p>高端装备、生物医药、集成电路、新能源为四大主导方向。</p><ul><li>东部片区：先进制造与物流</li><li>中心片区：科创研发与总部经济</li><li>西部片区：生物医药与新材料</li></ul>' }
+      content:'<h2>区内概况（示例）</h2><p>本区位于（示例）区域，空港与港口交通便利，产业以先进制造、现代物流与科技服务为主。</p>' },
+    { id:'doc_007', tab:'overview', kind:'doc', docType:'news', title:'重点产业方向（示例）', updated:t-DAY,
+      content:'<h2>重点产业方向（示例）</h2><p>先进制造、现代物流、生物制造、新能源为四大主导方向。</p><ul><li>东部片区：空港物流与冷链</li><li>中心片区：科创研发与总部经济</li><li>西部片区：生物制造与新材料</li></ul>' }
   ];
   d.logs = [
-    { id:uid('log'), ts:t-3600000*2, type:'指示', text:'副局长指示：整理星澜项目供地指标对比表', projectId:'proj_001', refName:'（示例）王副局长' },
-    { id:uid('log'), ts:t-DAY, type:'沟通', text:'与临港智造园招商部沟通空间适配', projectId:'proj_001', refName:'（示例）招商部' },
-    { id:uid('log'), ts:t-DAY*2, type:'行程', text:'陪同副局长调研临港智造园地块', projectId:'proj_001', refName:'（示例）王副局长' },
-    { id:uid('log'), ts:t-DAY*3, type:'项目', text:'云启生物医药中试平台进入接洽阶段', projectId:'proj_002', refName:'' },
-    { id:uid('log'), ts:t-DAY*4, type:'编辑', text:'更新项目：禾木冷链区域总部', projectId:'proj_003', refName:'' },
-    { id:uid('log'), ts:t-DAY*5, type:'任务', text:'完成任务：核对禾木冷链协议盖章版本', projectId:'proj_003', refName:'' },
-    { id:uid('log'), ts:t-DAY*6, type:'联络', text:'联络（示例）周经理：确认二次踏勘时间', projectId:'proj_001', refName:'（示例）周经理' },
-    { id:uid('log'), ts:t-DAY*7, type:'项目', text:'星澜智能制造基地：新增项目进展', projectId:'proj_001', refName:'' },
+    { id:uid('log'), ts:t-3600000*2, type:'指示', text:'陈副局长指示：整理云屿空港供地指标与冷库专线测算', projectId:'proj_001', refName:'（示例）陈副局长' },
+    { id:uid('log'), ts:t-DAY, type:'沟通', text:'与空港物流园招商部沟通空间适配', projectId:'proj_001', refName:'（示例）空港招商部' },
+    { id:uid('log'), ts:t-DAY*2, type:'行程', text:'陪同副局长调研空港冷链地块', projectId:'proj_001', refName:'（示例）陈副局长' },
+    { id:uid('log'), ts:t-DAY*3, type:'项目', text:'瀚海合成生物制造基地进入接洽阶段', projectId:'proj_002', refName:'' },
+    { id:uid('log'), ts:t-DAY*4, type:'编辑', text:'更新项目：启明智能网联测试中心', projectId:'proj_003', refName:'' },
+    { id:uid('log'), ts:t-DAY*5, type:'任务', text:'完成任务：核对启明智能网联协议盖章版本', projectId:'proj_003', refName:'' },
+    { id:uid('log'), ts:t-DAY*6, type:'联络', text:'联络（示例）唐经理：确认二次踏勘时间', projectId:'proj_001', refName:'（示例）唐经理' },
+    { id:uid('log'), ts:t-DAY*7, type:'项目', text:'云屿空港冷链枢纽：新增项目进展', projectId:'proj_001', refName:'' },
     { id:uid('log'), ts:t-DAY*8, type:'系统', text:'更新行程类型与颜色（新增自定义类型「接待」）', projectId:'', refName:'' },
-    { id:uid('log'), ts:t-DAY*9, type:'编辑', text:'新建区情文档《重点产业布局（示例）》', projectId:'', refName:'' }
+    { id:uid('log'), ts:t-DAY*9, type:'编辑', text:'新建区情文档《重点产业方向（示例）》', projectId:'', refName:'' }
   ];
+  /* 示例来源双向关联：任务 005 与行程 003 作为曜石项目的来源 */
+  const sref = { type: 'task', id: 'task_005', title: '准备曜石新材料外资备案材料清单' };
+  d.projects.find(p => p.id === 'proj_004').sourceRef = sref;
+  d.projects.find(p => p.id === 'proj_004').source = '关联任务';
+  const t5 = d.tasks.find(x => x.id === 'task_005'); if (t5) t5.sourceFor = ['proj_004'];
   mutate(() => { DB = d; ensureSchema(); }, null);
-  try { localStorage.setItem(KEYS.demo, '1'); } catch (e) {}
-  toast('已载入示例数据：' + d.projects.length + ' 项目 / ' + d.tasks.length + ' 任务 / ' + d.schedule.length + ' 行程 / ' +
-    d.contacts.length + ' 联络人 / ' + d.intelDocs.length + ' 文档，覆盖筛选、计算、附件、日历等全部功能');
+  toast('已载入全新示例数据：' + d.projects.length + ' 项目 / ' + d.tasks.length + ' 任务 / ' + d.schedule.length + ' 行程 / ' +
+    d.contacts.length + ' 联络人 / ' + d.intelDocs.length + ' 文档');
 }
-function clearAll() {
+async function clearAll() {
+  await fsBackup('clear', true);
   mutate(() => { DB = DEFAULT_DB(); }, null);
-  try { localStorage.removeItem(KEYS.demo); } catch (e) {}
-  toast('已清空示例与真实数据');
+  toast('已清空全部数据');
 }
 /* ---------- 主题（三态偏好 + 切换禁过渡） ---------- */
 /* ---------- 主题与外观偏好（即时生效，不需二次确认） ---------- */
@@ -4015,8 +3996,6 @@ function renderNav() {
                    'aria-label': r.name + ' · ' + r.sub },
       ico(r.ico, 'ico'), el('span', { text: r.name }))));
   $('#sideFoot').replaceChildren(profileNode());
-  const gb = document.getElementById('globalDemoBanner');
-  if (gb) $('#sideFoot').prepend(gb);
 }
 /* 个人名片：头像居左，昵称在右，昵称下为 Developed by Evan，整块为超链接 */
 function profileNode(extra) {
@@ -4046,7 +4025,7 @@ function render() {
   const prevCtx = viewCtx;
   if (prevCtx && prevCtx !== ctx) scrollMem[prevCtx] = window.scrollY || 0;
   renderNav(); renderTop();
-  syncGlobalDemoBanner(); syncGlobalBatchBar();
+  syncGlobalBatchBar();
   const tip = document.getElementById('uiTip'); if (tip) tip.classList.remove('show');
   $('#view').replaceChildren(...renderView().filter(Boolean));
   if (prevCtx !== ctx) {
@@ -4062,7 +4041,6 @@ function render() {
   bindMarquee($('#view'));
   if (curRoute === 'settings') { if (!settingsSub) bindProfileAutoSave(); refreshStorageBox(); }
 }
-/* 3.1 示例数据提示：全局置顶显示（所有板块可见），点击结束试用 */
 /* 2 项目列表批量编辑：多选后底部浮层显示，批量修改字段 / 批量删除 */
 function selectedProjectIds() {
   return $$('.project-table tbody .c-chk input:checked').map(x => x.dataset.pid);
@@ -4152,21 +4130,7 @@ function syncGlobalBatchBar() {
   if (curRoute !== 'board' || viewMode.board !== 'list') { if (pb) pb.remove(); }
   else { if (!pb) { pb = projBatchBar(); document.body.append(pb); } syncProjBatchBar(); }
 }
-function syncGlobalDemoBanner() {
-  let b = document.getElementById('globalDemoBanner');
-  const on = !!DB.isDemo;
-  document.body.classList.toggle('has-demo-banner', on);
-  if (!on) { if (b) b.remove(); return; }
-  if (b && b.parentElement === $('#sideFoot')) return;
-  if (b) b.remove();
-  b = el('div', { id: 'globalDemoBanner', class: 'demo-banner', role: 'status' },
-    ico(ICO.alert, 'lg'),
-    el('div', { class: 'gdm-t' },
-      el('b', { text: '您当前正在使用示例数据，请不要上传个人数据。' })),
-    el('button', { class: 'demo-banner-btn', type: 'button', dataset: { act: 'demo-finish' },
-      text: '点击此处，开始正式使用' }));
-  $('#sideFoot').prepend(b);
-}
+
 /* 详情页进展列表：默认只展示最近 fit 条，其余向下滚动查看（按实际排版高度裁切） */
 function fitProgressList() {
   const list = $('.pd-progress-list');
@@ -4375,8 +4339,8 @@ function fieldDefs(type) {
       { k:'purpose', l:'目的', t:'text', full:true }, { k:'note', l:'备注', t:'textarea', full:true }
     ];
     case 'contact': return [
-      { k:'org', l:'单位', t:'text' }, { k:'duty', l:'职务', t:'text' },
-      { k:'name', l:'姓名', t:'text', req:true }, { k:'tel', l:'联系电话', t:'tel' },
+      { k:'name', l:'姓名', t:'text', req:true }, { k:'org', l:'单位', t:'text' }, { k:'duty', l:'职务', t:'text' },
+      { k:'tel', l:'联系电话', t:'tel' },
       { k:'mobile', l:'手机', t:'tel' }, { k:'wechat', l:'微信', t:'text' },
       { k:'email', l:'邮箱', t:'email' }, { k:'category', l:'分类标签', t:'select', o:catList() },
       { k:'note', l:'备注', t:'textarea', full:true }
@@ -4630,9 +4594,7 @@ function openEditor(type, id, prefill) {
   // 移动端不自动聚焦（PRD 4.1）；桌面端也不抢焦点，保证键盘用户从弹窗起始位置开始
 }
 
-/* ---------- 1.2 项目文件与进展附件（任意格式，副本存入项目数据包） ---------- */
-const FILE_MAX = 2 * 1048576;
-const FILE_TOTAL = 4 * 1048576;
+/* ---------- 1.2 进展附件（任意格式，原格式存入数据包） ---------- */
 const fmtSize = n => {
   n = Number(n) || 0;
   return n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(n < 10240 ? 1 : 0) + ' KB' : (n / 1048576).toFixed(2) + ' MB';
@@ -4646,11 +4608,6 @@ function attLimits() {
   return (storeMode === 'fs' && fsHandle)
     ? { img: 20 * 1048576, other: 50 * 1048576, total: 200 * 1048576 }
     : { img: ATT_MAX_IMG, other: ATT_MAX_OTHER, total: ATT_TOTAL_MAX };
-}
-function projectAttachBytes(p) {
-  let n = 0;
-  (p.progress || []).forEach(g => (g.files || []).forEach(f => { n += (f.data || '').length; }));
-  return n;
 }
 /* 图片瘦身：>260KB 且浏览器支持时缩放到最长边 ≤1600px 并转 WebP，减少 base64 膨胀与同步耗时 */
 async function optimizeAttFile(f) {
@@ -4670,16 +4627,6 @@ async function optimizeAttFile(f) {
   } catch (e) { return f; }
 }
 const dataUrlText = txt => 'data:text/plain;charset=utf-8,' + encodeURIComponent(txt);
-async function downloadStoredFile(f) {
-  if (!f || !f.data) return toast('文件数据不存在');
-  try {
-    const url = URL.createObjectURL(await (await fetch(f.data)).blob());
-    const a = el('a', { href: url, download: f.name || '文件' });
-    document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-    toast('已下载：' + (f.name || '文件'));
-  } catch (e) { toast('下载失败：' + e.message); }
-}
 async function openStoredFile(f) {
   if (!f || !f.data) return toast('文件数据不存在');
   let url;
@@ -4761,7 +4708,7 @@ function attachEditor(opts) {
     })(),
     list);
   draw();
-  return { node, read: () => ({ files: cloneFiles(files), fileRefs: [] }) };
+  return { node, read: () => ({ files: cloneFiles(files) }) };
 }
 /* 项目详情：仅展示当次进展独立上传的附件 */
 function progressFileChips(p, g) {
@@ -4988,7 +4935,7 @@ function projectDetail(id) {
   const archive = el('section', { class: 'card pd-archive', style: { '--stage-c': stageC } },
     archSec('基本信息', ICO.info, 'c1', [
       ...(p.key ? [fld('重点项目', el('span', { class: 'pf-star', 'aria-label': '★ 重点项目' },
-        ico(ICO.star, 'sm'), el('span', { text: '重点项目' })), ICO.star, true)] : []),
+        ico(ICO.star, 'sm'), el('span', { text: '是' })), ICO.star, true)] : []),
       fld('项目阶段', p.stage, ICO.swap, true),
       fld('来源地', originText(p), ICO.map, true),
       fld('项目来源', projectSourceView(p), ICO.source, true),
@@ -5316,7 +5263,7 @@ function bindColResize(wrap, scope) {
   if (baseIdx >= 0) {
     cols[baseIdx].classList.add('col-base');
     const bc = cg.children[baseIdx];
-    if (bc) bc.style.width = (scope === 'contact' ? '120px' : '164px');
+    if (bc) bc.style.width = (scope === 'contact' ? '132px' : '164px');
   }
   const applySaved = () => {
     cols.forEach((th, i) => {
@@ -6691,10 +6638,6 @@ function openProjectEditor(id) {
     form
   ], 'full');
 }
-/* 进展附件独立保存在当次进展中，不再同步至项目文件模块 */
-function syncProgressUploadsToFiles(p, attRes) {
-  return { files: cloneFiles(attRes.files), fileRefs: [] };
-}
 /* 快捷：更新进展（表格行 / 详情页共用） */
 function openProgressAdd(id) {
   const p = DB.projects.find(x => x.id === id);
@@ -6717,7 +6660,7 @@ function openProgressAdd(id) {
     if (!ed.getValue().trim()) return toast('请填写最新情况');
     save.disabled = true;
     const deptList = de.read();
-    const attRes = syncProgressUploadsToFiles(p, att.read());
+    const attRes = att.read();
     let added = 0;
     mutate(() => {
       p.progress = p.progress || [];
@@ -6852,7 +6795,7 @@ function openStageChange(id, anchor, presetTarget) {
     err.textContent = '';
     const ts = new Date(dt.value).getTime() || now();
     const mem = note.value.trim();
-    const attRes = syncProgressUploadsToFiles(p, att.read());
+    const attRes = att.read();
     const old = p.stage || '未设阶段';
     const timeField = target === '在谈' ? 'talkTime' : (target === '落地' ? 'landTime' : (target === '暂停' ? 'pauseTime' : ''));
     const oldTime = timeField ? p[timeField] : '';
@@ -9079,7 +9022,8 @@ function dataSyncNodes(backups) {
       ...kv('最后保存', DB.meta.lastSaved ? tstr(DB.meta.lastSaved) : '尚未保存', 'lastSaved'),
       ...kv('自动保存', '改动后 800ms 防抖 · 每 30 秒定时 · 切后台 / 关闭页面立即写入')
     ]),
-    setRow('立即保存', btn(ICO.save, '保存到当前数据源', '', 'save-now')),
+    setRow('立即保存', btn(ICO.save, '保存到当前数据源', '', 'save-now'),
+      storeMode === 'fs' ? btn(ICO.folder, '整理已移除附件', '', 'prune-att') : btn(ICO.refresh, '刷新存储占用', '', 'storage-refresh')),
     setRow('本地文件夹',
       el('span', { class: 'fs-status ' + (storeMode === 'fs' ? 'on' : (HAS_FS ? 'off' : 'no')) },
         ico(storeMode === 'fs' ? ICO.checkCircle : (HAS_FS ? ICO.closeCircle : ICO.alert), 'sm'),
@@ -9095,7 +9039,11 @@ function dataSyncNodes(backups) {
     setRow('启动备份', btn(ICO.history, '查看与恢复（' + backups.length + ' 份）', '', 'backups')),
     ...storageVisNodes(),
     el('div', { id: 'storageBox' }, ...renderStorageBox()),
-    el('p', { class: 'set-note', text: '本地文件夹采用语义目录：使用说明.txt + manifest.json + 01-项目档案 / 02-进展附件（按项目与进展分目录，保留原始文件名）/ 03-业务清单 / 04-系统配置 / 05-区情资料；打开文件夹即可看懂数据结构，并兼容旧版 data/ 目录。将整个文件夹拷贝到其他设备后，选择「连接本地文件夹」指向本文件夹即可加载全部数据；「导出离线包」会把 index.html 与全套目录打成 ZIP，解压后双击即可运行并挂载。' })
+    el('div', { class: 'set-note fs-v4-note' },
+      el('b', { text: '本地数据包 v4 目录与安全机制' }),
+      el('p', { text: '目录：使用说明.txt + 数据包索引.json + 项目档案/<序号-项目名>/项目信息.json 与 进展附件/第N次进展-日期/<原始文件名>（附件保留原格式，可直接双击打开）+ 业务清单 / 系统配置 / 区情资料 / 安全备份。' }),
+      el('p', { text: '安全：仅挂载带本版本索引的数据包；程序绝不自动删除挂载目录中的任何业务文件或附件；覆盖、导入、清空前自动写入元数据快照到「安全备份/」（最多 10 份），附件本体仍在原位；「整理已移除附件」仅归档至安全备份而不直接删除。' }),
+      el('p', { text: '跨设备：拷贝整个文件夹到新设备后选择「连接本地文件夹」，或使用「导出离线包」生成 ZIP（含 index.html 与整套数据），解压后双击运行并挂载该目录。' }))
   ];
 }
 function renderSettings() {
@@ -9129,13 +9077,22 @@ function renderSettings() {
             el('p', { class: 'view-sub', text: '· 弹窗打开或录制快捷键时，全局快捷键暂停响应，避免误操作。' }),
             el('p', { class: 'view-sub', text: '· 在输入框内仅响应带 Alt / Ctrl / Meta 的组合键，单键不会打断输入。' }),
             el('p', { class: 'view-sub', text: '· 新组合键若与其他功能重复会提示并拒绝保存；按 Esc 取消录制。' }),
-            el('p', { class: 'view-sub', text: '· 自定义配置保存在本机浏览器，不使用示例数据时也不会丢失。' })),
+            el('p', { class: 'view-sub', text: '· 自定义配置保存在本机浏览器，清空业务数据也不会丢失。' })),
           el('div', { class: 'sc-help-tips' },
             el('div', { class: 'sc-help-tips-t', text: '默认组合速查' }),
             el('div', { class: 'sc-help-tips-row' },
-              ...[['Alt + 1~5', '切换板块'], ['Alt + N', '新建'], ['/', '搜索'],
-                ['Alt + T', '主题'], ['Alt + L', '视图'], ['Shift + /', '一览']]
-                .map(([k, v]) => el('span', { class: 'sc-help-tip' }, el('kbd', { class: 'kbd', text: k }), el('span', { text: v })))))))
+              el('span', { class: 'kbd', text: 'Alt + 1-5' }), el('span', { text: '切换板块' }),
+              el('span', { class: 'kbd', text: 'Alt + N' }), el('span', { text: '新建' }),
+              el('span', { class: 'kbd', text: '/' }), el('span', { text: '搜索' }),
+              el('span', { class: 'kbd', text: 'Alt + T' }), el('span', { text: '主题' }),
+              el('span', { class: 'kbd', text: 'Alt + L' }), el('span', { text: '视图' }),
+              el('span', { class: 'kbd', text: 'Shift + /' }), el('span', { text: '一览' }))),
+          el('div', { class: 'sc-help-tips' },
+            el('div', { class: 'sc-help-tips-t', text: '修改步骤' }),
+            el('ol', { class: 'sc-help-steps' },
+              el('li', { text: '点击左侧对应功能右侧的「修改」按钮，进入按键捕获状态。' }),
+              el('li', { text: '按下希望使用的组合键（建议 Alt / Ctrl + 字母或数字），系统会即时检查是否与其它功能冲突。' }),
+              el('li', { text: '冲突时会提示并拒绝保存；按 Esc 取消捕获；随时可点击「恢复默认快捷键」还原。' }))))),
     ];
   }
   const head = viewHead('设置', '', []);
@@ -9308,7 +9265,7 @@ function richNodes(html) {
 const RICH_TAG_RE = /<\/?(?:p|div|br|span|ul|ol|li|h[1-4]|b|strong|i|em|u|s|strike|a|table|thead|tbody|tr|th|td|font|img|blockquote|hr|sub|sup|code|pre|del|ins)\b/i;
 function renderRichNodes(text) {
   const s = String(text || '');
-  return RICH_TAG_RE.test(s) ? richNodes(s) : mdNodes(s);   // 旧 Markdown 内容自动兼容
+  return RICH_TAG_RE.test(s) ? richNodes(s) : mdNodes(s);
 }
 function renderRich(text) { return el('div', { class: 'md-view' }, ...renderRichNodes(text)); }
 /* 旧版 Markdown 安全渲染（纯文本 / **加粗** / 标题 / 列表 / 本地图片），全程 DOM API */
@@ -9782,7 +9739,7 @@ function renderKeepFocus() {
   }
 }
 function actOf(e) { const n = e.target.closest('[data-act], [data-nav]'); return n; }
-function handleAct(n) {
+async function handleAct(n) {
   if (n.dataset.nav) return navigate(n.dataset.nav);
   const a = n.dataset.act, id = n.dataset.id, v = n.dataset.value;
   switch (a) {
@@ -9872,12 +9829,6 @@ function handleAct(n) {
         else { filters.csort = ''; filters.cdir = 'asc'; }   // 第三态：恢复默认
       } else { filters.csort = v; filters.cdir = 'asc'; }
       return render();
-    case 'demo-finish':
-      return confirmAction('是否结束试用，这将删除所有示例数据', () => {
-        mutate(() => { DB = DEFAULT_DB(); }, null);
-        try { localStorage.removeItem(KEYS.demo); } catch (e) {}
-        toast('已结束试用，删除全部示例数据，进入正式版本');
-      });
     case 'set-filter':
       filters[n.dataset.key] = v || '';
       return render();
@@ -9980,6 +9931,7 @@ function handleAct(n) {
     case 'demo': return loadDemo();
     case 'clear': return confirmAction('确定清空全部数据？示例与真实数据会一并删除，此操作不可撤销（可用备份恢复）。', clearAll);
     case 'connect-fs': return connectFS();
+    case 'prune-att': return pruneRemovedAttachments();
     case 'export': return exportPack();
     case 'import': { const i = el('input', { type:'file', accept:'.json,application/json' });
                      i.addEventListener('change', () => { if (i.files[0]) importPack(i.files[0]); }); i.click(); return; }
@@ -10002,6 +9954,8 @@ function handleAct(n) {
     }
     case 'fs-disconnect': {
       if (storeMode !== 'fs') return;
+      await fsBackup('disconnect', true);
+      await saveNow();
       fsHandle = null; storeMode = 'local';
       try { localStorage.setItem(KEYS.real, JSON.stringify(DB)); } catch (e) {}
       snapshot = JSON.stringify(DB); dirty = false; setSaveState('saved');
