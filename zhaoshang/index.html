@@ -2429,8 +2429,8 @@ select { border-radius: 9px; }
 .ptable thead th { padding-top: 10px; padding-bottom: 10px; }
 .ptable thead th.th-sort, .ptable thead th[data-col-k] { padding: 0; }
 .ptable thead th.col-base { background: var(--surface-2); }
-.ptable thead th .th-resize { width: 10px; right: -5px; }
-.th-sort-btn { min-height: 46px; padding: 6px 10px; }
+.ptable thead th .th-resize { width: 10px; right: 0; z-index: 6; }
+.th-sort-btn { min-height: 46px; padding: 6px 14px 6px 10px; }
 
 /* ===================== 2026-12 迭代十六（覆盖层：项目来源 / 卡片双按钮 / 卡片字段自定义 / 批量编辑） ===================== */
 /* 3 看板卡片：详情 / 修改拆为两个按钮 */
@@ -2771,39 +2771,77 @@ select { border-radius: 9px; }
   border-radius: 10px !important; }
 .pd-export-stage .pd-oplog, .pd-export-stage .pd-rel-task, .pd-export-stage .pd-rel-sch,
 .pd-export-stage .pd-progress-more, .pd-export-stage button, .pd-export-stage .btn { display: none !important; }
-/* R22 打印两页专用：屏幕外预排版，打印时仅显示两页 */
-#pdPrintHost { position: fixed; left: -30000px; top: 0; width: 718px; z-index: -1; pointer-events: none; }
+/* ===================== R23 打印两页专用：独立清爽版式，两页同一设计语言 ===================== */
+#pdPrintHost { position: fixed; left: -30000px; top: 0; width: 718px; z-index: -1; pointer-events: none;
+  --pp-ink: #1b2433; --pp-sub: #5c687a; --pp-line: #dfe5ee; --pp-bg: #f5f7fb; }
 #pdPrintHost .pd-print-page { width: 718px; overflow: hidden; }
-#pdPrintHost .pd-print-inner { transform-origin: top center; width: 718px; }
-#pdPrintHost .pd-print-page-h { display: flex; align-items: center; gap: 7px;
-  font-size: calc(15px * var(--fs)); font-weight: 700; margin: 0 0 8px; color: var(--text); }
-#pdPrintHost .pd-print-page-h .ricon { color: var(--accent-text); }
-#pdPrintHost .pd-print-inner .card { box-shadow: none !important; border: 1px solid #d8dee8 !important;
-  border-radius: 8px !important; padding: 6px 9px !important; margin-bottom: 6px !important; break-inside: avoid; }
-#pdPrintHost .pd-print-inner .pd-hero { padding: 6px 10px !important; margin-bottom: 6px !important;
-  border-radius: 8px !important; }
-#pdPrintHost .pd-print-inner .pd-layout { display: block !important; }
-#pdPrintHost .pd-print-inner .pd-main, #pdPrintHost .pd-print-inner .pd-side { display: block !important; }
-#pdPrintHost .pd-print-inner .pd-side { margin-top: 6px; }
-#pdPrintHost .pd-print-inner .pd-section-title { margin: 5px 0 !important; padding: 4px 9px !important; }
-#pdPrintHost .pd-print-inner .pd-fields { grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  gap: 4px 7px !important; }
-#pdPrintHost .pd-print-inner .pd-field { padding: 3px 5px !important; min-height: 0 !important; }
-#pdPrintHost .pd-print-inner .pd-field .pf-k { font-size: calc(10px * var(--fs)) !important; }
-#pdPrintHost .pd-print-inner .pd-field .pf-v { font-size: calc(11px * var(--fs)) !important; }
-#pdPrintHost .pd-print-inner .pd-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  gap: 0 !important; margin-bottom: 6px !important; }
-#pdPrintHost .pd-print-inner .pd-metric { padding: 6px 8px !important; }
-#pdPrintHost .pd-print-inner .pd-metric .pm-num { font-size: calc(18px * var(--fs)) !important; }
-#pdPrintHost .pd-print-inner .pd-arch-sec { padding: 3px 7px !important; }
-#pdPrintHost .pd-print-inner .pd-arch-head { margin-bottom: 3px !important; }
-#pdPrintHost .pd-print-inner .dept-line { padding: 2px 0 !important; font-size: calc(11.5px * var(--fs)) !important; }
-#pdPrintHost .pd-print-inner .pd-progress-list { display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 7px 12px !important;
-  max-height: none !important; overflow: visible !important; }
-#pdPrintHost .pd-print-inner .pd-progress .prog-item { margin: 0 !important; padding: 6px 9px !important;
-  background: var(--surface-2) !important; border-radius: 7px !important; border-left: 2px solid var(--stage-c, var(--accent)) !important; }
-#pdPrintHost .pd-print-inner .prog-txt { font-size: calc(11.5px * var(--fs)) !important; line-height: 1.45 !important; }
+#pdPrintHost .pd-print-inner { width: 718px; transform-origin: top center;
+  display: flex; flex-direction: column; min-height: 1040px;
+  font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--pp-ink); font-size: 11.5px; line-height: 1.55; }
+#pdPrintHost .pp-head { position: relative; padding: 0 0 10px; border-bottom: 2px solid var(--stage-c, var(--accent));
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+#pdPrintHost .pp-kicker { font-size: 9.5px; letter-spacing: .14em; color: var(--pp-sub); font-weight: 600; }
+#pdPrintHost .pp-title { margin: 3px 0 6px; font-size: 20px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
+#pdPrintHost .pp-tags { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 10px; color: var(--pp-sub); }
+#pdPrintHost .pp-tag { display: inline-flex; align-items: center; gap: 5px; }
+#pdPrintHost .pp-tag .pp-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--stage-c, var(--accent)); }
+#pdPrintHost .pp-head-r { text-align: right; flex: none; }
+#pdPrintHost .pp-pageno { font-size: 15px; font-weight: 700; color: var(--stage-c, var(--accent)); font-variant-numeric: tabular-nums; }
+#pdPrintHost .pp-date { font-size: 9.5px; color: var(--pp-sub); margin-top: 2px; }
+#pdPrintHost .pp-body { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between;
+  gap: 8px; padding: 12px 0; }
+#pdPrintHost .pp-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+#pdPrintHost .pp-metric { padding: 8px 11px; background: var(--pp-bg); border-radius: 6px; }
+#pdPrintHost .pp-metric .pp-ml { font-size: 9.5px; color: var(--pp-sub); }
+#pdPrintHost .pp-metric .pp-mv { font-size: 16px; font-weight: 700; margin-top: 2px;
+  color: var(--stage-c, var(--accent)); font-variant-numeric: tabular-nums; }
+#pdPrintHost .pp-metric .pp-mu { font-size: 9.5px; font-weight: 500; color: var(--pp-sub); margin-left: 3px; }
+#pdPrintHost .pp-sec-h { display: flex; align-items: center; gap: 7px; margin: 0 0 8px;
+  font-size: 12.5px; font-weight: 700; color: var(--pp-ink); }
+#pdPrintHost .pp-sec-h::before { content: ""; width: 3px; height: 13px; border-radius: 2px;
+  background: var(--stage-c, var(--accent)); flex: none; }
+#pdPrintHost .pp-sec-h .pp-sec-note { font-size: 9.5px; font-weight: 500; color: var(--pp-sub); margin-left: auto; }
+#pdPrintHost .pp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; }
+#pdPrintHost .pp-cell { min-width: 0; padding: 0 0 5px; border-bottom: 1px solid var(--pp-line); }
+#pdPrintHost .pp-cell.wide { grid-column: 1 / -1; }
+#pdPrintHost .pp-ck { font-size: 9.5px; color: var(--pp-sub); line-height: 1.3; }
+#pdPrintHost .pp-cv { font-size: 11.5px; color: var(--pp-ink); margin-top: 2px; word-break: break-word; }
+#pdPrintHost .pp-rows { display: flex; flex-direction: column; gap: 5px; }
+#pdPrintHost .pp-row { display: grid; grid-template-columns: 130px 1fr; gap: 10px; padding: 5px 8px;
+  background: var(--pp-bg); border-radius: 5px; }
+#pdPrintHost .pp-row .pp-rk { font-size: 11px; font-weight: 650; color: var(--stage-c, var(--accent)); }
+#pdPrintHost .pp-row .pp-rv { font-size: 11px; color: var(--pp-ink); }
+#pdPrintHost .pp-contacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
+#pdPrintHost .pp-contact { padding: 6px 10px; background: var(--pp-bg); border-radius: 5px;
+  border-left: 2px solid var(--stage-c, var(--accent)); }
+#pdPrintHost .pp-contact .pp-cn { font-size: 11.5px; font-weight: 650; }
+#pdPrintHost .pp-contact .pp-cd { font-size: 10px; color: var(--pp-sub); margin-left: 6px; font-weight: 500; }
+#pdPrintHost .pp-contact .pp-co { font-size: 10px; color: var(--pp-sub); margin-top: 2px; }
+#pdPrintHost .pp-contact .pp-cm { font-size: 10px; color: var(--pp-ink); margin-top: 3px; }
+#pdPrintHost .pp-foot { padding-top: 8px; border-top: 1px solid var(--pp-line);
+  display: flex; justify-content: space-between; font-size: 9px; color: var(--pp-sub); }
+#pdPrintHost .pp-prog-summary { font-size: 10.5px; color: var(--pp-sub); }
+#pdPrintHost .pp-body-prog { justify-content: flex-start; gap: 12px; }
+#pdPrintHost .pd-progress-list.pp-prog-list { display: grid !important; grid-template-columns: 1fr;
+  flex: 1 1 auto; gap: 0; max-height: none !important; overflow: visible !important;
+  grid-auto-rows: 1fr; align-content: stretch; background: var(--pp-bg); border-radius: 7px; }
+#pdPrintHost .pd-progress-list.pp-prog-list.two-col { grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(160px, auto); align-content: stretch; gap: 0; }
+#pdPrintHost .prog-item.pp-prog { margin: 0; padding: 16px 20px; background: transparent;
+  border-left: 3px solid var(--stage-c, var(--accent)); border-bottom: 1px solid var(--pp-line);
+  break-inside: avoid; display: flex; flex-direction: column; justify-content: flex-start; }
+#pdPrintHost .prog-item.pp-prog:last-child { border-bottom: 0; }
+#pdPrintHost .prog-item.pp-prog .pp-pg-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+#pdPrintHost .prog-item.pp-prog .pp-pg-seq { font-size: 13px; font-weight: 700; color: var(--stage-c, var(--accent)); }
+#pdPrintHost .prog-item.pp-prog .pp-pg-time { font-size: 10.5px; color: var(--pp-sub); margin-left: auto; }
+#pdPrintHost .prog-item.pp-prog .md-view { font-size: 12.5px; line-height: 1.75; color: var(--pp-ink); }
+#pdPrintHost .prog-item.pp-prog .md-view * { font-size: inherit !important; line-height: inherit !important; margin: 0 0 4px !important; }
+#pdPrintHost .prog-item.pp-prog .pp-pg-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 6px;
+  font-size: 9.5px; color: var(--pp-sub); }
+#pdPrintHost .prog-item.pp-prog .pp-pg-file { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px;
+  background: color-mix(in srgb, var(--stage-c, var(--accent)) 11%, #fff);
+  color: var(--stage-c, var(--accent)); border-radius: 3px; }
 #pdPrintHost button, #pdPrintHost .btn { display: none !important; }
 @media print {
   @page { size: A4 portrait; margin: 8mm; }
@@ -2815,7 +2853,53 @@ select { border-radius: 9px; }
   #pdPrintHost .pd-print-page { width: 718px !important; break-after: page; page-break-after: always; }
   #pdPrintHost .pd-print-page:last-child { break-after: auto; page-break-after: auto; }
   #pdPrintHost .pd-print-inner { width: 718px !important; }
-  #pdPrintHost .pd-print-inner .pd-fields { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
+/* ===================== R23 覆盖层：企业对接人状态色 / 任务行程吸顶固定 ===================== */
+.pd-ent-contacts { --ec-c: var(--stage-c, var(--accent)); }
+.pd-ent-contacts .ec-title .ricon, .pd-ent-contacts .ec-count,
+.pd-ent-contacts .ec-contact-item .ricon, .pd-ent-contacts .ec-av { color: var(--ec-c); }
+.pd-ent-contacts .ec-count, .pd-ent-contacts .ec-av {
+  background: color-mix(in srgb, var(--ec-c) 14%, var(--surface)); }
+.pd-ent-contacts .ec-head { border-bottom-color: color-mix(in srgb, var(--ec-c) 26%, var(--border)); }
+.pd-ent-contacts .ent-contact-row { border-left: 2px solid var(--ec-c); }
+.pd-ent-contacts .ec-line .chip { background: color-mix(in srgb, var(--ec-c) 12%, var(--surface));
+  color: var(--ec-c); border-color: color-mix(in srgb, var(--ec-c) 30%, transparent); }
+/* 任务行程：设置项与筛选项贴紧顶栏、整体固定，不随滚动漂移 */
+.sch-sticky { position: sticky; top: 60px; z-index: 30; background: var(--surface);
+  margin: -22px calc(-1 * clamp(14px, 3vw, 30px)) 10px;
+  padding: 14px clamp(14px, 3vw, 30px) 10px;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 6px 16px -12px rgba(0, 0, 0, .28); }
+.sch-sticky > .view-head { margin-bottom: 8px; }
+.sch-sticky > .cal-bar { margin-bottom: 0; }
+@media (max-width: 760px) {
+  .sch-sticky { margin: -16px -12px 8px; padding: 10px 12px 8px; }
+}
+
+/* R23 日历融合：年月/今天栏与日期格子合并为同一卡片；格子内容完整不裁切 */
+.sch-sticky.cal-fused { background: var(--surface); margin: -22px 0 0;
+  padding: 10px 0 0; border: 1px solid var(--border); border-bottom: 0;
+  border-radius: 14px 14px 0 0; box-shadow: none; }
+.sch-sticky.cal-fused > .view-head { margin-bottom: 8px; }
+.cal.sch-fit { border: 1px solid var(--border); border-top: 0; border-radius: 0 0 14px 14px;
+  box-shadow: none; max-height: calc(100dvh - 180px); margin-bottom: -40px; overflow-y: auto; overflow-x: hidden; }
+.cal.sch-fit { scrollbar-width: none; }
+.cal.sch-fit::-webkit-scrollbar { display: none; }
+.cal.sch-fit .cal-week { background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.cal.sch-fit .cal-week span { border-right: 1px solid var(--border); font-weight: 600; padding: 8px 0; }
+.cal.sch-fit .cal-week span:last-child { border-right: 0; }
+.cal.sch-fit .cal-grid { flex: 0 0 auto; grid-auto-rows: minmax(134px, auto); overflow: visible; }
+.cal.sch-fit .cal-cell { min-height: 134px; height: auto; overflow: visible; padding: 5px 5px 8px; }
+.cal.sch-fit .cal-cell .d-num { min-width: 28px; height: 28px; }
+.cal.sch-fit .cal-daytop { min-height: 28px; }
+.cal.sch-fit .cal-ev { min-height: 24px; margin-top: 3px; padding: 2px 6px; }
+.cal.sch-fit .cal-ev-ghost { min-height: 24px; margin-top: 3px; }
+.cal.sch-fit .cal-more { margin-top: 3px; }
+@media (max-width: 760px) {
+  .sch-sticky.cal-fused { margin: -16px 0 0; padding: 8px 0 0; border-left: 0; border-right: 0; }
+  .cal.sch-fit { max-height: calc(100dvh - 230px); margin-bottom: -92px; border-left: 0; border-right: 0; }
+  .cal.sch-fit .cal-grid { grid-auto-rows: minmax(124px, auto); }
+  .cal.sch-fit .cal-cell { min-height: 124px; padding: 4px 3px 6px; }
 }
 
 /* R21 内嵌 RemixIcon 字体与精简图标映射：保障离线与导出图片图标完整 */
@@ -5414,7 +5498,7 @@ function renderProjectTable(list, cols) {
   bindColResize(wrap, 'proj');
   return wrap;
 }
-/* 列宽拖动：把可拖手柄放在每个表头右边缘，拖动即改 <col> 宽，松手保存 */
+/* R23 列宽拖动重设计：所有列显式锁定宽度，拖动只改目标列，其余列严格不动 */
 function bindColResize(wrap, scope) {
   const table = $('.ptable', wrap);
   if (!table) return;
@@ -5423,57 +5507,61 @@ function bindColResize(wrap, scope) {
   try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { saved = {}; }
   const thead = $('thead tr', table);
   const cols = $$('th', thead);
-  const colEls = $('colgroup', table) ? $$('colgroup col', table) : [];
   const colKey = th => th.dataset.col || (th.dataset.colK || 'acts');
-  /* 建立 / 复用 colgroup，保证列宽独立可控 */
-  let cg = $('colgroup', table);
-  if (!cg) {
-    cg = el('colgroup');
-    table.insertBefore(cg, table.firstChild);
-    cols.forEach((th, i) => cg.append(el('col', { style: th.classList.contains('th-acts') ? {}
-      : { width: Math.max(52, Math.round(th.getBoundingClientRect().width || 120)) + 'px' } })));
-  }
-  /* 最左侧数据列为基准列：固定不动，其右侧各列可任意调节 */
+  const contactW = (typeof CONTACT_COL_W !== 'undefined') ? CONTACT_COL_W : {};
   const baseIdx = cols.findIndex(th => th.dataset.col || th.dataset.colK);
+  if (baseIdx >= 0) cols[baseIdx].classList.add('col-base');
   const minW = scope === 'contact' ? 72 : 76;
-  if (baseIdx >= 0) {
-    cols[baseIdx].classList.add('col-base');
-    const bc = cg.children[baseIdx];
-    if (bc) bc.style.width = (scope === 'contact' ? '118px' : '148px');
-  }
-  const applySaved = () => {
-    cols.forEach((th, i) => {
-      if (i === baseIdx || th.classList.contains('th-acts') || th.classList.contains('c-chk')) return;
-      const k = colKey(th), w = saved[k];
-      const c = cg.children[i];
-      if (c && w && w >= minW && w <= 900) c.style.width = Math.round(w) + 'px';
-    });
+  const baseW = scope === 'contact' ? 118 : 148;
+  let cg = $('colgroup', table);
+  if (!cg) { cg = el('colgroup'); table.insertBefore(cg, table.firstChild); }
+  cg.replaceChildren();
+  const widths = cols.map((th, i) => {
+    if (th.classList.contains('c-chk')) return 34;
+    if (th.classList.contains('th-acts')) return Math.round(th.getBoundingClientRect().width || (scope === 'contact' ? 158 : 200));
+    if (i === baseIdx) return baseW;
+    const k = colKey(th);
+    const w = saved[k] || (scope === 'contact' ? contactW[k] : Math.round(th.getBoundingClientRect().width || 120));
+    return Math.max(minW, Math.min(900, Math.round(w || 120)));
+  });
+  const syncTableWidth = () => {
+    const total = widths.reduce((a, b) => a + b, 0);
+    table.style.tableLayout = 'fixed';
+    table.style.width = total + 'px';
+    table.style.minWidth = total + 'px';
   };
-  applySaved();
+  cols.forEach((th, i) => {
+    cg.append(el('col', { style: { width: widths[i] + 'px' } }));
+    if (i === baseIdx || th.classList.contains('th-acts') || th.classList.contains('c-chk')) return;
+    th.append(el('span', { class: 'th-resize', 'aria-hidden': 'true' }));
+  });
+  syncTableWidth();
   cols.forEach((th, i) => {
     if (i === baseIdx || th.classList.contains('th-acts') || th.classList.contains('c-chk')) return;
-    const h = el('span', { class: 'th-resize', 'aria-hidden': 'true' });
+    const h = $('.th-resize', th);
     h.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;
       e.stopPropagation(); e.preventDefault();
-      const c = cg.children[i]; if (!c) return;
-      const startW = th.getBoundingClientRect().width, sx = e.clientX;
+      const sx = e.clientX, startW = widths[i];
       document.body.classList.add('col-resizing');
       try { h.setPointerCapture(e.pointerId); } catch (err) {}
-      const move = ev => { c.style.width = Math.max(minW, Math.min(900, Math.round(startW + ev.clientX - sx))) + 'px'; };
-      const up = ev => {
-        h.removeEventListener('pointermove', move);
-        h.removeEventListener('pointerup', up);
-        h.removeEventListener('pointercancel', up);
+      const move = ev => {
+        widths[i] = Math.max(minW, Math.min(900, Math.round(startW + ev.clientX - sx)));
+        cg.children[i].style.width = widths[i] + 'px';
+        syncTableWidth();
+      };
+      const up = () => {
+        document.removeEventListener('pointermove', move);
+        document.removeEventListener('pointerup', up);
+        document.removeEventListener('pointercancel', up);
         document.body.classList.remove('col-resizing');
-        saved[colKey(th)] = Math.max(minW, Math.min(900, Math.round(startW + ev.clientX - sx)));
+        saved[colKey(th)] = widths[i];
         try { localStorage.setItem(key, JSON.stringify(saved)); } catch (err) {}
       };
-      h.addEventListener('pointermove', move);
-      h.addEventListener('pointerup', up);
-      h.addEventListener('pointercancel', up);
+      document.addEventListener('pointermove', move);
+      document.addEventListener('pointerup', up);
+      document.addEventListener('pointercancel', up);
     });
-    th.append(h);
   });
 }
 /* 表头列拖动排序：拖动时被拖动列跟随光标，未松手即在预放置位置实时重排，松开即保存 */
@@ -7800,7 +7888,7 @@ function renderSchedule() {
     return [el('div', { class: 'sch-sticky' }, top, el('div', { class: 'cal-bar' }, ...t.filterNodes)), ...t.body];
   }
   if (viewMode.schedule === 'calendar')
-    return [el('div', { class: 'sch-sticky' }, top, calHeadBar()), renderCalendar()];
+    return [el('div', { class: 'sch-sticky cal-fused' }, top, calHeadBar()), renderCalendar()];
   if (viewMode.schedule === 'week') return [el('div', { class: 'sch-sticky' }, top), renderWeekCalendar()];
   const head = el('div', { class: 'cal-bar' },
     filterChips('行程类型', 'type', schTypes().map(t => [t.name, t.name, t.color]), filters.type));
@@ -11337,32 +11425,128 @@ async function exportDetailImage(id) {
     toast('导出图片失败：' + (e.message || '请稍后重试'));
   } finally { host.remove(); }
 }
-/* R22：打印严格两页，第一页项目其他信息、第二页全部项目进展，正反面打印即可 */
+/* R23：打印独立两页版式，统一排版语言、极简框线、弹性铺满 A4，正反面打印即可 */
 function buildPrintDetailDoc(id) {
-  const doc = buildExportDetailDoc(id);
-  const hero = $('.pd-hero', doc), main = $('.pd-main', doc), side = $('.pd-side', doc);
-  const p1 = el('div', { class: 'pd-print-inner' },
-    hero ? hero.cloneNode(true) : null,
-    main ? main.cloneNode(true) : null);
-  const p2 = el('div', { class: 'pd-print-inner' },
-    el('div', { class: 'pd-print-page-h' }, ico(ICO.progress, 'sm'), el('span', { text: '项目进展' })),
-    side ? side.cloneNode(true) : null);
-  [p1, p2].forEach(root => $$('button, .btn, .pd-oplog, .pd-rel-task, .pd-rel-sch', root).forEach(n => n.remove()));
+  const p = DB.projects.find(x => x.id === id);
+  if (!p) return [];
+  const stageC = 'var(' + CARD_COLORS[Math.max(0, STAGES.indexOf(p.stage)) % CARD_COLORS.length] + ')';
+  const today = dstr(now());
+  const head = (kicker, title, page) => el('header', { class: 'pp-head' },
+    el('div', { class: 'pp-head-l' },
+      el('div', { class: 'pp-kicker', text: kicker }),
+      el('h1', { class: 'pp-title', text: title }),
+      el('div', { class: 'pp-tags' },
+        el('span', { class: 'pp-tag' }, el('span', { class: 'pp-dot' }), el('span', { text: p.stage || '未设阶段' })),
+        ...(p.key ? [el('span', { class: 'pp-tag', text: '★ 重点项目' })] : []),
+        el('span', { class: 'pp-tag', text: '来源地 · ' + originText(p) }),
+        ...(p.ind335 ? [el('span', { class: 'pp-tag', text: p.ind335 })] : []))),
+    el('div', { class: 'pp-head-r' },
+      el('div', { class: 'pp-pageno', text: '0' + page + ' / 02' }),
+      el('div', { class: 'pp-date', text: '更新 ' + dstr(p.updated || p.created || now()) })));
+  const foot = page => el('footer', { class: 'pp-foot' },
+    el('span', { text: '招商业务工作台 · 项目档案 · ' + p.name }),
+    el('span', { text: '第 ' + page + ' 页 / 共 2 页 · 打印日期 ' + today }));
+  const sec = (title, note, body) => el('section', { class: 'pp-sec' },
+    el('h2', { class: 'pp-sec-h' }, el('span', { text: title }),
+      note ? el('span', { class: 'pp-sec-note', text: note }) : null), body);
+  const cell = (k, v, wide) => el('div', { class: 'pp-cell' + (wide ? ' wide' : '') },
+    el('div', { class: 'pp-ck', text: k }),
+    el('div', { class: 'pp-cv', text: v && String(v).trim() ? String(v).trim() : '—' }));
+  const grid = (...items) => el('div', { class: 'pp-grid' }, ...items);
+  const fieldVal = v => v instanceof Node ? v.textContent.trim() : String(v || '').trim();
+
+  /* 页 1：项目其他信息 */
+  const metrics = el('div', { class: 'pp-metrics' }, ...[
+    ['拟投资金额', fmtNum(p.investAmount), '万元'],
+    ['预计营业收入', fmtNum(p.revenue), '万元/年'],
+    ['预计缴税', fmtNum(p.tax), '万元/年'],
+    ['预计用工', fmtNum(p.employ), '人']
+  ].map(([l, n, u]) => el('div', { class: 'pp-metric' },
+    el('div', { class: 'pp-ml', text: l }),
+    el('div', { class: 'pp-mv' }, el('span', { text: n }), el('span', { class: 'pp-mu', text: u })))));
+  const baseFields = [
+    cell('项目阶段', p.stage), cell('来源地', originText(p)),
+    cell('3+3+5 产业', p.ind335), cell('产业类别', p.indCat),
+    cell('项目来源', fieldVal(projectSourceView(p))),
+    cell('更新时间', tstr(p.updated || p.created || now())),
+    ...(p.key ? [cell('重点项目', '是')] : []),
+    ...BIZ_TIME_FIELDS.map(([k, l]) => cell(l, fieldVal(bizTimeField(p, k, l))))
+  ];
+  const invFields = [
+    cell('投资方名称', p.investor), cell('企业性质', p.investorNature),
+    cell('投资方背景', p.investorBg), cell('投资方基本情况', p.investorInfo, true)
+  ];
+  const bizFields = [
+    cell('拟落地业务', p.biz), cell('投资方诉求', p.demand),
+    cell('技术（行业优势）', p.tech), cell('前景分析', p.prospect),
+    cell('项目利弊分析', p.pros), cell('拟落地载体', p.carrierPlan)
+  ];
+  const depts = p.depts || [];
+  const deptRows = el('div', { class: 'pp-rows' }, ...(depts.length ? depts.map(d => el('div', { class: 'pp-row' },
+    el('span', { class: 'pp-rk', text: d.name || '未命名部门' }),
+    el('span', { class: 'pp-rv', text: (d.contacts || []).map(c => c.name + (c.phone ? '（' + c.phone + '）' : '')).join('、') || '暂无联系人' })))
+    : [el('div', { class: 'pp-row' }, el('span', { class: 'pp-rk', text: '暂无' }),
+        el('span', { class: 'pp-rv', text: '编辑项目可添加协调部门' }))]));
+  const contacts = p.contacts || [];
+  const contactCards = el('div', { class: 'pp-contacts' }, ...(contacts.length ? contacts.map(c =>
+    el('div', { class: 'pp-contact' },
+      el('span', { class: 'pp-cn', text: c.name || '未命名' }),
+      c.duty ? el('span', { class: 'pp-cd', text: c.duty }) : null,
+      c.org ? el('div', { class: 'pp-co', text: c.org }) : null,
+      el('div', { class: 'pp-cm', text: [c.tel && '电话 ' + c.tel, c.mobile && '手机 ' + c.mobile,
+        c.wechat && '微信 ' + c.wechat, c.email && '邮箱 ' + c.email].filter(Boolean).join(' · ') || '暂无联系方式' })))
+    : [el('div', { class: 'pp-contact', text: '暂无企业对接人' })]));
+  const p1Body = el('div', { class: 'pp-body' }, metrics,
+    sec('基本信息', '', grid(...baseFields)),
+    sec('投资方信息', '', grid(...invFields)),
+    sec('拟落地业务与分析', '', grid(...bizFields)),
+    sec('需要协调的部门', depts.length + ' 个部门', deptRows),
+    sec('企业对接人及联系方式', contacts.length + ' 位', contactCards));
+  const p1 = el('div', { class: 'pd-print-inner pp-inner', style: { '--stage-c': stageC } },
+    head('招商项目档案 / PROJECT PROFILE', p.name, 1), p1Body, foot(1));
+
+  /* 页 2：全部项目进展（与页 1 同一版式语言） */
+  const progAsc = (p.progress || []).slice().sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  const prog = progAsc.slice().reverse();
+  const seqOf = g => progAsc.findIndex(x => String(x.id || x.ts) === String(g.id || g.ts)) + 1;
+  const list = el('div', { class: 'pd-progress-list pp-prog-list' + (prog.length > 4 ? ' two-col' : '') },
+    ...(prog.length ? prog.map(g => {
+      const files = (g.files || []).filter(f => f && f.name).map(f =>
+        el('span', { class: 'pp-pg-file' }, ico(fileIcon(f.name), 'sm'), el('span', { text: f.name })));
+      const gdepts = (g.depts || []).filter(d => d && d.name).map(d => d.name +
+        ((d.contacts || []).some(c => c.name) ? ' · ' + (d.contacts || []).map(c => c.name).filter(Boolean).join('、') : ''));
+      return el('div', { class: 'prog-item pp-prog' },
+        el('div', { class: 'pp-pg-head' },
+          el('span', { class: 'pp-pg-seq', text: '第 ' + seqOf(g) + ' 次进展' }),
+          el('span', { class: 'pp-pg-time', text: tstr(g.ts) })),
+        renderRich(g.text),
+        (files.length || gdepts.length) ? el('div', { class: 'pp-pg-meta' },
+          ...files, ...gdepts.map(t => el('span', { text: '协调 · ' + t }))) : null);
+    }) : [el('p', { text: '暂无项目进展' })]));
+  const p2Body = el('div', { class: 'pp-body pp-body-prog' },
+    el('div', { class: 'pp-prog-summary', text: '共 ' + prog.length + ' 次进展 · 按时间倒序呈现全部记录' }), list);
+  const p2 = el('div', { class: 'pd-print-inner pp-inner', style: { '--stage-c': stageC } },
+    head('招商项目档案 / PROJECT PROGRESS', '项目进展', 2), p2Body, foot(2));
+
   return [el('div', { class: 'pd-print-page', 'data-page': '1' }, p1),
           el('div', { class: 'pd-print-page', 'data-page': '2' }, p2)];
 }
 function fitPrintPages(host) {
-  const MAXH = 980;  /* A4 8mm 边距可用约 1062px，预留打印分页与边框余量，避免末行被裁 */   // A4 8mm 页边距后的可用高度（px，96dpi）
+  const TARGET = 1040;   /* A4 8mm 页边距可用约 1062px，预留 22px 防分页裁切 */
   $$('.pd-print-page', host).forEach(page => {
     const inner = $('.pd-print-inner', page);
     inner.style.transform = '';
+    inner.style.minHeight = '';
     page.style.height = '';
     const h = inner.scrollHeight;
-    if (h > MAXH) {
-      const sc = Math.max(0.42, MAXH / h);
+    if (h > TARGET) {
+      const sc = Math.max(0.5, TARGET / h);
       inner.style.transform = 'scale(' + sc.toFixed(4) + ')';
       page.style.height = Math.ceil(h * sc) + 'px';
-    } else page.style.height = Math.ceil(h) + 'px';
+    } else {
+      inner.style.minHeight = TARGET + 'px';   /* 内容不足时弹性铺满整页 */
+      page.style.height = TARGET + 'px';
+    }
   });
 }
 function printDetail(id) {
