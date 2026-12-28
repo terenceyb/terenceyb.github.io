@@ -161,7 +161,7 @@ html.no-trans *, html.no-trans *::before, html.no-trans *::after { transition: n
 }
 .search-results[hidden] { display: none; }
 .sr-item { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 9px 10px; border-radius: 8px; font-size: calc(13px * var(--fs)); min-height: 40px; }
-.sr-item small { display: block; color: var(--text-3); font-size: calc(11px * var(--fs)); }
+.sr-item small { display: block; color: var(--text-3); font-size: calc(10.5px * var(--fs)); }
 .top-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .save-state {
   display: flex; align-items: center; gap: 6px; font-size: calc(12px * var(--fs)); color: var(--text-2);
@@ -2427,6 +2427,29 @@ select { border-radius: 9px; }
 @media (hover:hover) { .wcal-dayhead:hover { background: var(--surface-2); } }
 /* 7 表头行高变高，兼容排序筛选，最左基准列固定，右侧列可调 */
 .ptable thead th { padding-top: 10px; padding-bottom: 10px; }
+/* R24 四视图切换无横向跳动：页面常驻滚动条槽 */
+html { scrollbar-gutter: stable; }
+/* R24 通讯录操作栏：固定最右、独立视觉层，与左侧可编辑列严格分层 */
+.ptable thead th.th-acts, .ptable td.t-acts { position: sticky; right: 0; z-index: 6;
+  background: var(--surface-2); border-left: 1px solid var(--border-strong);
+  box-shadow: -10px 0 18px -10px rgba(15, 23, 42, .24); }
+.ptable thead th.th-acts { z-index: 7; }
+.ptable tbody tr:hover td.t-acts { background: color-mix(in srgb, var(--surface-2) 88%, var(--accent)); }
+/* R24 表头：排序与筛选成组靠左，与右侧列宽调节手柄拉开净距（保持 table-cell 布局） */
+.ptable thead th.th-sort, .ptable thead th[data-col-k] {
+  padding-right: 14px !important; white-space: nowrap; }
+.ptable thead th.th-sort .th-sort-btn, .ptable thead th[data-col-k] .th-sort-btn {
+  width: max-content; max-width: calc(100% - 22px); vertical-align: middle;
+  padding: 6px 0 6px 6px; gap: 1px; }
+.ptable thead th.th-sort .th-sort-btn > span, .ptable thead th[data-col-k] .th-sort-btn > span {
+  flex: 0 1 auto; font-size: calc(11.5px * var(--fs)); }
+.ptable thead th.th-sort .th-sort-btn .ricon, .ptable thead th[data-col-k] .th-sort-btn .ricon {
+  font-size: calc(11px * var(--fs)); }
+.ptable thead th.th-sort .th-filter-btn, .ptable thead th[data-col-k] .th-filter-btn {
+  width: 20px; height: 24px; margin-left: 0; margin-right: 0; vertical-align: middle; }
+.ptable thead th.th-sort .th-filter-btn .ricon, .ptable thead th[data-col-k] .th-filter-btn .ricon {
+  font-size: calc(11px * var(--fs)); }
+
 .ptable thead th.th-sort, .ptable thead th[data-col-k] { padding: 0; }
 .ptable thead th.col-base { background: var(--surface-2); }
 .ptable thead th .th-resize { width: 10px; right: 0; z-index: 6; }
@@ -2876,30 +2899,28 @@ select { border-radius: 9px; }
   .sch-sticky { margin: -16px -12px 8px; padding: 10px 12px 8px; }
 }
 
-/* R23 日历融合：年月/今天栏与日期格子合并为同一卡片；格子内容完整不裁切 */
-.sch-sticky.cal-fused { background: var(--surface); margin: -22px 0 0;
-  padding: 10px 0 0; border: 1px solid var(--border); border-bottom: 0;
-  border-radius: 14px 14px 0 0; box-shadow: none; }
-.sch-sticky.cal-fused > .view-head { margin-bottom: 8px; }
-.cal.sch-fit { border: 1px solid var(--border); border-top: 0; border-radius: 0 0 14px 14px;
-  box-shadow: none; max-height: calc(100dvh - 180px); margin-bottom: -40px; overflow-y: auto; overflow-x: hidden; }
+/* R24 四视图统一：顶栏外壳完全一致；日历年月/今天栏与星期栏+日期格融合在同一内容卡片内 */
+.cal-fused { background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  box-shadow: var(--shadow-1); overflow: hidden; margin-bottom: -10px; }
+.cal.sch-fit { border: 0; border-radius: 0;
+  box-shadow: none; max-height: calc(100dvh - 234px); margin: 0; overflow-y: auto; overflow-x: hidden; }
 .cal.sch-fit { scrollbar-width: none; }
 .cal.sch-fit::-webkit-scrollbar { display: none; }
 .cal.sch-fit .cal-week { background: var(--surface-2); border-bottom: 1px solid var(--border); }
 .cal.sch-fit .cal-week span { border-right: 1px solid var(--border); font-weight: 600; padding: 8px 0; }
 .cal.sch-fit .cal-week span:last-child { border-right: 0; }
-.cal.sch-fit .cal-grid { flex: 0 0 auto; grid-auto-rows: minmax(134px, auto); overflow: visible; }
-.cal.sch-fit .cal-cell { min-height: 134px; height: auto; overflow: visible; padding: 5px 5px 8px; }
+.cal.sch-fit .cal-grid { flex: 0 0 auto; grid-auto-rows: minmax(116px, auto); overflow: visible; }
+.cal.sch-fit .cal-cell { min-height: 116px; height: auto; overflow: visible; padding: 5px 5px 8px; }
 .cal.sch-fit .cal-cell .d-num { min-width: 28px; height: 28px; }
 .cal.sch-fit .cal-daytop { min-height: 28px; }
 .cal.sch-fit .cal-ev { min-height: 24px; margin-top: 3px; padding: 2px 6px; }
 .cal.sch-fit .cal-ev-ghost { min-height: 24px; margin-top: 3px; }
 .cal.sch-fit .cal-more { margin-top: 3px; }
 @media (max-width: 760px) {
-  .sch-sticky.cal-fused { margin: -16px 0 0; padding: 8px 0 0; border-left: 0; border-right: 0; }
-  .cal.sch-fit { max-height: calc(100dvh - 230px); margin-bottom: -92px; border-left: 0; border-right: 0; }
-  .cal.sch-fit .cal-grid { grid-auto-rows: minmax(124px, auto); }
-  .cal.sch-fit .cal-cell { min-height: 124px; padding: 4px 3px 6px; }
+  .cal-fused { margin: -4px -12px 8px; border-left: 0; border-right: 0; border-radius: 0 0 12px 12px; }
+  .cal.sch-fit { max-height: calc(100dvh - 286px); margin: 0; border: 0; }
+  .cal.sch-fit .cal-grid { grid-auto-rows: minmax(108px, auto); }
+  .cal.sch-fit .cal-cell { min-height: 108px; padding: 4px 3px 6px; }
 }
 
 /* R21 内嵌 RemixIcon 字体与精简图标映射：保障离线与导出图片图标完整 */
@@ -5516,19 +5537,31 @@ function bindColResize(wrap, scope) {
   let cg = $('colgroup', table);
   if (!cg) { cg = el('colgroup'); table.insertBefore(cg, table.firstChild); }
   cg.replaceChildren();
+  const actSz = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--act-sz')) || 34;
+  const actW = Math.round(actSz * (scope === 'contact' ? 3 : 4) + (scope === 'contact' ? 28 : 34));
   const widths = cols.map((th, i) => {
     if (th.classList.contains('c-chk')) return 34;
-    if (th.classList.contains('th-acts')) return Math.round(th.getBoundingClientRect().width || (scope === 'contact' ? 158 : 200));
+    if (th.classList.contains('th-acts')) return actW;
     if (i === baseIdx) return baseW;
     const k = colKey(th);
     const w = saved[k] || (scope === 'contact' ? contactW[k] : Math.round(th.getBoundingClientRect().width || 120));
     return Math.max(minW, Math.min(900, Math.round(w || 120)));
   });
+  /* R24：剩余宽度只由单一弹性列吸收，禁止浏览器按比例扩宽操作列，保证操作栏恒定贴最右 */
+  const flexIdx = baseIdx >= 0 ? baseIdx : widths.findIndex((w, i) =>
+    i > 0 && !cols[i].classList.contains('th-acts') && !cols[i].classList.contains('c-chk'));
   const syncTableWidth = () => {
     const total = widths.reduce((a, b) => a + b, 0);
+    const wrap = table.closest('.table-wrap');
+    const full = Math.max(total, wrap ? Math.ceil(wrap.clientWidth) : 0);
+    const extra = full - total;
+    const target = flexIdx >= 0 ? flexIdx : 0;
+    [...cg.children].forEach((col, i) => {
+      col.style.width = (i === target ? widths[i] + Math.max(0, extra) : widths[i]) + 'px';
+    });
     table.style.tableLayout = 'fixed';
-    table.style.width = total + 'px';
-    table.style.minWidth = total + 'px';
+    table.style.width = full + 'px';
+    table.style.minWidth = full + 'px';
   };
   cols.forEach((th, i) => {
     cg.append(el('col', { style: { width: widths[i] + 'px' } }));
@@ -5547,7 +5580,6 @@ function bindColResize(wrap, scope) {
       try { h.setPointerCapture(e.pointerId); } catch (err) {}
       const move = ev => {
         widths[i] = Math.max(minW, Math.min(900, Math.round(startW + ev.clientX - sx)));
-        cg.children[i].style.width = widths[i] + 'px';
         syncTableWidth();
       };
       const up = () => {
@@ -5563,6 +5595,8 @@ function bindColResize(wrap, scope) {
       document.addEventListener('pointercancel', up);
     });
   });
+  /* R24：布局稳定后再按滚动容器实测宽度撑满，保证右侧操作栏恒定贴最右 */
+  requestAnimationFrame(syncTableWidth);
 }
 /* 表头列拖动排序：拖动时被拖动列跟随光标，未松手即在预放置位置实时重排，松开即保存 */
 function bindColDrag(wrap) {
@@ -7888,7 +7922,8 @@ function renderSchedule() {
     return [el('div', { class: 'sch-sticky' }, top, el('div', { class: 'cal-bar' }, ...t.filterNodes)), ...t.body];
   }
   if (viewMode.schedule === 'calendar')
-    return [el('div', { class: 'sch-sticky cal-fused' }, top, calHeadBar()), renderCalendar()];
+    return [el('div', { class: 'sch-sticky' }, top),
+      el('div', { class: 'cal-fused' }, calHeadBar(), renderCalendar())];
   if (viewMode.schedule === 'week') return [el('div', { class: 'sch-sticky' }, top), renderWeekCalendar()];
   const head = el('div', { class: 'cal-bar' },
     filterChips('行程类型', 'type', schTypes().map(t => [t.name, t.name, t.color]), filters.type));
