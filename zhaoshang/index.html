@@ -12083,6 +12083,18 @@ function openStatCardEditor(id) {
   ], 'wide');
 }
 
+/* ===== 桌面端适配钩子（仅宿主注入 __ZS_DESKTOP__ 时生效；网页版零影响） ===== */
+if (window.__ZS_DESKTOP__ && window.__zsRoot) {
+  getFSHandle = async () => window.__zsRoot;
+  persistFSHandle = async () => {};
+  dropFSHandle = async () => {};
+  restoreFSHandle = async () => {
+    fsHandle = window.__zsRoot; storeMode = 'fs';
+    await loadFromFS();
+    return true;
+  };
+}
+
 /* ---------- 启动 ---------- */
 (function init() {
   if (pref(KEYS.side, '') === 'collapsed' && !isMobile()) document.documentElement.classList.add('side-collapsed');
