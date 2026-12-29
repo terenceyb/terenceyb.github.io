@@ -3532,6 +3532,103 @@ html.side-collapsed #sideBottom .side-fs { display: none; }
 #pdPrintHost.wk-print .wp-empty { font-size: 10px; color: var(--wp-sub); padding: 7px 0; }
 #pdPrintHost.wk-print .wp-foot { margin-top: 10px; padding-top: 7px; border-top: 1px solid var(--wp-line);
   display: flex; justify-content: space-between; font-size: 9px; color: var(--wp-sub); }
+
+/* ===================== R29：统计视图 / 周视图 / 通讯录 / 打印 ===================== */
+/* 1. 统计工具栏：仅「新建统计图 / 表」在左，其余（清空、标签切换、导出 Excel）在右 */
+.stats-head .view-filters { flex: 1 1 auto !important; min-width: 0; }
+.stats-head .head-actions { margin-left: auto !important; flex: 0 0 auto; }
+@media (max-width: 760px) {
+  .stats-head .head-actions { width: 100%; margin-left: 0 !important; }
+}
+/* 2. 统计卡片：主题区只显示图标，图例与图表紧凑化，不占大块空间 */
+.stat-card { padding: 10px 12px 12px; gap: 6px; }
+.stat-card-head { align-items: center; min-height: 28px; }
+.stat-card-head > div { display: none !important; }
+.stat-card-head .stat-card-ico { margin-right: auto; width: 26px; height: 26px; border-radius: 7px; }
+.stat-card .icon-btn { width: 28px; height: 28px; }
+.stat-card-sub { display: none !important; }
+.stat-chart { min-height: 148px; }
+.sc-bars { min-height: 158px; }
+.sc-bar-wrap { min-height: 118px; padding-top: 14px; }
+.sc-donut-wrap { gap: 10px; flex-wrap: nowrap; align-items: center; }
+.sc-donut { width: 108px; height: 108px; }
+.sc-donut-hole { inset: 20px; }
+.sc-donut-legend { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.sc-donut-legend .sc-legend { flex-direction: column; flex-wrap: nowrap; border: 0; padding: 0; gap: 5px; }
+.stat-card > .sc-legend { display: flex; flex-wrap: nowrap; gap: 4px 8px; overflow: hidden;
+  padding-top: 5px; border-top: 1px solid var(--border); font-size: calc(10px * var(--fs)); }
+.sc-leg-item { flex: 0 1 auto; min-width: 0; gap: 4px; }
+.sc-leg-item > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-leg-dot { width: 7px; height: 7px; flex: none; }
+.sc-leg-val { display: none !important; }
+.stat-table-wrap { max-height: 220px; }
+.stat-table th, .stat-table td { padding: 4px 7px; font-size: calc(11px * var(--fs)); }
+/* 3. 周视图全天：与日历视图一致的单行横向滚动，不换行多行 */
+.wcal-allday { position: relative; }
+.wcal-allday-cell { min-height: 30px !important; padding: 3px !important;
+  display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
+  gap: 5px !important; align-items: center; overflow-x: auto !important; overflow-y: hidden !important;
+  scrollbar-width: thin; }
+.wcal-allday-ev { flex: 0 0 auto !important; width: auto !important; max-width: 100%;
+  display: inline-flex !important; align-items: center; gap: 4px;
+  padding: 3px 7px !important; line-height: 1.35 !important;
+  white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
+  margin-bottom: 0 !important; }
+.wcal-ev-ghost { display: none !important; }
+/* 跨天日程连续色块：跨越日期中间分割线，与日历视图一致 */
+.wcal-span { z-index: 7; }
+@media (max-width: 760px) {
+  .wcal-allday-cell { min-height: 28px !important; padding: 2px !important; gap: 4px !important; }
+  .wcal-allday-ev { padding: 2px 5px !important; font-size: calc(10px * var(--fs)); }
+}
+/* 4. 单位管理弹窗重设计 */
+.om-v2 { display: flex; flex-direction: column; gap: 12px; }
+.om-v2-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.om-v2-bar input { flex: 1 1 180px; min-width: 0; min-height: 40px;
+  border: 1px solid var(--border-strong); border-radius: 9px; background: var(--surface-2);
+  color: var(--text); padding: 8px 12px; font: inherit; font-size: calc(12.5px * var(--fs)); }
+.om-v2-add { display: flex; gap: 8px; align-items: center; padding: 10px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; }
+.om-v2-add input { flex: 1 1 auto; min-width: 0; }
+.om-v2-list { display: flex; flex-direction: column; gap: 7px; max-height: 340px; overflow-y: auto; padding-right: 2px; }
+.om-v2-row { display: grid; grid-template-columns: 30px 1fr auto auto; align-items: center; gap: 8px;
+  padding: 7px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  transition: border-color .15s, background .15s; }
+.om-v2-row:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.om-v2-ico { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+  color: var(--accent-text); background: var(--accent-soft); }
+.om-v2-inp { width: 100%; min-width: 0; min-height: 34px; padding: 5px 9px;
+  border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--text);
+  font: inherit; font-size: calc(12.5px * var(--fs)); font-weight: 550; }
+.om-v2-inp:hover { border-color: var(--border); }
+.om-v2-inp:focus { border-color: var(--accent); background: var(--surface-2); outline: none; }
+.om-v2-inp.invalid { border-color: var(--danger); }
+.om-v2-used { font-size: calc(10.5px * var(--fs)); color: var(--text-3); white-space: nowrap;
+  padding: 2px 7px; border-radius: 999px; background: var(--surface-2); }
+.om-v2-row .icon-btn { width: 32px; height: 32px; }
+.om-v2-empty { padding: 26px 12px; text-align: center; color: var(--text-3); font-size: calc(12px * var(--fs)); }
+.om-v2-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  font-size: calc(11.5px * var(--fs)); color: var(--text-3); }
+/* 5. 联络人表单行内校验提示与批量清空 */
+.field .field-err { min-height: 0; margin-top: 3px; font-size: calc(11px * var(--fs)); color: var(--danger); }
+.field .field-err:empty { display: none; }
+.field input.invalid, .field select.invalid { border-color: var(--danger) !important; }
+.bat-clear-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 4px; }
+.bat-clear-lab { display: inline-flex; align-items: center; gap: 5px; font-size: calc(11px * var(--fs));
+  color: var(--text-3); cursor: pointer; }
+.bat-clear-lab input { width: 15px; height: 15px; accent-color: var(--danger); }
+.field .bat-inp.disabled { opacity: .45; pointer-events: none; }
+/* 6. 周打印更紧凑：尽量把 7 天装进一页，确实超出再分页 */
+#pdPrintHost.wk-print .pd-print-inner { padding: 0 0 6px; }
+#pdPrintHost.wk-print .wp-head { padding-bottom: 8px; }
+#pdPrintHost.wk-print .wp-title { font-size: 18px; }
+#pdPrintHost.wk-print .wp-summary { margin: 8px 0 8px; }
+#pdPrintHost.wk-print .wp-sum { padding: 5px 9px; }
+#pdPrintHost.wk-print .wp-days { gap: 6px; }
+#pdPrintHost.wk-print .wp-day-c { padding: 4px 10px; gap: 3px; }
+#pdPrintHost.wk-print .wp-day-l { padding: 6px 8px; }
+#pdPrintHost.wk-print .wp-item { padding: 3px 0; }
+#pdPrintHost.wk-print .wp-foot { margin-top: 6px; padding-top: 5px; }
 </style>
 
 </head>
@@ -5220,9 +5317,33 @@ function openEditor(type, id, prefill) {
                             list: (type === 'contact' && f.k === 'org') ? 'orgOpts' : null });
       input.value = data[f.k] || '';
       if (type === 'contact' && contactFieldError(f.k, input.value)) markInvalid(input, true);
+      if (type === 'contact' && f.k === 'org') {
+        /* 输入新单位后自动建立下拉选项，已有单位可直接下拉选择 */
+        input.addEventListener('input', () => {
+          const v = input.value.trim();
+          if (v && !orgOptions().includes(v) && addOrgOption(v)) {
+            const dl = $('#orgOpts', form);
+            if (dl && !$$('option', dl).some(o => o.value === v)) dl.append(el('option', { value: v }));
+          }
+        });
+      }
       if (type === 'contact' && ['tel', 'mobile', 'email'].includes(f.k)) {
-        input.addEventListener('input', () => { if (!contactFieldError(f.k, input.value)) markInvalid(input, false); });
-        input.addEventListener('blur', () => markInvalid(input, !!contactFieldError(f.k, input.value)));
+        const errNode = el('div', { class: 'field-err', id: fid + '_err', 'aria-live': 'polite' });
+        const check = () => {
+          const err = contactFieldError(f.k, input.value);
+          markInvalid(input, !!err);
+          errNode.textContent = err;
+          if (err) { if (!input.getAttribute('aria-describedby')) input.setAttribute('aria-describedby', errNode.id); }
+          else input.removeAttribute('aria-describedby');
+          return !err;
+        };
+        input.addEventListener('input', check);
+        input.addEventListener('blur', check);
+        input._checkR29 = check;
+        grid.append(el('div', { class:'field' + (f.full ? ' full' : '') },
+          el('label', { for: fid }, ico(PF_ICON(f.k), 'sm'), el('span', { text: f.l + (f.req ? ' *' : '') })),
+          input, errNode));
+        return;
       }
     }
     grid.append(el('div', { class:'field' + (f.full ? ' full' : '') },
@@ -5246,14 +5367,22 @@ function openEditor(type, id, prefill) {
     e.preventDefault();
     if (!form.reportValidity()) return;
     if (type === 'contact') {
+      let firstBad = null;
       for (const f of fieldDefs(type)) {
         const inp = form.elements[f.k], err = contactFieldError(f.k, inp ? inp.value.trim() : '', true);
-        if (err) { markInvalid(inp, true); toast(((CONTACT_FIELDS.find(([x]) => x === f.k) || [f.l])[1] || f.l) + '：' + err); return; }
+        if (inp && inp._checkR29) inp._checkR29();
+        if (err) {
+          markInvalid(inp, true);
+          if (!firstBad) firstBad = inp;
+          toast(((CONTACT_FIELDS.find(([x]) => x === f.k) || [f.l])[1] || f.l) + '：' + err);
+        }
       }
+      if (firstBad) { firstBad.focus(); return; }
     }
     submit.disabled = true;                     // 提交后禁用，避免重复写入（PRD 4.2）
     const obj = {};
     fieldDefs(type).forEach(f => { const n = form.elements[f.k]; obj[f.k] = n ? n.value.trim() : ''; });
+    if (type === 'contact' && obj.org) addOrgOption(obj.org);
     if (type === 'task' || type === 'schedule') {
       obj.projectIds = String(obj.projectIds || '').split(',').map(v => v.trim()).filter(Boolean);
       obj.projectId = obj.projectIds[0] || '';
@@ -8297,15 +8426,20 @@ function renderWeekCalendar() {
     ...days.map(d => {
       const ds = dstr(d), { schs, tasks } = calDayData(ds);
       const items = [];
-      schs.filter(s => s.allDay === '是' || (s.dateEnd && s.dateEnd > s.date)).forEach(s =>
+      schs.filter(s => s.allDay === '是' || (s.dateEnd && s.dateEnd > s.date)).forEach(s => {
+        if (s.dateEnd && s.dateEnd > s.date) {
+          items.push(el('span', { class: 'wcal-ev-ghost', dataset: { spanId: s.id }, 'aria-hidden': 'true' }));
+          return;
+        }
         items.push(el('button', { class: 'wcal-allday-ev', type: 'button', style: { '--c': schColor(s.type) },
           dataset: { act: 'cal-view', id: s.id }, title: '查看日程：' + (s.purpose || s.type) },
-          (s.purpose || s.type || '日程'))));
+          (s.purpose || s.type || '日程')));
+      });
       tasks.forEach(t => items.push(el('button', { class: 'wcal-allday-ev', type: 'button',
         style: { '--c': isOverdue(t) ? 'var(--danger)' : (t.status === '已完成' ? 'var(--ok)' : 'var(--accent)') },
         dataset: { act: 'cal-task', id: t.id }, title: '查看任务：' + t.title },
         ico(ICO.task, 'sm'), ' 任务 · ' + t.title)));
-      return el('div', { class: 'wcal-allday-cell' }, ...items);
+      return el('div', { class: 'wcal-allday-cell', dataset: { date: ds } }, ...items);
     }));
   const axis = el('div', { class: 'wcal-axis', style: { height: (24 * H) + 'px' } },
     ...Array.from({ length: 24 }, (_, h) => el('span', { class: 'wcal-axis-t',
@@ -9183,44 +9317,102 @@ function batchBar() {
     el('button', { class: 'btn btn-sm', type: 'button', text: '取消选择', onclick: () => {
       $$('.contact-table .c-chk input').forEach(x => { x.checked = false; }); syncBatchBar(); } }));
 }
-/* 3.4 单位选项管理：标签墙紧凑排列（同步清理通讯录与下拉选项） */
+/* R29 单位管理：卡片式列表，支持直接改名并同步至所有联系人 / 个人资料 */
 function openOrgManage() {
   let list = orgOptions().slice(), q = '';
-  const search = el('input', { type: 'search', class: 'org-search', placeholder: '搜索单位选项',
-    'aria-label': '搜索单位选项', spellcheck: 'false' });
-  const box = el('div', { class: 'cat-list org-tags', id: 'orgRows' });
-  const cnt = el('p', { class: 'view-sub', style: { marginTop: '10px' } });
+  const search = el('input', { type: 'search', class: 'om-v2-search', placeholder: '搜索单位',
+    'aria-label': '搜索单位', spellcheck: 'false' });
+  const box = el('div', { class: 'om-v2-list', id: 'orgRows' });
+  const cnt = el('div', { class: 'om-v2-foot' });
+  const newInp = el('input', { type: 'text', placeholder: '输入新单位名称后回车或点「添加」',
+    'aria-label': '新单位名称', spellcheck: 'false' });
+  const addBtn = el('button', { class: 'btn btn-primary', type: 'button', text: '添加单位' });
+  const dirty = new Map();   // 原名 -> 新名
+
+  const addOrg = () => {
+    const v = newInp.value.trim();
+    if (!v) return toast('请输入单位名称');
+    if (list.includes(v)) return toast('单位已存在：' + v);
+    list.push(v); newInp.value = ''; draw(); newInp.focus();
+  };
+  addBtn.addEventListener('click', addOrg);
+  newInp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addOrg(); } });
+
   const draw = () => {
     const hits = list.filter(name => !q || name.toLowerCase().includes(q.toLowerCase()));
     box.replaceChildren(...(hits.length ? hits.map(name => {
       const used = (DB.contacts || []).filter(c => c.org === name).length;
-      return el('div', { class: 'cat-row' },
-        ico(ICO.building, 'sm'), el('span', { class: 'cat-name', text: name, title: name }),
-        el('span', { class: 'cat-tag', text: used ? used + ' 人' : '未用' }),
+      const inp = el('input', { type: 'text', class: 'om-v2-inp', value: dirty.has(name) ? dirty.get(name) : name,
+        'aria-label': '单位名称：' + name, title: '修改单位名称后点「保存更改」，将同步到 ' + used + ' 位联系人',
+        spellcheck: 'false' });
+      inp.addEventListener('input', () => {
+        const v = inp.value.trim();
+        markInvalid(inp, !v || (v !== name && list.includes(v)));
+        if (!v || (v !== name && list.includes(v))) dirty.delete(name);
+        else if (v !== name) dirty.set(name, v);
+        else dirty.delete(name);
+      });
+      return el('div', { class: 'om-v2-row' },
+        el('span', { class: 'om-v2-ico', 'aria-hidden': 'true' }, ico(ICO.building, 'sm')),
+        inp,
+        el('span', { class: 'om-v2-used', text: used ? used + ' 人使用' : '未使用' }),
         el('button', { class: 'icon-btn', type: 'button', 'aria-label': '删除单位：' + name,
           title: used ? '删除后这 ' + used + ' 位联络人的单位将清空' : '删除该单位选项',
           onclick: () => confirmAction('确定删除单位「' + name + '」？' + (used ? '相关 ' + used + ' 位联络人的单位将清空。' : ''), () => {
             mutate(() => {
               DB.orgs = (DB.orgs || []).filter(x => x !== name);
+              dirty.delete(name);
               (DB.contacts || []).forEach(c => { if (c.org === name) c.org = ''; });
               if (DB.profile && DB.profile.org === name) DB.profile.org = '';
             }, { type: '联络', text: '删除单位选项：' + name });
-            draw();
+            list = list.filter(x => x !== name); draw();
           }) }, ico(ICO.trash, 'sm')));
-    }) : [el('p', { class: 'view-sub', text: q ? '没有匹配的单位选项' : '暂无单位选项，可在通讯录单位下拉中新建' })]));
-    cnt.textContent = '共 ' + list.length + ' 个单位选项' + (q ? '，匹配 ' + hits.length + ' 个' : '');
+    }) : [el('div', { class: 'om-v2-empty', text: q ? '没有匹配的单位' : '暂无单位，可在下方新增' })]));
+    cnt.replaceChildren(
+      el('span', { text: '共 ' + list.length + ' 个单位' + (q ? '，匹配 ' + hits.length + ' 个' : '') }),
+      el('span', { text: dirty.size ? '有 ' + dirty.size + ' 处改名待保存' : '可直接修改名称，保存后同步所有联系人' }));
   };
   search.addEventListener('input', () => { q = search.value; draw(); });
   draw();
+  const saveBtn = el('button', { class: 'btn btn-primary', type: 'button', text: '保存更改' });
+  saveBtn.addEventListener('click', () => {
+    const renames = [...dirty.entries()].filter(([a, b]) => a && b && a !== b);
+    for (const [a, b] of renames) {
+      if (list.includes(b)) return toast('单位名称重复：' + b);
+    }
+    const adds = list.filter(x => !(DB.orgs || []).includes(x));
+    if (!renames.length && !adds.length) return closeDlg();
+    const details = [];
+    mutate(() => {
+      DB.orgs = (DB.orgs || []).filter(x => !renames.some(([a]) => a === x));
+      renames.forEach(([a, b]) => {
+        DB.orgs.push(b);
+        const n = (DB.contacts || []).filter(c => c.org === a).length;
+        details.push({ l: '单位改名', a: a, b: b + (n ? '（同步 ' + n + ' 位联系人）' : '') });
+      });
+      adds.forEach(x => DB.orgs.push(x));
+      renames.forEach(([a, b]) => {
+        (DB.contacts || []).forEach(c => { if (c.org === a) c.org = b; });
+        if (DB.profile && DB.profile.org === a) DB.profile.org = b;
+      });
+    }, { type: '联络', text: '更新单位（改名 ' + renames.length + ' 项，新增 ' + adds.length + ' 项）', diffs: details });
+    closeDlg(); render(); toast('单位已保存并同步到所有相关联系人');
+  });
   showDialog([
-    el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '单位选项管理' }),
+    el('div', { class: 'dlg-head' },
+      el('h2', { id: 'dlgTitle', text: '单位管理' }),
       el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
-    el('p', { class: 'view-sub', text: '删除单位仅移除下拉选项并清空对应联络人 / 个人资料的单位字段，不影响其他信息。' }),
-    search, box, cnt,
-    el('div', { class: 'dlg-foot' }, el('button', { class: 'btn', type: 'button', text: '关闭', onclick: closeDlg }))
-  ]);
+    el('p', { class: 'view-sub', text: '可直接修改单位名称，保存后自动同步到每位相关联系人与个人资料；删除单位会清空对应联系人的单位字段。' }),
+    el('div', { class: 'om-v2' },
+      el('div', { class: 'om-v2-bar' }, search),
+      box, cnt,
+      el('div', { class: 'om-v2-add' }, newInp, addBtn),
+      el('div', { class: 'dlg-foot' },
+        el('button', { class: 'btn', type: 'button', text: '取消', onclick: closeDlg }),
+        saveBtn))
+  ], 'wide');
 }
-/* 3.5 通讯录批量编辑：对所选联络人统一设置部分字段（留空表示不改） */
+/* R29 通讯录批量编辑：支持统一设值，也支持勾选「清空」批量清除某字段 */
 function openContactBatchEdit() {
   const ids = selectedContactIds();
   if (!ids.length) return toast('请先勾选要编辑的联络人');
@@ -9228,29 +9420,40 @@ function openContactBatchEdit() {
   const fields = [['category', '分类', 'select', catList()], ['org', '单位', 'select', orgOptions()],
                   ['duty', '职务', 'text', null], ['tel', '联系电话', 'tel', null], ['mobile', '手机', 'tel', null],
                   ['wechat', '微信', 'text', null], ['email', '邮箱', 'email', null], ['note', '备注', 'text', null]];
-  const set = {};
+  const set = {}, clears = new Set();
   const form = el('form', { novalidate: true });
   const grid = el('div', { class: 'form-grid' });
   fields.forEach(([k, l, t, o]) => {
     let inp;
     if (t === 'select') {
-      inp = el('select', { id: 'bat_' + k }, el('option', { value: '', text: '（不修改）' }),
+      inp = el('select', { id: 'bat_' + k, class: 'bat-inp' }, el('option', { value: '', text: '（不修改）' }),
         ...o.map(v => el('option', { value: v, text: v })));
     } else {
-      inp = el('input', { id: 'bat_' + k, type: t, placeholder: '（不修改）', spellcheck: 'false' });
+      inp = el('input', { id: 'bat_' + k, class: 'bat-inp', type: t, placeholder: '（不修改）', spellcheck: 'false' });
     }
     inp.addEventListener('change', () => { set[k] = inp.value; });
     inp.addEventListener('input', () => { set[k] = inp.value; });
-    grid.append(el('div', { class: 'field' }, el('label', { for: 'bat_' + k, text: l }), inp));
+    const clr = el('input', { type: 'checkbox', id: 'bat_clr_' + k, 'aria-label': '清空「' + l + '」' });
+    clr.addEventListener('change', () => {
+      inp.disabled = clr.checked;
+      inp.classList.toggle('disabled', clr.checked);
+      if (clr.checked) { clears.add(k); delete set[k]; inp.value = ''; }
+      else clears.delete(k);
+    });
+    grid.append(el('div', { class: 'field' },
+      el('label', { for: 'bat_' + k, text: l }), inp,
+      el('div', { class: 'bat-clear-row' },
+        el('label', { class: 'bat-clear-lab', for: 'bat_clr_' + k }, clr, el('span', { text: '清空此字段' })))));
   });
-  form.append(el('p', { class: 'view-sub', text: '将批量修改 ' + targets.length + ' 位联络人；留空的字段保持不变。电话 / 手机 / 邮箱会按校验规则检查。' }),
+  form.append(el('p', { class: 'view-sub', text: '将批量修改 ' + targets.length + ' 位联络人；留空表示不改，勾选「清空此字段」可将所选联络人的该字段统一清空。电话 / 手机 / 邮箱会按校验规则检查。' }),
     grid, el('div', { class: 'dlg-foot' },
       el('button', { class: 'btn', type: 'button', text: '取消', onclick: closeDlg }),
       el('button', { class: 'btn btn-primary', type: 'submit', text: '应用批量修改' })));
   form.addEventListener('submit', e => {
     e.preventDefault();
     const changes = Object.entries(set).filter(([, v]) => String(v || '').trim() !== '');
-    if (!changes.length) return toast('请至少填写一个要修改的字段');
+    const cleanups = [...clears];
+    if (!changes.length && !cleanups.length) return toast('请至少填写一个要修改的字段或勾选清空');
     for (const [k, v] of changes) {
       const err = contactFieldError(k, v);
       if (err) return toast(((CONTACT_FIELDS.find(([x]) => x === k) || [k, k])[1]) + '：' + err);
@@ -9258,10 +9461,17 @@ function openContactBatchEdit() {
     const diffs = changes.map(([k, v]) => {
       const olds = [...new Set(targets.map(c => String(c[k] == null ? '' : c[k])))];
       return { l: fieldLabel(k), a: olds.length === 1 ? (olds[0] || '（空）') : '多种值', b: String(v).trim() };
-    });
+    }).concat(cleanups.map(k => {
+      const olds = [...new Set(targets.map(c => String(c[k] == null ? '' : c[k])))];
+      return { l: fieldLabel(k) + '（批量清空）', a: olds.length === 1 ? (olds[0] || '（空）') : '多种值', b: '（空）' };
+    }));
     mutate(() => {
-      targets.forEach(c => changes.forEach(([k, v]) => { c[k] = String(v).trim(); if (k === 'org') addOrgOption(c.org); }));
-    }, { type: '联络', text: '批量编辑 ' + targets.length + ' 位联络人：' + changes.map(([k]) => fieldLabel(k)).join('、'),
+      targets.forEach(c => {
+        changes.forEach(([k, v]) => { c[k] = String(v).trim(); if (k === 'org') addOrgOption(c.org); });
+        cleanups.forEach(k => { c[k] = ''; });
+      });
+    }, { type: '联络', text: '批量编辑 ' + targets.length + ' 位联络人：' +
+      changes.map(([k]) => fieldLabel(k)).concat(cleanups.map(k => '清空' + fieldLabel(k))).join('、'),
       diffs: [{ l: '批量范围', a: '', b: '共 ' + targets.length + ' 位联络人' }].concat(diffs) });
     closeDlg(); toast('已批量更新 ' + targets.length + ' 位联络人');
   });
@@ -11298,6 +11508,7 @@ function bindMarquee(root) {
 }
 function layoutCalSpans() {
   const grid = $('.cal-grid');
+  layoutWeekSpans();
   if (!grid) return;
   $$('.cal-span', grid).forEach(x => { if (x._marqueeStop) x._marqueeStop(); x.remove(); });
   $$('.cal-ev', grid).forEach(x => { if (x._marqueeStop) x._marqueeStop(); });
@@ -11333,8 +11544,43 @@ function layoutCalSpans() {
     });
   });
   bindMarquee(grid);
+  layoutWeekSpans();
 }
 
+/* 周视图跨天日程：与日历视图一致，在全天行叠加横跨日期分割线的连续色块 */
+function layoutWeekSpans() {
+  const host = $('.wcal-allday');
+  if (!host) return;
+  $$('.wcal-span', host).forEach(x => { if (x._marqueeStop) x._marqueeStop(); x.remove(); });
+  const cells = $$('.wcal-allday-cell', host);
+  if (cells.length !== 7) return;
+  const hr = host.getBoundingClientRect();
+  const spans = calKind() === 'task' ? [] : calBaseSchedules().filter(s => s.dateEnd && s.dateEnd > s.date);
+  spans.forEach(s => {
+    let c1 = -1, c2 = -1;
+    cells.forEach((c, i) => {
+      const d = c.dataset.date;
+      if (d === s.date && c1 < 0) c1 = i;
+      if (d >= s.date && d <= s.dateEnd) c2 = i;
+    });
+    if (c1 < 0 || c2 < 0) return;
+    const r0 = cells[c1].getBoundingClientRect(), rz = cells[c2].getBoundingClientRect();
+    host.append(el('button', {
+      class: 'cal-span ev-sch wcal-span', type: 'button',
+      'aria-label': '查看跨天日程：' + (s.purpose || s.type) + '（' + s.date + ' 至 ' + s.dateEnd + '）',
+      title: s.date + ' 至 ' + s.dateEnd + ' · 点击查看该日程信息',
+      dataset: { act: 'cal-view', id: s.id },
+      style: { '--c': schColor(s.type), top: Math.max(2, Math.round(r0.top - hr.top + 3)) + 'px',
+               height: Math.max(22, Math.round(r0.height - 6)) + 'px',
+               left: (r0.left - hr.left + 3) + 'px', width: (rz.right - r0.left - 6) + 'px' }
+    },
+      el('span', { class: 'cs-clip' }, el('span', { class: 'cs-track' },
+        el('span', { class: 'cs-move' },
+          el('span', { class: 'cs-range', text: spanRange(s) }),
+          el('span', { text: s.purpose || s.type }))))));
+  });
+  bindMarquee(host);
+}
 
 /* ============================================================
    R17-4 全局快捷键：默认键位可在「设置 → 快捷键」中修改
@@ -11650,7 +11896,7 @@ function statDonut(data, cfg) {
       el('div', { class: 'sc-donut-hole' },
         el('div', { class: 'sc-donut-tot', text: fmtStat(cfg.values ? total : total) }),
         el('div', { class: 'sc-donut-sub', text: '合计' }))),
-    cfg.legend === false ? null : el('div', { style: { flex: '1', minWidth: '120px' } }, statLegendItems(items)));
+    cfg.legend === false ? null : el('div', { class: 'sc-donut-legend' }, statLegendItems(items)));
 }
 function statLine(data, cfg) {
   const W = 340, H = 150, padL = 10, padR = 10, padT = 16, padB = 12;
@@ -11693,7 +11939,7 @@ function statTable(data, cfg) {
 }
 function statLegendItems(items) {
   return el('div', { class: 'sc-legend' }, ...items.map(x =>
-    el('span', { class: 'sc-leg-item' },
+    el('span', { class: 'sc-leg-item', title: x.l + '：' + fmtStat(x.v) },
       el('span', { class: 'sc-leg-dot', style: { background: x.col } }),
       el('span', { text: x.l }),
       el('span', { class: 'sc-leg-val', text: fmtStat(x.v) }))));
@@ -11719,9 +11965,12 @@ function statCardNode(c) {
   const data = statsData(c);
   return el('section', { class: 'stat-card', dataset: { sid: c.id || '' } },
     el('div', { class: 'stat-card-head' },
-      el('span', { class: 'stat-card-ico', 'aria-hidden': 'true' }, ico(STAT_TYPE_ICON[c.type] || ICO.stats, 'sm')),
+      el('span', { class: 'stat-card-ico', 'aria-hidden': 'true',
+        title: (c.title || '未命名统计') + ' · ' + (data.sub || ''),
+        'aria-label': (c.title || '未命名统计') + ' · ' + (data.sub || '') },
+        ico(STAT_TYPE_ICON[c.type] || ICO.stats, 'sm')),
       el('div', { style: { flex: '1', minWidth: '0' } },
-        el('div', { class: 'stat-card-title', text: c.title || '未命名统计' }),
+        el('div', { class: 'stat-card-title', text: c.title || '未命名统计', title: c.title || '未命名统计' }),
         el('div', { class: 'stat-card-sub', text: data.sub })),
       el('button', { class: 'icon-btn', type: 'button', 'aria-label': '编辑统计：' + (c.title || ''), title: '编辑统计',
         dataset: { act: 'stats-edit', id: c.id } }, ico(ICO.edit, 'sm')),
@@ -11739,9 +11988,9 @@ function renderStatsView() {
     [DB.tasks.filter(isOverdue).length, '逾期任务', ICO.alert, '--s4']
   ]);
   const head = viewBar([
-    btn(ICO.add, '新建统计图 / 表', 'btn-primary', 'stats-new'),
-    cards.length ? btn(ICO.trash, '清空自定义统计', '', 'stats-clear') : null
+    btn(ICO.add, '新建统计图 / 表', 'btn-primary', 'stats-new')
   ], [
+    cards.length ? btn(ICO.trash, '清空自定义统计', '', 'stats-clear') : null,
     segmented([['kanban', '看板'], ['list', '列表'], ['stats', '统计']], viewMode.board, 'switch-board'),
     btn(ICO.downloadFile, '导出 Excel', '', 'export-project-xls')
   ]);
@@ -12407,7 +12656,7 @@ function weekPrintDayNode(day) {
   else items.append(...day.rows);
   return el('div', { class: 'wp-day' + (day.today ? ' today' : '') },
     el('div', { class: 'wp-day-l' },
-      el('div', { class: 'wp-day-wd', text: day.wd }),
+      el('div', { class: 'wp-day-wd', text: day.wd + (day.cont ? '（续）' : '') }),
       el('div', { class: 'wp-day-d', text: String(day.d).padStart(2, '0') })),
     items);
 }
@@ -12453,7 +12702,7 @@ function printWeekSchedule() {
   if (prev) prev.remove();
   const host = el('div', { id: 'pdPrintHost', class: 'wk-print' });
   document.body.append(host);
-  const TARGET = 760;   /* 提前分页，避免末页仅剩 1 天形成孤页 */
+  const TARGET = 1048;  /* A4 可用高度约 1060px，尽量一页装完，装不下再分页 */
   const pages = [];
   const makePage = (idx, compact) => {
     const page = el('div', { class: 'pd-print-page' });
@@ -12481,11 +12730,27 @@ function printWeekSchedule() {
   dayData.forEach(day => {
     const node = weekPrintDayNode(day);
     cur.dwrap.append(node);
-    if (cur.inner.getBoundingClientRect().height > TARGET - 6 && cur.dwrap.children.length > 1) {
-      node.remove();
+    if (cur.inner.getBoundingClientRect().height <= TARGET - 4) return;
+    node.remove();
+    /* 当前页尚有余量时按条目填入，尽量填满再分页，避免大片空白 */
+    const part = weekPrintDayNode({ ...day, rows: [] });
+    cur.dwrap.append(part);
+    const body = part.querySelector('.wp-day-c');
+    let fit = 0;
+    for (const row of day.rows) {
+      body.append(row);
+      if (cur.inner.getBoundingClientRect().height > TARGET - 4) { row.remove(); break; }
+      fit++;
+    }
+    if (fit >= 2) {
       cur = makePage(pages.length, true);
       cur.inner.style.minHeight = '0px';
-      cur.dwrap.append(node);
+      cur.dwrap.append(weekPrintDayNode({ ...day, rows: day.rows.slice(fit), cont: true }));
+    } else {
+      part.remove();
+      cur = makePage(pages.length, true);
+      cur.inner.style.minHeight = '0px';
+      cur.dwrap.append(weekPrintDayNode(day));
     }
   });
   pages.forEach((p, i) => {
