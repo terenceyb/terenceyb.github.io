@@ -3074,6 +3074,380 @@ html { scrollbar-gutter: stable; }
 .ri-sparkling-2-line:before{content: "\f36b";}
 .ri-shapes-line:before{content: "\f3db";}
 .ri-receipt-line:before{content: "\f458";}
+
+/* ===================== R25：项目列表溢出修复 / 下拉筛选 / 固定操作列分离 ===================== */
+/* 1. table-layout:fixed 下严格裁剪单元格文本，杜绝 nowrap 内容跨列重叠 */
+.ptable.project-table td, .ptable.contact-table td,
+.ptable.project-table thead th, .ptable.contact-table thead th {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ptable.project-table td.cell-title { max-width: none; }
+/* 5. 固定操作列与字段最后一列分离：左侧留净空沟槽，投影不覆盖最后一列文字 */
+.ptable.project-table thead th.th-acts, .ptable.project-table td.t-acts,
+.ptable.contact-table thead th.th-acts, .ptable.contact-table td.t-acts {
+  border-left: 10px solid var(--surface);
+  box-shadow: inset 1px 0 0 var(--border-strong);
+  padding-left: 12px; padding-right: 10px;
+}
+.ptable.project-table thead tr > th:nth-last-child(2), .ptable.project-table tbody tr > td:nth-last-child(2),
+.ptable.contact-table thead tr > th:nth-last-child(2), .ptable.contact-table tbody tr > td:nth-last-child(2) {
+  padding-right: 18px;
+}
+/* 2. 标签栏右侧下拉筛选：与标签栏同行紧凑对齐，选中态高亮 */
+.sch-top .view-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.sch-top .sf-btn { min-height: 38px; min-width: 0; padding: 5px 10px; }
+.sch-top .sf-btn.fg-select { font-size: calc(13px * var(--fs)); }
+.sch-top .sf-btn.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+.sch-top .sf-btn.on .ricon:first-child { color: var(--accent-text); }
+@media (max-width: 600px) {
+  .sch-top .sf-btn, .sch-top .sf-btn.fg-select { font-size: 16px; min-height: 40px; }
+}
+@media (max-width: 760px) {
+  /* 移动端标签栏与「类型与颜色」同行，右侧下拉自动换行，禁止撑出屏幕 */
+  .sch-top .view-filters { flex: 1 1 240px !important; width: auto !important; min-width: 0; flex-wrap: wrap; }
+  .sch-top .head-actions { flex: 0 0 auto; margin-left: auto; }
+  .sch-top .sf-btn { max-width: 100%; flex: 0 1 auto; }
+}
+
+/* ===================== R26：操作列 / 底部分页 / 表头 / 任务卡 / 分类列 / 设置页 ===================== */
+/* 1. 操作固定列：净空沟槽改用 inset 阴影（不占盒宽），四/三按钮完整不裁切 */
+.ptable.project-table thead th.th-acts, .ptable.project-table td.t-acts,
+.ptable.contact-table thead th.th-acts, .ptable.contact-table td.t-acts {
+  width: calc(var(--act-sz) * 4 + 56px) !important;
+  min-width: calc(var(--act-sz) * 4 + 56px) !important;
+  max-width: calc(var(--act-sz) * 4 + 56px) !important;
+  border-left: 0 !important; padding-left: 22px !important; padding-right: 12px !important;
+  box-shadow: inset 11px 0 0 var(--surface), inset 1px 0 0 var(--border-strong) !important;
+}
+.ptable.contact-table thead th.th-acts, .ptable.contact-table td.t-acts {
+  width: calc(var(--act-sz) * 3 + 50px) !important;
+  min-width: calc(var(--act-sz) * 3 + 50px) !important;
+  max-width: calc(var(--act-sz) * 3 + 50px) !important;
+}
+.ptable.project-table .t-acts-grid, .ptable.contact-table .t-acts-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, var(--act-sz)));
+  gap: 6px; justify-content: start; align-items: center; width: 100%;
+}
+.ptable.contact-table .t-acts-grid { grid-template-columns: repeat(3, minmax(0, var(--act-sz))); }
+.ptable.project-table .t-btn, .ptable.contact-table .t-btn {
+  width: var(--act-sz); min-width: var(--act-sz); max-width: var(--act-sz);
+  height: var(--act-sz); min-height: var(--act-sz); padding: 0; flex: none;
+}
+.ptable.project-table thead th.th-acts, .ptable.contact-table thead th.th-acts {
+  text-align: left; font-weight: 650; color: var(--text-2);
+}
+
+/* 2. 底部分页条固定在视口底部，随主内容区宽度自适应，不受上方行数影响 */
+main:has(.pager) { padding-bottom: 112px; }
+.pager {
+  position: fixed !important; left: var(--pager-left, 200px) !important;
+  right: var(--pager-right, 30px) !important; bottom: 0 !important;
+  width: auto !important; margin: 0 !important; z-index: 35;
+  border-radius: 12px 12px 0 0; border-bottom: 0;
+  box-shadow: 0 -8px 22px -14px rgba(15, 23, 42, .32);
+  background: var(--surface);
+}
+.batch-float { bottom: calc(var(--pager-h, 68px) + 18px) !important; }
+.toast { bottom: calc(var(--pager-h, 68px) + 22px) !important; }
+@media (max-width: 760px) {
+  /* 移动端底部导航占位，分页条须位于其上，避免被遮挡 */
+  .pager { bottom: calc(62px + env(safe-area-inset-bottom)) !important; }
+  main:has(.pager) { padding-bottom: 210px; }
+}
+@media (max-width: 600px) {
+  .pager { border-radius: 12px 12px 0 0; }
+  .batch-float { bottom: calc(var(--pager-h, 112px) + 14px) !important; }
+}
+
+/* 3. 表头去排序：精简标题行 + 靠右筛选按钮；排序移到顶部高级筛选右侧 */
+.ptable thead th.th-col { height: 44px; padding: 0 14px 0 10px !important; text-align: left; vertical-align: middle; }
+.ptable thead th.th-col .th-label {
+  display: inline-block; vertical-align: middle; max-width: calc(100% - 30px);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: calc(12.5px * var(--fs)); font-weight: 650; color: var(--text-2);
+  letter-spacing: .01em;
+}
+.ptable thead th.th-col .th-filter-btn {
+  float: right; margin-left: 2px; opacity: .42; transition: opacity .15s, color .15s;
+}
+.ptable thead th.th-col .th-filter-btn.on,
+.ptable thead th.th-col:hover .th-filter-btn,
+.ptable thead th.th-col .th-filter-btn:focus-visible { opacity: 1; }
+.proj-sort-bar {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 40px;
+  padding: 3px 6px 3px 10px; border: 1px solid var(--border); border-radius: 9px;
+  background: var(--surface); flex: none;
+}
+.proj-sort-bar .psort-lab {
+  display: inline-flex; align-items: center; gap: 4px; color: var(--text-3);
+  font-size: calc(12px * var(--fs)); white-space: nowrap;
+}
+.proj-sort-bar select {
+  min-height: 32px; max-width: 132px; padding: 3px 22px 3px 6px;
+  border: 0; background: transparent; color: var(--text);
+  font-size: calc(12.5px * var(--fs)); font-weight: 550; cursor: pointer;
+}
+.proj-sort-bar .psort-dir {
+  width: 32px; height: 32px; flex: none; border: 0; border-radius: 7px;
+  background: var(--surface-2); color: var(--accent-text);
+  display: inline-grid; place-items: center; cursor: pointer;
+}
+.proj-sort-bar .psort-dir:disabled { opacity: .35; cursor: not-allowed; }
+@media (max-width: 600px) {
+  .proj-sort-bar .psort-lab { display: none; }
+  .proj-sort-bar select { font-size: 16px; max-width: 108px; }
+}
+
+/* 4. 日历 / 周视图：删除头部孤立的类型与颜色单按钮 */
+.cal-h-manage { display: none !important; }
+
+/* 5. 任务卡片：三栏网格 + 分层信息行 + 独立备注区 */
+.tlist { gap: 10px; }
+.tcard {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start; gap: 12px; padding: 14px 16px;
+  border: 1px solid var(--border); border-left: 3px solid var(--accent);
+  border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-1);
+}
+.tcard.over { border-left-color: var(--danger); }
+.tcard.done { border-left-color: var(--ok); background: color-mix(in srgb, var(--surface-2) 55%, var(--surface)); }
+.t-check { width: 38px; height: 38px; border-radius: 11px; }
+.t-main { display: flex; flex-direction: column; gap: 9px; }
+.t-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.t-title { font-size: calc(14.5px * var(--fs)); font-weight: 680; line-height: 1.4; }
+.t-meta {
+  display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center;
+  padding-top: 8px; border-top: 1px dashed var(--border);
+  font-size: calc(12px * var(--fs)); color: var(--text-2);
+}
+.t-meta > span {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 7px; padding: 3px 8px; max-width: 100%;
+}
+.t-meta .ricon { color: var(--text-3); }
+.t-rec { margin-top: 1px; padding: 8px 10px; border-radius: 8px;
+  border-left: 2px solid var(--accent); background: var(--surface-2); line-height: 1.6; }
+.t-acts { align-self: center; gap: 6px; }
+.t-acts .mini-btn { padding: 4px 10px; font-size: calc(12px * var(--fs)); }
+@media (max-width: 600px) {
+  .tcard { grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 12px; }
+  .t-acts { grid-column: 1 / -1; width: 100%; justify-content: flex-end; margin-left: 0; }
+}
+
+/* 6. 通讯录「分类」列：加宽并避免下拉箭头压字 */
+.ptable.contact-table td[data-k="category"] .cell-input,
+.ptable.contact-table td[data-k="org"] .cell-input {
+  width: 100%; min-width: 0; padding-right: 22px; text-overflow: ellipsis;
+}
+
+/* 7. 设置页 UI 统一：自然高度、单行无多余横线、同排控件不强行折行留白 */
+.set-grid { align-items: start; }
+.set-grid > .card.set-block { height: auto; display: block; }
+.set-block > .set-head, .set-grid .set-inline-head {
+  border-bottom: 0; padding-bottom: 4px; margin-bottom: 6px;
+}
+.set-block > .set-row:only-of-type,
+.set-block > .set-row:last-of-type,
+.set-block > .set-row-ctrl:only-of-type {
+  border-bottom: 0 !important; padding-bottom: 0;
+}
+.set-row { border-bottom: 1px solid var(--border); }
+.set-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+.set-grid .set-row { flex: none; }
+.set-row-label { flex: 1 1 auto; min-width: 96px; }
+.set-row-ctrl { flex: 0 1 auto; }
+.set-inline-head { min-height: 40px; padding-top: 4px; padding-bottom: 4px; }
+.set-inline-head .set-row-ctrl { flex-wrap: nowrap; margin-left: auto; }
+.set-grid .set-block .set-inline-head { flex-wrap: nowrap; }
+@media (max-width: 640px) { .set-inline-head .set-row-ctrl { flex-wrap: wrap; margin-left: 0; } }
+
+/* ===================== R27：留白 / 列表纵向滚动 / 卡片 / 悬浮 / 说明 ===================== */
+/* 1.1 顶部工具栏与分页条：填满可用宽度，消除左右大片空白与孤立第二行 */
+.view-head { align-items: center; }
+.view-head .view-filters { flex: 1 1 auto; min-width: 0; }
+.view-head .head-actions { margin-left: 8px; flex: none; }
+.proj-tools { flex-wrap: nowrap; }
+.pt-left { flex: 1 1 auto; flex-wrap: nowrap; overflow: hidden; }
+.pt-hint { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pt-right { flex: none; }
+.pager {
+  left: var(--pager-left, 200px) !important; right: var(--pager-right, 30px) !important;
+  bottom: 12px !important; transform: none !important;
+  width: auto !important; max-width: 860px; margin: 0 auto !important;
+  border: 1px solid var(--border) !important; border-radius: 12px !important;
+  box-shadow: var(--shadow-2) !important; padding: 8px 14px !important;
+  justify-content: center; gap: 24px;
+}
+@media (max-width: 760px) {
+  .pager { bottom: calc(70px + env(safe-area-inset-bottom)) !important; gap: 10px; padding: 8px 10px !important; }
+  .proj-tools { flex-wrap: wrap; }
+  .pt-left { flex-wrap: wrap; overflow: visible; }
+  .sch-top .view-filters { flex: 0 1 auto; }
+  .sch-top .head-actions { margin-left: auto; }
+  .pt-hint { white-space: normal; }
+}
+
+/* 1.2 列表页：仅表格内容上下滚动，上方筛选/表头与下方横向滚动条保持不动 */
+main:has(#view > .table-wrap) {
+  display: flex; flex-direction: column;
+  height: calc(100dvh - 60px); overflow: hidden;
+  padding-bottom: calc(var(--pager-h, 78px) + 8px);
+}
+#view:has(> .table-wrap) {
+  display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow: hidden;
+}
+#view:has(> .table-wrap) > .table-wrap {
+  flex: 1 1 auto; min-height: 0; max-height: none; overflow-x: hidden !important; overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text-3) 60%, transparent) transparent;
+}
+#view:has(> .table-wrap) > .table-wrap::-webkit-scrollbar { width: 8px; height: 0; }
+#view:has(> .table-wrap) > .table-wrap::-webkit-scrollbar:horizontal { display: none; }
+#view:has(> .table-wrap) > .table-wrap::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-3) 55%, transparent); border-radius: 4px;
+}
+#view:has(> .table-wrap) > .table-wrap thead th { position: sticky !important; top: 0; z-index: 5; }
+#view:has(> .table-wrap) > .table-wrap thead th.th-acts { z-index: 8; }
+#view:has(> .table-wrap) > .hscroll { flex: none; margin: 0 0 4px; }
+
+/* 2.1 日历与周视图卡片统一高度与圆角 */
+.cal-fused { margin-bottom: 0 !important; border-radius: 14px !important; }
+.cal.sch-fit { height: calc(100dvh - 259px); max-height: none !important; min-height: 420px; }
+.wcal { overflow: hidden; border-radius: 16px !important; }
+.wcal-scroll { overflow: auto; max-height: calc(100dvh - 230px); min-height: 420px; border-radius: 0 0 16px 16px; }
+.wcal-sticky { border-radius: 16px 16px 0 0; overflow: hidden; }
+@media (max-width: 760px) {
+  .cal.sch-fit { height: calc(100dvh - 311px); max-height: none !important; }
+  .wcal-scroll { max-height: calc(100dvh - 282px); }
+  .wcal-scroll { max-height: calc(100dvh - 262px); }
+}
+
+/* 2.2 任务信息条：去框线套框线，扁平清爽排版 */
+.tcard {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center; gap: 10px; padding: 10px 14px;
+  border: 0; border-bottom: 1px solid var(--border); border-left: 3px solid var(--accent);
+  border-radius: 0; background: transparent; box-shadow: none;
+}
+.tcard:first-child { border-radius: 10px 10px 0 0; }
+.tcard:last-child { border-bottom: 0; border-radius: 0 0 10px 10px; }
+.tcard.over { border-left-color: var(--danger); }
+.tcard.done { border-left-color: var(--ok); background: color-mix(in srgb, var(--surface-2) 35%, transparent); }
+.t-check {
+  width: 30px; height: 30px; border: 0; border-radius: 50%; padding: 0;
+  background: transparent; color: var(--text-3);
+}
+.t-check:hover { background: var(--surface-2); color: var(--accent-text); }
+.t-main { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.t-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.t-title { font-size: calc(14px * var(--fs)); font-weight: 650; }
+.t-top .chip {
+  background: transparent !important; border: 0 !important; border-radius: 0;
+  padding: 0; font-size: calc(11.5px * var(--fs)); font-weight: 600;
+}
+.t-top .chip:not(:first-child)::before { content: "·"; margin-right: 8px; color: var(--text-3); font-weight: 400; }
+.t-meta {
+  display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: center;
+  padding: 0; border: 0; font-size: calc(12px * var(--fs)); color: var(--text-3);
+}
+.t-meta > span {
+  background: none; border: 0; border-radius: 0; padding: 0; max-width: 100%;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.t-meta > span:not(:last-child)::after { content: "·"; margin-left: 14px; color: var(--border-strong); }
+.t-meta .ricon { color: var(--text-3); font-size: calc(12px * var(--fs)); }
+.t-meta .over { color: var(--danger); }
+.t-rec {
+  margin: 0; padding: 0; border: 0; background: none; color: var(--text-3);
+  font-size: calc(12px * var(--fs)); display: flex; align-items: center; gap: 5px;
+}
+.t-acts { align-self: center; gap: 4px; }
+.t-acts .mini-btn.t-do {
+  border: 0; background: transparent; padding: 6px 8px; color: var(--accent-text);
+  font-size: calc(12px * var(--fs));
+}
+.t-acts .mini-btn.t-do:hover { background: var(--accent-soft); }
+.tlist { gap: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface); }
+@media (max-width: 600px) {
+  .tcard { grid-template-columns: auto minmax(0, 1fr); gap: 8px; padding: 10px; }
+  .t-acts { grid-column: 1 / -1; width: 100%; justify-content: flex-end; margin-left: 0; padding-top: 2px; }
+}
+
+/* 3. 文字大小设置项：一行显示，与右侧列表行高卡片等高 */
+.set-grid .set-block.set-inline-scale { min-height: 0; }
+.set-inline-scale .set-inline-head { flex-wrap: nowrap; }
+.set-inline-scale .scale-ctl { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; padding: 0; }
+.set-inline-scale .scale-ctl input[type="range"] { flex: 0 1 100px; min-width: 60px; height: 28px; }
+.set-inline-scale .scale-val { min-width: 40px; }
+.set-inline-scale .scale-stops { flex: 0 1 auto; flex-wrap: nowrap; margin-top: 0; gap: 4px; }
+.set-inline-scale .scale-stop { flex: 0 0 auto; min-height: 34px; padding: 0 9px; font-size: calc(11px * var(--fs)); }
+.set-inline-scale .scale-stop::before { display: none; }
+@media (max-width: 900px) {
+  .set-inline-scale .set-inline-head { flex-wrap: wrap; }
+  .set-inline-scale .scale-ctl { flex-wrap: wrap; }
+}
+
+/* 4. 悬浮态对比度统一：主按钮加深而非提亮，次级按钮文字保持高对比 */
+.btn-primary:hover:not(:disabled) {
+  filter: none !important; background: color-mix(in srgb, var(--accent) 78%, #000) !important;
+  border-color: color-mix(in srgb, var(--accent) 78%, #000) !important; color: #fff !important;
+}
+.btn:hover:not(:disabled) { color: var(--text); }
+.icon-btn:hover:not(:disabled) { color: var(--text); }
+.btn-danger:hover:not(:disabled) { color: var(--danger); }
+
+/* 5. 操作固定列：收窄空白沟槽，改为分隔线 + 浅底色，按钮完整不裁切 */
+.ptable.project-table thead th.th-acts, .ptable.project-table td.t-acts,
+.ptable.contact-table thead th.th-acts, .ptable.contact-table td.t-acts {
+  width: calc(var(--act-sz) * 4 + 36px) !important;
+  min-width: calc(var(--act-sz) * 4 + 36px) !important;
+  max-width: calc(var(--act-sz) * 4 + 36px) !important;
+  padding-left: 10px !important; padding-right: 8px !important;
+  box-shadow: inset 1px 0 0 var(--border-strong) !important;
+  background: color-mix(in srgb, var(--surface-2) 55%, var(--surface)) !important;
+}
+.ptable.contact-table thead th.th-acts, .ptable.contact-table td.t-acts {
+  width: calc(var(--act-sz) * 3 + 30px) !important;
+  min-width: calc(var(--act-sz) * 3 + 30px) !important;
+  max-width: calc(var(--act-sz) * 3 + 30px) !important;
+}
+
+/* 7.3 左侧边栏分割线上方：本地数据包快捷入口 */
+.side-fs { padding: 8px 8px 10px; }
+.side-fs-btn {
+  display: flex; align-items: center; gap: 7px; width: 100%; min-height: 40px;
+  padding: 6px 9px; border: 1px solid var(--border); border-radius: 9px;
+  background: var(--surface-2); color: var(--text-2); font-size: calc(12px * var(--fs));
+  text-align: left; cursor: pointer;
+}
+.side-fs-btn:hover { border-color: var(--border-strong); background: var(--surface-3); color: var(--text); }
+.side-fs-btn.on { border-color: color-mix(in srgb, var(--ok) 45%, var(--border)); background: color-mix(in srgb, var(--ok) 10%, var(--surface)); }
+.side-fs-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-3); flex: none; }
+.side-fs-btn.on .side-fs-dot { background: var(--ok); }
+.side-fs-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-fs-x { font-size: calc(11px * var(--fs)); color: var(--accent-text); flex: none; }
+html.side-collapsed .side-fs { display: none; }
+
+/* 8. 本地数据包 v4 说明：结构化三卡片，取代大段纯文字 */
+.fs-guide { margin-top: 14px; }
+.fs-guide-title { display: flex; align-items: center; gap: 7px; font-size: calc(13px * var(--fs));
+  font-weight: 650; color: var(--text); margin-bottom: 10px; }
+.fs-guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.fs-guide-card { padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+.fs-guide-h { display: flex; align-items: center; gap: 7px; font-size: calc(12.5px * var(--fs));
+  font-weight: 650; color: var(--accent-text); margin-bottom: 8px; }
+.fs-guide-list { margin: 0; padding-left: 16px; font-size: calc(11.5px * var(--fs));
+  color: var(--text-2); line-height: 1.75; }
+.fs-guide-list li::marker { color: var(--text-3); }
+.fs-guide-list code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: calc(11px * var(--fs)); color: var(--text); }
+.storage-detail { margin-top: 10px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.storage-detail > summary { cursor: pointer; padding: 8px 12px; font-size: calc(12px * var(--fs));
+  font-weight: 600; color: var(--text-2); background: var(--surface-2); }
+.storage-detail > .storage-rows { padding: 10px 12px; }
+.storage-detail > #storageBox { padding: 10px 12px; }
+.storage-detail > #storageBox .storage-top { margin-top: 0; }
+@media (max-width: 900px) { .fs-guide-grid { grid-template-columns: 1fr; } }
+
 </style>
 
 </head>
@@ -3085,6 +3459,7 @@ html { scrollbar-gutter: stable; }
       <div><div class="brand-name">招商业务工作台</div><div class="brand-sub">Investment Promotion</div></div>
     </div>
     <nav class="nav" id="nav" aria-label="业务模块"></nav>
+    <div class="side-fs" id="sideFs"></div>
     <div class="side-foot" id="sideFoot"></div>
   </aside>
   <div class="scrim" id="scrim"></div>
@@ -3355,6 +3730,7 @@ let snapshot = null;          // 上一次成功落盘的字符串快照（失�
 let dirty = false;
 let saveTimer = null;
 let fsHandle = null;          // File System Access 目录句柄
+let pendingFSHandle = null;   // R27：待恢复授权的目录句柄
 let storeMode = 'local';      // 'fs' | 'local' | 'memory'
 let curRoute = 'board';
 let viewMode = { board: 'kanban', schedule: 'calendar' };
@@ -3857,6 +4233,7 @@ async function connectFS() {
     await verifyFSPack(h);
     await loadFromFS();
     storeMode = 'fs';
+    await persistFSHandle(h);
     snapshot = JSON.stringify(DB);
     dirty = false;
     setSaveState('saved');
@@ -3867,6 +4244,7 @@ async function connectFS() {
     if (await fsIsEmpty(h)) {
       return confirmAction('所选文件夹为空，是否在此初始化本工作台 v' + FS_SCHEMA_VER + ' 数据包？（仅创建规范目录与索引，不改动其它位置）', async () => {
         fsHandle = h; storeMode = 'fs';
+        await persistFSHandle(h);
         DB = DEFAULT_DB(); ensureSchema();
         await writeToFS();
         await fsBackup('init', true);
@@ -3975,6 +4353,21 @@ function openDecryptPrompt(pkg, fname) {
 }
 async function loadAll() {
   try {
+    if (await restoreFSHandle()) {
+      ensureSchema(); snapshot = JSON.stringify(DB); backup(); render();
+      setSaveState('saved');
+      installLongTaskGuard();
+      setInterval(() => { if (dirty) saveNow(); }, 30000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden' && dirty) saveNow();
+      });
+      window.addEventListener('pagehide', () => {
+        if (!dirty) return;
+        try { if (storeMode !== 'fs') localStorage.setItem(KEYS.real, JSON.stringify(DB)); } catch (e) {}
+        if (storeMode === 'fs') saveNow();
+      });
+      return;
+    }
     const raw = localStorage.getItem(KEYS.real);
     if (raw) DB = Object.assign(DEFAULT_DB(), JSON.parse(raw));
     if (!Array.isArray(DB.cats) || !DB.cats.length) DB.cats = CATS.slice();
@@ -4277,6 +4670,7 @@ function render() {
   layoutCalSpans();
   fitProgressList();
   bindMarquee($('#view'));
+  if (typeof syncPagerPin === 'function') syncPagerPin();
   if (curRoute === 'settings') { if (!settingsSub) bindProfileAutoSave(); refreshStorageBox(); }
 }
 /* 2 项目列表批量编辑：多选后底部浮层显示，批量修改字段 / 批量删除 */
@@ -4463,7 +4857,7 @@ function selectFilter(key, label, values, cur) {
   const allLab = '全部' + label;
   const val = cur || '';
   const curLab = val ? (values.find(v => v === val) || val) : allLab;
-  const btn = el('button', { class: 'sf-btn', type: 'button', 'aria-label': label,
+  const btn = el('button', { class: 'sf-btn' + (val ? ' on' : ''), type: 'button', 'aria-label': label,
     'aria-haspopup': 'listbox', 'aria-expanded': 'false',
     dataset: { filter: key, act: 'sf-open', fkey: key } },
     ico(ICO.filter, 'sm'), el('span', { text: curLab }), ico(ICO.down, 'sm'));
@@ -5476,20 +5870,14 @@ function renderProjectTable(list, cols) {
   if (!list.length) return emptyState(ICO.search, '没有匹配的项目', '调整搜索词或筛选条件', []);
   const wrap = el('div', { class: 'table-wrap' },
     el('table', { class: 'ptable project-table' },
-      el('caption', { class: 'vh', text: '项目列表：每行一个项目，最右侧固定为查看、修改、更新进展、变更状态四个操作；表头可拖动调整列顺序' }),
+      el('caption', { class: 'vh', text: '项目列表：每行一个项目，最右侧固定为查看、修改、更新进展、打印四个操作；表头漏斗筛选、可拖动调整列顺序' }),
       el('thead', {}, el('tr', {}, ...cols.map(c => {
-        const on = projView.sort.k === c.k, dir = projView.sort.dir;
         const filtered = projView.conds.some(x => x.k === c.k);
-        const arrow = on ? (dir === 'desc' ? ICO.down : ICO.up) : ICO.sort;
         return el('th', {
-          scope: 'col', 'data-col': c.k, class: 'th-sort' + (c.k === 'name' ? ' col-name' : ''),
-          'aria-sort': on ? (dir === 'desc' ? 'descending' : 'ascending') : 'none',
-          title: '点击列名循环：升序 → 降序 → 默认；点漏斗按该列筛选；按住表头空白处左右拖动可调整列顺序；拖动列右边缘可调列宽'
+          scope: 'col', 'data-col': c.k, class: 'th-col' + (c.k === 'name' ? ' col-name' : ''),
+          title: '点漏斗按该列筛选；按住表头空白处左右拖动可调列顺序；拖动列右边缘可调列宽'
         },
-          el('button', { class: 'th-sort-btn' + (on ? ' on' : ''), type: 'button',
-            dataset: { act: 'proj-head-sort', value: c.k },
-            'aria-label': '按「' + c.l + '」' + (on ? (dir === 'asc' ? '降序' : '恢复默认') : '升序') + '排列' },
-            el('span', { text: c.l }), ico(arrow, on ? 'sm' : 'sm sort-none')),
+          el('span', { class: 'th-label', text: c.l }),
           el('button', { class: 'th-filter-btn' + (filtered ? ' on' : ''), type: 'button',
             dataset: { act: 'proj-head-filter', value: c.k },
             'aria-label': '按「' + c.l + '」筛选',
@@ -5502,7 +5890,9 @@ function renderProjectTable(list, cols) {
         ...cols.map(c => {
           const val = c.get(p);
           const td = el('td', { class: (c.title ? 'cell-title ' : '') + (c.num ? 'cell-num' : '') });
-          if (val instanceof Node) td.append(val); else td.textContent = val;
+          if (val instanceof Node) { td.append(val); const tx = val.textContent.trim(); if (tx) td.title = tx; }
+          else { td.textContent = val; const tx = String(val == null ? '' : val).trim();
+            if (tx && tx !== '—') td.title = tx; }
           return td;
         }),
         el('td', { class: 't-acts' },
@@ -5510,7 +5900,7 @@ function renderProjectTable(list, cols) {
             tAct(ICO.eye, '查看', 'open-detail', p.id),
             tAct(ICO.edit, '修改', 'edit-item', p.id, { type: 'project' }),
             tAct(ICO.progress, '进展', 'progress-add', p.id),
-            tAct(ICO.swap, '状态', 'stage-change', p.id))))))));
+            tAct(ICO.print, '打印', 'proj-print', p.id))))))));
   $('thead tr', $('.ptable', wrap)).prepend(el('th', { scope: 'col', class: 'c-chk' },
     (() => { const cb = el('input', { type: 'checkbox', 'aria-label': '全选本页项目' });
       cb.addEventListener('change', () => $$('.project-table tbody .c-chk input').forEach(x => { x.checked = cb.checked; syncProjBatchBar(); }));
@@ -5538,14 +5928,30 @@ function bindColResize(wrap, scope) {
   if (!cg) { cg = el('colgroup'); table.insertBefore(cg, table.firstChild); }
   cg.replaceChildren();
   const actSz = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--act-sz')) || 34;
-  const actW = Math.round(actSz * (scope === 'contact' ? 3 : 4) + (scope === 'contact' ? 28 : 34));
+  const actW = Math.round(actSz * (scope === 'contact' ? 3 : 4) + (scope === 'contact' ? 6 * 2 : 6 * 3) + 10 + 8);
+  /* R25：项目列默认宽度按列键固定，避免 nowrap 内容宽度把某列撑到 900px 造成溢出失衡 */
+  const PROJ_DEFAULT_W = {
+    name: 210, key: 84, stage: 112, origin: 96, source: 160, latest: 220,
+    created: 112, updated: 112, talkTime: 112, landTime: 112, pauseTime: 112,
+    investor: 168, investorNature: 136, investorBg: 160, investorInfo: 180,
+    biz: 180, ind335: 130, indCat: 120, demand: 180, tech: 180, prospect: 180,
+    pros: 180, carrierPlan: 150
+  };
+  /* 默认列宽至少容纳表头文字 + 排序/筛选按钮 + 列宽手柄，避免列名被截断（按字符估算，不依赖渲染时机） */
+  const headerMinW = th => {
+    const sp = th.querySelector('.th-label') || th.querySelector('.th-sort-btn > span');
+    const txt = sp ? String(sp.textContent || '') : '';
+    const tw = [...txt].reduce((a, ch) => a + (ch.charCodeAt(0) > 255 ? 12 : 7), 0);
+    return Math.min(280, Math.ceil(tw) + 64);
+  };
   const widths = cols.map((th, i) => {
     if (th.classList.contains('c-chk')) return 34;
     if (th.classList.contains('th-acts')) return actW;
     if (i === baseIdx) return baseW;
     const k = colKey(th);
-    const w = saved[k] || (scope === 'contact' ? contactW[k] : Math.round(th.getBoundingClientRect().width || 120));
-    return Math.max(minW, Math.min(900, Math.round(w || 120)));
+    const def = scope === 'contact' ? (contactW[k] || 120) : (PROJ_DEFAULT_W[k] || 138);
+    const w = saved[k] || Math.max(def, headerMinW(th));
+    return Math.max(minW, Math.min(900, Math.round(w || def)));
   });
   /* R24：剩余宽度只由单一弹性列吸收，禁止浏览器按比例扩宽操作列，保证操作栏恒定贴最右 */
   const flexIdx = baseIdx >= 0 ? baseIdx : widths.findIndex((w, i) =>
@@ -5904,10 +6310,21 @@ function projTools() {
       el('button', { class: 'pf-chip-x', type: 'button', 'aria-label': '移除筛选条件：' + f.l,
         dataset: { act: 'proj-cond-del', value: String(i) } }, ico(ICO.close, 'sm')));
   }).filter(Boolean);
+  const sortBar = el('div', { class: 'proj-sort-bar', role: 'group', 'aria-label': '项目排序' },
+    el('span', { class: 'psort-lab' }, ico(ICO.sort, 'sm'), el('span', { text: '排序' })),
+    el('select', { id: 'projSortSel', 'aria-label': '排序字段' },
+      el('option', { value: '', text: '默认顺序', selected: !projView.sort.k }),
+      ...PROJECT_FILTER_FIELDS.map(f => el('option', { value: f.k, text: f.l, selected: projView.sort.k === f.k }))),
+    el('button', { class: 'psort-dir', type: 'button', dataset: { act: 'proj-sort-dir' },
+      'aria-label': projView.sort.dir === 'desc' ? '降序，点击切换升序' : '升序，点击切换降序',
+      title: projView.sort.dir === 'desc' ? '降序（点击切换）' : '升序（点击切换）',
+      disabled: !projView.sort.k || null },
+      ico(projView.sort.dir === 'desc' ? ICO.down : ICO.up, 'sm')));
   return el('div', { class: 'proj-tools' },
     el('div', { class: 'pt-left' },
       btn(ICO.filter, n ? '筛选（' + n + '）' : '高级筛选', n ? 'btn-primary' : '', 'proj-filter'),
-      n ? el('div', { class: 'pf-chips' }, ...chips) : el('span', { class: 'pt-hint', text: '点击表头列名排序、漏斗筛选；支持全字段组合筛选与数字 / 日期比较' })),
+      sortBar,
+      n ? el('div', { class: 'pf-chips' }, ...chips) : el('span', { class: 'pt-hint', text: '表头漏斗按列筛选；支持全字段组合筛选与数字 / 日期比较' })),
     el('div', { class: 'pt-right' }, btn(ICO.calc, '计算', '', 'proj-calc')));
 }
 /* 表头单列筛选弹窗：按该字段类型提供运算符与值，应用后写入 projView.conds */
@@ -7377,21 +7794,20 @@ function filterChips(lab, key, items, cur) {
 function sourceFilter() {
   const set = new Set(LEADERS);
   (DB.tasks || []).forEach(t => { if (t.source) set.add(t.source); });
-  const s = selectFilter('source', '来源', [...set], filters.source);
-  s.classList.add('fg-select');
-  return el('div', { class: 'fg fg-select-wrap' }, el('span', { class: 'fg-lab', text: '来源' }), s);
+  return selectFilter('source', '来源', [...set], filters.source);
 }
 /* 任务行程顶栏：视图切换 + 行程类型与颜色管理；搜索统一使用顶栏全局搜索框（避免两个搜索框） */
-const scheduleTopBar = seg => {
-  const bar = viewBar([seg], [btn(ICO.palette, '类型与颜色', 'cal-manage', 'sch-types')]);
+const scheduleTopBar = (seg, extraFilters) => {
+  const bar = viewBar([seg, ...(extraFilters || [])], [btn(ICO.palette, '类型与颜色', 'cal-manage', 'sch-types')]);
   bar.classList.add('sch-top');
   return bar;
 };
 function taskNodes() {
+  /* R25：优先级 / 状态 / 来源统一为下拉，位于标签栏右侧 */
   const filterNodes = [
     sourceFilter(),
-    filterChips('优先级', 'priority', PRIOS.map(v => [v, v, (FILTER_CHIP_COLORS.priority || {})[v] || '']), filters.priority),
-    filterChips('状态', 'status', STATUS.map(v => [v, v, (FILTER_CHIP_COLORS.status || {})[v] || '']), filters.status)];
+    selectFilter('priority', '优先级', PRIOS, filters.priority),
+    selectFilter('status', '状态', STATUS, filters.status)];
   if (!DB.tasks.length) return { filterNodes,
     body: [emptyState(ICO.check, '还没有任务', '点击右上角「新建任务」承接一条领导指示，或加载示例数据', demoActions())] };
   const all = DB.tasks;
@@ -7729,7 +8145,7 @@ function calHeadBar() {
           title: isWeek ? '上一周' : '上个月', dataset: { act: 'cal-prev' } }, ico(ICO.prev)),
         el('button', { class: 'icon-btn', type: 'button', 'aria-label': isWeek ? '下一周' : '下个月',
           title: isWeek ? '下一周' : '下个月', dataset: { act: 'cal-next' } }, ico(ICO.next))),
-      el('div', { class: 'cal-h-manage' }, btn(ICO.palette, '', 'cal-manage', 'sch-types'))));
+    ));
 }
 function renderCalendar() {
   const y = calCursor.getFullYear(), m = calCursor.getMonth();
@@ -7919,15 +8335,16 @@ function renderSchedule() {
   const top = scheduleTopBar(seg);
   if (viewMode.schedule === 'tasks') {
     const t = taskNodes();
-    return [el('div', { class: 'sch-sticky' }, top, el('div', { class: 'cal-bar' }, ...t.filterNodes)), ...t.body];
+    $('.view-filters', top).append(...t.filterNodes);
+    return [el('div', { class: 'sch-sticky' }, top), ...t.body];
   }
   if (viewMode.schedule === 'calendar')
     return [el('div', { class: 'sch-sticky' }, top),
       el('div', { class: 'cal-fused' }, calHeadBar(), renderCalendar())];
   if (viewMode.schedule === 'week') return [el('div', { class: 'sch-sticky' }, top), renderWeekCalendar()];
-  const head = el('div', { class: 'cal-bar' },
-    filterChips('行程类型', 'type', schTypes().map(t => [t.name, t.name, t.color]), filters.type));
-  if (!DB.schedule.length) return [el('div', { class: 'sch-sticky' }, top, head),
+  /* R25：行程类型改为下拉，位于标签栏右侧 */
+  $('.view-filters', top).append(selectFilter('type', '行程类型', schTypes().map(t => t.name), filters.type));
+  if (!DB.schedule.length) return [el('div', { class: 'sch-sticky' }, top),
     emptyState(ICO.calendar, '还没有行程', '点击右上角「新建行程」或在日历中点击日期新增，也可加载示例数据', demoActions())];
   const today = dstr(now());
   const d0 = new Date();
@@ -7941,7 +8358,7 @@ function renderSchedule() {
   const list = all.filter(s => (!filters.type || s.type === filters.type) &&
     (!filters.q || [s.place, s.purpose, leaderText(s.leaders), s.note].join(' ').toLowerCase().includes(filters.q.toLowerCase())))
     .slice().sort((a, b) => dayStart(a.date) - dayStart(b.date) || schSort(a, b));
-  if (!list.length) return [el('div', { class: 'sch-sticky' }, top, head), tiles, emptyState(ICO.search, '没有匹配的行程', '调整筛选条件或清空搜索词后再试', [])];
+  if (!list.length) return [el('div', { class: 'sch-sticky' }, top), tiles, emptyState(ICO.search, '没有匹配的行程', '调整筛选条件或清空搜索词后再试', [])];
   const groups = new Map();
   list.forEach(s => { const k = s.date; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); });
   const wd = ['日', '一', '二', '三', '四', '五', '六'];
@@ -7981,7 +8398,7 @@ function renderSchedule() {
             iconBtn(ICO.edit, '编辑行程', 'edit-item', s.id, { type: 'schedule' })));
       })));
   });
-  return [el('div', { class: 'sch-sticky' }, top, head), tiles, ...body];
+  return [el('div', { class: 'sch-sticky' }, top), tiles, ...body];
 }
 
 /* ---------- 模块四：联络通讯录（字段化表格 / 单元格内联编辑 / 批量导入） ---------- */
@@ -8562,7 +8979,7 @@ function bindHDrag(wrap) {
   wrap.addEventListener('pointercancel', end);
 }
 /* R22 通讯录列宽：按最窄可用尺寸收紧，仍可在表头拖动调节 */
-const CONTACT_COL_W = { name: 102, org: 130, duty: 86, tel: 102, mobile: 102, wechat: 78, email: 138, note: 112, category: 84 };
+const CONTACT_COL_W = { name: 102, org: 130, duty: 86, tel: 102, mobile: 102, wechat: 78, email: 138, note: 112, category: 136 };
 /* 单元格内联保存：轻校验后直接写库并落盘，不整页重渲染，避免焦点与滚动跳动 */
 function saveContactCell(c, k, val, node) {
   const label = k === 'category' ? '分类' : ((CONTACT_FIELDS.find(([x]) => x === k) || [])[1] || k);
@@ -8580,16 +8997,11 @@ function saveContactCell(c, k, val, node) {
 /* 联系人表格：单元格内直接编辑；单位下拉选择 + 可新建；表头每列升序/降序 */
 function renderContactTable(list) {
   const cols = CONTACT_FIELDS.concat([['category', '分类']]);
-  const sortKey = filters.csort || '', sortDir = contactSortDir();
   const thead = el('thead', {}, el('tr', {}, ...cols.map(([k, l]) => {
-    const on = sortKey === k, filtered = contactConds.some(c => c.k === k);
-    const arrow = on ? (sortDir === 'desc' ? ICO.down : ICO.up) : ICO.sort;
-    return el('th', { scope: 'col', 'data-col-k': k, class: 'th-sort', 'aria-sort': on ? (sortDir === 'desc' ? 'descending' : 'ascending') : 'none' },
-      el('button', { class: 'th-sort-btn' + (on ? ' on' : ''), type: 'button',
-        dataset: { act: 'contact-col-sort', value: k },
-        title: '点击循环：升序 → 降序 → 恢复默认',
-        'aria-label': '按' + l + '排序' + (on ? (sortDir === 'desc' ? '，当前降序，再点恢复默认' : '，当前升序，再点降序') : '，升序') },
-        el('span', { text: l }), ico(arrow, on ? 'sm' : 'sm sort-none')),
+    const filtered = contactConds.some(c => c.k === k);
+    return el('th', { scope: 'col', 'data-col-k': k, class: 'th-col',
+        title: '点漏斗按「' + l + '」筛选；拖动列右边缘可调列宽' },
+      el('span', { class: 'th-label', text: l }),
       el('button', { class: 'th-filter-btn' + (filtered ? ' on' : ''), type: 'button',
         dataset: { act: 'contact-head-filter', value: k },
         'aria-label': '按「' + l + '」筛选', 'aria-pressed': String(filtered), title: '按「' + l + '」筛选' },
@@ -8658,7 +9070,7 @@ function renderContactTable(list) {
     el('caption', { class: 'vh', text: '通讯录：点击单元格可直接编辑，回车或失焦保存，Esc 取消；表头每列可升序/降序/默认排序与按列筛选；可勾选批量编辑；单位下拉可选择或新建；右侧固定为复制邮箱、复制电话、编辑' }),
     el('colgroup', {}, el('col', { style: { width: '34px' } }),
       ...cols.map(([k]) => el('col', { style: { width: (CONTACT_COL_W[k] || 110) + 'px' } })),
-      el('col', { style: { width: 'calc(var(--act-sz) * 3 + 28px)' } })),
+      el('col', { style: { width: 'calc(var(--act-sz) * 3 + 50px)' } })),
     thead,
     el('tbody', {}, ...rows)));
 }
@@ -8829,7 +9241,17 @@ function renderContacts() {
   const head = viewBar([
     el('input', { type: 'search', placeholder: '搜索姓名 / 单位 / 职务', 'aria-label': '搜索联络人',
       spellcheck: 'false', autocomplete: 'off', dataset: { filter: 'q' } }),
-    selectFilter('category', '分类', catList(), filters.category)
+    selectFilter('category', '分类', catList(), filters.category),
+    el('div', { class: 'proj-sort-bar', role: 'group', 'aria-label': '通讯录排序' },
+      el('span', { class: 'psort-lab' }, ico(ICO.sort, 'sm'), el('span', { text: '排序' })),
+      el('select', { id: 'contactSortSel', 'aria-label': '排序字段' },
+        el('option', { value: 'name', text: '姓名', selected: (!filters.csort || filters.csort === 'name') }),
+        ...CONTACT_SORTS.filter(([k]) => k !== 'name').map(([k, l]) =>
+          el('option', { value: k, text: l, selected: filters.csort === k }))),
+      el('button', { class: 'psort-dir', type: 'button', dataset: { act: 'contact-sort-dir' },
+        'aria-label': contactSortDir() === 'desc' ? '降序，点击切换升序' : '升序，点击切换降序',
+        title: contactSortDir() === 'desc' ? '降序（点击切换）' : '升序（点击切换）' },
+        ico(contactSortDir() === 'desc' ? ICO.down : ICO.up, 'sm')))
   ], [btn(ICO.downloadFile, '导出 Excel', '', 'export-contact-xls'),
       btn(ICO.fileText, '导入模板', '', 'contact-template'),
       btn(ICO.upload, '批量上传通讯录', '', 'contacts-import'),
@@ -8846,7 +9268,7 @@ function renderContacts() {
   bindHDrag(table);
   bindColResize(table, 'contact');
   return [head,
-    el('p', { class: 'view-sub contact-tip', text: '点击单元格可直接编辑（单位下拉选择或新建，电话 / 手机 / 邮箱自动校验）；点击表头每列可循环排序或点漏斗按列筛选；支持勾选批量编辑；可左右滑动或拖动表格查看右侧信息。' }),
+    el('p', { class: 'view-sub contact-tip', text: '点击单元格可直接编辑（单位下拉选择或新建，电话 / 手机 / 邮箱自动校验）；点击表头漏斗按列筛选，顶部可切换排序；支持勾选批量编辑；可左右滑动或拖动表格查看右侧信息。' }),
     table, hScrollBar(table), pageBar(list.length, 'contact')];
 }
 
@@ -9062,8 +9484,9 @@ function renderStorageBox() {
       el('span', { class: 'storage-note', id: 'storageQuota', text: st.fsLoaded
         ? '本地数据包存于你选定的本地文件夹，占用操作系统磁盘空间，不占浏览器配额；浏览器存储仅保留偏好设置。'
         : '当前未加载本地数据包，全部业务数据存于浏览器 localStorage；加载本地文件夹后数据按 JSON 文件写入磁盘，不占浏览器配额。' })),
-    el('div', { class: 'storage-rows' }, ...Object.entries(st.parts).map(([k, v]) => row(k, fmtBytes(v)))),
-    el('p', { class: 'storage-note', text: '说明：占用为 UTF-8 实际字节数（按当前数据实时计算）；本地数据包一栏按「连接本地文件夹」时写入的文件清单逐项统计。浏览器配额使用情况由下方「重新检测」尝试读取。' })
+    el('details', { class: 'storage-detail' },
+      el('summary', { text: '存储明细（UTF-8 实际字节数，实时计算）' }),
+      el('div', { class: 'storage-rows' }, ...Object.entries(st.parts).map(([k, v]) => row(k, fmtBytes(v)))))
   ];
 }
 function refreshStorageBox() {
@@ -9149,12 +9572,9 @@ function dataSyncNodes(backups) {
       btn(ICO.folderAdd, '导出离线包', 'btn-primary', 'export-offline')),
     setRow('启动备份', btn(ICO.history, '查看与恢复（' + backups.length + ' 份）', '', 'backups')),
     ...storageVisNodes(),
-    el('div', { id: 'storageBox' }, ...renderStorageBox()),
-    el('div', { class: 'set-note fs-v4-note' },
-      el('b', { text: '本地数据包 v4 目录与安全机制' }),
-      el('p', { text: '目录：使用说明.txt + 数据包索引.json + 项目档案/<序号-项目名>/项目信息.json 与 进展附件/第N次进展-日期/<原始文件名>（附件保留原格式，可直接双击打开）+ 业务清单 / 系统配置 / 安全备份。' }),
-      el('p', { text: '安全：仅挂载带本版本索引的数据包；程序绝不自动删除挂载目录中的任何业务文件或附件；覆盖、导入、清空前自动写入元数据快照到「安全备份/」（最多 10 份），附件本体仍在原位；「整理已移除附件」仅归档至安全备份而不直接删除。' }),
-      el('p', { text: '跨设备：拷贝整个文件夹到新设备后选择「连接本地文件夹」，或使用「导出离线包」生成 ZIP（含 index.html 与整套数据），解压后双击运行并挂载该目录。' }))
+    el('details', { class: 'storage-detail' }, el('summary', { text: '存储明细与配额检测' }),
+      el('div', { id: 'storageBox' }, ...renderStorageBox())),
+    fsV4Guide()
   ];
 }
 function renderSettings() {
@@ -9220,7 +9640,7 @@ function renderSettings() {
 
   const setGroup = (title, icon, ...cards) => el('section', { class: 'set-group' },
     el('div', { class: 'set-group-head' }, ico(icon, 'sm'), el('h2', { text: title })),
-    el('div', { class: 'set-grid' }, ...cards));
+    el('div', { class: 'set-grid' }, ...cards.filter(Boolean)));
   const wide = node => el('div', { class: 'set-wide' }, node);
 
   return [
@@ -9235,7 +9655,7 @@ function renderSettings() {
           'aria-label': '主题色：' + n, 'aria-pressed': String(v === accent),
           dataset: { act: 'set-accent', value: v }, style: { background: c }
         }, v === accent ? ico(ICO.check, 'sm') : null))),
-      setBlock(ICO.text, '文字大小', '', (() => {
+      Object.assign(setInline(ICO.text, '文字大小', (() => {
         const cur = scaleVal();
         const rng = el('input', { type: 'range', id: 'scaleRange', min: '0.8', max: '1.4', step: '0.01',
           value: String(cur), 'aria-label': '文字大小无极调节' });
@@ -9248,10 +9668,10 @@ function renderSettings() {
         return el('div', { class: 'scale-ctl' }, rng, val,
           el('div', { class: 'scale-stops' }, ...SCALE_STOPS.map(([v, n]) =>
             el('button', { class: 'scale-stop', type: 'button', 'aria-pressed': String(Number(v) === cur),
-              dataset: { act: 'set-scale-stop', value: v }, text: n + ' ' + Math.round(Number(v) * 100) + '%' }))));
-      })()),
+              dataset: { act: 'set-scale-stop', value: v }, title: n + ' ' + Math.round(Number(v) * 100) + '%', text: Math.round(Number(v) * 100) + '%' }))));
+      })()), { className: 'card set-block set-inline-scale' }),
       setInline(ICO.listCheck, '列表行高',
-        ...ROW_DENSITIES.map(([v, n, h]) => setChoice(ICO.listCheck, n + ' ' + h + 'px', v, rowDensity(), 'set-row-density')))),
+        ...ROW_DENSITIES.map(([v, n, h]) => setChoice(ICO.listCheck, h + 'px', v, rowDensity(), 'set-row-density')))),
     setGroup('个人资料', ICO.user,
       wide(setBlockNote(ICO.user, '个人资料', '除头像外，昵称、单位、职务、电话、邮箱会同步创建 / 更新到通讯录',
         el('div', { class: 'profile-edit' },
@@ -9293,7 +9713,7 @@ function renderSettings() {
       setBlock(ICO.sparkle, '系统管家', '',
         setRow('体检', btn(ICO.magic, '开始 15 秒扫描', 'btn-primary', 'butler')),
         setRow('缓存', btn(ICO.trash, '清除系统缓存', '', 'butler-cache'))),
-      setBlock(ICO.flask, '示例与清空', '',
+      storeMode === 'fs' ? null : setBlock(ICO.flask, '示例与清空', '',
         setRow('示例数据', btn(ICO.magic, '加载示例数据', '', 'demo')),
         setRow('清空数据', btn(ICO.trash, '清空数据', '', 'clear')))),
     setGroup('关于', ICO.info,
@@ -9914,6 +10334,7 @@ async function handleAct(n) {
       }, { type: '项目', text: p.name + '：删除一条项目进展', projectId: p.id });
       toast('已删除该条进展');
     });
+    case 'proj-print': return printDetail(id);
     case 'stage-change': return openStageChange(id, n);
     case 'contacts-import': return openContactsImport();
     case 'contact-sort-dir':
@@ -10005,9 +10426,12 @@ async function handleAct(n) {
       DB.logs = []; render(); markDirty(); toast('操作记录已清空');
     });
     case 'switch-schedule': viewMode.schedule = v; filters = {}; return render();
-    case 'demo': return loadDemo();
-    case 'clear': return confirmAction('确定清空全部数据？示例与真实数据会一并删除，此操作不可撤销（可用备份恢复）。', clearAll);
+    case 'demo': if (storeMode === 'fs') return toast('已挂载本地数据包，不允许加载示例数据；请先取消挂载');
+      return loadDemo();
+    case 'clear': if (storeMode === 'fs') return toast('已挂载本地数据包，请直接在本地数据包内删除数据；不允许一键清空');
+      return confirmAction('确定清空全部数据？示例与真实数据会一并删除，此操作不可撤销（可用备份恢复）。', clearAll);
     case 'connect-fs': return connectFS();
+    case 'fs-restore': return restoreFSPermission();
     case 'prune-att': return pruneRemovedAttachments();
     case 'export': return exportPack();
     case 'import': { const i = el('input', { type:'file', accept:'.json,application/json' });
@@ -10033,7 +10457,8 @@ async function handleAct(n) {
       if (storeMode !== 'fs') return;
       await fsBackup('disconnect', true);
       await saveNow();
-      fsHandle = null; storeMode = 'local';
+      fsHandle = null; pendingFSHandle = null; storeMode = 'local';
+      await dropFSHandle();
       try { localStorage.setItem(KEYS.real, JSON.stringify(DB)); } catch (e) {}
       snapshot = JSON.stringify(DB); dirty = false; setSaveState('saved');
       render(); return toast('已断开本地文件夹，改为浏览器本地存储');
@@ -11466,6 +11891,14 @@ function buildPrintDetailDoc(id) {
   if (!p) return [];
   const stageC = 'var(' + CARD_COLORS[Math.max(0, STAGES.indexOf(p.stage)) % CARD_COLORS.length] + ')';
   const today = dstr(now());
+  const progAsc0 = (p.progress || []).slice().sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  const progAll = progAsc0.slice().reverse();
+  const PER_PAGE = 10;   /* R25：第二页起每页最多 10 条进展，超出自动增加新页 */
+  const chunks = [];
+  for (let i = 0; i < progAll.length; i += PER_PAGE) chunks.push(progAll.slice(i, i + PER_PAGE));
+  if (!chunks.length) chunks.push([]);
+  const totalPages = 1 + chunks.length;
+  const pno = n => String(n).padStart(2, '0');
   const head = (kicker, title, page) => el('header', { class: 'pp-head' },
     el('div', { class: 'pp-head-l' },
       el('div', { class: 'pp-kicker', text: kicker }),
@@ -11476,11 +11909,11 @@ function buildPrintDetailDoc(id) {
         el('span', { class: 'pp-tag', text: '来源地 · ' + originText(p) }),
         ...(p.ind335 ? [el('span', { class: 'pp-tag', text: p.ind335 })] : []))),
     el('div', { class: 'pp-head-r' },
-      el('div', { class: 'pp-pageno', text: '0' + page + ' / 02' }),
+      el('div', { class: 'pp-pageno', text: pno(page) + ' / ' + pno(totalPages) }),
       el('div', { class: 'pp-date', text: '更新 ' + dstr(p.updated || p.created || now()) })));
   const foot = page => el('footer', { class: 'pp-foot' },
     el('span', { text: '招商业务工作台 · 项目档案 · ' + p.name }),
-    el('span', { text: '第 ' + page + ' 页 / 共 2 页 · 打印日期 ' + today }));
+    el('span', { text: '第 ' + page + ' 页 / 共 ' + totalPages + ' 页 · 打印日期 ' + today }));
   const sec = (title, note, body) => el('section', { class: 'pp-sec' },
     el('h2', { class: 'pp-sec-h' }, el('span', { text: title }),
       note ? el('span', { class: 'pp-sec-note', text: note }) : null), body);
@@ -11539,32 +11972,37 @@ function buildPrintDetailDoc(id) {
     sec('企业对接人及联系方式', contacts.length + ' 位', contactCards));
   const p1 = el('div', { class: 'pd-print-inner pp-inner', style: { '--stage-c': stageC } },
     head('招商项目档案 / PROJECT PROFILE', p.name, 1), p1Body, foot(1));
+  const pages = [el('div', { class: 'pd-print-page', 'data-page': '1' }, p1)];
 
-  /* 页 2：全部项目进展（与页 1 同一版式语言） */
-  const progAsc = (p.progress || []).slice().sort((a, b) => (a.ts || 0) - (b.ts || 0));
-  const prog = progAsc.slice().reverse();
-  const seqOf = g => progAsc.findIndex(x => String(x.id || x.ts) === String(g.id || g.ts)) + 1;
-  const list = el('div', { class: 'pd-progress-list pp-prog-list' + (prog.length > 4 ? ' two-col' : '') },
-    ...(prog.length ? prog.map(g => {
-      const files = (g.files || []).filter(f => f && f.name).map(f =>
-        el('span', { class: 'pp-pg-file' }, ico(fileIcon(f.name), 'sm'), el('span', { text: f.name })));
-      const gdepts = (g.depts || []).filter(d => d && d.name).map(d => d.name +
-        ((d.contacts || []).some(c => c.name) ? ' · ' + (d.contacts || []).map(c => c.name).filter(Boolean).join('、') : ''));
-      return el('div', { class: 'prog-item pp-prog' },
-        el('div', { class: 'pp-pg-head' },
-          el('span', { class: 'pp-pg-seq', text: '第 ' + seqOf(g) + ' 次进展' }),
-          el('span', { class: 'pp-pg-time', text: tstr(g.ts) })),
-        renderRich(g.text),
-        (files.length || gdepts.length) ? el('div', { class: 'pp-pg-meta' },
-          ...files, ...gdepts.map(t => el('span', { text: '协调 · ' + t }))) : null);
-    }) : [el('p', { text: '暂无项目进展' })]));
-  const p2Body = el('div', { class: 'pp-body pp-body-prog' },
-    el('div', { class: 'pp-prog-summary', text: '共 ' + prog.length + ' 次进展 · 按时间倒序呈现全部记录' }), list);
-  const p2 = el('div', { class: 'pd-print-inner pp-inner', style: { '--stage-c': stageC } },
-    head('招商项目档案 / PROJECT PROGRESS', '项目进展', 2), p2Body, foot(2));
-
-  return [el('div', { class: 'pd-print-page', 'data-page': '1' }, p1),
-          el('div', { class: 'pd-print-page', 'data-page': '2' }, p2)];
+  /* 页 2 起：每页最多 10 条进展，按时间倒序，超出则自动新增页 */
+  const seqOf = g => progAsc0.findIndex(x => String(x.id || x.ts) === String(g.id || g.ts)) + 1;
+  chunks.forEach((chunk, ci) => {
+    const pageNo = ci + 2;
+    const from = ci * PER_PAGE + 1, to = from + chunk.length - 1;
+    const list = el('div', { class: 'pd-progress-list pp-prog-list' + (chunk.length > 4 ? ' two-col' : '') },
+      ...(chunk.length ? chunk.map(g => {
+        const files = (g.files || []).filter(f => f && f.name).map(f =>
+          el('span', { class: 'pp-pg-file' }, ico(fileIcon(f.name), 'sm'), el('span', { text: f.name })));
+        const gdepts = (g.depts || []).filter(d => d && d.name).map(d => d.name +
+          ((d.contacts || []).some(c => c.name) ? ' · ' + (d.contacts || []).map(c => c.name).filter(Boolean).join('、') : ''));
+        return el('div', { class: 'prog-item pp-prog' },
+          el('div', { class: 'pp-pg-head' },
+            el('span', { class: 'pp-pg-seq', text: '第 ' + seqOf(g) + ' 次进展' }),
+            el('span', { class: 'pp-pg-time', text: tstr(g.ts) })),
+          renderRich(g.text),
+          (files.length || gdepts.length) ? el('div', { class: 'pp-pg-meta' },
+            ...files, ...gdepts.map(t => el('span', { text: '协调 · ' + t }))) : null);
+      }) : [el('p', { text: '暂无项目进展' })]));
+    const summary = progAll.length
+      ? '共 ' + progAll.length + ' 次进展 · 按时间倒序呈现 · 本页第 ' + from + '–' + to + ' 条'
+      : '共 0 次进展 · 暂无记录';
+    const body = el('div', { class: 'pp-body pp-body-prog' },
+      el('div', { class: 'pp-prog-summary', text: summary }), list);
+    const inner = el('div', { class: 'pd-print-inner pp-inner', style: { '--stage-c': stageC } },
+      head('招商项目档案 / PROJECT PROGRESS', '项目进展', pageNo), body, foot(pageNo));
+    pages.push(el('div', { class: 'pd-print-page', 'data-page': String(pageNo) }, inner));
+  });
+  return pages;
 }
 function fitPrintPages(host) {
   const TARGET = 1040;   /* A4 8mm 页边距可用约 1062px，预留 22px 防分页裁切 */
@@ -11597,6 +12035,228 @@ function printDetail(id) {
   window.print();
   setTimeout(done, 60000);
 }
+
+/* R26：固定分页条跟随主内容区宽度与自身高度，批量浮层 / toast 自动避让 */
+function syncPagerPin() {
+  const m = document.querySelector('main');
+  const p = document.querySelector('.pager');
+  if (!m) return;
+  const r = m.getBoundingClientRect(), cs = getComputedStyle(m);
+  const st = document.documentElement.style;
+  st.setProperty('--pager-left', Math.round(Math.max(0, r.left + (parseFloat(cs.paddingLeft) || 0))) + 'px');
+  st.setProperty('--pager-right', Math.round(Math.max(0, window.innerWidth - r.right + (parseFloat(cs.paddingRight) || 0))) + 'px');
+  const pr = p ? p.getBoundingClientRect() : null;
+  const offset = pr ? Math.max(0, window.innerHeight - pr.bottom) : 0;
+  st.setProperty('--pager-h', pr ? Math.ceil(pr.height + offset) + 'px' : '0px');
+}
+window.addEventListener('resize', () => { if (typeof syncPagerPin === 'function') syncPagerPin(); });
+
+
+/* ===================== R27 覆盖功能：侧栏入口 / 挂载持久化 / Excel 全字段 ===================== */
+const FS_DB_NAME = 'wb-fs-handle-v1', FS_STORE = 'handles';
+function fsDb() {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) return resolve(null);
+    const r = indexedDB.open(FS_DB_NAME, 1);
+    r.onupgradeneeded = () => { const d = r.result; if (!d.objectStoreNames.contains(FS_STORE)) d.createObjectStore(FS_STORE); };
+    r.onsuccess = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+  });
+}
+async function persistFSHandle(h) {
+  try {
+    const db = await fsDb(); if (!db) return;
+    await new Promise((res, rej) => {
+      const tx = db.transaction(FS_STORE, 'readwrite');
+      tx.objectStore(FS_STORE).put(h, 'root');
+      tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+    });
+  } catch (e) { console.warn('无法持久化目录句柄', e); }
+}
+async function dropFSHandle() {
+  try {
+    const db = await fsDb(); if (!db) return;
+    await new Promise(res => {
+      const tx = db.transaction(FS_STORE, 'readwrite');
+      tx.objectStore(FS_STORE).delete('root');
+      tx.oncomplete = res; tx.onerror = res;
+    });
+  } catch (e) {}
+}
+async function getFSHandle() {
+  try {
+    const db = await fsDb(); if (!db) return null;
+    return await new Promise(res => {
+      const tx = db.transaction(FS_STORE, 'readonly');
+      const r = tx.objectStore(FS_STORE).get('root');
+      r.onsuccess = () => res(r.result || null); r.onerror = () => res(null);
+    });
+  } catch (e) { return null; }
+}
+async function restoreFSHandle() {
+  if (!HAS_FS) return false;
+  const h = await getFSHandle();
+  if (!h) return false;
+  try {
+    const perm = await h.queryPermission({ mode: 'readwrite' });
+    if (perm === 'granted') {
+      fsHandle = h; storeMode = 'fs';
+      await loadFromFS();
+      return true;
+    }
+    pendingFSHandle = h;
+  } catch (e) { pendingFSHandle = h; }
+  return false;
+}
+async function restoreFSPermission() {
+  if (!pendingFSHandle) return toast('没有待恢复的本地文件夹');
+  try {
+    const p = await pendingFSHandle.requestPermission({ mode: 'readwrite' });
+    if (p !== 'granted') return toast('未获得文件夹读写授权，仍使用浏览器存储');
+    fsHandle = pendingFSHandle; pendingFSHandle = null; storeMode = 'fs';
+    await loadFromFS(); await persistFSHandle(fsHandle);
+    snapshot = JSON.stringify(DB); dirty = false; setSaveState('saved');
+    render(); toast('已恢复本地数据包挂载');
+  } catch (e) { toast('恢复挂载失败：' + (e.message || '需用户重新授权')); }
+}
+
+function demoActions() {
+  return storeMode === 'fs' ? [] : [btn(ICO.magic, '加载示例数据', '', 'demo')];
+}
+
+/* 侧栏底部分割线上方：本地数据包快捷入口与挂载状态 */
+function sideFsNode() {
+  const on = storeMode === 'fs' && !!fsHandle;
+  const label = on ? '本地数据包已挂载' : (pendingFSHandle ? '点击恢复挂载' : (HAS_FS ? '链接本地文件夹' : '本地文件夹不可用'));
+  const b = el('button', {
+    class: 'side-fs-btn' + (on ? ' on' : ''), type: 'button',
+    'aria-label': on ? '本地数据包已挂载，点击取消挂载' : label,
+    title: on ? '点击取消挂载，恢复浏览器存储' : label,
+    dataset: { act: on ? 'fs-disconnect' : (pendingFSHandle ? 'fs-restore' : (HAS_FS ? 'connect-fs' : 'open-sync')) }
+  }, el('span', { class: 'side-fs-dot', 'aria-hidden': 'true' }),
+    el('span', { class: 'side-fs-txt', text: label }),
+    on ? el('span', { class: 'side-fs-x', text: '取消' }) : null);
+  return b;
+}
+function renderNav() {
+  $('#nav').replaceChildren(...ROUTES.map(r =>
+    el('button', { class: 'nav-item', type: 'button', 'aria-current': r.id === curRoute ? 'page' : null,
+                   'aria-label': r.name + ' · ' + r.sub, title: r.name + ' · ' + r.sub,
+                   dataset: { nav: r.id } },
+      ico(r.ico, 'ico'), el('span', { text: r.name }))));
+  $('#mobileNav').replaceChildren(...ROUTES.map(r =>
+    el('button', { type: 'button', 'aria-current': r.id === curRoute ? 'page' : null, dataset: { nav: r.id },
+                   'aria-label': r.name + ' · ' + r.sub },
+      ico(r.ico, 'ico'), el('span', { text: r.name }))));
+  $('#sideFs').replaceChildren(sideFsNode());
+  $('#sideFoot').replaceChildren(profileNode());
+}
+
+/* 结构化本地数据包 v4 指南（保留全部必要信息，去大段纯文字） */
+function fsV4Guide() {
+  const card = (icon, title, lines) => el('div', { class: 'fs-guide-card' },
+    el('div', { class: 'fs-guide-h' }, ico(icon, 'sm'), el('b', { text: title })),
+    el('ul', { class: 'fs-guide-list' }, ...lines.map(x => el('li', {}, x))));
+  return el('div', { class: 'fs-guide' },
+    el('div', { class: 'fs-guide-title' }, ico(ICO.folder, 'sm'), el('span', { text: '本地数据包 v4 · 目录与安全机制' })),
+    el('div', { class: 'fs-guide-grid' },
+      card(ICO.folder, '目录结构', [
+        '使用说明.txt、数据包索引.json',
+        el('span', {}, '项目档案/', el('code', { text: '<序号-项目名>' }), '/项目信息.json'),
+        el('span', {}, '进展附件/', el('code', { text: '第N次进展-日期' }), '/<原始文件名>（附件保留原格式，可直接双击打开）'),
+        '业务清单 / 系统配置 / 安全备份'
+      ]),
+      card(ICO.shield, '安全机制', [
+        '仅挂载带本版本索引的数据包',
+        '绝不自动删除挂载目录中的任何业务文件或附件',
+        '覆盖、导入、清空前自动写入元数据快照到「安全备份/」（最多 10 份），附件本体仍在原位',
+        '「整理已移除附件」仅归档至安全备份而不直接删除'
+      ]),
+      card(ICO.refresh, '跨设备使用', [
+        '拷贝整个文件夹到新设备后选择「连接本地文件夹」',
+        '或「导出离线包」生成 ZIP（含 index.html 与整套数据）',
+        '解压后双击运行并挂载该目录'
+      ])));
+}
+
+/* 项目列表导出 Excel：导出全部字段 + 历次进展合并单元格 */
+function exportExcel(kind) {
+  const isP = kind === 'project';
+  const fullGet = {
+    biz: p => plainMd(p.biz || '') || '—',
+    investorInfo: p => plainMd(p.investorInfo || '') || '—',
+    demand: p => plainMd(p.demand || '') || '—',
+    tech: p => plainMd(p.tech || '') || '—',
+    prospect: p => plainMd(p.prospect || '') || '—',
+    pros: p => plainMd(p.pros || '') || '—',
+    carrierPlan: p => plainMd(p.carrierPlan || '') || '—',
+    latest: p => plainMd((p.progress && p.progress[0] && p.progress[0].text) || '') || '—'
+  };
+  const cols = isP
+    ? PROJECT_COLUMNS.map(c => [c.l, p => {
+        if (c.k === 'key') return p.key ? '★ 重点项目' : '否';
+        const g = fullGet[c.k] || c.get;
+        const v = g(p); return v instanceof Node ? (v.textContent || '') : (v == null ? '' : String(v));
+      }]).concat([['历次进展', p => {
+        const pgs = (p.progress || []).slice().sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        return pgs.map((g, i) => '第 ' + (i + 1) + ' 次进展\n' + plainMd(g.text || '')).join('\n');
+      }]])
+    : CONTACT_FIELDS.concat([['category', '分类']]).map(([k, l]) => [l, c => c[k] || '—']);
+  const list = isP ? sortProjectList(projectFiltered()) : contactFiltered();
+  const row = cells => '<Row ss:Height="32">' + cells.map((v, i) => {
+    const wrap = isP && i === cols.length - 1;
+    const txt = xmlEsc(v).replace(/\n/g, '&#10;');
+    return '<Cell' + (wrap ? ' ss:StyleID="wrap"' : '') + '><Data ss:Type="String">' + txt + '</Data></Cell>';
+  }).join('') + '</Row>';
+  const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<?mso-application progid="Excel.Sheet"?>\n' +
+    '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">' +
+    '<Styles><Style ss:ID="h"><Font ss:Bold="1"/><Interior ss:Color="#E8F0FF" ss:Pattern="Solid"/>' +
+    '<Alignment ss:Vertical="Center"/></Style>' +
+    '<Style ss:ID="wrap"><Alignment ss:Vertical="Top" ss:WrapText="1"/></Style></Styles>' +
+    '<Worksheet ss:Name="' + (isP ? '项目列表' : '通讯录') + '"><Table>' +
+    '<Row>' + cols.map(([l]) => '<Cell ss:StyleID="h"><Data ss:Type="String">' + xmlEsc(l) + '</Data></Cell>').join('') + '</Row>' +
+    list.map(r => row(cols.map(([, g]) => g(r)))).join('') +
+    '</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><FreezePanes/>' +
+    '<SplitHorizontal>1</SplitHorizontal><TopRowBottomPane>1</TopRowBottomPane><ActivePane>2</ActivePane>' +
+    '</WorksheetOptions></Worksheet></Workbook>';
+  const blob = new Blob(['\ufeff' + xml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = el('a', { href: url, download: (isP ? '项目列表' : '通讯录') + '-' + dstr(now()) + '.xls' });
+  a.click(); setTimeout(() => URL.revokeObjectURL(url), 30000);
+  toast('已导出 ' + list.length + ' 条 / ' + cols.length + ' 列到 Excel（' + (isP ? '全部字段与历次进展' : '全部字段') + '）');
+}
+
+/* R27：紧凑分页条后同步主区几何与底部避让 */
+function syncPagerPin() {
+  const m = document.querySelector('main');
+  const p = document.querySelector('.pager');
+  if (!m) return;
+  const r = m.getBoundingClientRect(), cs = getComputedStyle(m);
+  const st = document.documentElement.style;
+  st.setProperty('--pager-left', Math.round(Math.max(0, r.left + (parseFloat(cs.paddingLeft) || 0))) + 'px');
+  /* fixed 定位包含块已排除 scrollbar-gutter，右侧只需主区内边距 */
+  st.setProperty('--pager-right', Math.round(Math.max(0, parseFloat(cs.paddingRight) || 0)) + 'px');
+  const pr = p ? p.getBoundingClientRect() : null;
+  const offset = pr ? Math.max(0, window.innerHeight - pr.bottom) : 0;
+  st.setProperty('--pager-h', pr ? Math.ceil(pr.height + offset) + 'px' : '0px');
+  syncTableHeight();
+}
+function syncTableHeight() {
+  const w = document.querySelector('#view > .table-wrap');
+  if (!w) return;
+  const top = w.getBoundingClientRect().top;
+  w.style.flex = '0 0 auto'; w.style.height = 'auto'; w.style.maxHeight = 'none';
+  const need = w.scrollHeight;
+  const ph = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pager-h')) || 78;
+  const avail = Math.max(180, Math.floor(window.innerHeight - top - ph - 34));
+  const h = Math.min(need, avail);
+  w.style.flex = '0 0 ' + h + 'px';
+  w.style.height = h + 'px';
+  w.style.maxHeight = h + 'px';
+  w.style.overflowY = 'auto';
+}
+
 </script>
 </body>
 </html>
