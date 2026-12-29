@@ -3448,6 +3448,90 @@ html.side-collapsed .side-fs { display: none; }
 .storage-detail > #storageBox .storage-top { margin-top: 0; }
 @media (max-width: 900px) { .fs-guide-grid { grid-template-columns: 1fr; } }
 
+
+/* ===================== R28 覆盖层 ===================== */
+/* 2. 侧栏「链接本地文件夹」移至底部分割线上方（profile 之上） */
+#sideBottom { margin-top: auto; display: flex; flex-direction: column; }
+#sideBottom .side-foot { margin-top: 0; }
+#sideBottom .side-fs { padding: 10px 8px; margin-bottom: 0; border-bottom: 1px solid var(--border); }
+html.side-collapsed #sideBottom .side-fs { display: none; }
+
+/* 1. 通讯录右上角操作合并下拉 */
+.ca-pop .cal-dd-opt {
+  display: flex; align-items: center; gap: 9px; padding: 0 12px; min-height: 40px;
+  font-size: calc(12.5px * var(--fs)); color: var(--text); border-radius: 7px;
+}
+.ca-pop .cal-dd-opt .ricon { color: var(--accent-text); flex: none; }
+.ca-pop .cal-dd-opt:hover { background: var(--surface-2); }
+.ca-pop .cal-dd-opt + .cal-dd-opt { border-top: 1px solid var(--border); }
+.ca-trigger[aria-expanded="true"] { border-color: var(--accent); color: var(--accent-text); }
+
+/* 3. 「新建统计图 / 表」置于顶部工具栏左侧红框位置 */
+.stats-head .view-filters { flex: 0 1 auto; flex-wrap: wrap; gap: 8px; }
+.stats-head .view-filters .btn { white-space: nowrap; }
+@media (max-width: 760px) {
+  .stats-head { align-items: flex-start; }
+  .stats-head .view-filters { flex: 1 1 100%; }
+}
+
+/* 4. 周视图全天行程与任务上下留白 */
+.wcal-allday-cell { min-height: 42px !important; padding: 6px 5px !important;
+  display: flex !important; flex-direction: column; gap: 5px; }
+.wcal-allday-lab { font-size: calc(10.5px * var(--fs)); }
+.wcal-allday-ev { padding: 5px 7px !important; line-height: 1.42;
+  white-space: normal !important; overflow: hidden; text-overflow: clip;
+  display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  margin-bottom: 0; }
+@media (max-width: 760px) {
+  .wcal-allday-cell { min-height: 36px !important; padding: 4px 3px !important; gap: 4px; }
+  .wcal-allday-ev { padding: 4px 5px !important; font-size: calc(9.5px * var(--fs)); }
+}
+
+/* 5. 打印本周日程：A4 独立清爽排版（与项目详情打印同一设计语言） */
+#pdPrintHost.wk-print {
+  --wp-ink: #1b2433; --wp-sub: #5c687a; --wp-line: #dfe5ee; --wp-bg: #f5f7fb; --wp-c: #2f6bff;
+}
+#pdPrintHost.wk-print .pd-print-inner {
+  min-height: 1040px; padding: 0 0 10px; background: #fff;
+  color: var(--wp-ink); font-size: 11px; line-height: 1.5;
+}
+#pdPrintHost.wk-print .wp-head {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+  padding: 0 0 10px; border-bottom: 2px solid var(--wp-c);
+}
+#pdPrintHost.wk-print .wp-kicker { font-size: 9px; letter-spacing: .14em; color: var(--wp-sub); font-weight: 600; }
+#pdPrintHost.wk-print .wp-title { margin: 3px 0 4px; font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+#pdPrintHost.wk-print .wp-range { font-size: 10.5px; color: var(--wp-sub); }
+#pdPrintHost.wk-print .wp-head-r { text-align: right; flex: none; }
+#pdPrintHost.wk-print .wp-pageno { font-size: 15px; font-weight: 700; color: var(--wp-c); font-variant-numeric: tabular-nums; }
+#pdPrintHost.wk-print .wp-date { font-size: 9px; color: var(--wp-sub); margin-top: 2px; }
+#pdPrintHost.wk-print .wp-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0 12px; }
+#pdPrintHost.wk-print .wp-sum { padding: 7px 10px; background: var(--wp-bg); border-left: 2px solid var(--wp-c); border-radius: 0 5px 5px 0; }
+#pdPrintHost.wk-print .wp-sum-l { font-size: 9px; color: var(--wp-sub); }
+#pdPrintHost.wk-print .wp-sum-v { font-size: 15px; font-weight: 700; color: var(--wp-c); margin-top: 1px; font-variant-numeric: tabular-nums; }
+#pdPrintHost.wk-print .wp-days { flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; }
+#pdPrintHost.wk-print .wp-day { display: grid; grid-template-columns: 76px 1fr;
+  border: 1px solid var(--wp-line); border-radius: 6px; overflow: hidden; break-inside: avoid; }
+#pdPrintHost.wk-print .wp-day-l { padding: 8px; background: var(--wp-bg); border-right: 1px solid var(--wp-line); }
+#pdPrintHost.wk-print .wp-day.today .wp-day-l { background: color-mix(in srgb, var(--wp-c) 10%, var(--wp-bg)); }
+#pdPrintHost.wk-print .wp-day-wd { font-size: 10px; color: var(--wp-sub); }
+#pdPrintHost.wk-print .wp-day-d { font-size: 18px; font-weight: 700; line-height: 1.2; margin-top: 2px; font-variant-numeric: tabular-nums; }
+#pdPrintHost.wk-print .wp-day.today .wp-day-d { color: var(--wp-c); }
+#pdPrintHost.wk-print .wp-day-c { padding: 6px 10px; display: flex; flex-direction: column; gap: 4px; }
+#pdPrintHost.wk-print .wp-item { display: grid; grid-template-columns: 78px 50px 1fr; gap: 8px;
+  align-items: start; padding: 5px 0; border-bottom: 1px dashed var(--wp-line); }
+#pdPrintHost.wk-print .wp-item:last-child { border-bottom: 0; }
+#pdPrintHost.wk-print .wp-tm { font-size: 9.5px; font-weight: 650; color: var(--wp-ink); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pdPrintHost.wk-print .wp-tp { display: inline-flex; align-items: center; gap: 4px; font-size: 9px;
+  color: var(--wp-sub); padding: 1px 5px; border-radius: 3px;
+  background: color-mix(in srgb, var(--ic, var(--wp-c)) 12%, #fff);
+  border-left: 2px solid var(--ic, var(--wp-c)); white-space: nowrap; }
+#pdPrintHost.wk-print .wp-main { min-width: 0; }
+#pdPrintHost.wk-print .wp-t { font-size: 11px; font-weight: 600; color: var(--wp-ink); word-break: break-word; }
+#pdPrintHost.wk-print .wp-m { font-size: 9.5px; color: var(--wp-sub); margin-top: 1px; word-break: break-word; }
+#pdPrintHost.wk-print .wp-empty { font-size: 10px; color: var(--wp-sub); padding: 7px 0; }
+#pdPrintHost.wk-print .wp-foot { margin-top: 10px; padding-top: 7px; border-top: 1px solid var(--wp-line);
+  display: flex; justify-content: space-between; font-size: 9px; color: var(--wp-sub); }
 </style>
 
 </head>
@@ -3459,8 +3543,10 @@ html.side-collapsed .side-fs { display: none; }
       <div><div class="brand-name">招商业务工作台</div><div class="brand-sub">Investment Promotion</div></div>
     </div>
     <nav class="nav" id="nav" aria-label="业务模块"></nav>
-    <div class="side-fs" id="sideFs"></div>
-    <div class="side-foot" id="sideFoot"></div>
+    <div class="side-bottom" id="sideBottom">
+      <div class="side-fs" id="sideFs"></div>
+      <div class="side-foot" id="sideFoot"></div>
+    </div>
   </aside>
   <div class="scrim" id="scrim"></div>
   <div class="main-wrap">
@@ -7798,7 +7884,10 @@ function sourceFilter() {
 }
 /* 任务行程顶栏：视图切换 + 行程类型与颜色管理；搜索统一使用顶栏全局搜索框（避免两个搜索框） */
 const scheduleTopBar = (seg, extraFilters) => {
-  const bar = viewBar([seg, ...(extraFilters || [])], [btn(ICO.palette, '类型与颜色', 'cal-manage', 'sch-types')]);
+  const bar = viewBar([seg, ...(extraFilters || [])], [
+    viewMode.schedule === 'week' ? btn(ICO.print, '打印本周日程', '', 'week-print') : null,
+    btn(ICO.palette, '类型与颜色', 'cal-manage', 'sch-types')
+  ]);
   bar.classList.add('sch-top');
   return bar;
 };
@@ -9252,11 +9341,7 @@ function renderContacts() {
         'aria-label': contactSortDir() === 'desc' ? '降序，点击切换升序' : '升序，点击切换降序',
         title: contactSortDir() === 'desc' ? '降序（点击切换）' : '升序（点击切换）' },
         ico(contactSortDir() === 'desc' ? ICO.down : ICO.up, 'sm')))
-  ], [btn(ICO.downloadFile, '导出 Excel', '', 'export-contact-xls'),
-      btn(ICO.fileText, '导入模板', '', 'contact-template'),
-      btn(ICO.upload, '批量上传通讯录', '', 'contacts-import'),
-      btn(ICO.layout, '分类管理', '', 'cat-manage'),
-      btn(ICO.building, '单位管理', '', 'org-manage')]);
+  ], [contactActionBtn()]);
   if (!DB.contacts.length) return [head,
     emptyState(ICO.contacts, '通讯录为空', '点击右上角「新建联络人」或「批量上传通讯录」，也可加载示例数据', demoActions())];
   const list = contactFiltered();
@@ -10507,6 +10592,8 @@ async function handleAct(n) {
     case 'cal-kind': filters.calKind = v || 'all'; return render();
     case 'cal-type': filters.type = (v && filters.type === v) ? '' : (v || ''); return render();
     case 'cal-task': return openTaskView(id);
+    case 'contact-actions-menu': return openContactActionPop(n);
+    case 'week-print': return printWeekSchedule();
     case 'sch-types': return openSchTypeManage();
     case 'cal-prev': return calShift(-1);
     case 'cal-next': return calShift(1);
@@ -11651,13 +11738,14 @@ function renderStatsView() {
     [DB.schedule.filter(s => dayStart(s.date) >= dayStart(dstr(now()))).length, '待进行行程', ICO.calendar, '--s3'],
     [DB.tasks.filter(isOverdue).length, '逾期任务', ICO.alert, '--s4']
   ]);
-  const head = viewBar([], [
+  const head = viewBar([
+    btn(ICO.add, '新建统计图 / 表', 'btn-primary', 'stats-new'),
+    cards.length ? btn(ICO.trash, '清空自定义统计', '', 'stats-clear') : null
+  ], [
     segmented([['kanban', '看板'], ['list', '列表'], ['stats', '统计']], viewMode.board, 'switch-board'),
     btn(ICO.downloadFile, '导出 Excel', '', 'export-project-xls')
   ]);
-  const tools = el('div', { class: 'stats-tools' },
-    btn(ICO.add, '新建统计图 / 表', 'btn-primary', 'stats-new'),
-    cards.length ? btn(ICO.trash, '清空自定义统计', '', 'stats-clear') : null);
+  head.classList.add('stats-head');
   const body = cards.length
     ? el('div', { class: 'stats-grid' }, ...cards.map(statCardNode))
     : el('div', { class: 'card stats-empty' },
@@ -11667,7 +11755,7 @@ function renderStatsView() {
           el('button', { class: 'stats-tpl-btn', type: 'button', dataset: { act: 'stats-tpl', value: String(i) } },
             ico(STAT_TYPE_ICON[t.type] || ICO.chart, 'sm'), el('span', { text: '添加「' + t.title + '」' })))));
   return [head, el('div', { class: 'stats-view' },
-    el('div', { class: 'stats-top' }, kpi), tools, body)];
+    el('div', { class: 'stats-top' }, kpi), body)];
 }
 function openStatCardEditor(id) {
   const cards = statCards();
@@ -12257,6 +12345,160 @@ function syncTableHeight() {
   w.style.overflowY = 'auto';
 }
 
+
+/* ===================== R28 覆盖功能：通讯录操作下拉 / 打印本周日程 ===================== */
+const CONTACT_ACTS = [
+  [ICO.downloadFile, '导出 Excel', 'export-contact-xls'],
+  [ICO.fileText, '导入模板', 'contact-template'],
+  [ICO.upload, '批量上传通讯录', 'contacts-import'],
+  [ICO.layout, '分类管理', 'cat-manage'],
+  [ICO.building, '单位管理', 'org-manage']
+];
+function contactActionBtn() {
+  return el('button', { class: 'btn ca-trigger', type: 'button',
+    'aria-haspopup': 'menu', 'aria-expanded': 'false', 'aria-label': '通讯录更多操作',
+    dataset: { act: 'contact-actions-menu' } },
+    ico(ICO.layout, 'sm'), el('span', { text: '更多操作' }), ico(ICO.down, 'sm'));
+}
+let caPop = null;
+function closeContactActionPop() {
+  if (!caPop) return;
+  if (caPop._onKey) document.removeEventListener('keydown', caPop._onKey);
+  caPop.remove(); caPop = null;
+  $$('.ca-trigger[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+}
+function openContactActionPop(anchor) {
+  closeContactActionPop(); closeSelectFilterPop(); closeCalDropdown(); closeCalYMPicker();
+  const pop = el('div', { class: 'ym-pop sf-pop ca-pop', role: 'menu', 'aria-label': '通讯录操作' },
+    ...CONTACT_ACTS.map(([ic, label, act]) => el('button', {
+      class: 'cal-dd-opt', type: 'button', role: 'menuitem', dataset: { act },
+      onclick: () => closeContactActionPop()
+    }, ico(ic, 'sm'), el('span', { text: label }))));
+  const mask = el('div', { class: 'stage-pop-mask' });
+  const wrap = el('div', { class: 'stage-pop-wrap' }, mask, pop);
+  document.body.append(wrap);
+  anchor.setAttribute('aria-expanded', 'true');
+  caPop = wrap;
+  mask.addEventListener('click', closeContactActionPop);
+  const onKey = e => { if (e.key === 'Escape') closeContactActionPop(); };
+  wrap._onKey = onKey; document.addEventListener('keydown', onKey);
+  const r = anchor.getBoundingClientRect();
+  const pw = pop.offsetWidth, ph = pop.offsetHeight, vw = innerWidth, vh = innerHeight;
+  let left = Math.max(8, Math.min(r.right - pw, vw - pw - 8));
+  let top = r.bottom + 6;
+  if (top + ph > vh - 8) top = Math.max(8, r.top - ph - 6);
+  pop.style.left = Math.round(left) + 'px'; pop.style.top = Math.round(top) + 'px';
+}
+
+/* 打印本周日程：A4 独立排版，按日分块，内容超出自动分页 */
+function weekPrintHead(range, idx, total, compact) {
+  return el('div', { class: 'wp-head' },
+    el('div', {},
+      el('div', { class: 'wp-kicker', text: 'WEEKLY SCHEDULE · 招商业务工作台' }),
+      el('div', { class: 'wp-title', text: compact ? '本周日程安排（续）' : '本周日程安排' }),
+      el('div', { class: 'wp-range', text: range })),
+    el('div', { class: 'wp-head-r' },
+      el('div', { class: 'wp-pageno', text: String(idx + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0') }),
+      el('div', { class: 'wp-date', text: '打印日期：' + dstr(now()) })));
+}
+function weekPrintDayNode(day) {
+  const items = el('div', { class: 'wp-day-c' });
+  if (!day.rows.length) items.append(el('div', { class: 'wp-empty', text: '当日暂无日程与任务' }));
+  else items.append(...day.rows);
+  return el('div', { class: 'wp-day' + (day.today ? ' today' : '') },
+    el('div', { class: 'wp-day-l' },
+      el('div', { class: 'wp-day-wd', text: day.wd }),
+      el('div', { class: 'wp-day-d', text: String(day.d).padStart(2, '0') })),
+    items);
+}
+function printWeekSchedule() {
+  const mon = weekMonday(calCursor);
+  const days = Array.from({ length: 7 }, (_, i) => new Date(dayStart(dstr(mon)) + i * 86400000));
+  const wd = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+  const today = dstr(now());
+  const range = dstr(mon) + ' – ' + dstr(days[6]);
+  const dayData = days.map(d => {
+    const ds = dstr(d), { schs, tasks } = calDayData(ds);
+    const rows = [];
+    schs.forEach(s => {
+      const span = s.dateEnd && s.dateEnd > s.date;
+      const tm = s.allDay === '是' ? '全天' : ((s.time || '—') + (span ? '' : (s.timeEnd ? '–' + s.timeEnd : '')));
+      const meta = [s.place, leaderText(s.leaders), projNamesByItem(s).join('、'), s.note]
+        .filter(Boolean).join(' · ') + (span ? ' · 跨天至 ' + s.dateEnd : '');
+      rows.push(el('div', { class: 'wp-item' },
+        el('div', { class: 'wp-tm', text: tm }),
+        el('span', { class: 'wp-tp', style: { '--ic': schColor(s.type) }, text: s.type || '行程' }),
+        el('div', { class: 'wp-main' },
+          el('div', { class: 'wp-t', text: s.purpose || s.type || '日程' }),
+          meta ? el('div', { class: 'wp-m', text: meta }) : null)));
+    });
+    tasks.forEach(t => {
+      const pj = t.projectId && DB.projects.find(p => p.id === t.projectId);
+      const meta = ['优先级 ' + (t.priority || '—'), '状态 ' + (t.status || '—'), pj ? pj.name : '']
+        .filter(Boolean).join(' · ');
+      rows.push(el('div', { class: 'wp-item' },
+        el('div', { class: 'wp-tm', text: '截止' }),
+        el('span', { class: 'wp-tp', style: { '--ic': taskCalColor(t) }, text: '任务' }),
+        el('div', { class: 'wp-main' },
+          el('div', { class: 'wp-t', text: t.title || '任务' }),
+          el('div', { class: 'wp-m', text: meta }))));
+    });
+    return { ds, wd: wd[(d.getDay() + 6) % 7], d: d.getDate(), today: ds === today, rows };
+  });
+  const schCount = dayData.reduce((n, d) => n + d.rows.filter(r => !r.className.includes('wp-tp')).length, 0);
+  const totalSch = dayData.reduce((n, d) => n + d.rows.length, 0);
+  const allDayCount = dayData.reduce((n, d) => n + d.rows.filter(r => r.children[0].textContent === '全天').length, 0);
+
+  const prev = document.getElementById('pdPrintHost');
+  if (prev) prev.remove();
+  const host = el('div', { id: 'pdPrintHost', class: 'wk-print' });
+  document.body.append(host);
+  const TARGET = 760;   /* 提前分页，避免末页仅剩 1 天形成孤页 */
+  const pages = [];
+  const makePage = (idx, compact) => {
+    const page = el('div', { class: 'pd-print-page' });
+    const inner = el('div', { class: 'pd-print-inner' });
+    const head = weekPrintHead(range, idx, 1, compact);
+    const summary = el('div', { class: 'wp-summary' },
+      el('div', { class: 'wp-sum' }, el('div', { class: 'wp-sum-l', text: '日程与任务' }), el('div', { class: 'wp-sum-v', text: String(totalSch) })),
+      el('div', { class: 'wp-sum' }, el('div', { class: 'wp-sum-l', text: '全天安排' }), el('div', { class: 'wp-sum-v', text: String(allDayCount) })),
+      el('div', { class: 'wp-sum' }, el('div', { class: 'wp-sum-l', text: '覆盖天数' }), el('div', { class: 'wp-sum-v', text: '7 天' })),
+      el('div', { class: 'wp-sum' }, el('div', { class: 'wp-sum-l', text: '统计范围' }), el('div', { class: 'wp-sum-v', text: range.slice(5) })));
+    const dwrap = el('div', { class: 'wp-days' });
+    const foot = el('div', { class: 'wp-foot' },
+      el('span', { text: '招商业务工作台 · 本周日程安排' }),
+      el('span', { class: 'wp-foot-pg', text: '第 1 页 / 共 1 页' }));
+    if (!compact) inner.append(head, summary);
+    else inner.append(head);
+    inner.append(dwrap, foot);
+    page.append(inner); host.append(page);
+    const p = { page, inner, head, foot, dwrap, compact };
+    pages.push(p);
+    return p;
+  };
+  let cur = makePage(0, false);
+  cur.inner.style.minHeight = '0px';
+  dayData.forEach(day => {
+    const node = weekPrintDayNode(day);
+    cur.dwrap.append(node);
+    if (cur.inner.getBoundingClientRect().height > TARGET - 6 && cur.dwrap.children.length > 1) {
+      node.remove();
+      cur = makePage(pages.length, true);
+      cur.inner.style.minHeight = '0px';
+      cur.dwrap.append(node);
+    }
+  });
+  pages.forEach((p, i) => {
+    p.inner.style.minHeight = '';
+    p.head.querySelector('.wp-pageno').textContent =
+      String(i + 1).padStart(2, '0') + ' / ' + String(pages.length).padStart(2, '0');
+    p.foot.querySelector('.wp-foot-pg').textContent = '第 ' + (i + 1) + ' 页 / 共 ' + pages.length + ' 页';
+  });
+  const done = () => { host.remove(); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  window.print();
+  setTimeout(done, 60000);
+}
 </script>
 </body>
 </html>
