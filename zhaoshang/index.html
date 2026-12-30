@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="招商业务工作台 · 个人自用版：项目、任务行程、联络与操作记录一站式本地工作台">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=168fe020">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <title>招商业务工作台</title>
 <script>
 /* 首屏内联脚本：样式生效前定主题/主题色/字号/质感，避免刷新闪烁（K084） */
@@ -32,7 +32,7 @@
 })();
 </script>
 <!-- Remix Icon 4.6.0 · remixicon.com · Apache-2.0（CSS 与字体随站点本地提供，不依赖外部 CDN） -->
-<link rel="stylesheet" href="fonts/remixicon.css?v=893c113b">
+<link rel="stylesheet" href="fonts/remixicon.css">
 <style>
 /* ===================== 主题变量 ===================== */
 :root {
@@ -3728,6 +3728,137 @@ html.side-collapsed #sideBottom .side-fs { display: none; }
 .trash-info { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .trash-info b { font-size: calc(13px * var(--fs)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .trash-info span { font-size: calc(11px * var(--fs)); color: var(--text-3); }
+/* ===== R36：周视图全天轨道化 / 行程按月筛选 / 已完成任务按钮 / 富文本增强 ===== */
+.wcal-allday-cell { overflow-y: visible !important; overflow-x: hidden !important;
+  align-items: stretch !important; min-height: 30px !important; }
+.wcal-allday-ev { flex: 0 0 auto !important; width: 100% !important; }
+.wcal-span { z-index: 7; }
+.wcal-span .cs-clip, .wcal-span .cs-track, .wcal-span .cs-move { white-space: nowrap; }
+.sch-ym-box { display: inline-flex; align-items: center; gap: 4px; }
+.sch-ym-box select { height: 34px; padding: 0 8px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); color: var(--text); font-size: calc(12.5px * var(--fs)); }
+.done-task-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 0 11px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text);
+  font-size: calc(12.5px * var(--fs)); cursor: pointer; }
+.done-task-btn:hover { border-color: var(--accent); color: var(--accent-text); background: var(--accent-soft); }
+.done-task-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.done-list { display: flex; flex-direction: column; gap: 8px; max-height: 58vh; overflow: auto; }
+/* 富文本：字体搜索选择、图片四角缩放、表格行列编辑 */
+.rich-font-wrap { display: inline-flex; align-items: center; gap: 3px; }
+.rich-font-inp { width: 148px; height: 30px; padding: 0 8px; border: 1px solid var(--border);
+  border-radius: 7px; background: var(--surface); color: var(--text); font-size: calc(12px * var(--fs)); }
+.rich-ed .rich-img-sel { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rich-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
+.rich-img-h { position: absolute; width: 11px; height: 11px; padding: 0; border: 2px solid var(--accent);
+  border-radius: 3px; background: var(--surface); pointer-events: auto; cursor: nwse-resize; }
+.rich-img-h[data-corner="ne"], .rich-img-h[data-corner="sw"] { cursor: nesw-resize; }
+.rich-table-bar { position: absolute; display: flex; align-items: center; gap: 3px; padding: 4px 6px;
+  border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface);
+  box-shadow: 0 4px 14px rgba(0,0,0,.12); pointer-events: auto; z-index: 22; flex-wrap: wrap; }
+.rich-table-bar button { min-width: 30px; min-height: 26px; padding: 2px 6px; border: 1px solid var(--border);
+  border-radius: 5px; background: var(--surface-2); color: var(--text); font-size: 11px; cursor: pointer; }
+.rich-table-bar button:hover { border-color: var(--accent); color: var(--accent-text); }
+.rich-ed td.rich-resize-c, .rich-ed th.rich-resize-c { position: relative; }
+.rich-ed td.rich-resize-r, .rich-ed th.rich-resize-r { position: relative; }
+.rich-col-h, .rich-row-h { position: absolute; background: transparent; pointer-events: auto; z-index: 3; }
+.rich-col-h { top: 0; right: -3px; width: 6px; height: 100%; cursor: col-resize; }
+.rich-row-h { bottom: -3px; left: 0; height: 6px; width: 100%; cursor: row-resize; }
+.rich-col-h:hover, .rich-row-h:hover { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.rich-ed table.rt-sized, .md-view table.rt-sized { table-layout: fixed; }
+/* ===== R37：字体下拉统一 / 日期输入统一 / Excel 合并下拉 / 行程筛选左移 ===== */
+.rich-tools .rich-sel { height:32px; min-height:32px; }
+.dialog-box.full .field .rich-tools .rich-sel,
+.dialog-box.full .field .rich-tools .rich-font-btn {
+  height:32px; min-height:32px; padding:4px 6px; font-size:calc(12px * var(--fs)); }
+.dialog-box.full .field .rich-tools .rich-sel { padding:4px 20px 4px 6px; }
+.rich-font-btn { display:inline-flex; align-items:center; justify-content:space-between; gap:4px;
+  height:32px;
+  min-width:92px; max-width:132px; padding:4px 8px; background-image:none; text-align:left; }
+.rich-font-btn:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+.rich-font-btn .rf-lab { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.r37-font-pop { position:fixed; z-index:1400; width:240px; max-height:330px; display:flex; flex-direction:column;
+  padding:8px; border:1px solid var(--border-strong); border-radius:12px; background:var(--surface);
+  box-shadow:0 8px 28px rgba(0,0,0,.16); pointer-events:auto; }
+.r37-font-pop input { width:100%; min-height:34px; padding:5px 9px; border:1px solid var(--border);
+  border-radius:7px; background:var(--surface-2); color:var(--text); font:inherit;
+  font-size:calc(12.5px * var(--fs)); }
+.r37-font-pop input:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+.r37-font-list { max-height:254px; overflow:auto; margin-top:6px; display:flex; flex-direction:column; gap:2px; }
+.r37-font-opt { display:flex; align-items:center; gap:6px; width:100%; min-height:32px; padding:4px 9px;
+  text-align:left; border:1px solid transparent; border-radius:6px; background:transparent; color:var(--text);
+  font:inherit; font-size:calc(12.5px * var(--fs)); cursor:pointer; }
+.r37-font-opt:hover, .r37-font-opt.on { background:var(--accent-soft); border-color:var(--accent); color:var(--accent-text); }
+.r37-font-opt .rf-on { margin-left:auto; color:var(--accent-text); }
+.r37-font-empty { padding:8px; font-size:calc(11.5px * var(--fs)); color:var(--text-3); }
+.r37-date-wrap { position:relative; display:flex; align-items:center; }
+.r37-date-wrap input { flex:1 1 auto; min-width:0; padding-right:34px !important; font-variant-numeric:tabular-nums; }
+.r37-cal-btn { position:absolute; right:4px; top:50%; transform:translateY(-50%); z-index:2;
+  display:inline-grid; place-items:center; width:30px; height:30px; padding:0; border:0; border-radius:6px;
+  background:transparent; color:var(--text-3); cursor:pointer; }
+.r37-cal-btn:hover { color:var(--accent-text); background:var(--accent-soft); }
+.r37-cal-btn:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+.r37-picker-hidden { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; left:-9999px; }
+.r37-xls-wrap { display:inline-flex; }
+.r37-menu { position:fixed; z-index:1400; min-width:162px; padding:6px; border:1px solid var(--border-strong);
+  border-radius:12px; background:var(--surface); box-shadow:0 8px 28px rgba(0,0,0,.16); pointer-events:auto;
+  display:flex; flex-direction:column; gap:2px; }
+.r37-menu button { display:flex; align-items:center; gap:8px; width:100%; min-height:38px; padding:5px 10px;
+  text-align:left; border:1px solid transparent; border-radius:7px; background:transparent; color:var(--text);
+  font:inherit; font-size:calc(12.5px * var(--fs)); cursor:pointer; }
+.r37-menu button:hover { background:var(--accent-soft); border-color:var(--accent); color:var(--accent-text); }
+.r37-sch-filter-row { display:flex; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
+.r37-sch-filters { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.r37-sch-filters .sf-btn { min-height:40px; }
+.r37-sch-filter-row .ov-stats { flex:1 1 420px; margin-bottom:0; grid-template-columns:repeat(3, minmax(0,1fr)); }
+@media (max-width: 900px) { .r37-sch-filter-row .ov-stats { flex:1 1 100%; } }
+@media (max-width: 600px) { .r37-sch-filter-row .ov-stats { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+/* ===== R38：投资方信息 3+1 排版 / 协调日历 / 行程筛选行齐平 / 全天单行横滚 ===== */
+.r38-investor-sec .pd-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.r38-investor-sec .pd-field[data-r37="investorInfo"] { grid-column: 1 / -1; }
+@media (max-width: 900px) { .r38-investor-sec .pd-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .r38-investor-sec .pd-fields { grid-template-columns: 1fr; } }
+.r37-cal-btn { color: var(--accent-text) !important; }
+.r38-cal-pop { position: fixed; z-index: 1500; width: 268px; padding: 12px;
+  border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface);
+  box-shadow: 0 8px 28px rgba(0,0,0,.16); pointer-events: auto; }
+.r38-cal-head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.r38-cal-title { flex: 1; text-align: center; font-size: calc(13px * var(--fs)); font-weight: 650; color: var(--text); }
+.r38-cal-nav { display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0;
+  border: 1px solid var(--border); border-radius: 7px; background: var(--surface-2); color: var(--text);
+  font: inherit; cursor: pointer; }
+.r38-cal-nav:hover { border-color: var(--accent); color: var(--accent-text); background: var(--accent-soft); }
+.r38-cal-nav:focus-visible, .r38-cal-day:focus-visible, .r38-cal-foot button:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 1px; }
+.r38-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.r38-cal-wd { text-align: center; padding: 3px 0; font-size: calc(10.5px * var(--fs)); color: var(--text-3); }
+.r38-cal-day { display: grid; place-items: center; min-height: 32px; padding: 0;
+  border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--text);
+  font: inherit; font-size: calc(12.5px * var(--fs)); font-variant-numeric: tabular-nums; cursor: pointer; }
+.r38-cal-day.muted { color: var(--text-3); }
+.r38-cal-day.today { border-color: var(--accent); color: var(--accent-text); font-weight: 700; }
+.r38-cal-day.sel { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.r38-cal-day:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+.r38-cal-day.sel:hover { background: var(--accent); color: #fff; }
+.r38-cal-foot { display: flex; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
+.r38-cal-foot button { flex: 1; min-height: 30px; padding: 4px 8px; border: 1px solid var(--border);
+  border-radius: 7px; background: var(--surface-2); color: var(--text); font: inherit;
+  font-size: calc(12px * var(--fs)); cursor: pointer; }
+.r38-cal-foot button:hover { border-color: var(--accent); color: var(--accent-text); background: var(--accent-soft); }
+.r37-sch-filter-row { align-items: stretch !important; gap: 10px !important; }
+.r37-sch-filters { align-items: stretch !important; gap: 8px !important; }
+.r37-sch-filters .sf-btn, .r37-sch-filters .sch-ym-box, .r37-sch-filters .sch-ym-box select {
+  height: 52px; min-height: 52px; border-radius: 12px; }
+.r37-sch-filters .sf-btn { padding: 0 14px; border: 1px solid var(--border); background: var(--surface); }
+.r37-sch-filter-row .ov-stats .ov-item { height: 52px; min-height: 52px; padding: 6px 12px; }
+@media (max-width: 600px) {
+  .r37-sch-filters .sf-btn, .r37-sch-filters .sch-ym-box, .r37-sch-filters .sch-ym-box select,
+  .r37-sch-filter-row .ov-stats .ov-item { height: auto; min-height: 44px; }
+}
+.wcal-allday-ev { display: block !important; width: 100% !important; max-width: 100% !important;
+  height: 22px !important; line-height: 16px !important; padding: 2px 5px !important;
+  white-space: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important;
+  text-overflow: clip !important; scrollbar-width: none !important; -webkit-overflow-scrolling: touch; }
+.wcal-allday-ev::-webkit-scrollbar { display: none !important; }
 </style>
 
 </head>
@@ -3735,7 +3866,7 @@ html.side-collapsed #sideBottom .side-fs { display: none; }
 <div class="app">
   <aside class="sidebar" id="sidebar" aria-label="主导航">
     <div class="brand">
-      <button class="brand-mark" type="button" data-act="side-expand" aria-label="展开左侧边栏" title="展开左侧边栏"><img class="logo-img" src="assets/logo.svg?v=168fe020" alt=""></button>
+      <button class="brand-mark" type="button" data-act="side-expand" aria-label="展开左侧边栏" title="展开左侧边栏"><img class="logo-img" src="assets/logo.svg" alt=""></button>
       <div><div class="brand-name">招商业务工作台</div><div class="brand-sub">Investment Promotion</div></div>
     </div>
     <nav class="nav" id="nav" aria-label="业务模块"></nav>
@@ -5026,7 +5157,7 @@ function profileNode(extra) {
   const P = DB.profile || DEFAULT_PROFILE(), name = P.name || 'Evan';
   return el('a', { class: 'profile' + (extra ? ' ' + extra : ''), href: 'https://blog.evanhub.cn/',
     target: '_blank', rel: 'noopener noreferrer', 'aria-label': name + ' · Developed by Evan，访问个人博客' },
-    el('img', { src: P.avatar || 'assets/avatar.svg?v=9751b6e2', alt: name + ' 的头像', width: '40', height: '40' }),
+    el('img', { src: P.avatar || 'assets/avatar.svg', alt: name + ' 的头像', width: '40', height: '40' }),
     el('div', {}, el('div', { class: 'p-name', text: name }),
       el('div', { class: 'p-sub', text: 'Developed by Evan' })));
 }
@@ -7795,7 +7926,7 @@ function openProjectEditor(id) {
       pf('origin', '来源地', 'select', { o: PROVINCES, val: v('origin') }),
       pf('originCountry', '具体国家', 'text', { val: v('originCountry'), ph: '选择「海外」后填写' }),
       projectSourceField(d),
-      pf('talkTime', '在谈时间', 'datetime-local', { val: v('talkTime') })),
+      pf('talkTime', '在谈时间', 'date', { val: v('talkTime') })),
     el('p', { class: 'set-note', style: { gridColumn: '1 / -1', margin: '-2px 0 2px' },
       text: '说明：落地时间、暂停时间仅在「变更状态」时填写，此处不开放自定义。' }),
 
@@ -9902,7 +10033,7 @@ function opLogNodes() {
 }
 /* ---------- 设置：精简排版，原侧栏底部功能 + 操作记录 ---------- */
 let profileTimer = null;
-/* 个人资料：输入即自动保存（防抖），失焦立即保存；不重渲染以免打断输入 */
+/* 个人资料：停止操作 3 秒后自动保存（持续修改则重新计时）；不重渲染以免打断输入 */
 function bindProfileAutoSave() {
   const nameEl = document.getElementById('pe_name');
   if (!nameEl) return;
@@ -9935,11 +10066,15 @@ function bindProfileAutoSave() {
   };
   inputs.forEach(n => {
     n.addEventListener('input', () => {
-      if (status) status.textContent = '正在保存…';
+      if (status) status.textContent = '3 秒无操作后自动保存…';
       clearTimeout(profileTimer);
-      profileTimer = setTimeout(save, 900);
+      profileTimer = setTimeout(save, 3000);
     });
-    n.addEventListener('change', () => { clearTimeout(profileTimer); save(); });
+    n.addEventListener('change', () => {
+      clearTimeout(profileTimer);
+      if (status) status.textContent = '3 秒无操作后自动保存…';
+      profileTimer = setTimeout(save, 3000);
+    });
   });
   window.addEventListener('beforeunload', save, { once: true });
 }
@@ -9948,7 +10083,7 @@ function openProfileCard() {
   const P = DB.profile || DEFAULT_PROFILE();
   const sub = [P.org, P.duty].filter(Boolean).join(' · ');
   const card = el('div', { class: 'pcard' },
-    el('img', { src: P.avatar || 'assets/avatar.svg?v=9751b6e2', alt: '个人头像', width: '72', height: '72' }),
+    el('img', { src: P.avatar || 'assets/avatar.svg', alt: '个人头像', width: '72', height: '72' }),
     el('div', {},
       el('div', { class: 'pc-name', text: P.name || 'Evan' }),
       sub ? el('div', { class: 'pc-sub', text: sub }) : null,
@@ -10103,7 +10238,7 @@ function dataSyncNodes(backups) {
     el('dl', { class: 'kv' }, ...[
       ...kv('当前数据源', (STORE_LABEL[storeMode] || '浏览器存储') + ' · ' + (STORE_NOTE[storeMode] || '')),
       ...kv('最后保存', DB.meta.lastSaved ? tstr(DB.meta.lastSaved) : '尚未保存', 'lastSaved'),
-      ...kv('自动保存', '改动后 800ms 防抖 · 每 30 秒定时 · 切后台 / 关闭页面立即写入')
+      ...kv('自动保存', '个人资料停止输入 3 秒后保存 · 其余改动 800ms 防抖 · 每 30 秒定时 · 切后台 / 关闭页面立即写入')
     ]),
     setRow('立即保存', btn(ICO.save, '保存到当前数据源', '', 'save-now'),
       storeMode === 'fs' ? btn(ICO.folder, '整理已移除附件', '', 'prune-att') : btn(ICO.refresh, '刷新存储占用', '', 'storage-refresh'),
@@ -10229,7 +10364,7 @@ function renderSettings() {
             el('div', { class: 'pe-avatar-act' },
               el('button', { class: 'pe-avatar-btn', type: 'button', 'aria-label': '点击更换头像', title: '点击更换头像',
                 dataset: { act: 'profile-avatar' } },
-                el('img', { src: P.avatar || 'assets/avatar.svg?v=9751b6e2', alt: '当前头像', width: '74', height: '74' }),
+                el('img', { src: P.avatar || 'assets/avatar.svg', alt: '当前头像', width: '74', height: '74' }),
                 el('span', { class: 'av-tip', 'aria-hidden': 'true', text: '换头像' })),
               P.avatar ? btn(ICO.refresh, '恢复默认', 'btn-sm', 'profile-avatar-reset') : null)),
           el('div', { class: 'pe-right' },
@@ -10244,7 +10379,7 @@ function renderSettings() {
                     ico(ICO.user, 'sm'), el('span', { text: '名片' }))))),
             el('div', { class: 'pe-foot' },
               el('span', { class: 'pe-save-state', id: 'peStatus', role: 'status', 'aria-live': 'polite',
-                text: '修改后自动保存，无需手动提交' }))))))),
+                text: '停止输入 3 秒后自动保存，无需手动提交' }))))))),
     setGroup('效率与数据', ICO.keyboard,
       setBlock(ICO.keyboard, '快捷键', '10 项全局快捷键，可在二级页面自定义按键',
         el('div', { class: 'set-row-ctrl' }, btn(ICO.arrowRight, '进入快捷键设置', 'btn-primary', 'open-shortcuts'))),
@@ -10303,8 +10438,9 @@ function mdInline(s) {
 const RICH_TAGS = { P:1, BR:1, B:1, STRONG:1, I:1, EM:1, U:1, S:1, STRIKE:1, DIV:1, SPAN:1, FONT:1,
   H1:1, H2:1, H3:1, H4:1, UL:1, OL:1, LI:1, TABLE:1, THEAD:1, TBODY:1, TR:1, TH:1, TD:1,
   BLOCKQUOTE:1, A:1, IMG:1, HR:1, SUB:1, SUP:1, CODE:1, PRE:1, DEL:1, INS:1 };
-const RICH_STYLES = ['font-size','font-weight','font-style','text-decoration','line-height',
-                     'text-align','list-style-type','color','background-color','padding-left','text-indent'];
+const RICH_STYLES = ['font-size','font-family','font-weight','font-style','text-decoration','line-height',
+                     'text-align','list-style-type','color','background-color','padding-left','text-indent',
+                     'width','height','table-layout'];
 const RICH_DROP = { SCRIPT:1, STYLE:1, IFRAME:1, OBJECT:1, EMBED:1, SVG:1, LINK:1, META:1, FORM:1, INPUT:1 };
 /* 富文本安全渲染：DOMParser 得到 inert 文档，再按白名单用 DOM API 重建节点 */
 function richNodes(html) {
@@ -10330,12 +10466,18 @@ function richNodes(html) {
         if (!/^(data:image\/(png|jpeg|jpg|gif|webp|bmp);base64,|blob:)/i.test(src)) return;
         attrs.src = src; attrs.alt = n.getAttribute('alt') || '图片'; attrs.loading = 'lazy';
       }
-      if (tag === 'FONT') { const sz = n.getAttribute('size'); if (/^[1-7]$/.test(sz || '')) attrs.size = sz; }
+      if (tag === 'FONT') {
+        const sz = n.getAttribute('size'); if (/^[1-7]$/.test(sz || '')) attrs.size = sz;
+        const face = n.getAttribute('face');
+        if (face && /^[\w\u4e00-\u9fa5"' ,;-]+$/.test(face)) {
+          attrs.style = (attrs.style ? attrs.style + ';' : '') + 'font-family:' + face;
+        }
+      }
       if (n.hasAttribute('style')) {
         const keep = [];
         RICH_STYLES.forEach(p => { const v = n.style && n.style.getPropertyValue(p);
-          if (v && /^[\w.% ,()#-]+$/.test(v)) keep.push(p + ':' + v); });
-        if (keep.length) attrs.style = keep.join(';');
+          if (v && /^[\w\u4e00-\u9fa5"' ,().%#:-]+$/.test(v)) keep.push(p + ':' + v); });
+        if (keep.length) attrs.style = (attrs.style ? attrs.style + ';' : '') + keep.join(';');
       }
       out.push(el(tag.toLowerCase(), attrs, ...walk(Array.from(n.childNodes))));
     });
@@ -11407,7 +11549,7 @@ function showLock() {
   const msg = el('div', { class: 'lock-msg', role: 'status', 'aria-live': 'polite' });
   const form = el('form', { novalidate: true, autocomplete: 'off' });
   form.append(
-    el('img', { class: 'lock-logo', src: 'assets/logo.svg?v=168fe020', alt: '' }),
+    el('img', { class: 'lock-logo', src: 'assets/logo.svg', alt: '' }),
     el('h1', { id: 'lockTitle', text: '招商业务工作台' }),
     el('p', { class: 'lock-sub', text: '系统已启用密码保护，请输入密码解锁' }),
     el('div', { class: 'field' }, el('label', { for: 'lockPwd', text: '启动密码' }), inp),
@@ -13042,7 +13184,9 @@ function openProgressAllPage(pid) {
       el('button', { class: 'prog-del', type: 'button', 'aria-label': '删除第 ' + seqOf(g) + ' 次进展',
         title: '删除该条进展（移入回收站）',
         dataset: { act: 'progress-del', id: p.id, value: String(g.id || g.ts) } }, ico(ICO.trash, 'sm'))),
-      renderRich(g.text), progressFileChips(p, g));
+      renderRich(g.text));
+    const chips = progressFileChips(p, g);
+    if (chips) card.append(chips);
     const ds = (g.depts || []).filter(d => d && d.name);
     if (ds.length) {
       const box = el('div', { class: 'prog-depts' }, ico(ICO.dept, 'sm'),
@@ -13586,6 +13730,708 @@ attachEditor = function () {
   sync();
   return ed;
 };
+
+/* ============ R36 覆盖层（1–5）：周视图 / 行程按月 / 已完成任务 ============ */
+/* 1+2. 周视图：全天行按轨道分层，跨天行程独占顶部轨道，不覆盖全天行程与任务；时间格不显示任务 */
+const R36_ROW_H = 26;
+const _r36OrigWeek = renderWeekCalendar;
+renderWeekCalendar = function () {
+  const v = _r36OrigWeek.apply(this, arguments);
+  $$('.wcal-col .wcal-ev.task-ev', v).forEach(x => x.remove());
+  layoutWeekSpans();
+  return v;
+};
+layoutWeekSpans = function () {
+  const host = $('.wcal-allday');
+  if (!host) return;
+  $$('.wcal-span', host).forEach(x => { if (x._marqueeStop) x._marqueeStop(); x.remove(); });
+  const cells = $$('.wcal-allday-cell', host);
+  if (cells.length !== 7) return;
+  const hr = host.getBoundingClientRect();
+  const dates = cells.map(c => c.dataset.date);
+  const spans = calKind() === 'task' ? [] : calBaseSchedules()
+    .filter(s => s.dateEnd && s.dateEnd > s.date && dates.some(d => d >= s.date && d <= s.dateEnd))
+    .slice().sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.dateEnd).localeCompare(String(b.dateEnd)));
+  const dayTracks = dates.map(() => []);
+  spans.forEach(s => {
+    let tr = 0;
+    while (dates.some((d, i) => d >= s.date && d <= s.dateEnd && dayTracks[i].includes(tr))) tr++;
+    dates.forEach((d, i) => { if (d >= s.date && d <= s.dateEnd) dayTracks[i].push(tr); });
+    let c1 = -1, c2 = -1;
+    cells.forEach((c, i) => {
+      const d = dates[i];
+      if (d >= s.date && c1 < 0) c1 = i;
+      if (d >= s.date && d <= s.dateEnd) c2 = i;
+    });
+    if (c1 < 0 || c2 < 0) return;
+    const r0 = cells[c1].getBoundingClientRect(), rz = cells[c2].getBoundingClientRect();
+    host.append(el('button', {
+      class: 'cal-span ev-sch wcal-span', type: 'button',
+      'aria-label': '查看跨天日程：' + (s.purpose || s.type) + '（' + s.date + ' 至 ' + s.dateEnd + '）',
+      title: s.date + ' 至 ' + s.dateEnd + ' · 点击查看该日程信息',
+      dataset: { act: 'cal-view', id: s.id },
+      style: { '--c': schColor(s.type), top: (3 + tr * R36_ROW_H) + 'px', height: '22px',
+               left: (r0.left - hr.left + 3) + 'px', width: (rz.right - r0.left - 6) + 'px' }
+    }, el('span', { class: 'cs-clip' }, el('span', { class: 'cs-track' },
+      el('span', { class: 'cs-move' },
+        el('span', { class: 'cs-range', text: spanRange(s) }),
+        el('span', { text: s.purpose || s.type }))))));
+  });
+  cells.forEach((c, i) => {
+    c.style.setProperty('padding-top', (3 + dayTracks[i].length * R36_ROW_H) + 'px', 'important');
+  });
+  bindMarquee(host);
+};
+
+/* 3. 行程列表：默认只展示当前一个月的行程，可选择年月 */
+const _r36OrigSchedule = renderSchedule;
+renderSchedule = function () {
+  if (viewMode.schedule !== 'list') return _r36OrigSchedule.apply(this, arguments);
+  const ym = filters.schYM || dstr(now()).slice(0, 7);
+  const all = DB.schedule || [];
+  const years = [...new Set(all.map(s => String(s.date || '').slice(0, 4)).filter(Boolean)
+    .concat(String(new Date().getFullYear())))].sort();
+  const inMonth = s => {
+    const a = String(s.date || ''), b = String(s.dateEnd || a);
+    return a.slice(0, 7) === ym || (b >= ym + '-01' && a <= ym + '-31');
+  };
+  const backup = DB.schedule;
+  DB.schedule = backup.filter(inMonth);
+  const res = _r36OrigSchedule.apply(this, arguments);
+  DB.schedule = backup;
+  const bar = res[0] && res[0].querySelector('.view-filters');
+  if (bar) {
+    const ySel = el('select', { class: 'sch-ym-y', 'aria-label': '选择年份' },
+      ...years.map(y => el('option', { value: y, text: y + ' 年', selected: y === ym.slice(0, 4) || null })));
+    const mSel = el('select', { class: 'sch-ym-m', 'aria-label': '选择月份' },
+      ...Array.from({ length: 12 }, (_, i) => {
+        const m = String(i + 1).padStart(2, '0');
+        return el('option', { value: m, text: (i + 1) + ' 月', selected: m === ym.slice(5, 7) || null });
+      }));
+    const apply = () => { filters.schYM = ySel.value + '-' + mSel.value; render(); };
+    ySel.addEventListener('change', apply);
+    mSel.addEventListener('change', apply);
+    bar.prepend(el('span', { class: 'sch-ym-box' }, ySel, mSel));
+  }
+  return res;
+};
+
+/* 4. 任务列表：已完成任务不显示在前台，统一收进「已完成任务」按钮 */
+const _r36OrigTasks = taskNodes;
+taskNodes = function () {
+  const doneCount = (DB.tasks || []).filter(t => t.status === '已完成').length;
+  const backup = DB.tasks;
+  DB.tasks = backup.filter(t => t.status !== '已完成');
+  const out = _r36OrigTasks.apply(this, arguments);
+  DB.tasks = backup;
+  out.filterNodes.push(el('button', {
+    class: 'done-task-btn', type: 'button', dataset: { act: 'done-tasks' },
+    'aria-label': '查看已完成任务（' + doneCount + ' 项）'
+  }, ico(ICO.checkCircle, 'sm'), el('span', { text: '已完成任务（' + doneCount + '）' })));
+  const doneTile = out.body[0] && out.body[0].querySelector('[data-act="task-status"][data-value="已完成"]');
+  if (doneTile) { doneTile.dataset.act = 'done-tasks'; delete doneTile.dataset.value; }
+  return out;
+};
+function openDoneTasksDialog() {
+  const done = (DB.tasks || []).filter(t => t.status === '已完成')
+    .slice().sort((a, b) => (b.doneAt || b.created || 0) - (a.doneAt || a.created || 0));
+  const body = done.length ? el('div', { class: 'done-list' }, ...done.map(t =>
+    el('div', { class: 'trash-row' },
+      el('div', { class: 'trash-info' },
+        el('b', { text: t.title || '未命名任务' }),
+        el('span', { text: (t.source || '未指定来源') + (t.due ? ' · 截止 ' + t.due : '') +
+          (t.doneAt ? ' · 完成于 ' + tstr(t.doneAt) : '') })),
+      el('button', { class: 'mini-btn', type: 'button', text: '重新打开',
+        dataset: { act: 'cycle-status', id: t.id }, onclick: () => closeDlg() }),
+      el('button', { class: 'mini-btn', type: 'button', text: '编辑',
+        onclick: () => { closeDlg(); openEditor('task', t.id); } }))))
+    : el('p', { class: 'view-sub', text: '暂无已完成任务' });
+  showDialog([
+    el('div', { class: 'dlg-head' },
+      el('h2', { id: 'dlgTitle', text: '已完成任务（' + done.length + '）' }),
+      el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
+    body,
+    el('div', { class: 'dlg-foot' },
+      el('button', { class: 'btn btn-primary', type: 'button', text: '关闭', onclick: closeDlg }))
+  ], true);
+}
+const _r36HandleAct = handleAct;
+handleAct = function (n) {
+  if (n.dataset.act === 'done-tasks' || (n.dataset.act === 'task-status' && n.dataset.value === '已完成'))
+    return openDoneTasksDialog();
+  return _r36HandleAct.apply(this, arguments);
+};
+
+/* ============ R36B 富文本编辑器增强：标题 / 字体 / 图片缩放 / 表格行列编辑 ============ */
+const R36_FONTS = ['Microsoft YaHei', '微软雅黑', 'SimSun', '宋体', 'SimHei', '黑体', 'KaiTi', '楷体',
+  'FangSong', '仿宋', 'PingFang SC', 'Hiragino Sans GB', 'Source Han Sans SC', 'Noto Sans CJK SC',
+  'Arial', 'Calibri', 'Times New Roman', 'Georgia', 'Verdana', 'Tahoma', 'Consolas'];
+const _r36OrigRichEditor = richEditor;
+richEditor = function () {
+  const edObj = _r36OrigRichEditor.apply(this, arguments);
+  const root = edObj.node, ed = root.querySelector('.rich-ed'), tools = root.querySelector('.rich-tools');
+  if (!ed || !tools) return edObj;
+  /* 6.1 标题选项文案 */
+  const blk = tools.querySelector('.rich-sel[aria-label="段落格式"]');
+  if (blk) {
+    const labels = { h1: '一级标题', h2: '二级标题', h3: '三级标题', h4: '四级标题' };
+    $$('option', blk).forEach(o => { if (labels[o.value]) o.textContent = labels[o.value]; });
+  }
+  /* 6.2 字体：下拉选择系统字体 + 搜索/输入任意字体名 */
+  const fontListId = uid('r36FontList');
+  const fontInp = el('input', { type: 'text', class: 'rich-font-inp', list: fontListId,
+    placeholder: '字体（可搜索）', 'aria-label': '字体：可选择系统字体或输入字体名称',
+    spellcheck: 'false', autocomplete: 'off' });
+  const fontList = el('datalist', { id: fontListId }, ...R36_FONTS.map(f => el('option', { value: f })));
+  const applyFont = () => {
+    const f = fontInp.value.trim();
+    if (!f || !/^[\w\u4e00-\u9fa5"' ,;-]+$/.test(f)) return toast('字体名称包含非法字符');
+    const s = window.getSelection(), inEd = s && s.rangeCount && ed.contains(s.getRangeAt(0).commonAncestorContainer);
+    const r = inEd ? s.getRangeAt(0).cloneRange() : null;
+    ed.focus();
+    if (r) { s.removeAllRanges(); s.addRange(r); }
+    try { document.execCommand('styleWithCSS', false, false); document.execCommand('fontName', false, f); }
+    catch (e) {}
+  };
+  fontInp.addEventListener('change', applyFont);
+  fontInp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); applyFont(); } });
+  if (blk) blk.parentNode.insertBefore(el('span', { class: 'rich-font-wrap' }, fontInp, fontList), blk.nextSibling);
+  else tools.append(fontInp, fontList);
+
+  /* 覆盖层：图片四角手柄与表格工具条均不进入编辑器 HTML，避免污染保存内容 */
+  const overlay = el('div', { class: 'rich-overlay' });
+  const tblBar = el('div', { class: 'rich-table-bar', role: 'toolbar', 'aria-label': '表格行列编辑', hidden: true });
+  root.append(overlay, tblBar);
+  const rectOf = n => {
+    const r = n.getBoundingClientRect(), b = root.getBoundingClientRect();
+    return { left: r.left - b.left, top: r.top - b.top, width: r.width, height: r.height };
+  };
+  let selImg = null, selTable = null;
+  const clearSel = () => {
+    overlay.replaceChildren();
+    ed.querySelectorAll('.rich-img-sel').forEach(x => x.classList.remove('rich-img-sel'));
+    tblBar.hidden = true;
+    selImg = null; selTable = null;
+  };
+  /* 6.3 图片四角拖动缩放 */
+  const showImgHandles = () => {
+    const img = selImg;
+    if (!img) return;
+    clearSel();
+    selImg = img;
+    selImg.classList.add('rich-img-sel');
+    const rr = rectOf(selImg);
+    ['nw', 'ne', 'sw', 'se'].forEach(corner => {
+      const h = el('button', { class: 'rich-img-h', type: 'button', dataset: { corner },
+        'aria-label': '拖动图片' + corner + '角调整大小', title: '拖动四角调整图片大小' });
+      h.style.left = (corner.includes('w') ? rr.left - 5 : rr.left + rr.width - 5) + 'px';
+      h.style.top = (corner.includes('n') ? rr.top - 5 : rr.top + rr.height - 5) + 'px';
+      h.addEventListener('pointerdown', e => {
+        e.preventDefault(); e.stopPropagation();
+        const startX = e.clientX, startY = e.clientY;
+        const w0 = selImg.getBoundingClientRect().width || 120;
+        const h0 = selImg.getBoundingClientRect().height || 90;
+        const signX = corner.includes('e') ? 1 : -1, signY = corner.includes('s') ? 1 : -1;
+        const move = ev => {
+          const scale = Math.max(0.12, Math.min(8, 1 + Math.max(signX * (ev.clientX - startX) / w0, signY * (ev.clientY - startY) / h0)));
+          selImg.style.width = Math.max(24, Math.round(w0 * scale)) + 'px';
+          selImg.style.height = Math.max(24, Math.round(h0 * scale)) + 'px';
+          showImgHandles();
+        };
+        const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+        window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+      });
+      overlay.append(h);
+    });
+  };
+  /* 6.4 表格：增/删行列、拖动调整行列宽高 */
+  const addTblBtn = (label, title, fn) => tblBar.append(el('button', { type: 'button', text: label, title, 'aria-label': title,
+    onmousedown: e => e.preventDefault(), onclick: e => { e.preventDefault(); if (!selTable) return; fn(selTable); showTableBar(selTable); } }));
+  const curCell = () => {
+    const n = window.getSelection()?.anchorNode;
+    const e = n && (n.nodeType === 3 ? n.parentElement : n);
+    return e && e.closest ? e.closest('td,th') : null;
+  };
+  const curRowIndex = t => (curCell()?.parentElement?.rowIndex ?? 0);
+  const curColIndex = t => (curCell()?.cellIndex ?? 0);
+  addTblBtn('＋上行', '在上方插入一行', t => {
+    const ri = curRowIndex(t), r = t.insertRow(ri);
+    for (let i = 0; i < t.rows[0].cells.length; i++) r.insertCell().append(el('br'));
+  });
+  addTblBtn('＋下行', '在下方插入一行', t => {
+    const ri = curRowIndex(t), r = t.insertRow(Math.min(t.rows.length, ri + 1));
+    for (let i = 0; i < t.rows[0].cells.length; i++) r.insertCell().append(el('br'));
+  });
+  addTblBtn('－行', '删除当前行', t => {
+    if (t.rows.length > 1) t.deleteRow(Math.min(curRowIndex(t), t.rows.length - 1));
+  });
+  addTblBtn('＋左列', '在左侧插入一列', t => {
+    const ci = curColIndex(t);
+    [...t.rows].forEach(r => r.insertCell(ci).append(el('br')));
+  });
+  addTblBtn('＋右列', '在右侧插入一列', t => {
+    const ci = curColIndex(t);
+    [...t.rows].forEach(r => r.insertCell(Math.min(ci + 1, r.cells.length)).append(el('br')));
+  });
+  addTblBtn('－列', '删除当前列', t => {
+    const ci = curColIndex(t);
+    if (t.rows[0].cells.length > 1) [...t.rows].forEach(r => { if (r.cells[ci]) r.deleteCell(ci); });
+  });
+  const drawTableHandles = t => {
+    overlay.querySelectorAll('.rich-col-h,.rich-row-h').forEach(x => x.remove());
+    [...t.rows].forEach((r, ri) => {
+      [...r.cells].forEach((c, ci) => {
+        const rr = rectOf(c);
+        if (ci === 0) {
+          const rh = el('div', { class: 'rich-row-h', title: '拖动调整行高' });
+          const fullW = [...r.cells].reduce((s, x) => s + x.getBoundingClientRect().width, 0);
+          rh.style.left = rr.left + 'px'; rh.style.top = (rr.top + rr.height - 3) + 'px'; rh.style.width = fullW + 'px';
+          rh.addEventListener('pointerdown', e => {
+            e.preventDefault(); e.stopPropagation();
+            const startY = e.clientY, hs = [...r.cells].map(x => x.getBoundingClientRect().height);
+            const move = ev => {
+              const dy = ev.clientY - startY;
+              [...r.cells].forEach((x, k) => { x.style.height = Math.max(24, Math.round(hs[k] + dy)) + 'px'; });
+              t.classList.add('rt-sized'); t.style.tableLayout = 'fixed'; drawTableHandles(t);
+            };
+            const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+            window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+          });
+          overlay.append(rh);
+        }
+        if (ri === 0) {
+          const ch = el('div', { class: 'rich-col-h', title: '拖动调整列宽' });
+          const fullH = [...t.rows].reduce((s, x) => s + x.getBoundingClientRect().height, 0);
+          ch.style.left = (rr.left + rr.width - 3) + 'px'; ch.style.top = rr.top + 'px'; ch.style.height = fullH + 'px';
+          ch.addEventListener('pointerdown', e => {
+            e.preventDefault(); e.stopPropagation();
+            const startX = e.clientX, ws = [...t.rows].map(x => x.cells[ci] ? x.cells[ci].getBoundingClientRect().width : 0);
+            const move = ev => {
+              const dx = ev.clientX - startX;
+              [...t.rows].forEach((x, k) => { if (x.cells[ci]) x.cells[ci].style.width = Math.max(36, Math.round(ws[k] + dx)) + 'px'; });
+              t.classList.add('rt-sized'); t.style.tableLayout = 'fixed'; drawTableHandles(t);
+            };
+            const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+            window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+          });
+          overlay.append(ch);
+        }
+      });
+    });
+  };
+  const showTableBar = t => {
+    if (!t || !ed.contains(t)) { tblBar.hidden = true; overlay.querySelectorAll('.rich-col-h,.rich-row-h').forEach(x => x.remove()); return; }
+    clearSel();
+    selTable = t;
+    const rr = rectOf(t);
+    tblBar.style.left = Math.max(0, rr.left) + 'px';
+    tblBar.style.top = Math.max(0, rr.top - 32) + 'px';
+    tblBar.hidden = false;
+    drawTableHandles(t);
+  };
+  ed.addEventListener('click', e => {
+    const img = e.target.closest && e.target.closest('img');
+    if (img) { selImg = img; return showImgHandles(); }
+    const t = e.target.closest && e.target.closest('table');
+    if (t) return showTableBar(t);
+    clearSel();
+  });
+  ed.addEventListener('keyup', () => {
+    const n = window.getSelection()?.anchorNode;
+    const t = n && (n.nodeType === 3 ? n.parentElement : n)?.closest('table');
+    if (t) showTableBar(t); else if (!selImg) showTableBar(null);
+  });
+  if (typeof MutationObserver === 'function') {
+    new MutationObserver(ms => {
+      for (const m of ms) for (const n of m.addedNodes) {
+        if (n.nodeType === 1 && n.tagName === 'IMG' && ed.contains(n)) { selImg = n; showImgHandles(); return; }
+      }
+    }).observe(ed, { childList: true, subtree: true });
+  }
+  return edObj;
+};
+
+/* ============ R37 覆盖层 ============ */
+/* 1. 字体下拉：与格式工具栏统一，Word 式内置可搜索菜单 + 保留选区；
+      2. 表格工具条：光标/选区离开表格即从屏幕消失 */
+const R37_FONT_STATES = new Set();
+let r37FontPop = null;
+function r37CloseFontPop() {
+  if (!r37FontPop) return;
+  r37FontPop.remove(); r37FontPop = null;
+  $$('.rich-font-btn[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+}
+const _r37RichEditor = richEditor;
+richEditor = function () {
+  const edObj = _r37RichEditor.apply(this, arguments);
+  const root = edObj.node, ed = root.querySelector('.rich-ed'), tools = root.querySelector('.rich-tools');
+  if (!ed || !tools) return edObj;
+  const wrap = tools.querySelector('.rich-font-wrap');
+  if (wrap) {
+    wrap.replaceChildren();
+    let savedRange = null;
+    const inEd = r => !!(r && ed.contains(r.commonAncestorContainer));
+    const keep = () => {
+      const s = window.getSelection();
+      if (s && s.rangeCount && inEd(s.getRangeAt(0))) savedRange = s.getRangeAt(0).cloneRange();
+    };
+    const lab = el('span', { class: 'rf-lab', text: '字体' });
+    const trigger = el('button', { class: 'rich-sel rich-font-btn', type: 'button', 'aria-label': '字体（可搜索）',
+      'aria-haspopup': 'listbox', 'aria-expanded': 'false', title: '选择字体（支持搜索或输入字体名）',
+      onmousedown: e => e.preventDefault() }, lab, ico(ICO.down, 'sm'));
+    const applyFont = f => {
+      f = String(f || '').trim();
+      if (!f || !/^[\w\u4e00-\u9fa5"' ,;-]+$/.test(f)) return toast('字体名称包含非法字符');
+      const s = window.getSelection();
+      const r = (s && s.rangeCount && inEd(s.getRangeAt(0))) ? s.getRangeAt(0).cloneRange() : savedRange;
+      r37CloseFontPop();
+      ed.focus();
+      if (r && inEd(r)) { s.removeAllRanges(); s.addRange(r); }
+      try { document.execCommand('styleWithCSS', false, false); document.execCommand('fontName', false, f); }
+      catch (e) {}
+      lab.textContent = f;
+      trigger.title = '字体：' + f + '（可搜索）';
+      keep();
+    };
+    const openFontPop = () => {
+      r37CloseFontPop();
+      const pop = el('div', { class: 'r37-font-pop', role: 'dialog', 'aria-label': '选择字体' });
+      const search = el('input', { type: 'text', placeholder: '搜索字体或输入字体名…', 'aria-label': '搜索字体',
+        spellcheck: 'false', autocomplete: 'off' });
+      const list = el('div', { class: 'r37-font-list', role: 'listbox', 'aria-label': '字体列表' });
+      const cur = lab.textContent === '字体' ? '' : lab.textContent;
+      const draw = () => {
+        const q = search.value.trim().toLowerCase();
+        const hits = R36_FONTS.filter(f => !q || f.toLowerCase().includes(q) ||
+          (f === 'Microsoft YaHei' && '微软雅黑'.includes(q)) || (f === '微软雅黑' && 'microsoft yahei'.includes(q)) ||
+          (f === 'SimSun' && '宋体'.includes(q)) || (f === '宋体' && 'simsun'.includes(q)) ||
+          (f === 'SimHei' && '黑体'.includes(q)) || (f === '黑体' && 'simhei'.includes(q)) ||
+          (f === 'KaiTi' && '楷体'.includes(q)) || (f === '楷体' && 'kaiti'.includes(q)) ||
+          (f === 'FangSong' && '仿宋'.includes(q)) || (f === '仿宋' && 'fangsong'.includes(q)));
+        list.replaceChildren(...(hits.length ? hits.map(f => el('button', {
+          class: 'r37-font-opt' + (f === cur ? ' on' : ''), type: 'button', role: 'option',
+          'aria-selected': String(f === cur), onmousedown: e => e.preventDefault(),
+          onclick: () => applyFont(f) },
+          el('span', { text: f, style: { fontFamily: '"' + f + '", sans-serif' } }),
+          f === cur ? el('span', { class: 'rf-on', text: '✓' }) : null))
+          : [el('div', { class: 'r37-font-empty', text: '未找到内置字体' })]));
+        if (q && !R36_FONTS.some(f => f.toLowerCase() === q)) {
+          list.append(el('button', { class: 'r37-font-opt on', type: 'button',
+            onmousedown: e => e.preventDefault(), onclick: () => applyFont(search.value.trim()) },
+            el('span', { text: '使用「' + search.value.trim() + '」' })));
+        }
+      };
+      search.addEventListener('input', draw);
+      search.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { e.preventDefault(); r37CloseFontPop(); trigger.focus(); }
+        else if (e.key === 'Enter') { e.preventDefault(); const first = list.querySelector('.r37-font-opt'); if (first) first.click(); }
+      });
+      pop.append(search, list);
+      /* 富文本编辑器在 <dialog> top-layer 内时，下拉必须挂进同一个 dialog，否则被顶层弹窗遮挡 */
+      (ed.closest('dialog') || document.body).append(pop);
+      r37FontPop = pop;
+      trigger.setAttribute('aria-expanded', 'true');
+      const r = trigger.getBoundingClientRect();
+      const pw = pop.offsetWidth, ph = pop.offsetHeight, vw = innerWidth, vh = innerHeight;
+      const top0 = r.bottom + 6;
+      pop.style.left = Math.round(Math.max(8, Math.min(r.left, vw - pw - 8))) + 'px';
+      pop.style.top = Math.round(top0 + ph > vh - 8 ? Math.max(8, r.top - ph - 6) : top0) + 'px';
+      draw(); search.focus();
+    };
+    trigger.addEventListener('click', e => { e.preventDefault(); keep(); openFontPop(); });
+    wrap.append(trigger);
+    R37_FONT_STATES.add({ ed, trigger, keep, savedRange: () => savedRange });
+  }
+  r37RegisterTable(root);
+  return edObj;
+};
+document.addEventListener('selectionchange', () => {
+  for (const st of [...R37_FONT_STATES]) {
+    if (!st.ed.isConnected) { R37_FONT_STATES.delete(st); continue; }
+    st.keep();
+  }
+  for (const st of [...R37_TABLE_STATES]) {
+    if (!st.ed.isConnected) { R37_TABLE_STATES.delete(st); continue; }
+    if (st.tblBar.hidden) continue;
+    if (st.caretInTable() || st.tblBar.contains(document.activeElement)) continue;
+    st.hideTbl();
+  }
+});
+const r37OnOutside = e => {
+  if (r37FontPop && !r37FontPop.contains(e.target) && !e.target.closest('.rich-font-btn')) r37CloseFontPop();
+  if (r37XlsMenu && !r37XlsMenu.contains(e.target) && !e.target.closest('[data-act="r37-xls-menu"]')) r37CloseXlsMenu();
+  for (const st of R37_TABLE_STATES) {
+    if (!st.ed.isConnected || st.tblBar.hidden) continue;
+    if (st.tblBar.contains(e.target) || st.ed.contains(e.target)) continue;
+    st.hideTbl();
+  }
+};
+document.addEventListener('pointerdown', r37OnOutside);
+document.addEventListener('click', r37OnOutside);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { r37CloseFontPop(); r37CloseXlsMenu(); }
+});
+const R37_TABLE_STATES = new Set();
+/* 表格工具条状态注册：光标离开表格时工具条与行列手柄立即隐藏 */
+const r37RegisterTable = root => {
+  if (!root || root.dataset.r37TblReg) return;
+  const ed = root.querySelector('.rich-ed'), tblBar = root.querySelector('.rich-table-bar');
+  if (!ed || !tblBar) return;
+  root.dataset.r37TblReg = '1';
+  const overlay = root.querySelector('.rich-overlay');
+  const hideTbl = () => {
+    tblBar.hidden = true;
+    if (overlay) overlay.querySelectorAll('.rich-col-h,.rich-row-h').forEach(x => x.remove());
+  };
+  const caretInTable = () => {
+    const s = window.getSelection();
+    if (!s || !s.rangeCount) return false;
+    const n = s.getRangeAt(0).startContainer;
+    const e = n && (n.nodeType === 3 ? n.parentElement : n);
+    const t = e && e.closest ? e.closest('table') : null;
+    return !!(t && ed.contains(t));
+  };
+  R37_TABLE_STATES.add({ ed, tblBar, hideTbl, caretInTable });
+};
+
+/* 3. 统一日期输入：YYYY-MM-DD 提示 + 直接输入数字自动补齐 + 日历选择按钮；
+      覆盖新建项目在谈时间、新建行程结束日期、任务截止、高级筛选与统计日期等同类控件 */
+const r37NormDate = (raw, withTime) => {
+  const d = String(raw || '').replace(/\D/g, '').slice(0, withTime ? 12 : 8);
+  let s = d.slice(0, 4);
+  if (d.length > 4) s += '-' + d.slice(4, 6);
+  if (d.length > 6) s += '-' + d.slice(6, 8);
+  if (withTime && d.length > 8) s += ' ' + d.slice(8, 10);
+  if (withTime && d.length > 10) s += ':' + d.slice(10, 12);
+  return s;
+};
+const r37ValidDate = (v, withTime) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}))?$/.exec(v || '');
+  if (!m) return false;
+  const y = +m[1], mo = +m[2], da = +m[3], h = +(m[4] || 0), mi = +(m[5] || 0);
+  const dt = new Date(y, mo - 1, da, h, mi);
+  return dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === da &&
+    h < 24 && mi < 60 && (!withTime || m[4] != null);
+};
+function r37PatchDate(inp) {
+  if (!inp || inp.dataset.r37Date || inp.dataset.r37Picker) return;
+  const withTime = inp.type === 'datetime-local';
+  inp.dataset.r37Date = withTime ? 'dt' : 'd';
+  inp.type = 'text';
+  inp.inputMode = 'numeric';
+  inp.placeholder = withTime ? 'YYYY-MM-DD HH:mm' : 'YYYY-MM-DD';
+  inp.title = withTime ? 'YYYY-MM-DD HH:mm（可直接输入数字）' : 'YYYY-MM-DD（可直接输入数字）';
+  inp.maxLength = withTime ? 16 : 10;
+  inp.autocomplete = 'off';
+  inp.value = String(inp.value || '').replace('T', ' ').slice(0, withTime ? 16 : 10);
+  let guard = false;
+  const fire = evName => { guard = true; inp.dispatchEvent(new Event(evName, { bubbles: true })); guard = false; };
+  const resetValid = () => { inp.setCustomValidity(''); inp.classList.remove('invalid'); };
+  inp.addEventListener('input', () => {
+    if (guard) return;
+    const pos = inp.selectionStart == null ? inp.value.length : inp.selectionStart;
+    const digitsBefore = (inp.value.slice(0, pos).match(/\d/g) || []).length;
+    const fmt = r37NormDate(inp.value, withTime);
+    if (fmt !== inp.value) {
+      inp.value = fmt;
+      let seen = 0, cp = fmt.length;
+      for (let i = 0; i < fmt.length; i++) {
+        if (/\d/.test(fmt[i])) { seen++; if (seen === digitsBefore) { cp = i + 1; break; } }
+      }
+      try { inp.setSelectionRange(cp, cp); } catch (e) {}
+    }
+    resetValid();
+    fire('input');
+  });
+  inp.addEventListener('blur', () => {
+    const v = inp.value.trim();
+    if (v && !r37ValidDate(v, withTime)) {
+      inp.setCustomValidity(withTime ? '时间格式应为 YYYY-MM-DD HH:mm' : '日期格式应为 YYYY-MM-DD');
+      inp.classList.add('invalid');
+    } else resetValid();
+  });
+  const wrap = el('div', { class: 'r37-date-wrap' });
+  const parent = inp.parentNode;
+  if (parent) parent.insertBefore(wrap, inp);
+  const cb = el('button', { type: 'button', class: 'r37-cal-btn', 'aria-label': '打开日历选择日期',
+    title: '打开日历选择', onmousedown: e => e.preventDefault(),
+    onclick: e => { e.preventDefault(); e.stopPropagation(); r38OpenCalendar(inp, cb); } }, ico(ICO.calendar, 'sm'));
+  wrap.append(inp, cb);
+}
+const r37PatchDatesIn = root => {
+  $$('input[type="date"], input[type="datetime-local"]', root || document).forEach(inp => r37PatchDate(inp));
+};
+r37PatchDatesIn(document);
+
+/* 4. 项目页「导入 Excel / 导出 Excel」合并为一个下拉栏 */
+let r37XlsMenu = null;
+function r37CloseXlsMenu() {
+  if (!r37XlsMenu) return;
+  r37XlsMenu.remove(); r37XlsMenu = null;
+  $$('[data-act="r37-xls-menu"][aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+}
+const _r37OrigInject = injectR34Buttons;
+injectR34Buttons = function () {
+  const r = _r37OrigInject.apply(this, arguments);
+  const bar = document.querySelector('#view .view-head') || document.querySelector('#view .view-bar');
+  if (!bar || curRoute !== 'board' || detailId || viewMode.board === 'stats') return r;
+  const exp = bar.querySelector('[data-act="export-project-xls"]');
+  if (!exp || exp.closest('.r37-xls-wrap')) return r;
+  const imp = bar.querySelector('[data-act="proj-import"]');
+  const wrap = el('span', { class: 'r37-xls-wrap' });
+  const trigger = btn(ICO.downloadFile, 'Excel', '', 'r37-xls-menu');
+  trigger.setAttribute('aria-haspopup', 'menu'); trigger.setAttribute('aria-expanded', 'false');
+  wrap.append(trigger);
+  exp.parentNode.insertBefore(wrap, imp || exp);
+  exp.hidden = true;
+  if (imp) imp.hidden = true;
+  trigger.addEventListener('click', e => {
+    e.stopPropagation();
+    r37CloseXlsMenu();
+    const menu = el('div', { class: 'r37-menu', role: 'menu', 'aria-label': 'Excel 操作' },
+      el('button', { type: 'button', role: 'menuitem',
+        onclick: () => { r37CloseXlsMenu(); handleAct({ dataset: { act: 'proj-import' } }); } },
+        ico(ICO.uploadFile, 'sm'), el('span', { text: '导入 Excel' })),
+      el('button', { type: 'button', role: 'menuitem',
+        onclick: () => { r37CloseXlsMenu(); handleAct({ dataset: { act: 'export-project-xls' } }); } },
+        ico(ICO.downloadFile, 'sm'), el('span', { text: '导出 Excel' })));
+    document.body.append(menu);
+    r37XlsMenu = menu;
+    trigger.setAttribute('aria-expanded', 'true');
+    const rr = trigger.getBoundingClientRect();
+    const top0 = rr.bottom + 6;
+    menu.style.left = Math.round(Math.max(8, Math.min(rr.left, innerWidth - menu.offsetWidth - 8))) + 'px';
+    menu.style.top = Math.round(top0 + menu.offsetHeight > innerHeight - 8
+      ? Math.max(8, rr.top - menu.offsetHeight - 6) : top0) + 'px';
+  });
+  return r;
+};
+
+/* 5. 恢复项目详情页「投资方基本情况」 */
+const _r37OrigProjectDetail = projectDetail;
+projectDetail = function (id) {
+  const out = _r37OrigProjectDetail.apply(this, arguments);
+  const p = (DB.projects || []).find(x => x.id === id);
+  if (!p) return out;
+  let sec = null;
+  (Array.isArray(out) ? out : [out]).forEach(n => {
+    if (n && n.querySelectorAll) n.querySelectorAll('.pd-arch-sec').forEach(s => {
+      if (s.querySelector('.pd-arch-head')?.textContent.includes('投资方信息')) sec = s;
+    });
+  });
+  const fields = sec && sec.querySelector('.pd-fields');
+  if (sec) sec.classList.add('r38-investor-sec');
+  if (fields && !fields.querySelector('[data-r37="investorInfo"]')) {
+    fields.append(el('div', { class: 'pd-field pf-long wide', dataset: { r37: 'investorInfo' } },
+      el('div', { class: 'pf-l' }, ico(ICO.fileText, 'sm'), el('span', { text: '投资方基本情况' })),
+      el('div', { class: 'pf-v' }, ...(p.investorInfo ? mdInline(String(p.investorInfo))
+        : [document.createTextNode('—')]))));
+  }
+  return out;
+};
+
+/* 6. 行程列表筛选器放在「今日行程」左侧 */
+const _r37OrigSchedule = renderSchedule;
+renderSchedule = function () {
+  const res = _r37OrigSchedule.apply(this, arguments);
+  if (viewMode.schedule !== 'list') return res;
+  const tileRow = res.find(n => n && n.classList && n.classList.contains('ov-stats'));
+  const bar = res[0] && res[0].querySelector('.view-filters');
+  if (!tileRow || !bar) return res;
+  const moves = [...bar.querySelectorAll('.sf-btn[data-filter="type"], .sch-ym-box')];
+  if (!moves.length) return res;
+  const row = el('div', { class: 'r37-sch-filter-row' },
+    el('div', { class: 'r37-sch-filters' }, ...moves), tileRow);
+  const idx = res.indexOf(tileRow);
+  if (idx >= 0) res[idx] = row;
+  return res;
+};
+
+/* 统一注册新增 DOM 中的日期输入框、表格编辑器状态 */
+new MutationObserver(ms => {
+  for (const m of ms) for (const n of m.addedNodes) {
+    if (n.nodeType !== 1) continue;
+    if (n.matches && n.matches('input[type="date"], input[type="datetime-local"]')) r37PatchDate(n);
+    else if (n.querySelectorAll) r37PatchDatesIn(n);
+  }
+}).observe(document.body, { childList: true, subtree: true });
+
+/* ============ R38 覆盖层：系统风格日历 / 投资方 3+1 / 筛选行齐平 / 字体下拉顶层弹窗可见 ============ */
+let r38CalPop = null;
+function r38CloseCalendar() {
+  if (!r38CalPop) return;
+  r38CalPop.remove(); r38CalPop = null;
+  $$('.r37-cal-btn[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+}
+function r38OpenCalendar(inp, trigger) {
+  r38CloseCalendar();
+  const withTime = inp.dataset.r37Date === 'dt';
+  const cur = /^(\d{4})-(\d{2})-(\d{2})/.exec(inp.value.trim() || '');
+  const today = new Date(), pad = n => String(n).padStart(2, '0');
+  const todayStr = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
+  let y = cur ? +cur[1] : today.getFullYear(), mo = cur ? +cur[2] - 1 : today.getMonth();
+  const sel = cur ? cur[0] : '';
+  const pop = el('div', { class: 'r38-cal-pop', role: 'dialog', 'aria-label': '选择日期' });
+  const title = el('div', { class: 'r38-cal-title' });
+  const grid = el('div', { class: 'r38-cal-grid' });
+  const commit = ds => {
+    const hhmm = (inp.value.trim().match(/\d{2}:\d{2}$/) || [])[0] || '00:00';
+    inp.value = ds + (withTime ? ' ' + hhmm : '');
+    inp.setCustomValidity(''); inp.classList.remove('invalid');
+    inp.dispatchEvent(new Event('input', { bubbles: true }));
+    inp.dispatchEvent(new Event('change', { bubbles: true }));
+    r38CloseCalendar(); trigger.focus();
+  };
+  const draw = () => {
+    title.textContent = y + ' 年 ' + (mo + 1) + ' 月';
+    const first = new Date(y, mo, 1), start = (first.getDay() + 6) % 7;
+    const days = new Date(y, mo + 1, 0).getDate(), prevDays = new Date(y, mo, 0).getDate();
+    const cells = ['一','二','三','四','五','六','日'].map(w => el('div', { class: 'r38-cal-wd', text: w }));
+    for (let i = 0; i < 42; i++) {
+      let dy = y, dm = mo, dd = i - start + 1, muted = false;
+      if (dd < 1) { dm = mo - 1; dd = prevDays + dd; muted = true; }
+      else if (dd > days) { dm = mo + 1; dd = dd - days; muted = true; }
+      const dt = new Date(y, dm, dd);
+      const ds = dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate());
+      const on = ds === sel;
+      cells.push(el('button', { class: 'r38-cal-day' + (muted ? ' muted' : '') +
+        (ds === todayStr ? ' today' : '') + (on ? ' sel' : ''), type: 'button', text: String(dd),
+        'aria-label': ds, 'aria-pressed': String(on), onmousedown: e => e.preventDefault(),
+        onclick: () => commit(ds) }));
+    }
+    grid.replaceChildren(...cells);
+  };
+  const prev = el('button', { class: 'r38-cal-nav', type: 'button', 'aria-label': '上个月',
+    onmousedown: e => e.preventDefault(), onclick: () => {
+      mo--; if (mo < 0) { mo = 11; y--; } draw(); } }, ico(ICO.prev, 'sm'));
+  const next = el('button', { class: 'r38-cal-nav', type: 'button', 'aria-label': '下个月',
+    onmousedown: e => e.preventDefault(), onclick: () => {
+      mo++; if (mo > 11) { mo = 0; y++; } draw(); } }, ico(ICO.next, 'sm'));
+  pop.append(el('div', { class: 'r38-cal-head' }, prev, title, next), grid,
+    el('div', { class: 'r38-cal-foot' },
+      el('button', { type: 'button', onmousedown: e => e.preventDefault(),
+        onclick: () => commit(todayStr) }, '今天'),
+      el('button', { type: 'button', onmousedown: e => e.preventDefault(), onclick: () => {
+        inp.value = ''; inp.setCustomValidity(''); inp.classList.remove('invalid');
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        inp.dispatchEvent(new Event('change', { bubbles: true }));
+        r38CloseCalendar(); trigger.focus();
+      } }, '清除'),
+      el('button', { type: 'button', onmousedown: e => e.preventDefault(),
+        onclick: () => { r38CloseCalendar(); trigger.focus(); } }, '关闭')));
+  (inp.closest('dialog') || document.body).append(pop);
+  r38CalPop = pop;
+  trigger.setAttribute('aria-expanded', 'true');
+  draw();
+  const r = trigger.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+  pop.style.left = Math.round(Math.max(8, Math.min(r.right - pw, innerWidth - pw - 8))) + 'px';
+  pop.style.top = Math.round(r.bottom + 6 + ph > innerHeight - 8
+    ? Math.max(8, r.top - ph - 6) : r.bottom + 6) + 'px';
+}
+document.addEventListener('pointerdown', e => {
+  if (r38CalPop && !r38CalPop.contains(e.target) && !e.target.closest('.r37-cal-btn')) r38CloseCalendar();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') r38CloseCalendar(); });
 </script>
 </body>
 </html>
