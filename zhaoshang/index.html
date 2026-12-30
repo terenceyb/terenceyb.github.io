@@ -3909,6 +3909,39 @@ html.side-collapsed #sideBottom .side-fs { display: none; }
   border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text);
   font: inherit; font-size: calc(12px * var(--fs)); text-align: center; }
 .pager-custom:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* ===== R40：标签按钮高度统一 / 周视图全天行重设计 ===== */
+/* 1. 视图切换标签按钮与轨道整体高度统一为 40px */
+.seg { height: 40px !important; padding: 0 !important; align-items: stretch;
+  box-shadow: inset 0 0 0 1px var(--border); }
+.seg-btn { height: 40px !important; min-height: 40px !important; padding: 0 12px !important;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 9px !important; font-size: calc(12.5px * var(--fs)); }
+.calc-tabs, .calc-seg { height: 40px !important; padding: 0 !important; align-items: stretch;
+  box-shadow: inset 0 0 0 1px var(--border); }
+.calc-tab, .calc-seg-btn { height: 40px !important; min-height: 40px !important; padding: 0 12px !important; }
+.tabs .tab { min-height: 40px !important; height: 40px !important; padding: 8px 14px !important; }
+
+/* 3. 周视图全天行：统一字号与轨道对齐，去掉勾选框图标 */
+.wcal-allday { height: 32px; }
+.wcal-allday-cell { position: relative !important; padding: 0 !important; min-height: 0 !important;
+  overflow: visible !important; }
+.wcal-allday-ev, .wcal-span {
+  position: absolute !important; left: 3px !important; right: 3px !important; width: auto !important;
+  max-width: none !important; height: 22px !important; top: 3px;
+  line-height: 20px !important; padding: 0 6px 0 13px !important;
+  font-size: calc(11px * var(--fs)) !important; font-weight: 500 !important;
+  border-radius: 6px !important; border: 1px solid color-mix(in srgb, var(--c, var(--accent)) 22%, transparent) !important;
+  display: flex !important; align-items: center !important; gap: 5px;
+}
+.wcal-span { right: auto !important; }
+.wcal-allday-ev::before, .wcal-span::before { left: 4px !important; width: 6px !important; height: 6px !important; }
+.wcal-allday-ev .cs-clip, .wcal-span .cs-clip { flex: 1 1 auto; min-width: 0; }
+.wcal-allday-ev .cs-track, .wcal-span .cs-track { gap: 5px; }
+.wcal-allday-ev .cs-move, .wcal-span .cs-move { gap: 5px; }
+.r40-tag { display: inline-flex; align-items: center; flex: none; line-height: 1.2;
+  font-size: calc(9.5px * var(--fs)); font-weight: 600; padding: 1px 4px; border-radius: 4px;
+  background: color-mix(in srgb, var(--c, var(--accent)) 16%, transparent); color: var(--text-2); }
+.r40-txt { display: inline-block; line-height: 1; }
 </style>
 
 </head>
@@ -14591,6 +14624,110 @@ renderWeekCalendar = function () {
   });
   bindMarquee(v);
   return v;
+};
+
+/* ============ R40 覆盖层：标签按钮高度统一 / 统计导出下拉 / 周视图全天行重设计 ============ */
+/* 3b. 全天色块内容与全局轨道对齐（跨天色块与普通全天色块共用同一行网格） */
+const _r40OrigWeek = renderWeekCalendar;
+renderWeekCalendar = function () {
+  const v = _r40OrigWeek.apply(this, arguments);
+  $$('.wcal-allday-ev', v).forEach(b => {
+    const mv = b.querySelector('.cs-move');
+    if (!mv) return;
+    const isTask = b.dataset.act === 'cal-task';
+    const title = String(b.getAttribute('title') || '');
+    const text = isTask
+      ? (title.startsWith('查看任务：') ? title.slice(5) : mv.textContent.replace(/^\s*任务\s*·\s*/, '').trim())
+      : mv.textContent.trim();
+    mv.replaceChildren(...(isTask ? [el('span', { class: 'r40-tag', text: '任务' })] : []),
+      el('span', { class: 'r40-txt', text }));
+  });
+  return v;
+};
+layoutWeekSpans = function () {
+  const host = $('.wcal-allday');
+  if (!host) return;
+  $$('.wcal-span', host).forEach(x => { if (x._marqueeStop) x._marqueeStop(); x.remove(); });
+  const cells = $$('.wcal-allday-cell', host);
+  if (cells.length !== 7) return;
+  const hr = host.getBoundingClientRect();
+  const dates = cells.map(c => c.dataset.date);
+  const dayTracks = dates.map(() => []);
+  const spans = calKind() === 'task' ? [] : calBaseSchedules()
+    .filter(s => s.dateEnd && s.dateEnd > s.date && dates.some(d => d >= s.date && d <= s.dateEnd))
+    .slice().sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.dateEnd).localeCompare(String(b.dateEnd)));
+  spans.forEach(s => {
+    let tr = 0;
+    while (dates.some((d, i) => d >= s.date && d <= s.dateEnd && dayTracks[i].includes(tr))) tr++;
+    dates.forEach((d, i) => { if (d >= s.date && d <= s.dateEnd) dayTracks[i].push(tr); });
+    let c1 = -1, c2 = -1;
+    cells.forEach((c, i) => {
+      const d = dates[i];
+      if (d >= s.date && c1 < 0) c1 = i;
+      if (d >= s.date && d <= s.dateEnd) c2 = i;
+    });
+    if (c1 < 0 || c2 < 0) return;
+    const r0 = cells[c1].getBoundingClientRect(), rz = cells[c2].getBoundingClientRect();
+    const sp = el('button', {
+      class: 'cal-span ev-sch wcal-span', type: 'button',
+      'aria-label': '查看跨天日程：' + (s.purpose || s.type) + '（' + s.date + ' 至 ' + s.dateEnd + '）',
+      title: s.date + ' 至 ' + s.dateEnd + ' · 点击查看该日程信息',
+      dataset: { act: 'cal-view', id: s.id },
+      style: { '--c': schColor(s.type), top: (3 + tr * R36_ROW_H) + 'px', height: '22px',
+               left: (r0.left - hr.left + 3) + 'px', width: (rz.right - r0.left - 6) + 'px' }
+    }, el('span', { class: 'cs-clip' }, el('span', { class: 'cs-track' },
+      el('span', { class: 'cs-move' },
+        el('span', { class: 'cs-range', text: spanRange(s) }),
+        el('span', { text: s.purpose || s.type })))));
+    host.append(sp);
+  });
+  cells.forEach((c, i) => {
+    $$('.wcal-allday-ev', c).forEach(b => {
+      let tr = 0;
+      while (dayTracks[i].includes(tr)) tr++;
+      dayTracks[i].push(tr);
+      b.style.top = (3 + tr * R36_ROW_H) + 'px';
+    });
+  });
+  const maxRows = Math.max(1, ...dayTracks.map(a => a.length));
+  host.style.height = (6 + maxRows * R36_ROW_H) + 'px';
+  bindMarquee(host);
+};
+
+/* 2. 统计视图右上角「导出 Excel」改为下拉菜单（项目 / 通讯录） */
+const _r40OrigStats = renderStatsView;
+renderStatsView = function () {
+  const res = _r40OrigStats.apply(this, arguments);
+  const head = res && res[0];
+  const exp = head && head.querySelector('.head-actions [data-act="export-project-xls"]');
+  if (!exp || exp.closest('.r37-xls-wrap')) return res;
+  const wrap = el('span', { class: 'r37-xls-wrap' });
+  const trigger = btn(ICO.downloadFile, '导出 Excel', '', 'r37-xls-menu');
+  trigger.setAttribute('aria-haspopup', 'menu');
+  trigger.setAttribute('aria-expanded', 'false');
+  exp.parentNode.insertBefore(wrap, exp);
+  wrap.append(trigger);
+  exp.hidden = true;
+  trigger.addEventListener('click', e => {
+    e.stopPropagation();
+    r37CloseXlsMenu();
+    const menu = el('div', { class: 'r37-menu', role: 'menu', 'aria-label': '导出 Excel' },
+      el('button', { type: 'button', role: 'menuitem',
+        onclick: () => { r37CloseXlsMenu(); handleAct({ dataset: { act: 'export-project-xls' } }); } },
+        ico(ICO.downloadFile, 'sm'), el('span', { text: '导出项目 Excel' })),
+      el('button', { type: 'button', role: 'menuitem',
+        onclick: () => { r37CloseXlsMenu(); handleAct({ dataset: { act: 'export-contact-xls' } }); } },
+        ico(ICO.downloadFile, 'sm'), el('span', { text: '导出通讯录 Excel' })));
+    document.body.append(menu);
+    r37XlsMenu = menu;
+    trigger.setAttribute('aria-expanded', 'true');
+    const rr = trigger.getBoundingClientRect();
+    const top0 = rr.bottom + 6;
+    menu.style.left = Math.round(Math.max(8, Math.min(rr.left, innerWidth - menu.offsetWidth - 8))) + 'px';
+    menu.style.top = Math.round(top0 + menu.offsetHeight > innerHeight - 8
+      ? Math.max(8, rr.top - menu.offsetHeight - 6) : top0) + 'px';
+  });
+  return res;
 };
 </script>
 </body>
