@@ -2866,10 +2866,13 @@ html { scrollbar-gutter: stable; }
   background: color-mix(in srgb, var(--stage-c, var(--accent)) 11%, #fff);
   color: var(--stage-c, var(--accent)); border-radius: 3px; }
 #pdPrintHost button, #pdPrintHost .btn { display: none !important; }
+/* 批量打印期间隐藏所有批量浮层，避免被印进预览页 */
+body.is-printing .batch-float, body.is-printing #projBatchBar, body.is-printing #batchBar { display: none !important; }
 @media print {
   @page { size: A4 portrait; margin: 8mm; }
   html, body { background: #fff !important; color: #111 !important; }
-  .sidebar, .topbar, .mobile-nav, .head-actions, #batchBar, .proj-batch-bar,
+  .sidebar, .topbar, .mobile-nav, .head-actions, #batchBar, #projBatchBar,
+  .batch-float, .proj-batch-bar, #progressFullView, #detailTopWrap,
   #toast, #dlg, .toast, #stage, #pdExportHost, #view, #sideFoot, #mobileNav, .app, #uiTip { display: none !important; }
   #pdPrintHost { display: block !important; position: static !important; left: auto !important;
     width: 718px !important; margin: 0 auto !important; z-index: auto !important; pointer-events: auto !important; }
@@ -3629,6 +3632,102 @@ html.side-collapsed #sideBottom .side-fs { display: none; }
 #pdPrintHost.wk-print .wp-day-l { padding: 6px 8px; }
 #pdPrintHost.wk-print .wp-item { padding: 3px 0; }
 #pdPrintHost.wk-print .wp-foot { margin-top: 6px; padding-top: 5px; }
+/* ===================== R31 电脑端覆盖层：详情吸顶 / 弹窗头吸顶 / 文本域高度与加粗 ===================== */
+/* 1. 项目详情页顶部行（项目名 + 标签 + 操作按钮）固定在页面上方，不随内容滚动 */
+.pd-hero { position: sticky; top: 60px; z-index: 18; background: var(--surface);
+  box-shadow: 0 2px 10px rgba(16,24,40,.06); }
+/* 4. 所有普通弹窗标题与操作按钮固定在弹窗最上部，不随弹窗内容滚动 */
+.dialog-box:not(.full) .dlg-head {
+  position: sticky; top: -20px; z-index: 8;
+  margin: -20px -20px 14px; padding: 14px 20px 12px;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  border-top-left-radius: 14px; border-top-right-radius: 14px;
+}
+.dialog-box.full .dlg-head { background: var(--surface); }
+/* 3.1 编辑项目页多行文本框下拉高度上限调大 */
+.dialog-box.full .field textarea { min-height: 76px; max-height: 260px; }
+#projectForm #pf_investorInfo { min-height: 110px; max-height: 360px; }
+/* 3.2 多行文本框加粗按钮：内嵌在字段标签行右侧，不额外占行 */
+.field label .ta-bold-btn { margin-left: auto; display: inline-grid; place-items: center;
+  width: 24px; height: 24px; min-width: 24px; padding: 0; border: 1px solid transparent;
+  border-radius: 5px; background: transparent; color: var(--text-3); font-size: 12px; line-height: 1;
+  cursor: pointer; }
+.field label .ta-bold-btn:hover { border-color: var(--border); background: var(--surface-2);
+  color: var(--accent-text); }
+.field label .ta-bold-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* 2.4 操作记录加载更多 */
+.oplog-more { display: flex; justify-content: center; padding: 10px 0 2px; }
+.oplog-more-btn { min-height: 36px; padding: 6px 14px; font-size: calc(12px * var(--fs)); }
+/* 详情：多行文本默认常规字重，仅 **…** 加粗片段加粗 */
+.pd-field.pf-long .pf-v { font-weight: 400; }
+.pd-field.pf-long .pf-v strong, .pp-cv strong { font-weight: 700; }
+/* 详情：企业对接人卡片与「需要协调的部门」卡片拉开间距 */
+.pd-ent-contacts { margin-bottom: 16px; }
+/* ===================== R34 电脑端覆盖层 ===================== */
+/* 1. 项目来源长文本不溢出字段卡片 */
+.pd-field.pick .pf-v { display: block; max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
+.pd-field.pick .pf-v .psrc-link { display: inline-flex; max-width: 100%; white-space: normal;
+  overflow-wrap: anywhere; text-align: left; line-height: 1.5; text-decoration: none;
+  border-bottom: 1px dashed currentColor; }
+/* 2. 顶栏与详情头合并为一个固定吸顶区 */
+#detailTopWrap { position: sticky; top: 0; z-index: 30; background: var(--surface);
+  border-bottom: 1px solid var(--border); box-shadow: 0 3px 14px rgba(16,24,40,.07); }
+#detailTopWrap > .topbar { position: static; border-bottom: 0; }
+#detailTopWrap > .pd-hero { position: static; margin: 0; border-radius: 0;
+  border: 0; border-top: 1px solid var(--border); padding: 10px 18px;
+  box-shadow: none; background: var(--surface); }
+#detailTopWrap > .pd-hero .pd-hero-title h1 { font-size: clamp(20px, 2.2vw, 26px); }
+#detailTopWrap > .pd-hero .pd-hero-chips { margin-top: 7px; }
+@media (max-width: 760px) { #detailTopWrap > .pd-hero { padding: 8px 10px; } }
+/* 4. 所有列表冻结第一列（复选框列） */
+.ptable thead th:first-child, .ptable tbody td:first-child { position: sticky; left: 0; z-index: 4;
+  background: var(--surface); }
+.ptable thead th:first-child { z-index: 10; background: var(--surface-2); }
+.ptable tbody tr:hover td:first-child { background: var(--surface-2); }
+#view:has(> .table-wrap) > .table-wrap thead th:first-child { z-index: 10 !important; }
+.stat-table th:first-child, .stat-table td:first-child { position: sticky; left: 0; z-index: 2; background: var(--surface); }
+/* 8. 附件行右侧图标操作 */
+.prog-file-row { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 3px 4px 3px 10px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface); max-width: 100%; }
+.prog-file-row > .ricon { flex: none; color: var(--text-3); }
+.prog-file-name { flex: 1 1 auto; min-width: 0; font-size: calc(12px * var(--fs)); color: var(--text);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prog-file-row .att-act { flex: none; width: 28px; height: 28px; min-width: 28px; padding: 0;
+  border-color: transparent; background: transparent; }
+.prog-file-row .att-act:hover { border-color: var(--border); background: var(--surface-2); color: var(--accent-text); }
+/* 9.2 打印进展页：上下单列排版，不拉伸宫格，页脚仍在底部 */
+#pdPrintHost .pd-progress-list.pp-prog-list,
+#pdPrintHost .pd-progress-list.pp-prog-list.two-col,
+.pp-prog-list, .pp-prog-list.two-col { display: flex !important; flex-direction: column !important;
+  flex: 0 0 auto !important; grid-auto-rows: auto !important; align-content: flex-start !important; }
+#pdPrintHost .prog-item.pp-prog { padding: 10px 14px; }
+#pdPrintHost .pp-body-prog { flex: 0 0 auto; }
+#pdPrintHost .pp-inner:has(.pp-body-prog) { display: flex; flex-direction: column; min-height: 0; }
+#pdPrintHost .pp-inner:has(.pp-body-prog) .pp-foot { margin-top: auto; }
+/* 10. 日历轴视图全天日程从上往下依次排列 */
+.wcal-allday-cell { display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important;
+  align-items: stretch !important; overflow-x: hidden !important; overflow-y: auto !important;
+  gap: 3px !important; }
+.wcal-allday-ev { display: block !important; width: 100% !important; max-width: 100% !important;
+  white-space: normal !important; overflow: hidden !important; text-overflow: ellipsis !important;
+  line-height: 1.35 !important; }
+/* 7. 全屏进展视图 */
+#progressFullView { position: fixed; inset: 0; z-index: 70; background: var(--bg); color: var(--text);
+  display: flex; flex-direction: column; }
+#progressFullView[hidden] { display: none; }
+#progressFullView .pfv-head { flex: none; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 18px; background: var(--surface); border-bottom: 1px solid var(--border); }
+#progressFullView .pfv-title { font-size: calc(16px * var(--fs)); font-weight: 650; margin-right: auto; }
+#progressFullView .pfv-body { flex: 1; overflow: auto; padding: 18px; max-width: 940px; width: 100%; margin: 0 auto; }
+#progressFullView .pfv-body .prog-item { padding: 14px 16px; margin-bottom: 10px; }
+.trash-count { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 9px;
+  background: var(--danger-soft); color: var(--danger); font-size: 10px; text-align: center; margin-left: 6px; }
+.trash-list { display: flex; flex-direction: column; gap: 8px; max-height: 56vh; overflow: auto; }
+.trash-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); }
+.trash-info { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.trash-info b { font-size: calc(13px * var(--fs)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trash-info span { font-size: calc(11px * var(--fs)); color: var(--text-3); }
 </style>
 
 </head>
@@ -4069,6 +4168,15 @@ const FS = {
   schTypes: '系统配置/行程类型.json',
   backup: '安全备份'
 };
+/* 项目目录稳定性：按 project.id 绑定唯一目录名，跨设备/重排序/重复保存都不再新建目录 */
+let FS_DIR_MAP = new Map();     // project.id -> 规范目录名
+let FS_USED_DIRS = new Set();   // 磁盘上现存的项目目录名（含历史重复目录，用于避免覆盖）
+let FS_USED_NUMS = new Set();   // 已占用的两位序号，新项目依次递增分配，绝不复用
+let FS_DUP_DIRS = [];           // 检测到的重复项目目录（同一 id 的非规范目录）
+const fsRefreshUsedNums = () => {
+  FS_USED_NUMS = new Set();
+  for (const n of FS_USED_DIRS) { const m = /^(\d{2,})-/.exec(n); if (m) FS_USED_NUMS.add(Number(m[1])); }
+};
 const FS_SAFE_PREFIX = ['项目档案/', '业务清单/', '系统配置/', '安全备份/',
   '数据包索引.json', '使用说明.txt'];
 const isSafeFSPath = p => typeof p === 'string' && !p.includes('..') && !p.startsWith('/') &&
@@ -4121,11 +4229,19 @@ function bytesToDataUrl(bytes, mime) {
   for (let k = 0; k < bytes.length; k += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(k, k + 8192));
   return 'data:' + (mime || 'application/octet-stream') + ';base64,' + btoa(bin);
 }
-/* v4 目录命名：项目按顺序编号，文件夹名即项目名；进展按序号 + 日期命名 */
+/* v4 目录命名：每个项目固定一个目录名（编号仅在首次创建时分配），绝不因数组顺序变化而重建 */
 const fsProjDir = (p, idx, used) => {
-  let base = String(idx + 1).padStart(2, '0') + '-' + safeFsName(p.name || '未命名项目');
-  if (used.has(base)) base += '__' + safeFsName(p.id || 'p');
-  used.add(base);
+  const bound = p.dirName || FS_DIR_MAP.get(p.id);
+  if (bound && !used.has(bound) && FS_USED_DIRS.has(bound)) { used.add(bound); return bound; }
+  const safe = safeFsName(p.name || '未命名项目');
+  let base = '';
+  for (let i = 1; i <= 999; i++) {
+    if (FS_USED_NUMS.has(i)) continue;
+    const cand = String(i).padStart(2, '0') + '-' + safe;
+    if (!used.has(cand) && !FS_USED_DIRS.has(cand)) { base = cand; FS_USED_NUMS.add(i); break; }
+  }
+  if (!base) base = String(idx + 1).padStart(2, '0') + '-' + safe + '__' + safeFsName(p.id || 'p');
+  used.add(base); FS_USED_DIRS.add(base); FS_DIR_MAP.set(p.id, base);
   return base;
 };
 const fsProgDir = (g, gi, used) => {
@@ -4141,13 +4257,14 @@ const fsProgDir = (g, gi, used) => {
    系统配置/个人资料·系统元信息·单位选项·行程类型.json /
    安全备份/<操作>-时间戳.json（仅元数据，附件仍留原处） */
 function buildFSPayload() {
-  const entries = [], atts = [];
+  const entries = [], atts = [], projDirs = [];
   const push = (path, obj) => entries.push({ path, data: JSON.stringify(obj, null, 2) });
   const usedProj = new Set();
   DB.projects.forEach((p, pi) => {
     const light = Object.assign({}, p);
     const pdir = fsProjDir(p, pi, usedProj);
     const attachRoot = FS.projects + '/' + pdir + '/进展附件';
+    light.dirName = pdir;
     light.attachRoot = attachRoot;
     const usedProg = new Set();
     /* R22：与详情页「第 N 次进展」完全一致的时间升序编号，插入或新增进展后自动重排；
@@ -4179,6 +4296,7 @@ function buildFSPayload() {
       return lg;
     });
     push(FS.projects + '/' + pdir + '/项目信息.json', light);
+    projDirs.push({ id: p.id, dir: pdir });
   });
   push(FS.tasks, DB.tasks);
   push(FS.schedule, DB.schedule);
@@ -4190,7 +4308,7 @@ function buildFSPayload() {
   push(FS.schTypes, DB.schTypes || DEFAULT_SCH_TYPES());
   entries.push(...atts);
   push(FS_INDEX, {
-    app: FS_APP_TAG, schema: FS_SCHEMA_VER, generatedAt: now(),
+    app: FS_APP_TAG, schema: FS_SCHEMA_VER, generatedAt: (DB.meta && DB.meta.lastSaved) || now(), projectDirs: projDirs,
     structure: {
       '使用说明.txt': '目录释义、跨设备挂载与安全说明',
       '数据包索引.json': '程序签名、版本与数据计数（请勿手动修改）',
@@ -4257,6 +4375,7 @@ async function fsBackup(tag, force) {
   const stamp = dstr(now()).replace(/-/g, '') + '-' + String(now() % 1000000).padStart(6, '0');
   const name = safeFsName(tag) + '-' + stamp + '.json';
   await writeFile(bdir, name, JSON.stringify({ app: FS_APP_TAG, backupAt: now(), tag, db: stripAttData(DB) }, null, 2));
+  await new Promise(r => setTimeout(r, 0));
   /* 仅清理本程序按固定格式生成的旧快照，最多保留 10 份，绝不动其它文件 */
   const mine = [];
   for await (const [fn, fh] of bdir.entries()) {
@@ -4269,18 +4388,58 @@ async function fsBackup(tag, force) {
 async function hydrateAttFromFS() {
   for (const p of (DB.projects || [])) for (const g of (p.progress || [])) for (const f of (g.files || [])) {
     if (!f.ref || !isSafeFSPath(f.ref)) continue;
-    const bytes = await readPathBytes(fsHandle, f.ref);
+    let bytes = await readPathBytes(fsHandle, f.ref);
+    /* 旧重复目录兼容：附件若仍在同名项目的其它目录中，按规范目录 + 进展目录兜底读取 */
+    if (!bytes && p.dirName && g.dirName && f.name) {
+      const alt = FS.projects + '/' + p.dirName + '/进展附件/' + g.dirName + '/' + safeFsName(f.name);
+      bytes = await readPathBytes(fsHandle, alt);
+    }
     if (bytes) f.data = bytesToDataUrl(new Uint8Array(bytes), f.type);
   }
 }
 async function loadFromFS() {
-  await verifyFSPack(fsHandle);
+  const idx = await verifyFSPack(fsHandle);
   const d = DEFAULT_DB();
   const pRoot = await subDir(fsHandle, FS.projects);
+  const pdirs = [];
   for await (const [pname, ph] of pRoot.entries()) {
-    if (ph.kind !== 'directory') continue;
+    if (ph.kind === 'directory') pdirs.push([pname, ph]);
+  }
+  const byName = new Map(pdirs);
+  FS_USED_DIRS = new Set(pdirs.map(([n]) => n)); fsRefreshUsedNums();
+  FS_DIR_MAP = new Map();
+  FS_DUP_DIRS = [];
+  /* 严格按索引 projectDirs 顺序加载：保留设备1的原始项目顺序，杜绝按 lastModified 排序导致的
+     每次打开/保存顺序反转与目录重建；无 projectDirs 的旧包按目录名升序并按 id 去重 */
+  const want = Array.isArray(idx && idx.projectDirs) && idx.projectDirs.length
+    ? idx.projectDirs.filter(x => x && x.dir && x.id) : null;
+  const seenIds = new Set(), seenDirs = new Set();
+  const take = async (pname, ph) => {
+    if (!ph || seenDirs.has(pname)) return;
+    seenDirs.add(pname);
     const p = await readJSON(ph, '项目信息.json');
-    if (p && p.id) d.projects.push(p);
+    if (!p || !p.id) return;
+    p.dirName = pname;
+    if (!FS_DIR_MAP.has(p.id)) {
+      FS_DIR_MAP.set(p.id, pname);
+      seenIds.add(p.id);
+      d.projects.push(p);
+    } else {
+      FS_DUP_DIRS.push({ name: pname, id: p.id, handle: ph });
+    }
+  };
+  if (want) {
+    for (const x of want) await take(x.dir, byName.get(x.dir));
+    /* 额外扫描未列入索引的目录，仅登记为「重复项目目录」，不复活成幽灵项目 */
+    for (const [pname, ph] of byName) {
+      if (seenDirs.has(pname)) continue;
+      seenDirs.add(pname);
+      const p = await readJSON(ph, '项目信息.json');
+      if (p && p.id && FS_DIR_MAP.has(p.id)) FS_DUP_DIRS.push({ name: pname, id: p.id, handle: ph });
+    }
+  } else {
+    for (const [pname, ph] of [...byName.entries()].sort((a, b) => a[0].localeCompare(b[0], 'zh')))
+      await take(pname, ph);
   }
   d.tasks      = (await readPathJSON(fsHandle, FS.tasks)) || [];
   d.schedule   = (await readPathJSON(fsHandle, FS.schedule)) || [];
@@ -4370,6 +4529,9 @@ async function writeToFS() {
       } catch (_) {}
     }
     await writeFile(dir, fname, bytes);
+    /* 每写一个文件主动让出主线程一次：桌面端同步文件桥接不会连续阻塞渲染线程，
+       避免保存期间窗口长时间无响应/白屏，也给系统打印与重绘留出时间片 */
+    await new Promise(r => setTimeout(r, 0));
   }
   /* 注意：此处绝不调用 removeEntry 删除任何业务文件或附件，防止误删用户数据 */
 }
@@ -4406,6 +4568,52 @@ async function pruneRemovedAttachments() {
     toast('已归档 ' + ok + ' 个失效附件到「安全备份/已移除附件/」，未直接删除');
   });
 }
+/* 检测并归档早期缺陷产生的重复项目目录：先完整复制到「安全备份/重复项目目录/」再移除原目录，绝不直接删除 */
+async function scanDuplicateProjDirs() {
+  if (!fsHandle || storeMode !== 'fs') return [];
+  const pRoot = await subDir(fsHandle, FS.projects);
+  const dups = [];
+  for await (const [pname, ph] of pRoot.entries()) {
+    if (ph.kind !== 'directory') continue;
+    const obj = await readJSON(ph, '项目信息.json');
+    if (obj && obj.id && FS_DIR_MAP.get(obj.id) && FS_DIR_MAP.get(obj.id) !== pname)
+      dups.push({ name: pname, id: obj.id, handle: ph });
+  }
+  FS_DUP_DIRS = dups;
+  return dups;
+}
+async function archiveDuplicateProjDirs() {
+  if (!fsHandle || storeMode !== 'fs') return;
+  let dups = FS_DUP_DIRS.slice();
+  if (!dups.length) dups = await scanDuplicateProjDirs();
+  if (!dups.length) return toast('没有检测到重复项目目录，每个项目均只有一个文件夹');
+  confirmAction('检测到 ' + dups.length + ' 个重复项目目录（同一项目的旧文件夹，由早期目录命名缺陷产生）。是否将它们归档到「安全备份/重复项目目录/」？归档后可随时在安全备份中找回，不会直接删除。', async () => {
+    try {
+      await fsBackup('prune', true);
+      const pRoot = await subDir(fsHandle, FS.projects);
+      const archiveParent = await ensureDirPath(fsHandle, FS.backup + '/重复项目目录');
+      const copyTree = async (src, out) => {
+        for await (const [fn, h] of src.entries()) {
+          if (h.kind === 'directory') await copyTree(h, await subDir(out, fn));
+          else {
+            const w = await (await out.getFileHandle(fn, { create: true })).createWritable();
+            await w.write(new Uint8Array(await (await h.getFile()).arrayBuffer()));
+            await w.close();
+          }
+        }
+      };
+      let done = 0;
+      for (const d of dups) {
+        await copyTree(d.handle, await subDir(archiveParent, d.name));
+        try { await pRoot.removeEntry(d.name); done++; } catch (e) {}
+      }
+      FS_DUP_DIRS = [];
+      FS_USED_DIRS = new Set([...FS_USED_DIRS].filter(x => !dups.slice(0, done).some(d => d.name === x)));
+      fsRefreshUsedNums();
+      toast('已归档 ' + done + ' 个重复项目目录到「安全备份/重复项目目录/」，每个项目仅保留一个文件夹');
+    } catch (e) { toast('归档重复目录失败：' + (e && e.message ? e.message : '未知错误')); }
+  });
+}
 async function connectFS() {
   if (!HAS_FS) return toast('当前浏览器不支持直连本地目录，已使用「浏览器本地存储 + 导出/导入数据包」');
   let h;
@@ -4422,6 +4630,7 @@ async function connectFS() {
     setSaveState('saved');
     render();
     toast('已连接本工作台 v' + FS_SCHEMA_VER + ' 数据包，附件以原格式存放在项目档案内，改动自动双向同步');
+    if (FS_DUP_DIRS.length) setTimeout(() => archiveDuplicateProjDirs(), 500);
   } catch (e) {
     fsHandle = null;
     if (await fsIsEmpty(h)) {
@@ -4539,6 +4748,7 @@ async function loadAll() {
     if (await restoreFSHandle()) {
       ensureSchema(); snapshot = JSON.stringify(DB); backup(); render();
       setSaveState('saved');
+      if (FS_DUP_DIRS.length) setTimeout(() => archiveDuplicateProjDirs(), 800);
       installLongTaskGuard();
       setInterval(() => { if (dirty) saveNow(); }, 30000);
       document.addEventListener('visibilitychange', () => {
@@ -5317,16 +5527,7 @@ function openEditor(type, id, prefill) {
                             list: (type === 'contact' && f.k === 'org') ? 'orgOpts' : null });
       input.value = data[f.k] || '';
       if (type === 'contact' && contactFieldError(f.k, input.value)) markInvalid(input, true);
-      if (type === 'contact' && f.k === 'org') {
-        /* 输入新单位后自动建立下拉选项，已有单位可直接下拉选择 */
-        input.addEventListener('input', () => {
-          const v = input.value.trim();
-          if (v && !orgOptions().includes(v) && addOrgOption(v)) {
-            const dl = $('#orgOpts', form);
-            if (dl && !$$('option', dl).some(o => o.value === v)) dl.append(el('option', { value: v }));
-          }
-        });
-      }
+      /* R31：单位选项不再随输入过程逐字生成；仅在表单成功提交时 addOrgOption(obj.org) 收录新单位 */
       if (type === 'contact' && ['tel', 'mobile', 'email'].includes(f.k)) {
         const errNode = el('div', { class: 'field-err', id: fid + '_err', 'aria-live': 'polite' });
         const check = () => {
@@ -5613,12 +5814,14 @@ function progressFileChips(p, g) {
 }
 /* ---------- 模块一：项目（看板 / 表格列表 / 详情） ---------- */
 /* ---------- 项目详情：按信息重要性分层，长内容栏目前置便于及时更新核查 ---------- */
-/* 业务时间字段（在谈 / 落地 / 暂停）：datetime-local 字符串，展示友好化 */
+/* 业务时间字段（在谈 / 落地 / 暂停）：只显示年月日，不显示具体时分 */
 const fmtBizTime = v => {
   if (!v) return '';
-  return String(v).replace('T', ' ').slice(0, 16);
+  return String(v).replace('T', ' ').slice(0, 10);
 };
 const BIZ_TIME_FIELDS = [['talkTime', '在谈时间', ICO.chat], ['landTime', '落地时间', ICO.checkCircle], ['pauseTime', '暂停时间', ICO.time]];
+/* 在谈时间始终显示；落地→另显示落地时间、暂停→另显示暂停时间，其余不显示 */
+const stageBizTimeKey = p => p && p.stage === '落地' ? 'landTime' : (p && p.stage === '暂停' ? 'pauseTime' : '');
 function bizTimeField(p, key, lab, ic) {
   return el('span', { class: 'pd-biz-time', text: fmtBizTime(p[key]) || '—' });
 }
@@ -5764,10 +5967,11 @@ function projectDetail(id) {
     el('div', { class: 'pd-arch-head' },
       el('span', { class: 'pd-ico ' + cls, 'aria-hidden': 'true' }, ico(ic, 'sm')), el('span', { text: title })),
     el('div', { class: 'pd-fields' }, ...fields));
-  /* 字段卡：名称前带 icon；单选项 / 枚举值加底色；长内容跨整行 */
-  const fld = (l, val, ic, pick, wide) => el('div', { class: 'pd-field' + (pick ? ' pick' : '') + (wide ? ' wide' : '') },
+  /* 字段卡：名称前带 icon；单选项 / 枚举值加底色；长内容跨整行；多行文本按 **…** 仅加粗选中部分 */
+  const fld = (l, val, ic, pick, wide, long) => el('div', { class: 'pd-field' + (pick ? ' pick' : '') + (wide ? ' wide' : '') + (long ? ' pf-long' : '') },
     el('div', { class: 'pf-l' }, ico(ic, 'sm'), el('span', { text: l })),
-    el('div', { class: 'pf-v' }, val instanceof Node ? val : document.createTextNode(String(val || '—'))));
+    el('div', { class: 'pf-v' }, ...(val instanceof Node ? [val]
+      : (val == null || val === '' ? [document.createTextNode('—')] : mdInline(String(val))))));
 
   /* ① 概览 */
   const hero = el('div', { class: 'pd-hero card' },
@@ -5782,14 +5986,13 @@ function projectDetail(id) {
       btn(ICO.progress, '更新进展', 'btn-primary', 'progress-add', { id: p.id }),
       btn(ICO.swap, '变更状态', '', 'stage-change', { id: p.id }),
       btn(ICO.edit, '编辑项目', '', 'edit-item', { type: 'project', id: p.id }),
-      btn(ICO.print, '打印', '', 'detail-print', { id: p.id }),
-      btn(ICO.download, '导出图片', '', 'detail-export-img', { id: p.id })));
+      btn(ICO.print, '打印', '', 'detail-print', { id: p.id })));
 
   /* ② 右栏：项目进展（每条时间右侧标「第N次进展」+ 二次确认删除） */
   const progressCard = el('section', { class: 'card pd-progress' },
     el('div', { class: 'pd-progress-head' },
       el('h2', {}, ico(ICO.progress, 'sm'), el('span', { text: '项目进展（' + prog.length + '）' })),
-      btn(ICO.progress, '更新进展', 'btn-primary', 'progress-add', { id: p.id })),
+      btn(ICO.progress, '查看所有进展', '', 'progress-all', { id: p.id })),
     prog.length ? el('div', { class: 'pd-progress-list', dataset: { fit: '5' } }, ...prog.map((g, i) =>
       el('div', { class: 'prog-item' },
         el('div', { class: 'prog-meta' },
@@ -5832,21 +6035,21 @@ function projectDetail(id) {
       fld('3+3+5产业', p.ind335, ICO.shapes, true),
       fld('产业类别', p.indCat, ICO.layout, true),
       fld('更新时间', tstr(p.updated || p.created || now()), ICO.time),
-      ...BIZ_TIME_FIELDS.map(([k, l, ic]) => fld(l, bizTimeField(p, k, l, ic), ic))
+      fld('在谈时间', bizTimeField(p, 'talkTime', '在谈时间', ICO.chat), ICO.chat),
+      ...BIZ_TIME_FIELDS.filter(([k]) => k === stageBizTimeKey(p)).map(([k, l, ic]) => fld(l, bizTimeField(p, k, l, ic), ic))
     ]),
     archSec('投资方信息', ICO.building, 'c2', [
       fld('投资方名称', enterpriseSearchBox(p.investor), ICO.building),
       fld('企业性质', p.investorNature, ICO.shield, true),
-      fld('投资方背景', p.investorBg, ICO.sparkle, true),
-      fld('投资方基本情况', p.investorInfo, ICO.fileText, false, true)
+      fld('投资方背景', p.investorBg, ICO.sparkle, true)
     ]),
     el('div', { class: 'pd-biz-sec' }, archSec('拟落地业务与分析', ICO.text, 'c3', [
-      fld('拟落地业务', p.biz, ICO.briefcase),
-      fld('投资方诉求', p.demand, ICO.chat),
-      fld('技术（行业优势）', p.tech, ICO.magic),
-      fld('前景分析', p.prospect, ICO.trend),
-      fld('项目利弊分析', p.pros, ICO.scales),
-      fld('拟落地载体', p.carrierPlan, ICO.roadMap)
+      fld('拟落地业务', p.biz, ICO.briefcase, false, false, true),
+      fld('投资方诉求', p.demand, ICO.chat, false, false, true),
+      fld('技术（行业优势）', p.tech, ICO.magic, false, false, true),
+      fld('前景分析', p.prospect, ICO.trend, false, false, true),
+      fld('项目利弊分析', p.pros, ICO.scales, false, false, true),
+      fld('拟落地载体', p.carrierPlan, ICO.roadMap, false, false, true)
     ])));
 
   /* ⑥ 左栏：协调部门 + 关联任务 / 行程 */
@@ -5886,12 +6089,11 @@ function projectDetail(id) {
         })
           : [el('p', { class: 'view-sub', text: '暂无' })]))));
 
-  const bigTitle = (ic, text, cls) => el('div', { class: 'pd-section-title' + (cls ? ' ' + cls : '') }, ico(ic, 'sm'), el('span', { text }));
   return [hero, el('div', { class: 'pd-layout', style: { '--stage-c': stageC } },
     el('div', { class: 'pd-main' }, metrics,
-      bigTitle(ICO.info, '项目档案'), archive,
+      archive,
       enterpriseContactsCard(p),
-      bigTitle(ICO.dept, '协调部门', 'pd-related-title'), related),
+      related),
     el('div', { class: 'pd-side' }, progressCard, logCard))];
 }
 
@@ -7243,6 +7445,42 @@ const INVESTOR_INFO_HINT = '如投资方背景为外资、央企、上市、头�
   '6. 投资方是总部的要注明是几级总部。';
 const PROS_HINT = '科技产业的项目需要在此添加知识产权数量或专利数量相关信息。';
 
+/* R31：多行文本框选中文本加粗（Markdown **...**，与 renderRichNodes/mdInline 渲染一致，无 HTML 注入面） */
+function boldTextareaSelection(ta) {
+  const s = ta.selectionStart, e = ta.selectionEnd, v = ta.value;
+  if (s == null || e == null || s === e || !v.slice(s, e).trim()) return toast('请先选中需要加粗的文字');
+  const sel = v.slice(s, e), before = v.slice(0, s), after = v.slice(e);
+  let from = s, to = e, next;
+  if (sel.startsWith('**') && sel.endsWith('**') && sel.length > 4) {
+    next = before + sel.slice(2, -2) + after;
+    to = e - 4;
+  } else {
+    const addL = before.endsWith('**') && !before.endsWith('****') ? '' : '**';
+    const addR = after.startsWith('**') ? '' : '**';
+    next = before + addL + sel + addR + after;
+    from = s + addL.length; to = from + sel.length;
+  }
+  ta.value = next;
+  ta.focus(); ta.setSelectionRange(from, to);
+  ta.dispatchEvent(new Event('input', { bubbles: true }));
+}
+function attachBoldTool(ta, host) {
+  if (!ta || ta._boldToolAttached) return;
+  ta._boldToolAttached = true;
+  /* 紧凑按钮放在字段标签行最右侧，不额外占一整行、不显示冗长提示 */
+  const b = el('button', { class: 'ta-bold-btn', type: 'button', title: '加粗选中文字（Ctrl+B）',
+    'aria-label': '加粗选中文字', onmousedown: e => e.preventDefault(),
+    onclick: () => boldTextareaSelection(ta) }, el('b', { text: 'B' }));
+  const label = host && host.querySelector('label');
+  if (label) label.append(b);
+  else if (host) host.append(b);
+  else ta.parentNode && ta.parentNode.insertBefore(b, ta);
+  ta.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'b') {
+      e.preventDefault(); boldTextareaSelection(ta);
+    }
+  });
+}
 /* 通用字段构造：label for 关联、type 语义化、required 原生校验 */
 function pf(k, l, t, x) {
   x = x || {};
@@ -7269,10 +7507,12 @@ function pf(k, l, t, x) {
       autocomplete: 'off', placeholder: x.ph || l });
     input.value = x.val == null ? '' : String(x.val);
   }
-  return el('div', { class: 'field' + (x.full ? ' full' : '') },
+  const field = el('div', { class: 'field' + (x.full ? ' full' : '') },
     el('label', { for: id }, ico(PF_ICON(k), 'sm'), el('span', { text: l + (x.req ? ' *' : '') })),
     input,
     x.hint ? el('span', { class: 'hint', text: x.hint }) : null);
+  if (t === 'textarea') attachBoldTool(input, field);
+  return field;
 }
 /* 需要协调的部门：多部门、每部门多联系人、可从通讯录选人 */
 function deptEditor(initial, opt) {
@@ -7634,6 +7874,7 @@ function openProjectEditor(id) {
         projectId: item.id, diffs });
     } else {
       const rec = Object.assign({ id: uid('project'), created: now(), updated: now() }, obj);
+      rec.dirName = fsProjDir(rec, 0, new Set());   /* 创建即固定项目目录名，后续重排序/跨设备不再改建 */
       mutate(() => {
         DB.projects.unshift(rec);
         syncProjSourceRef(rec.id, null, rec.sourceRef || null);
@@ -9594,27 +9835,40 @@ function projectLogCard(p, logs, tasks, schs) {
     diffs: Array.isArray(l.diffs) ? l.diffs : [] }))
     .concat(relNotes)
     .sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  const PAGE = 10, flow = el('div', { class: 'oplog-flow' }), moreWrap = el('div', { class: 'oplog-more' });
+  const entryNode = it => el('div', { class: 'oplog-entry ' + it.cls },
+    el('span', { class: 'oplog-ico', 'aria-hidden': 'true' }, ico(OPLOG_TYPE_ICON[it.type] || ICO.history, 'sm')),
+    el('div', { class: 'oplog-body' },
+      el('div', { class: 'oplog-top' },
+        el('span', { class: 'oplog-type', text: it.type }),
+        el('span', { class: 'oplog-time', text: tstr(it.ts) })),
+      el('div', { class: 'oplog-text', text: it.text }),
+      it.diffs && it.diffs.length ? el('div', { class: 'oplog-diffs' },
+        ...it.diffs.slice(0, 6).map(d => el('div', { class: 'oplog-diff' },
+          el('span', { class: 'd-lab', text: d.l + '：' }),
+          d.a ? el('span', { class: 'd-old', text: d.a }) : null,
+          d.a ? el('span', { class: 'd-arrow', text: '→' }) : null,
+          el('span', { class: 'd-new', text: d.b || '（空）' }))),
+        it.diffs.length > 6 ? el('div', { class: 'oplog-diff d-more',
+          text: '… 另有 ' + (it.diffs.length - 6) + ' 项修改' }) : null) : null,
+      it.ref ? el('div', { class: 'oplog-ref', text: '相关对象：' + it.ref }) : null));
+  let shown = 0;
+  const appendPage = () => {
+    const next = Math.min(items.length, shown + PAGE);
+    flow.append(...items.slice(shown, next).map(entryNode));
+    shown = next;
+    moreWrap.replaceChildren(...(shown < items.length
+      ? [el('button', { class: 'btn oplog-more-btn', type: 'button',
+          text: '加载更多（还有 ' + (items.length - shown) + ' 条）',
+          onclick: appendPage })]
+      : []));
+  };
+  if (items.length) appendPage();
   return el('section', { class: 'card pd-oplog' },
     el('div', { class: 'pd-card-title' },
       el('span', { class: 'pd-ico c4', 'aria-hidden': 'true' }, ico(ICO.history, 'sm')),
       el('span', { text: '项目操作记录（' + items.length + ' 条）' })),
-    items.length ? el('div', { class: 'oplog-flow' }, ...items.slice(0, 40).map(it =>
-      el('div', { class: 'oplog-entry ' + it.cls },
-        el('span', { class: 'oplog-ico', 'aria-hidden': 'true' }, ico(OPLOG_TYPE_ICON[it.type] || ICO.history, 'sm')),
-        el('div', { class: 'oplog-body' },
-          el('div', { class: 'oplog-top' },
-            el('span', { class: 'oplog-type', text: it.type }),
-            el('span', { class: 'oplog-time', text: tstr(it.ts) })),
-          el('div', { class: 'oplog-text', text: it.text }),
-          it.diffs && it.diffs.length ? el('div', { class: 'oplog-diffs' },
-            ...it.diffs.slice(0, 6).map(d => el('div', { class: 'oplog-diff' },
-              el('span', { class: 'd-lab', text: d.l + '：' }),
-              d.a ? el('span', { class: 'd-old', text: d.a }) : null,
-              d.a ? el('span', { class: 'd-arrow', text: '→' }) : null,
-              el('span', { class: 'd-new', text: d.b || '（空）' }))),
-            it.diffs.length > 6 ? el('div', { class: 'oplog-diff d-more',
-              text: '… 另有 ' + (it.diffs.length - 6) + ' 项修改' }) : null) : null,
-          it.ref ? el('div', { class: 'oplog-ref', text: '相关对象：' + it.ref }) : null))))
+    items.length ? el('div', {}, flow, moreWrap)
       : el('p', { class: 'view-sub', text: '暂无记录' }));
 }
 function timelineNodes(logs, showProject) {
@@ -9852,7 +10106,8 @@ function dataSyncNodes(backups) {
       ...kv('自动保存', '改动后 800ms 防抖 · 每 30 秒定时 · 切后台 / 关闭页面立即写入')
     ]),
     setRow('立即保存', btn(ICO.save, '保存到当前数据源', '', 'save-now'),
-      storeMode === 'fs' ? btn(ICO.folder, '整理已移除附件', '', 'prune-att') : btn(ICO.refresh, '刷新存储占用', '', 'storage-refresh')),
+      storeMode === 'fs' ? btn(ICO.folder, '整理已移除附件', '', 'prune-att') : btn(ICO.refresh, '刷新存储占用', '', 'storage-refresh'),
+      storeMode === 'fs' ? btn(ICO.folder, '整理重复项目目录', '', 'prune-dup-proj') : null),
     setRow('本地文件夹',
       el('span', { class: 'fs-status ' + (storeMode === 'fs' ? 'on' : (HAS_FS ? 'off' : 'no')) },
         ico(storeMode === 'fs' ? ICO.checkCircle : (HAS_FS ? ICO.closeCircle : ICO.alert), 'sm'),
@@ -10573,7 +10828,7 @@ async function handleAct(n) {
     case 'open-shortcuts': settingsSub = 'shortcuts'; return render();
     case 'export-offline': return exportOfflinePack();
     case 'detail-print': return printDetail(id);
-    case 'detail-export-img': return exportDetailImage(id);
+    /* R31：已移除「导出图片」功能 */
     case 'settings-back': settingsSub = ''; return render();
     case 'profile-avatar-reset':
       return mutate(() => { (DB.profile || (DB.profile = DEFAULT_PROFILE())).avatar = ''; },
@@ -10728,6 +10983,7 @@ async function handleAct(n) {
     case 'connect-fs': return connectFS();
     case 'fs-restore': return restoreFSPermission();
     case 'prune-att': return pruneRemovedAttachments();
+    case 'prune-dup-proj': return archiveDuplicateProjDirs();
     case 'export': return exportPack();
     case 'import': { const i = el('input', { type:'file', accept:'.json,application/json' });
                      i.addEventListener('change', () => { if (i.files[0]) importPack(i.files[0]); }); i.click(); return; }
@@ -12105,135 +12361,6 @@ if (window.__ZS_DESKTOP__ && window.__zsRoot) {
   if (hasLock()) showLock(); else bootApp();   // 解锁前不加载 / 不渲染业务数据
 })();
 
-/* ============ R21 项目详情：打印与零依赖高清图片导出 ============ */
-function stripMediaQueries(css) {
-  let out = '', i = 0, n = css.length;
-  while (i < n) {
-    const m = css.indexOf('@media', i);
-    if (m < 0) { out += css.slice(i); break; }
-    out += css.slice(i, m);
-    let j = css.indexOf('{', m);
-    if (j < 0) { out += css.slice(m); break; }
-    let depth = 1, k = j + 1;
-    while (k < n && depth > 0) {
-      const ch = css[k];
-      if (ch === '{') depth++;
-      else if (ch === '}') depth--;
-      k++;
-    }
-    i = k;   // 整块 @media 跳过，导出按桌面基础样式渲染，不受当前视口影响
-  }
-  return out;
-}
-function buildExportDetailDoc(id) {
-  const nodes = projectDetail(id);
-  const wrap = el('div', { class: 'pd-export-root' }, ...nodes);
-  /* 整块移除：项目操作记录、关联任务、关联行程（不留空洞，布局自然重排） */
-  $$('.pd-oplog, .pd-rel-task, .pd-rel-sch', wrap).forEach(n => n.remove());
-  $$('.pd-related-title span', wrap).forEach(n => { if (n.textContent.includes('协调部门')) n.textContent = '协调部门'; });
-  /* 附件 chip 由 button 转为 span，保留文件名与图标，去掉所有按钮 */
-  $$('.prog-file', wrap).forEach(b => {
-    const sp = el('span', { class: b.className });
-    sp.append(...Array.from(b.childNodes));
-    b.replaceWith(sp);
-  });
-  $$('button, .btn, .inv-menu, .ec-acts, .pd-hero-acts', wrap).forEach(n => n.remove());
-  /* 展开全部项目进展，去掉「仅展示最近 5 条」提示 */
-  const pl = $('.pd-progress-list', wrap);
-  if (pl) { pl.removeAttribute('data-fit'); pl.style.maxHeight = ''; pl.style.overflow = ''; }
-  $$('.pd-progress-more', wrap).forEach(n => n.remove());
-  /* 清理操作型提示文案，只保留信息本身 */
-  $$('.view-sub', wrap).forEach(n => { n.textContent = n.textContent.replace(/[，,]?点「更新进展」记录第一条最新情况/, ''); });
-  $$('.ec-sub', wrap).forEach(n => n.remove());   // 与卡片标题重复，导出时留白更清爽
-  $$('.ec-empty p', wrap).forEach(n => { n.textContent = '暂无企业对接人'; });
-  return wrap;
-}
-/* 自适应排版：隐藏操作记录后右栏过短时，改为「档案在前 + 全部进展全宽双列」，避免大片留白 */
-function adaptExportStage(stage) {
-  const layout = $('.pd-layout', stage), main = $('.pd-main', stage), side = $('.pd-side', stage);
-  if (!layout || !main || !side) return;
-  if (side.scrollHeight < main.scrollHeight * 0.65 && side.querySelectorAll('.prog-item').length > 1)
-    stage.classList.add('pd-export-single');
-}
-function collectExportCSS() {
-  const parts = [];
-  $$('style').forEach(st => parts.push(stripMediaQueries(st.textContent || '')));
-  const cs = getComputedStyle(document.documentElement);
-  const vars = [];
-  for (const k of cs) if (k.startsWith('--')) vars.push(k + ':' + cs.getPropertyValue(k).trim() + ';');
-  const bodyCS = getComputedStyle(document.body);
-  const base = ':root{' + vars.join('') + '}'
-    + '*{box-sizing:border-box;}'
-    + '.pd-export-root{font-family:' + bodyCS.fontFamily + ';font-size:' + bodyCS.fontSize
-    + ';color:var(--text);background:var(--bg);line-height:1.5;}'
-    + '.pd-export-root .pd-layout{display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(300px,.85fr)!important;gap:18px!important;align-items:start!important;}'
-    + '.pd-export-root .pd-main,.pd-export-root .pd-side{display:block!important;width:auto!important;max-width:none!important;}'
-    + '.pd-export-root .pd-hero{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;}'
-    + '.pd-export-root .pd-hero-acts,.pd-export-root .pd-oplog,.pd-export-root .pd-rel-task,.pd-export-root .pd-rel-sch{display:none!important;}'
-    + '.pd-export-root .pd-progress-list{max-height:none!important;overflow:visible!important;}'
-    + '.pd-export-root .pd-progress-head h2{margin-right:0!important;}'
-    + '.pd-export-root .prog-del{display:none!important;}'
-    + '.pd-export-root button,.pd-export-root .btn{display:none!important;}'
-    + '.pd-export-root .prog-file{display:inline-flex!important;}'
-    + '.pd-export-single .pd-layout{display:block!important;}'
-    + '.pd-export-single .pd-side{margin-top:18px!important;}'
-    + '.pd-export-single .pd-progress-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 18px!important;align-items:start!important;}'
-    + '.pd-export-single .prog-item{padding:10px 12px!important;background:var(--surface-2)!important;border-radius:10px!important;}';
-  return parts.join('\n') + '\n' + base;
-}
-async function exportDetailImage(id) {
-  const p = DB.projects.find(x => x.id === id);
-  if (!p) return toast('项目不存在');
-  const prev = document.getElementById('pdExportHost');
-  if (prev) prev.remove();
-  const W = 1200, PAD = 24;
-  const host = el('div', { id: 'pdExportHost' });
-  host.style.cssText = 'position:fixed;left:-30000px;top:0;z-index:-1;pointer-events:none;';
-  const stage = el('div', { id: 'pdExportStage', class: 'pd-export-stage' }, buildExportDetailDoc(id));
-  stage.style.cssText = 'width:' + W + 'px;padding:' + PAD + 'px;background:var(--bg);box-sizing:border-box;';
-  host.append(stage); document.body.append(host);
-  try {
-    adaptExportStage(stage);
-    const H = Math.ceil(stage.scrollHeight) + 6;
-    const xhtml = new XMLSerializer().serializeToString(stage);
-    const css = collectExportCSS().replace(/\]\]>/g, ']]\\u003e');
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">'
-      + '<defs><style type="text/css"><![CDATA[' + css + ']]></style></defs>'
-      + '<foreignObject x="0" y="0" width="' + W + '" height="' + H + '">'
-      + '<div xmlns="http://www.w3.org/1999/xhtml" style="width:' + W + 'px;height:' + H + 'px;overflow:hidden;">' + xhtml + '</div>'
-      + '</foreignObject></svg>';
-    /* Blob URL 的 SVG 含 foreignObject 会污染 Canvas；data URL 可安全导出 PNG */
-    const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    const img = await new Promise((res, rej) => {
-      const im = new Image();
-      im.onload = () => res(im);
-      im.onerror = () => rej(new Error('SVG 渲染失败'));
-      im.src = url;
-    });
-    let scale = 2;
-    const maxSide = 16000, maxPx = 64e6;
-    scale = Math.max(1, Math.min(scale, maxSide / Math.max(W, H), Math.sqrt(maxPx / (W * H))));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.round(W * scale); canvas.height = Math.round(H * scale);
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = (getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#f7f8fa');
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.scale(scale, scale);
-    ctx.drawImage(img, 0, 0, W, H);
-    const outBlob = await new Promise(res => canvas.toBlob(res, 'image/png'));
-    if (!outBlob) throw new Error('PNG 生成失败');
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(outBlob);
-    a.dataset.exportDetail = '1';
-    a.download = safeFsName(p.name || '项目') + '-项目详情-' + dstr(now()) + '.png';
-    document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
-    toast('已导出高清图片（' + canvas.width + ' × ' + canvas.height + ' px）');
-  } catch (e) {
-    console.error('[导出图片]', e);
-    toast('导出图片失败：' + (e.message || '请稍后重试'));
-  } finally { host.remove(); }
-}
 /* R23：打印独立两页版式，统一排版语言、极简框线、弹性铺满 A4，正反面打印即可 */
 function buildPrintDetailDoc(id) {
   const p = DB.projects.find(x => x.id === id);
@@ -12259,7 +12386,7 @@ function buildPrintDetailDoc(id) {
         ...(p.ind335 ? [el('span', { class: 'pp-tag', text: p.ind335 })] : []))),
     el('div', { class: 'pp-head-r' },
       el('div', { class: 'pp-pageno', text: pno(page) + ' / ' + pno(totalPages) }),
-      el('div', { class: 'pp-date', text: '更新 ' + dstr(p.updated || p.created || now()) })));
+      el('div', { class: 'pp-date', text: '更新 ' + tstr(p.updated || p.created || now()) })));
   const foot = page => el('footer', { class: 'pp-foot' },
     el('span', { text: '招商业务工作台 · 项目档案 · ' + p.name }),
     el('span', { text: '第 ' + page + ' 页 / 共 ' + totalPages + ' 页 · 打印日期 ' + today }));
@@ -12268,7 +12395,7 @@ function buildPrintDetailDoc(id) {
       note ? el('span', { class: 'pp-sec-note', text: note }) : null), body);
   const cell = (k, v, wide) => el('div', { class: 'pp-cell' + (wide ? ' wide' : '') },
     el('div', { class: 'pp-ck', text: k }),
-    el('div', { class: 'pp-cv', text: v && String(v).trim() ? String(v).trim() : '—' }));
+    el('div', { class: 'pp-cv' }, ...(v && String(v).trim() ? mdInline(String(v).trim()) : [document.createTextNode('—')])));
   const grid = (...items) => el('div', { class: 'pp-grid' }, ...items);
   const fieldVal = v => v instanceof Node ? v.textContent.trim() : String(v || '').trim();
 
@@ -12285,9 +12412,9 @@ function buildPrintDetailDoc(id) {
     cell('项目阶段', p.stage), cell('来源地', originText(p)),
     cell('3+3+5 产业', p.ind335), cell('产业类别', p.indCat),
     cell('项目来源', fieldVal(projectSourceView(p))),
-    cell('更新时间', tstr(p.updated || p.created || now())),
+    cell('在谈时间', fmtBizTime(p.talkTime) || '—'),
     ...(p.key ? [cell('重点项目', '是')] : []),
-    ...BIZ_TIME_FIELDS.map(([k, l]) => cell(l, fieldVal(bizTimeField(p, k, l))))
+    ...BIZ_TIME_FIELDS.filter(([k]) => k === stageBizTimeKey(p)).map(([k, l]) => cell(l, fieldVal(bizTimeField(p, k, l))))
   ];
   const invFields = [
     cell('投资方名称', p.investor), cell('企业性质', p.investorNature),
@@ -12348,7 +12475,7 @@ function buildPrintDetailDoc(id) {
     const body = el('div', { class: 'pp-body pp-body-prog' },
       el('div', { class: 'pp-prog-summary', text: summary }), list);
     const inner = el('div', { class: 'pd-print-inner pp-inner', style: { '--stage-c': stageC } },
-      head('招商项目档案 / PROJECT PROGRESS', '项目进展', pageNo), body, foot(pageNo));
+      head('招商项目档案 / PROJECT PROGRESS', p.name + ' · 项目进展', pageNo), body, foot(pageNo));
     pages.push(el('div', { class: 'pd-print-page', 'data-page': String(pageNo) }, inner));
   });
   return pages;
@@ -12466,6 +12593,7 @@ async function restoreFSPermission() {
     await loadFromFS(); await persistFSHandle(fsHandle);
     snapshot = JSON.stringify(DB); dirty = false; setSaveState('saved');
     render(); toast('已恢复本地数据包挂载');
+    if (FS_DUP_DIRS.length) setTimeout(() => archiveDuplicateProjDirs(), 500);
   } catch (e) { toast('恢复挂载失败：' + (e.message || '需用户重新授权')); }
 }
 
@@ -12776,6 +12904,688 @@ function printWeekSchedule() {
   window.print();
   setTimeout(done, 60000);
 }
+
+/* ===================== R31 数据包保存优化：串行队列 + 增量写盘 + 失败不丢数据 ===================== */
+const FS_WRITE_CACHE = new Map();   // path -> 上次成功写入的文本内容（或 '@字节数' 签名）
+let _fsRenameSig = '';
+let _saveChain = Promise.resolve(), _saveRunning = false, _savePending = false;
+let _saveRetry = 0, _saveRetryTimer = null;
+/* 装载/切换数据包时清空写盘缓存，避免跨数据包复用旧签名 */
+const _origLoadFromFS = loadFromFS;
+loadFromFS = async function () {
+  FS_WRITE_CACHE.clear(); _fsRenameSig = '';
+  return _origLoadFromFS.apply(this, arguments);
+};
+/* 串行保存：写盘期间的新改动排队继续写；写失败保留内存态并退避重试，绝不回滚丢失用户数据 */
+saveNow = function () {
+  if (_saveRunning) { _savePending = true; return _saveChain; }
+  _saveRunning = true;
+  _saveChain = (async () => {
+    do {
+      _savePending = false;
+      if (!dirty && snapshot != null) { setSaveState('saved'); break; }
+      setSaveState('saving');
+      const prevSaved = DB.meta.lastSaved;
+      DB.meta.lastSaved = now();      /* 先写进本次 payload，避免保存成功后再产生一次时间戳变更写盘 */
+      const payload = JSON.stringify(DB);
+      try {
+        if (storeMode === 'fs' && fsHandle) await writeToFS();
+        else if (storeMode === 'local') localStorage.setItem(KEYS.real, payload);
+        else throw new Error('内存态不可持久保存');
+        snapshot = payload;
+        dirty = false;
+        setSaveState('saved');
+        _saveRetry = 0;
+        if (_saveRetryTimer) { clearTimeout(_saveRetryTimer); _saveRetryTimer = null; }
+        const ls = $('[data-k="lastSaved"]'); if (ls) ls.textContent = tstr(DB.meta.lastSaved);
+      } catch (e) {
+        DB.meta.lastSaved = prevSaved;
+        dirty = true;
+        setSaveState('failed');
+        toast('保存失败，改动已保留在内存中，将自动重试：' + (e && e.message ? e.message : '未知错误'));
+        if (_saveRetryTimer) clearTimeout(_saveRetryTimer);
+        const delay = Math.min(30000, 3000 * Math.pow(2, _saveRetry++));
+        _saveRetryTimer = setTimeout(() => { _saveRetryTimer = null; saveNow(); }, delay);
+        break;
+      }
+    } while (_savePending || dirty);
+    _saveRunning = false;
+  })();
+  return _saveChain;
+};
+/* 增量写盘：内容未变化的文件跳过写入；目录序号未变化则跳过磁盘遍历；每 8 个文件或大文件才让出主线程 */
+writeToFS = async function () {
+  const entries = buildFSPayload();
+  await fsBackup('save');
+  const wanted = new Set();
+  entries.filter(e => e.path.startsWith(FS.projects + '/') && e.path.endsWith('/项目信息.json'))
+    .forEach(e => {
+      let d; try { d = JSON.parse(e.data); } catch (_) {}
+      if (d && Array.isArray(d.progress)) d.progress.forEach(g => { if (g.dirName) wanted.add(g.dirName); });
+    });
+  const sig = Array.from(wanted).sort().join('|');
+  if (sig !== _fsRenameSig) { await syncProgDirNames(entries); _fsRenameSig = sig; }
+  let written = 0;
+  for (const e of entries) {
+    if (!isSafeFSPath(e.path)) throw new Error('拒绝写入越界路径：' + e.path);
+    const isText = typeof e.data === 'string';
+    if (isText && FS_WRITE_CACHE.get(e.path) === e.data) continue;
+    const parts = e.path.split('/'), fname = parts.pop();
+    const dir = await ensureDirPath(fsHandle, parts.join('/'));
+    const bytes = isText ? new TextEncoder().encode(e.data) : e.data;
+    if (e.path.includes('/进展附件/')) {
+      try {
+        const ex = await dir.getFileHandle(fname);
+        if ((await ex.getFile()).size === bytes.length) { FS_WRITE_CACHE.set(e.path, '@' + bytes.length); continue; }
+      } catch (_) {}
+    }
+    await writeFile(dir, fname, bytes);
+    FS_WRITE_CACHE.set(e.path, isText ? e.data : '@' + bytes.length);
+    written++;
+    if (written % 8 === 0 || bytes.length >= 131072) await new Promise(r => setTimeout(r, 0));
+  }
+};
+
+/* ===================== R34 电脑端覆盖层 ===================== */
+/* 2. 顶栏 + 详情头合并为一个固定吸顶区 */
+function syncDetailTopWrap() {
+  const mw = document.querySelector('.main-wrap');
+  const top = document.querySelector('.topbar');
+  const hero = document.querySelector('#view > .pd-hero');
+  if (!mw || !top) return;
+  let wrap = document.getElementById('detailTopWrap');
+  if (hero && detailId) {
+    if (!wrap) {
+      wrap = el('div', { id: 'detailTopWrap' });
+      mw.insertBefore(wrap, top);
+      wrap.append(top);
+    }
+    wrap.append(hero);
+  } else if (wrap) {
+    mw.insertBefore(top, wrap);
+    wrap.remove();
+  }
+}
+/* 8. 附件显示行：右侧查看图标 + 打开所在文件夹图标（无文字按钮） */
+progressFileChips = function (p, g) {
+  const chips = [];
+  (g.files || []).forEach(f => {
+    if (!f || !f.data) return;
+    const d = { act: 'prog-file-open', pid: p.id, pgid: String(g.id || g.ts), fid: f.id };
+    chips.push(el('div', { class: 'prog-file-row' },
+      ico(fileIcon(f.name), 'sm'),
+      el('span', { class: 'prog-file-name', text: f.name, title: f.name }),
+      el('button', { class: 'icon-btn att-act', type: 'button', title: '查看附件',
+        'aria-label': '查看附件：' + f.name, dataset: d }, ico(ICO.eye, 'sm')),
+      el('button', { class: 'icon-btn att-act', type: 'button', title: '打开所在文件夹',
+        'aria-label': '打开所在文件夹：' + f.name,
+        dataset: Object.assign({}, d, { act: 'prog-file-folder' }) }, ico(ICO.folder, 'sm'))));
+  });
+  return chips.length ? el('div', { class: 'prog-files' },
+    el('span', { class: 'prog-files-lab' }, ico(ICO.folder, 'sm'), el('span', { text: '附件' })),
+    el('div', { class: 'prog-file-chips' }, ...chips)) : null;
+};
+/* 7. 全屏进展视图（非弹窗） */
+function openProgressAllPage(pid) {
+  const p = (DB.projects || []).find(x => x.id === pid);
+  if (!p) return toast('项目不存在');
+  const old = document.getElementById('progressFullView');
+  if (old) old.remove();
+  const asc = (p.progress || []).slice().sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  const seqOf = g => asc.findIndex(x => String(x.id || x.ts) === String(g.id || g.ts)) + 1;
+  const prog = (p.progress || []).slice().sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  const items = prog.map(g => {
+    const card = el('div', { class: 'prog-item' });
+    card.append(el('div', { class: 'prog-meta' },
+      el('span', { class: 'prog-time', text: tstr(g.ts) }),
+      el('span', { class: 'prog-seq', text: '第 ' + seqOf(g) + ' 次进展' }),
+      el('button', { class: 'prog-del', type: 'button', 'aria-label': '删除第 ' + seqOf(g) + ' 次进展',
+        title: '删除该条进展（移入回收站）',
+        dataset: { act: 'progress-del', id: p.id, value: String(g.id || g.ts) } }, ico(ICO.trash, 'sm'))),
+      renderRich(g.text), progressFileChips(p, g));
+    const ds = (g.depts || []).filter(d => d && d.name);
+    if (ds.length) {
+      const box = el('div', { class: 'prog-depts' }, ico(ICO.dept, 'sm'),
+        el('span', { class: 'pg-dept-lab', text: '协调部门' }));
+      ds.forEach(d => box.append(el('span', { class: 'dept-chip',
+        text: d.name + ((d.contacts || []).some(c => c.name)
+          ? ' · ' + (d.contacts || []).map(c => c.name).filter(Boolean).join('、') : '') })));
+      card.append(box);
+    }
+    return card;
+  });
+  const body = el('div', { class: 'pfv-body' }, ...(items.length ? items
+    : [el('p', { class: 'view-sub', text: '暂无进展，可点右上角「更新进展」记录第一条' })]));
+  const v = el('div', { id: 'progressFullView', dataset: { pid: p.id },
+    role: 'region', 'aria-label': '项目全部进展' },
+    el('div', { class: 'pfv-head' },
+      btn(ICO.back, '返回', '', 'pfv-close'),
+      el('span', { class: 'pfv-title', text: '项目进展 · ' + p.name + '（' + prog.length + '）' }),
+      btn(ICO.progress, '更新进展', 'btn-primary', 'progress-add', { id: p.id }),
+      btn(ICO.close, '关闭', '', 'pfv-close')),
+    body);
+  document.body.append(v);
+}
+/* 3/12. 项目工具栏注入「导入 Excel」与批量浮层注入「批量打印」 */
+function injectR34Buttons() {
+  const bar = document.querySelector('#view .view-head') || document.querySelector('#view .view-bar');
+  if (bar && curRoute === 'board' && !detailId && viewMode.board !== 'stats' &&
+      !bar.querySelector('[data-act="proj-import"]')) {
+    const b = btn(ICO.uploadFile, '导入 Excel', '', 'proj-import');
+    const exp = bar.querySelector('[data-act="export-project-xls"]');
+    if (exp) exp.parentNode.insertBefore(b, exp); else (bar.querySelector('.head-actions') || bar).append(b);
+  }
+  const pb = document.getElementById('projBatchBar');
+  if (pb && !pb.querySelector('[data-act="proj-batch-print"]')) {
+    pb.insertBefore(btn(ICO.print, '批量打印', '', 'proj-batch-print'),
+      pb.querySelector('[data-act="proj-batch-edit"]'));
+  }
+  /* 11. 侧边栏回收站入口 */
+  const nav = document.getElementById('nav');
+  if (nav && !nav.querySelector('[data-act="open-trash"]')) {
+    const b = el('button', { class: 'nav-item', type: 'button', dataset: { act: 'open-trash' } },
+      ico(ICO.trash, 'ico'), el('span', { text: '回收站' }),
+      el('span', { class: 'trash-count', id: 'trashCount', text: '0', hidden: true }));
+    nav.append(b);
+    updateTrashBadge();
+  } else updateTrashBadge();
+}
+/* 6. 新建联系人单位：输入完整新单位后自动生成下拉选项（输入法组合期间不逐字污染） */
+let _orgInputTimer = null;
+function addOrgOptionIfComplete(raw) {
+  const s = String(raw || '').trim();
+  if (s.length < 2) return;
+  if (typeof addOrgOption === 'function' && addOrgOption(s)) {
+    const dl = document.getElementById('orgOpts');
+    if (dl && !$$('option', dl).some(o => o.value === s)) dl.append(el('option', { value: s }));
+  }
+}
+/* 14. 所有列表复选框 shift 区间多选 */
+let _lastChk = null;
+document.addEventListener('click', e => {
+  const cb = e.target.closest && e.target.closest('.ptable .c-chk input[type="checkbox"]');
+  if (!cb || cb.disabled) { if (!e.target.closest || !e.target.closest('.ptable')) _lastChk = null; return; }
+  if (cb.closest('thead')) return;   /* 表头全选框不参与 shift 区间锚点 */
+  const tbody = cb.closest('tbody');
+  if (!tbody) return;
+  const rows = $$('tr', tbody);
+  const idx = rows.indexOf(cb.closest('tr'));
+  if (e.shiftKey && _lastChk && _lastChk.tbody === tbody) {
+    const a = Math.min(_lastChk.idx, idx), b = Math.max(_lastChk.idx, idx);
+    rows.slice(a, b + 1).forEach(tr => {
+      const c = $('input[type="checkbox"]', $('.c-chk', tr));
+      if (c && !c.disabled) c.checked = cb.checked;
+    });
+  }
+  _lastChk = { tbody, idx };
+  setTimeout(() => {
+    if (typeof syncProjBatchBar === 'function') syncProjBatchBar();
+    if (typeof syncBatchBar === 'function') syncBatchBar();
+  }, 0);
+}, true);
+/* 13. 点击其它功能后自动收起批量操作浮层并清空勾选 */
+document.addEventListener('click', e => {
+  const bar = document.getElementById('projBatchBar');
+  if (!bar || bar.hidden) return;
+  if (e.target.closest && (e.target.closest('#projBatchBar') || e.target.closest('.project-table .c-chk'))) return;
+  $$('.project-table .c-chk input').forEach(x => { x.checked = false; });
+  syncProjBatchBar();
+}, true);
+/* 6. 绑定单位输入监听 */
+document.addEventListener('input', e => {
+  if ((e.target.id !== 'f_org' && e.target.id !== 'pf_org') || e.target.isComposing) return;
+  clearTimeout(_orgInputTimer);
+  _orgInputTimer = setTimeout(() => addOrgOptionIfComplete(e.target.value), 700);
+});
+document.addEventListener('compositionend', e => {
+  if (e.target.id === 'f_org' || e.target.id === 'pf_org') { clearTimeout(_orgInputTimer); addOrgOptionIfComplete(e.target.value); }
+});
+/* render 收尾钩子 */
+const _origRenderR34 = render;
+render = function () {
+  const r = _origRenderR34.apply(this, arguments);
+  syncDetailTopWrap();
+  injectR34Buttons();
+  return r;
+};
+
+/* 3. Excel 批量导入项目（复用已有零依赖 xlsx/xls/CSV 解析核心） */
+const PROJ_IMP_MAP = {};
+(PROJECT_COLUMNS || []).forEach(c => { PROJ_IMP_MAP[c.l] = c.k; PROJ_IMP_MAP[c.k] = c.k; });
+Object.assign(PROJ_IMP_MAP, { '项目名称': 'name', '重点项目': 'key', '历次进展': '_progress',
+  '投资方': 'investor', '金额': 'investAmount', '拟投资金额': 'investAmount', '投资金额': 'investAmount',
+  '预计营业收入': 'revenue', '预计缴税': 'tax', '预计用工': 'employ', '预计用工人数': 'employ',
+  '来源': 'source', '来源地': 'origin', '产业类别': 'indCat', '3+3+5产业': 'ind335',
+  '最新进展': '_progress', '创建时间': 'created', '更新时间': 'updated' });
+async function parseAnyGridFile(f) {
+  const orig = gridToContacts;
+  let captured = null;
+  gridToContacts = function (g) {
+    const clean = (g || []).filter(r => r.some(x => String(x == null ? '' : x).trim()));
+    const head = (clean[0] || []).map(x => String(x == null ? '' : x).trim());
+    captured = { head, rows: clean.slice(1).map(r => head.map((_, i) => String(r[i] == null ? '' : r[i]).trim())) };
+    return captured;
+  };
+  try {
+    const buf = await f.arrayBuffer(), u8 = new Uint8Array(buf);
+    if (u8.length >= 4 && u8[0] === 0x50 && u8[1] === 0x4B) await xlsxToGrid(buf);
+    else if (u8.length >= 8 && u8[0] === 0xD0 && u8[1] === 0xCF && u8[2] === 0x11 && u8[3] === 0xE0) xlsToGrid(buf);
+    else {
+      let text = ''; try { text = new TextDecoder('utf-8').decode(buf); } catch (e) {}
+      if (/\uFFFD/.test(text)) { try { text = new TextDecoder('gbk').decode(buf); } catch (e) {} }
+      text = text.replace(/^\uFEFF/, '');
+      if (/<Workbook|<\?mso-application/i.test(text)) parseSpreadsheetML(text);
+      else if (/<table[\s>]/i.test(text) || /^<(!doctype|html)/i.test(text)) {
+        const doc = new DOMParser().parseFromString(text, 'text/html');
+        const t = [...doc.querySelectorAll('table')].sort((a, b) => b.rows.length - a.rows.length)[0];
+        if (!t) throw new Error('未找到表格');
+        gridToContacts([...t.rows].map(tr => [...tr.cells].map(td => td.textContent.trim())));
+      } else if (/\.json$/i.test(f.name || '') || /^\s*[[{]/.test(text)) {
+        const d = JSON.parse(text), arr = Array.isArray(d) ? d : (d.projects || []);
+        if (!arr.length) throw new Error('JSON 中未找到项目数组');
+        const head = [...new Set(arr.flatMap(o => Object.keys(o || {})))];
+        gridToContacts([head, ...arr.map(o => head.map(k => o[k] == null ? '' : String(o[k])))]);
+      } else {
+        const first = text.split(/\r?\n/)[0] || '';
+        const sep = (first.split('\t').length - 1) > (first.split(',').length - 1) ? '\t' : ',';
+        gridToContacts(splitDelimited(text, sep));
+      }
+    }
+  } finally { gridToContacts = orig; }
+  if (!captured || !captured.head.length || !captured.rows.length) throw new Error('未解析到有效表头与数据行');
+  return captured;
+}
+function downloadProjectTemplate() {
+  const head = PROJECT_COLUMNS.map(c => c.l);
+  const rows = [
+    ['示例机器人整机项目', '在谈', '行程 · 产业交流座谈会', '上海', '示例智能装备有限公司',
+      '民营企业', '专注工业机器人研发', '成立于 2020 年，员工约 200 人', '具身智能', '智能装备',
+      '12000', '30000', '1800', '150', '标准厂房 8000 平方米', '机器人整机装配与测试',
+      '需要厂房与人才配套', '核心团队来自知名高校', '区域产业链协同优势明显', '投资强度较高，需匹配空间',
+      '否', '2026-12-01', '', '']
+  ];
+  const csv = '\ufeff' + [head].concat(rows).map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  const a = el('a', { href: url, download: '项目批量导入模板.csv' }); document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  toast('已下载项目导入模板（CSV / UTF-8，也支持 .xlsx / .xls）');
+}
+function openProjectImport() {
+  const status = el('div', { class: 'imp-status', role: 'status', 'aria-live': 'polite',
+    text: '支持 Excel .xlsx / .xls、CSV / TSV、Excel 粘贴与 JSON；表头可用中文或英文字段名。' });
+  const paste = el('textarea', { class: 'imp-paste', rows: '7', spellcheck: 'false',
+    'aria-label': '粘贴项目表格数据', placeholder: '可直接粘贴 Excel / WPS 表格区域（含表头），或粘贴 CSV 文本…' });
+  const preview = (g, name) => {
+    if (!g.rows.length) { status.textContent = '未解析到数据行，请检查文件内容'; return; }
+    openProjectImportPreview(g.head, g.rows, name);
+  };
+  const handleFile = async f => {
+    if (!f) return;
+    status.textContent = '正在解析 ' + f.name + ' …';
+    try { preview(await parseAnyGridFile(f), f.name); }
+    catch (e) { status.textContent = '解析失败：' + e.message + '；可先「下载导入模板」对齐表头'; }
+  };
+  const pick = () => {
+    const inp = el('input', { type: 'file', hidden: true,
+      accept: '.csv,.tsv,.txt,.json,.xls,.xlsx,text/csv,text/plain,application/json' });
+    document.body.append(inp);
+    inp.addEventListener('change', async () => { const f = inp.files && inp.files[0]; inp.remove(); handleFile(f); });
+    inp.click();
+  };
+  const drop = el('div', { class: 'imp-drop', tabindex: '0', role: 'button',
+    'aria-label': '拖拽文件到此处上传，或按回车选择本地文件' },
+    el('span', { class: 'imp-drop-ico', 'aria-hidden': 'true' }, ico(ICO.uploadFile, 'lg')),
+    el('div', { class: 'imp-drop-t', text: '拖拽 Excel 文件到此处上传' }),
+    el('div', { class: 'imp-drop-s', text: '支持 .xlsx / .xls / CSV / TSV / JSON，或点击选择文件' }));
+  drop.addEventListener('click', pick);
+  drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); drop.classList.add('over'); }));
+  ['dragleave', 'dragend'].forEach(ev => drop.addEventListener(ev, e => { drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => {
+    e.preventDefault(); e.stopPropagation(); drop.classList.remove('over');
+    const fs = e.dataTransfer && e.dataTransfer.files;
+    if (fs && fs.length) handleFile(fs[0]); else status.textContent = '未检测到可读取的文件，请重新拖拽';
+  });
+  showDialog([
+    el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: 'Excel 批量导入项目' }),
+      el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
+    drop,
+    el('div', { class: 'imp-entry' },
+      el('button', { class: 'btn btn-primary', type: 'button', onclick: pick },
+        ico(ICO.upload, 'sm'), el('span', { text: '选择本地文件' })),
+      el('button', { class: 'btn', type: 'button', onclick: downloadProjectTemplate },
+        ico(ICO.download, 'sm'), el('span', { text: '下载导入模板' }))),
+    status,
+    el('div', { class: 'field' }, el('label', { text: '或：直接粘贴表格数据' }), paste),
+    el('div', { class: 'dlg-foot' },
+      el('button', { class: 'btn', type: 'button', text: '取消', onclick: closeDlg }),
+      el('button', { class: 'btn btn-primary', type: 'button', text: '解析并预览', onclick: () => {
+        const t = paste.value.trim();
+        if (!t) { status.textContent = '请先粘贴表格数据（含表头）'; return; }
+        try {
+          const first = t.split(/\r?\n/)[0] || '';
+          const sep = (first.split('\t').length - 1) > (first.split(',').length - 1) ? '\t' : ',';
+          preview(parseAnyGridFileSync(t, sep), '粘贴的表格数据');
+        } catch (e) { status.textContent = '解析失败：' + e.message; }
+      } }))
+  ], true);
+}
+function parseAnyGridFileSync(text, sep) {
+  const orig = gridToContacts;
+  let captured = null;
+  gridToContacts = function (g) {
+    const clean = (g || []).filter(r => r.some(x => String(x == null ? '' : x).trim()));
+    const head = (clean[0] || []).map(x => String(x == null ? '' : x).trim());
+    captured = { head, rows: clean.slice(1).map(r => head.map((_, i) => String(r[i] == null ? '' : r[i]).trim())) };
+    return captured;
+  };
+  try { gridToContacts(splitDelimited(text, sep)); } finally { gridToContacts = orig; }
+  if (!captured || !captured.head.length || !captured.rows.length) throw new Error('未解析到有效表头与数据行');
+  return captured;
+}
+function openProjectImportPreview(head, raw, fname) {
+  const maps = head.map(h => PROJ_IMP_MAP[String(h || '').trim()] || '');
+  const LIMIT = 1000;
+  const shown = raw.slice(0, LIMIT);
+  const tbl = el('table', { class: 'imp-table' });
+  const thead = el('thead', {}, el('tr', {}, ...head.map((h, i) => {
+    const sel = el('select', { class: 'imp-map', 'aria-label': '第 ' + (i + 1) + ' 列对齐字段' });
+    sel.append(opts([['', '忽略此列'], ...PROJECT_COLUMNS.map(c => [c.k, c.l])], maps[i]));
+    sel.addEventListener('change', () => { maps[i] = sel.value; });
+    return el('th', { scope: 'col' }, el('div', { class: 'imp-raw', text: h || '（空表头）' }), sel);
+  }), el('th', { scope: 'col', text: '操作' })));
+  const tbody = el('tbody', {});
+  shown.forEach(cells => {
+    const tr = el('tr', {}, ...head.map((_, i) => el('td', {}, el('input', { class: 'imp-cell', type: 'text',
+      value: cells[i] || '', 'aria-label': '第 ' + (i + 1) + ' 列', spellcheck: 'false' }))),
+      el('td', {}, el('button', { class: 'imp-rm', type: 'button', text: '删除', 'aria-label': '删除该行',
+        onclick: () => tr.remove() })));
+    tbody.append(tr);
+  });
+  tbl.append(thead, tbody);
+  const note = raw.length > LIMIT ? '仅预览前 ' + LIMIT + ' 行，请分批导入' : '共 ' + raw.length + ' 行';
+  const status = el('div', { class: 'imp-status', role: 'status', 'aria-live': 'polite',
+    text: '已解析「' + fname + '」' + note + '；请确认列与字段对应关系，项目名称必填，同名同投资方项目自动跳过防重复。' });
+  const commit = () => {
+    const rows = $$('tr', tbody).map(tr => $$('.imp-cell', tr).map(x => x.value.trim()));
+    const ni = maps.indexOf('name');
+    if (ni < 0) return toast('请先将某一列映射为「项目名称」');
+    const numKeys = new Set(['investAmount', 'revenue', 'tax', 'employ']);
+    const exist = new Set((DB.projects || []).map(p => String(p.name || '').trim() + '|' + String(p.investor || '').trim()));
+    const add = [], skipped = [];
+    rows.forEach(cells => {
+      const obj = {};
+      maps.forEach((k, i) => { if (k && k !== '_progress') obj[k] = cells[i] || ''; });
+      const name = String(obj.name || '').trim();
+      if (!name) { skipped.push('空项目名'); return; }
+      const key = name + '|' + String(obj.investor || '').trim();
+      if (exist.has(key)) { skipped.push(name); return; }
+      exist.add(key);
+      const rec = Object.assign({ id: uid('project'), created: now(), updated: now(),
+        stage: STAGES[0], key: false, progress: [], contacts: [], depts: [] }, obj);
+      if (!STAGES.includes(rec.stage)) rec.stage = STAGES[0];
+      rec.key = /^(是|1|true|★|重点项目|√|yes)$/i.test(String(rec.key || '').trim());
+      numKeys.forEach(k => { if (rec[k] !== '') { const n = Number(String(rec[k]).replace(/[,，\s]/g, '')); rec[k] = isFinite(n) ? n : ''; } });
+      ['talkTime', 'landTime', 'pauseTime'].forEach(k => {
+        let t = String(rec[k] || '').trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(t)) t += 'T00:00';
+        rec[k] = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(t) ? t.slice(0, 16) : '';
+      });
+      add.push(rec);
+    });
+    if (!add.length) return toast('没有可导入的新项目' + (skipped.length ? '（跳过 ' + skipped.length + ' 行重复/无效数据）' : ''));
+    mutate(() => { DB.projects = (DB.projects || []).concat(add); },
+      { type: '编辑', text: 'Excel 批量导入 ' + add.length + ' 个项目' + (skipped.length ? '，跳过 ' + skipped.length + ' 行' : '') });
+    closeDlg();
+    toast('成功导入 ' + add.length + ' 个项目' + (skipped.length ? '，跳过 ' + skipped.length + ' 行重复/无效数据' : ''));
+  };
+  showDialog([
+    el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '导入预览 · ' + fname }),
+      el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
+    status, el('div', { class: 'imp-table-wrap' }, tbl),
+    el('div', { class: 'dlg-foot' },
+      el('button', { class: 'btn', type: 'button', text: '返回重选', onclick: openProjectImport }),
+      el('button', { class: 'btn btn-primary', type: 'button', text: '确认导入', onclick: commit }))
+  ], true);
+}
+
+/* 11. 回收站：删除对象先归档，支持恢复与彻底删除 */
+function trashPut(type, label, item) {
+  if (!Array.isArray(DB.trash)) DB.trash = [];
+  DB.trash.unshift({ id: uid('trash'), type, label, at: now(), data: JSON.parse(JSON.stringify(item || {})) });
+  if (DB.trash.length > 200) DB.trash.length = 200;
+}
+function updateTrashBadge() {
+  const b = document.getElementById('trashCount');
+  const n = (DB.trash || []).length;
+  if (b) { b.textContent = String(n); b.hidden = !(n > 0); }
+}
+function restoreTrashItem(tid) {
+  const it = (DB.trash || []).find(x => x.id === tid);
+  if (!it) return;
+  mutate(() => {
+    if (it.type === 'progress') {
+      const p = (DB.projects || []).find(x => x.id === it.data.pid);
+      if (p) { p.progress = p.progress || []; p.progress.unshift(it.data.g); p.updated = now(); }
+    } else {
+      const coll = COLL[it.type];
+      if (coll && !DB[coll].some(x => x.id === it.data.id)) DB[coll].unshift(it.data);
+    }
+    DB.trash = DB.trash.filter(x => x.id !== tid);
+  }, { type: '编辑', text: '从回收站恢复：' + it.label });
+  toast('已恢复：' + it.label);
+  openTrashDialog();
+}
+function purgeTrashItem(tid) {
+  return confirmAction('确定彻底删除该回收站项目？此操作不可撤销。', () => {
+    mutate(() => { DB.trash = (DB.trash || []).filter(x => x.id !== tid); }, { type: '编辑', text: '清空回收站单项' });
+    openTrashDialog();
+  });
+}
+function clearTrash() {
+  const n = (DB.trash || []).length;
+  if (!n) return toast('回收站为空');
+  return confirmAction('确定清空回收站中的 ' + n + ' 项？此操作不可撤销。', () => {
+    mutate(() => { DB.trash = []; }, { type: '编辑', text: '清空回收站（' + n + ' 项）' });
+    toast('已清空回收站');
+    closeDlg();
+  });
+}
+function openTrashDialog() {
+  const list = (DB.trash || []).slice();
+  const body = list.length ? el('div', { class: 'trash-list' }, ...list.map(it =>
+    el('div', { class: 'trash-row' },
+      el('div', { class: 'trash-info' },
+        el('b', { text: it.label || '未命名' }),
+        el('span', { text: (it.type === 'progress' ? '项目进展' : (TITLES[it.type] || it.type)) + ' · ' + tstr(it.at) })),
+      el('button', { class: 'btn btn-sm', type: 'button', text: '恢复', dataset: { act: 'trash-restore', tid: it.id } }),
+      el('button', { class: 'btn btn-sm', type: 'button', text: '彻底删除', style: { color: 'var(--danger)' },
+        dataset: { act: 'trash-del', tid: it.id } }))))
+    : el('p', { class: 'view-sub', text: '回收站为空；删除的项目、联络人、进展等会先放在这里，可随时恢复' });
+  showDialog([
+    el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '回收站（' + list.length + '）' }),
+      el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
+    body,
+    el('div', { class: 'dlg-foot' },
+      el('button', { class: 'btn', type: 'button', text: '关闭', onclick: closeDlg }),
+      list.length ? el('button', { class: 'btn', type: 'button', text: '清空回收站', style: { color: 'var(--danger)' },
+        dataset: { act: 'trash-clear' } }) : null)
+  ], true);
+}
+
+/* 5. 数据包结构去重：集合按 id 唯一、写盘条目按路径唯一 */
+function dedupeDBCollections() {
+  if (!Array.isArray(DB.trash)) DB.trash = [];
+  ['projects', 'tasks', 'schedule', 'contacts', 'logs'].forEach(k => {
+    if (!Array.isArray(DB[k])) return;
+    const seen = new Set();
+    DB[k] = DB[k].filter(x => {
+      if (!x || !x.id) return true;
+      if (seen.has(x.id)) return false;
+      seen.add(x.id); return true;
+    });
+  });
+}
+const _origBuildFSPayloadR34 = buildFSPayload;
+buildFSPayload = function () {
+  dedupeDBCollections();
+  const entries = _origBuildFSPayloadR34.apply(this, arguments);
+  const byPath = new Map();
+  entries.forEach(e => byPath.set(e.path, e));
+  return [...byPath.values()];
+};
+
+/* 12/13/11/7/8：扩展动作分发 */
+const _origHandleActR34 = handleAct;
+handleAct = function (n) {
+  const a = n.dataset.act, id = n.dataset.id, v = n.dataset.value;
+  if (a === 'pfv-close') { const f = document.getElementById('progressFullView'); if (f) f.remove(); return; }
+  if (a === 'progress-all') return openProgressAllPage(id);
+  if (a === 'proj-import') return openProjectImport();
+  if (a === 'open-trash') return openTrashDialog();
+  if (a === 'trash-restore') return restoreTrashItem(n.dataset.tid);
+  if (a === 'trash-del') return purgeTrashItem(n.dataset.tid);
+  if (a === 'trash-clear') return clearTrash();
+  if (a === 'proj-batch-print') {
+    const ids = selectedProjectIds();
+    if (!ids.length) return toast('请先勾选要打印的项目');
+    const prev = document.getElementById('pdPrintHost'); if (prev) prev.remove();
+    const bar = document.getElementById('projBatchBar');
+    const barHidden = bar ? bar.hidden : null;
+    if (bar) bar.hidden = true;
+    document.body.classList.add('is-printing');
+    const host = el('div', { id: 'pdPrintHost' });
+    ids.forEach(pid => { if ((DB.projects || []).some(x => x.id === pid)) host.append(...buildPrintDetailDoc(pid)); });
+    document.body.append(host); fitPrintPages(host);
+    const done = () => {
+      host.remove(); document.body.classList.remove('is-printing');
+      if (bar && barHidden !== null) bar.hidden = barHidden;
+      window.removeEventListener('afterprint', done);
+    };
+    window.addEventListener('afterprint', done); window.print(); setTimeout(done, 60000);
+    return;
+  }
+  if (a === 'prog-file-folder') {
+    const p = (DB.projects || []).find(x => x.id === n.dataset.pid);
+    if (!p) return;
+    const g = (p.progress || []).find(x => String(x.id || x.ts) === n.dataset.pgid);
+    const f = g && (g.files || []).find(x => x.id === n.dataset.fid);
+    if (!f) return toast('附件不存在');
+    const rel = f.ref || ((p.dirName || FS_DIR_MAP.get(p.id) || '') &&
+      (FS.projects + '/' + (p.dirName || FS_DIR_MAP.get(p.id)) + '/进展附件/' + (g.dirName || '') + '/' + f.name));
+    if (typeof window.__zsDesktopAction === 'function') window.__zsDesktopAction('open-folder');
+    toast(rel ? ('所在文件夹：' + rel) : '附件已保存在本地数据包的项目档案中');
+    return;
+  }
+  if (a === 'delete-item') {
+    const type = n.dataset.type, coll = COLL[type];
+    const obj = (DB[coll] || []).find(x => x.id === id);
+    if (!obj) return;
+    return confirmAction('确定删除该' + TITLES[type] + '？将先移入回收站，可随时恢复。', () => {
+      mutate(() => {
+        trashPut(type, TITLES[type] + ' · ' + (obj.name || obj.title || obj.purpose || '未命名'), obj);
+        DB[coll] = DB[coll].filter(x => x.id !== id);
+        if (type === 'project') {
+          DB.tasks.concat(DB.schedule).forEach(x => {
+            x.sourceFor = (x.sourceFor || []).filter(pid => pid !== id);
+            x.projectIds = projIdsOf(x).filter(pid => pid !== id);
+            x.projectId = x.projectIds[0] || '';
+          });
+        }
+      }, { type: '编辑', text: '删除' + TITLES[type] + '：' + (obj.name || obj.title || obj.purpose || '') });
+      toast('已移入回收站，可从左侧「回收站」恢复');
+    });
+  }
+  if (a === 'proj-batch-del') {
+    const ids = selectedProjectIds();
+    if (!ids.length) return toast('请先勾选要删除的项目');
+    return confirmAction('确定删除选中的 ' + ids.length + ' 个项目？将先移入回收站，可随时恢复。', () => {
+      mutate(() => {
+        ids.forEach(pid => {
+          const p = (DB.projects || []).find(x => x.id === pid);
+          if (p) trashPut('project', '项目 · ' + (p.name || '未命名'), p);
+        });
+        DB.projects = DB.projects.filter(p => !ids.includes(p.id));
+      }, { type: '编辑', text: '批量删除 ' + ids.length + ' 个项目（已入回收站）' });
+      toast('已移入回收站 ' + ids.length + ' 个项目');
+    });
+  }
+  if (a === 'contact-batch-del') {
+    const ids = selectedContactIds();
+    if (!ids.length) return toast('请先勾选要删除的联络人');
+    return confirmAction('确定删除选中的 ' + ids.length + ' 位联络人？将先移入回收站，可随时恢复。', () => {
+      mutate(() => {
+        ids.forEach(cid => {
+          const c = (DB.contacts || []).find(x => x.id === cid);
+          if (c) trashPut('contact', '联系人 · ' + (c.name || '未命名'), c);
+        });
+        DB.contacts = DB.contacts.filter(c => !ids.includes(c.id));
+      }, { type: '联络', text: '批量删除 ' + ids.length + ' 位联络人（已入回收站）' });
+      toast('已移入回收站 ' + ids.length + ' 位联络人');
+    });
+  }
+  if (a === 'progress-del') {
+    const p = (DB.projects || []).find(x => x.id === id); if (!p) return;
+    const g = (p.progress || []).find(x => String(x.id || x.ts) === String(v)); if (!g) return;
+    return confirmAction('确定删除该条项目进展？将先移入回收站，可随时恢复。', () => {
+      mutate(() => {
+        trashPut('progress', '进展 · ' + p.name + '（第 ' + ((p.progress || []).length) + ' 条）', { pid: p.id, g });
+        p.progress = p.progress.filter(x => x !== g);
+        p.updated = now();
+      }, { type: '项目', text: p.name + '：删除一条项目进展', projectId: p.id });
+      toast('已移入回收站');
+    });
+  }
+  return _origHandleActR34.apply(this, arguments);
+};
+const _origCloseDlgR34 = closeDlg;
+closeDlg = function () {
+  const r = _origCloseDlgR34.apply(this, arguments);
+  setTimeout(() => {
+    const v = document.getElementById('progressFullView');
+    if (v && v.dataset.pid) openProgressAllPage(v.dataset.pid);
+  }, 0);
+  return r;
+};
+/* 10. 全天列改为上下排列后，跨天色块高度收回到单行，避免遮挡同列其它日程 */
+const _origLayoutWeekSpansR34 = layoutWeekSpans;
+layoutWeekSpans = function () {
+  const r = _origLayoutWeekSpansR34.apply(this, arguments);
+  $$('.wcal-span').forEach(s => { s.style.height = '26px'; });
+  return r;
+};
+/* 8. 附件编辑行右侧补查看图标按钮 */
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-act="att-row-view"]');
+  if (!b) return;
+  const row = b.closest('.att-row');
+  const editor = row && row.closest('.att-editor');
+  if (!editor || !editor._r34Files) return;
+  const f = editor._r34Files.find(x => x.name === b.dataset.name);
+  if (f) openStoredFile(f);
+}, true);
+const _origAttachEditorR34 = attachEditor;
+attachEditor = function () {
+  const ed = _origAttachEditorR34.apply(this, arguments);
+  ed._r34Files = [];
+  const listEl = ed.node.querySelector('.att-list');
+  const sync = () => {
+    if (!listEl) return;
+    ed._r34Files = (ed.read().files) || [];
+    $$('.att-row', listEl).forEach(row => {
+      if (row.querySelector('[data-act="att-row-view"]')) return;
+      const nameEl = row.querySelector('.att-name');
+      const name = nameEl ? nameEl.textContent : '';
+      const b = el('button', { class: 'icon-btn', type: 'button', title: '查看附件',
+        'aria-label': '查看附件：' + name, dataset: { act: 'att-row-view', name } }, ico(ICO.eye, 'sm'));
+      const rm = row.querySelector('button');
+      if (rm) row.insertBefore(b, rm); else row.append(b);
+    });
+  };
+  if (listEl && typeof MutationObserver === 'function') new MutationObserver(sync).observe(listEl, { childList: true });
+  sync();
+  return ed;
+};
 </script>
 </body>
 </html>
