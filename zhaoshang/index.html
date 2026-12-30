@@ -3925,15 +3925,17 @@ html.side-collapsed #sideBottom .side-fs { display: none; }
 .wcal-allday { height: 32px; }
 .wcal-allday-cell { position: relative !important; padding: 0 !important; min-height: 0 !important;
   overflow: visible !important; }
+.wcal-allday-lab { align-self: start !important; height: 22px !important; margin-top: 3px;
+  padding-top: 0 !important; font-size: calc(10.5px * var(--fs)); }
 .wcal-allday-ev, .wcal-span {
-  position: absolute !important; left: 3px !important; right: 3px !important; width: auto !important;
-  max-width: none !important; height: 22px !important; top: 3px;
+  position: absolute !important; max-width: none !important; height: 22px !important; top: 3px;
   line-height: 20px !important; padding: 0 6px 0 13px !important;
   font-size: calc(11px * var(--fs)) !important; font-weight: 500 !important;
   border-radius: 6px !important; border: 1px solid color-mix(in srgb, var(--c, var(--accent)) 22%, transparent) !important;
   display: flex !important; align-items: center !important; gap: 5px;
 }
-.wcal-span { right: auto !important; }
+.wcal-allday-ev { left: 3px !important; right: 3px !important; width: auto !important; }
+.wcal-span { left: auto; right: auto !important; width: auto; }
 .wcal-allday-ev::before, .wcal-span::before { left: 4px !important; width: 6px !important; height: 6px !important; }
 .wcal-allday-ev .cs-clip, .wcal-span .cs-clip { flex: 1 1 auto; min-width: 0; }
 .wcal-allday-ev .cs-track, .wcal-span .cs-track { gap: 5px; }
@@ -3942,6 +3944,123 @@ html.side-collapsed #sideBottom .side-fs { display: none; }
   font-size: calc(9.5px * var(--fs)); font-weight: 600; padding: 1px 4px; border-radius: 4px;
   background: color-mix(in srgb, var(--c, var(--accent)) 16%, transparent); color: var(--text-2); }
 .r40-txt { display: inline-block; line-height: 1; }
+
+/* ===== R41：项目编辑器独立页面 ===== */
+#projectFormPage { position: fixed; inset: 0; z-index: 90; background: var(--bg); color: var(--text);
+  display: flex; flex-direction: column; }
+#projectFormPage .r41-pfp-bar { flex: none; display: flex; align-items: center; gap: 12px;
+  height: 50px; padding: 0 clamp(16px, 4vw, 56px); background: var(--surface);
+  border-bottom: 1px solid var(--border); }
+#projectFormPage .r41-pfp-back { min-height: 36px; padding: 0 14px; }
+#projectFormPage .r41-pfp-crumb { font-size: calc(12.5px * var(--fs)); color: var(--text-3); }
+#projectFormPage .dialog-box.full { flex: 1; min-height: 0; height: auto; max-height: none; overflow: auto; }
+@media print { #projectFormPage { display: none !important; } }
+
+/* ===== R41：设置页现代版式 ===== */
+#view .r41-set-shell { max-width: 1280px; margin: 0 auto; padding: 22px 20px 64px; }
+#view .r41-set-hero { position: relative; overflow: hidden; display: flex; align-items: center;
+  justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  padding: 24px 28px; margin-bottom: 22px; border-radius: 18px;
+  background: linear-gradient(120deg,
+    color-mix(in srgb, var(--accent) 10%, var(--surface)),
+    color-mix(in srgb, var(--accent) 3%, var(--surface)) 62%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--border)); }
+#view .r41-set-hero::after { content: ""; position: absolute; right: -40px; top: -60px;
+  width: 220px; height: 220px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%); }
+#view .r41-set-hero-l { display: flex; align-items: center; gap: 16px; position: relative; z-index: 1; }
+#view .r41-set-hero-ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent-text);
+  font-size: calc(22px * var(--fs)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent); }
+#view .r41-set-avatar { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; }
+#view .r41-set-hero h1 { margin: 0; font-size: calc(21px * var(--fs)); font-weight: 700; letter-spacing: -.01em; }
+#view .r41-set-hero p { margin: 4px 0 0; font-size: calc(12.5px * var(--fs)); color: var(--text-2); }
+#view .r41-set-hero-meta { display: flex; gap: 8px; flex-wrap: wrap; position: relative; z-index: 1; }
+#view .r41-set-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 30px;
+  padding: 4px 12px; border-radius: 999px; font-size: calc(11.5px * var(--fs));
+  background: var(--surface); color: var(--text-2); border: 1px solid var(--border); }
+#view .r41-set-pill b { color: var(--accent-text); font-weight: 600; }
+
+#view .r41-set-layout { display: grid; grid-template-columns: 214px minmax(0, 1fr); gap: 24px; align-items: start; }
+#view .r41-set-side { position: sticky; top: 18px; padding: 12px; border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-1); }
+#view .r41-set-side-t { padding: 6px 10px 10px; font-size: calc(10.5px * var(--fs)); font-weight: 700;
+  letter-spacing: .08em; color: var(--text-3); text-transform: uppercase; }
+#view .r41-set-nav { display: flex; flex-direction: column; gap: 3px; }
+#view .r41-set-nav button { display: flex; align-items: center; gap: 10px; width: 100%;
+  min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent;
+  color: var(--text-2); font: inherit; font-size: calc(13px * var(--fs)); text-align: left; cursor: pointer; }
+#view .r41-set-nav button .ricon { font-size: calc(16px * var(--fs)); color: var(--text-3); }
+#view .r41-set-nav button:hover, #view .r41-set-nav button.on { background: var(--accent-soft); color: var(--accent-text); }
+#view .r41-set-nav button.on .ricon { color: var(--accent-text); }
+#view .r41-set-nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#view .r41-set-side-sep { height: 1px; margin: 10px 6px; background: var(--border); }
+#view .r41-set-main { min-width: 0; }
+#view .r41-set-main > .r41-set-sec { scroll-margin-top: 18px; }
+#view .r41-set-main .set-group { margin: 0 0 26px; }
+#view .r41-set-main .set-group-head { gap: 10px; margin: 0 0 12px; padding: 0 2px;
+  font-size: calc(14px * var(--fs)); font-weight: 700; }
+#view .r41-set-main .set-group-head .ricon { width: 26px; height: 26px; border-radius: 8px;
+  display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); }
+#view .r41-set-main .set-grid { gap: 14px; }
+#view .r41-set-main .set-grid > .card.set-block, #view .r41-set-sub .card.set-block {
+  padding: 18px 20px; border-radius: 14px; border: 1px solid var(--border);
+  background: var(--surface); box-shadow: var(--shadow-1);
+  transition: box-shadow .18s ease, border-color .18s ease; }
+@media (hover:hover) {
+  #view .r41-set-main .set-grid > .card.set-block:hover,
+  #view .r41-set-sub .card.set-block:hover { border-color: var(--border-strong); box-shadow: var(--shadow-2); }
+}
+#view .r41-set-main .set-inline-head { display: grid !important; grid-template-columns: 34px minmax(0, 1fr);
+  gap: 10px; align-items: center; padding-bottom: 12px; margin-bottom: 10px;
+  border-bottom: 1px solid var(--border); flex-wrap: nowrap !important; }
+#view .r41-set-main .set-inline-head .set-head-ico { grid-column: 1; grid-row: 1; width: 34px; height: 34px;
+  border-radius: 10px; background: var(--accent-soft); color: var(--accent-text); }
+#view .r41-set-main .set-inline-head .set-title { grid-column: 2; grid-row: 1;
+  font-size: calc(14px * var(--fs)); font-weight: 650; white-space: nowrap; }
+#view .r41-set-main .set-inline-head .set-row-ctrl { grid-column: 1 / -1; grid-row: 2;
+  margin-left: 0 !important; flex-wrap: wrap !important; justify-content: flex-start; }
+#view .r41-set-main .set-inline-scale .scale-ctl { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; }
+#view .r41-set-main .set-inline-scale .scale-ctl input[type="range"] { flex: 1 1 100%; min-width: 120px; }
+#view .r41-set-main .set-inline-scale .scale-stops { flex-wrap: wrap; gap: 6px; }
+#view .r41-set-main .set-inline-scale .scale-stop { flex: 0 0 auto; min-height: 32px; padding: 0 10px; }
+#view .r41-set-main .set-row { padding: 11px 0; }
+#view .r41-set-main .set-row-label { font-size: calc(13px * var(--fs)); font-weight: 500; }
+#view .r41-set-main .set-row-ctrl { gap: 8px; }
+#view .r41-set-main .set-choice { min-height: 36px; padding: 0 12px; border-radius: 9px; }
+#view .r41-set-main .swatch { width: 38px; height: 38px; border-radius: 11px; }
+#view .r41-set-main .scale-ctl { gap: 10px 14px; padding: 4px 0 2px; }
+#view .r41-set-main .scale-stop { min-height: 30px; padding: 0 10px; border-radius: 8px; }
+#view .r41-set-main .scale-val { min-width: 52px; text-align: center; font-weight: 650;
+  color: var(--accent-text); background: var(--accent-soft); border-radius: 8px; padding: 4px 8px; }
+#view .r41-set-main .profile-edit { gap: 16px 20px; }
+#view .r41-set-main .pe-avatar-btn { width: 86px; height: 86px; }
+#view .r41-set-main .pe-avatar-btn img { width: 86px; height: 86px; }
+#view .r41-set-main .pe-fields { gap: 12px 16px; }
+#view .r41-set-main .pe-fields .field input { min-height: 40px; border-radius: 9px; }
+#view .r41-set-main .pe-foot { padding-top: 10px; border-top: 1px dashed var(--border); }
+#view .r41-set-main .pe-save-state { display: inline-flex; align-items: center; gap: 7px; }
+#view .r41-set-main .pe-save-state::before { content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent); }
+#view .r41-set-main .kv { grid-template-columns: 132px minmax(0, 1fr); gap: 8px 16px; }
+
+/* 二级设置页 */
+#view .r41-set-sub .view-bar { margin-bottom: 0; }
+#view .r41-set-sub-body { display: flex; flex-direction: column; gap: 16px; }
+#view .r41-set-sub .view-sub { margin: 0; }
+#view .r41-set-sub .sc-row { border-radius: 10px; padding: 10px 12px; background: var(--surface-2); }
+#view .r41-set-sub .sc-help-tips { border-radius: 12px; padding: 12px 14px; background: var(--surface-2); }
+@media (max-width: 900px) {
+  #view .r41-set-layout { grid-template-columns: 1fr; gap: 16px; }
+  #view .r41-set-side { position: static; }
+  #view .r41-set-nav { flex-direction: row; flex-wrap: wrap; }
+  #view .r41-set-nav button { width: auto; flex: 0 0 auto; }
+  #view .r41-set-side-sep { display: none; }
+}
+@media (max-width: 600px) {
+  #view .r41-set-shell { padding: 14px 12px 48px; }
+  #view .r41-set-hero { padding: 18px; }
+}
 </style>
 
 </head>
@@ -14353,6 +14472,25 @@ function r37CloseXlsMenu() {
   r37XlsMenu.remove(); r37XlsMenu = null;
   $$('[data-act="r37-xls-menu"][aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
 }
+/* 共享下拉菜单：看板视图与统计视图保持完全一致 */
+function r37OpenXlsMenu(trigger) {
+  r37CloseXlsMenu();
+  const menu = el('div', { class: 'r37-menu', role: 'menu', 'aria-label': 'Excel 操作' },
+    el('button', { type: 'button', role: 'menuitem',
+      onclick: () => { r37CloseXlsMenu(); handleAct({ dataset: { act: 'proj-import' } }); } },
+      ico(ICO.uploadFile, 'sm'), el('span', { text: '导入 Excel' })),
+    el('button', { type: 'button', role: 'menuitem',
+      onclick: () => { r37CloseXlsMenu(); handleAct({ dataset: { act: 'export-project-xls' } }); } },
+      ico(ICO.downloadFile, 'sm'), el('span', { text: '导出 Excel' })));
+  document.body.append(menu);
+  r37XlsMenu = menu;
+  trigger.setAttribute('aria-expanded', 'true');
+  const rr = trigger.getBoundingClientRect();
+  const top0 = rr.bottom + 6;
+  menu.style.left = Math.round(Math.max(8, Math.min(rr.left, innerWidth - menu.offsetWidth - 8))) + 'px';
+  menu.style.top = Math.round(top0 + menu.offsetHeight > innerHeight - 8
+    ? Math.max(8, rr.top - menu.offsetHeight - 6) : top0) + 'px';
+}
 const _r37OrigInject = injectR34Buttons;
 injectR34Buttons = function () {
   const r = _r37OrigInject.apply(this, arguments);
@@ -14368,25 +14506,7 @@ injectR34Buttons = function () {
   exp.parentNode.insertBefore(wrap, imp || exp);
   exp.hidden = true;
   if (imp) imp.hidden = true;
-  trigger.addEventListener('click', e => {
-    e.stopPropagation();
-    r37CloseXlsMenu();
-    const menu = el('div', { class: 'r37-menu', role: 'menu', 'aria-label': 'Excel 操作' },
-      el('button', { type: 'button', role: 'menuitem',
-        onclick: () => { r37CloseXlsMenu(); handleAct({ dataset: { act: 'proj-import' } }); } },
-        ico(ICO.uploadFile, 'sm'), el('span', { text: '导入 Excel' })),
-      el('button', { type: 'button', role: 'menuitem',
-        onclick: () => { r37CloseXlsMenu(); handleAct({ dataset: { act: 'export-project-xls' } }); } },
-        ico(ICO.downloadFile, 'sm'), el('span', { text: '导出 Excel' })));
-    document.body.append(menu);
-    r37XlsMenu = menu;
-    trigger.setAttribute('aria-expanded', 'true');
-    const rr = trigger.getBoundingClientRect();
-    const top0 = rr.bottom + 6;
-    menu.style.left = Math.round(Math.max(8, Math.min(rr.left, innerWidth - menu.offsetWidth - 8))) + 'px';
-    menu.style.top = Math.round(top0 + menu.offsetHeight > innerHeight - 8
-      ? Math.max(8, rr.top - menu.offsetHeight - 6) : top0) + 'px';
-  });
+  trigger.addEventListener('click', e => { e.stopPropagation(); r37OpenXlsMenu(trigger); });
   return r;
 };
 
@@ -14650,7 +14770,6 @@ layoutWeekSpans = function () {
   $$('.wcal-span', host).forEach(x => { if (x._marqueeStop) x._marqueeStop(); x.remove(); });
   const cells = $$('.wcal-allday-cell', host);
   if (cells.length !== 7) return;
-  const hr = host.getBoundingClientRect();
   const dates = cells.map(c => c.dataset.date);
   const dayTracks = dates.map(() => []);
   const spans = calKind() === 'task' ? [] : calBaseSchedules()
@@ -14667,14 +14786,15 @@ layoutWeekSpans = function () {
       if (d >= s.date && d <= s.dateEnd) c2 = i;
     });
     if (c1 < 0 || c2 < 0) return;
-    const r0 = cells[c1].getBoundingClientRect(), rz = cells[c2].getBoundingClientRect();
+    // 用 offsetLeft/offsetWidth 相对 host 定位，避免滚动或布局时序导致的偏移
+    const x0 = cells[c1].offsetLeft, x1 = cells[c2].offsetLeft + cells[c2].offsetWidth;
     const sp = el('button', {
       class: 'cal-span ev-sch wcal-span', type: 'button',
       'aria-label': '查看跨天日程：' + (s.purpose || s.type) + '（' + s.date + ' 至 ' + s.dateEnd + '）',
       title: s.date + ' 至 ' + s.dateEnd + ' · 点击查看该日程信息',
       dataset: { act: 'cal-view', id: s.id },
       style: { '--c': schColor(s.type), top: (3 + tr * R36_ROW_H) + 'px', height: '22px',
-               left: (r0.left - hr.left + 3) + 'px', width: (rz.right - r0.left - 6) + 'px' }
+               left: (x0 + 3) + 'px', width: Math.max(24, x1 - x0 - 6) + 'px' }
     }, el('span', { class: 'cs-clip' }, el('span', { class: 'cs-track' },
       el('span', { class: 'cs-move' },
         el('span', { class: 'cs-range', text: spanRange(s) }),
@@ -14702,32 +14822,139 @@ renderStatsView = function () {
   const exp = head && head.querySelector('.head-actions [data-act="export-project-xls"]');
   if (!exp || exp.closest('.r37-xls-wrap')) return res;
   const wrap = el('span', { class: 'r37-xls-wrap' });
-  const trigger = btn(ICO.downloadFile, '导出 Excel', '', 'r37-xls-menu');
+  const trigger = btn(ICO.downloadFile, 'Excel', '', 'r37-xls-menu');
   trigger.setAttribute('aria-haspopup', 'menu');
   trigger.setAttribute('aria-expanded', 'false');
   exp.parentNode.insertBefore(wrap, exp);
   wrap.append(trigger);
   exp.hidden = true;
-  trigger.addEventListener('click', e => {
-    e.stopPropagation();
-    r37CloseXlsMenu();
-    const menu = el('div', { class: 'r37-menu', role: 'menu', 'aria-label': '导出 Excel' },
-      el('button', { type: 'button', role: 'menuitem',
-        onclick: () => { r37CloseXlsMenu(); handleAct({ dataset: { act: 'export-project-xls' } }); } },
-        ico(ICO.downloadFile, 'sm'), el('span', { text: '导出项目 Excel' })),
-      el('button', { type: 'button', role: 'menuitem',
-        onclick: () => { r37CloseXlsMenu(); handleAct({ dataset: { act: 'export-contact-xls' } }); } },
-        ico(ICO.downloadFile, 'sm'), el('span', { text: '导出通讯录 Excel' })));
-    document.body.append(menu);
-    r37XlsMenu = menu;
-    trigger.setAttribute('aria-expanded', 'true');
-    const rr = trigger.getBoundingClientRect();
-    const top0 = rr.bottom + 6;
-    menu.style.left = Math.round(Math.max(8, Math.min(rr.left, innerWidth - menu.offsetWidth - 8))) + 'px';
-    menu.style.top = Math.round(top0 + menu.offsetHeight > innerHeight - 8
-      ? Math.max(8, rr.top - menu.offsetHeight - 6) : top0) + 'px';
-  });
+  trigger.addEventListener('click', e => { e.stopPropagation(); r37OpenXlsMenu(trigger); });
   return res;
+};
+
+/* ============ R41 覆盖层：项目编辑器独立页面 / 设置页现代版式 ============ */
+/* 3. 新建 / 编辑项目：由弹窗改为独立页面，内容、DOM 与样式与弹窗完全一致 */
+let r41ProjectPage = null, r41InProjectEditor = false, r41KeepPage = false;
+const _r41OrigShowDialog = showDialog;
+const _r41OrigCloseDlg = closeDlg;
+const _r41OrigOpenProjectEditor = openProjectEditor;
+showDialog = function (nodes, mode) {
+  if (r41InProjectEditor && Array.isArray(nodes) &&
+      nodes.some(n => n && (n.matches?.('#projectForm') || n.querySelector?.('#projectForm')))) {
+    if (r41ProjectPage) r41ProjectPage.remove();
+    const page = el('div', { id: 'projectFormPage', role: 'region', 'aria-label': '项目编辑页面' });
+    const back = el('button', { class: 'btn r41-pfp-back', type: 'button', onclick: () => closeDlg() },
+      ico(ICO.back, 'sm'), el('span', { text: '返回' }));
+    const box = el('div', { class: 'dialog-box full' }, ...nodes);
+    page.append(el('div', { class: 'r41-pfp-bar' }, back,
+      el('span', { class: 'r41-pfp-crumb', text: '招商业务工作台 / 项目编辑' })), box);
+    document.body.append(page);
+    r41ProjectPage = page;
+    initCounters(box);
+    requestAnimationFrame(() => { box.scrollTop = 0; });
+    return;
+  }
+  return _r41OrigShowDialog.apply(this, arguments);
+};
+closeDlg = function () {
+  const d = $('#dlg'), modalOpen = !!(d && d.open);
+  if (r41ProjectPage && !r41KeepPage && !modalOpen) {
+    const p = r41ProjectPage; r41ProjectPage = null; p.remove();
+  }
+  return _r41OrigCloseDlg.apply(this, arguments);
+};
+/* 项目页内点「删除」时的确认弹窗：打开与取消时保留项目页，确认删除后才关闭 */
+const _r41OrigConfirmAction = confirmAction;
+confirmAction = function (text, onOk) {
+  if (!r41ProjectPage) return _r41OrigConfirmAction.apply(this, arguments);
+  const wrapped = (...a) => {
+    if (r41ProjectPage) { const p = r41ProjectPage; r41ProjectPage = null; p.remove(); }
+    return onOk && onOk(...a);
+  };
+  r41KeepPage = true;
+  try { return _r41OrigConfirmAction(text, wrapped); }
+  finally { r41KeepPage = false; }
+};
+openProjectEditor = function () {
+  r41InProjectEditor = true;
+  try { return _r41OrigOpenProjectEditor.apply(this, arguments); }
+  finally { r41InProjectEditor = false; }
+};
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && r41ProjectPage && !$('#dlg')?.open) { e.preventDefault(); closeDlg(); }
+});
+
+/* 4. 设置页整体重设计：侧栏导航 + 顶部概览 + 卡片网格，保留全部原有功能节点 */
+const _r41OrigSettings = renderSettings;
+renderSettings = function () {
+  const raw = _r41OrigSettings.apply(this, arguments);
+  const arr = (Array.isArray(raw) ? raw : [raw]).filter(Boolean);
+  const shell = el('div', { class: 'r41-set-shell' });
+  const P = DB.profile || DEFAULT_PROFILE();
+  const modeLabel = ({ system: '跟随系统', light: '浅色', dark: '深色' })[pref(KEYS.themeMode, 'system')] || '跟随系统';
+  const accentEnt = ACCENTS.find(([v]) => v === pref(KEYS.accent, 'blue'));
+  const avatar = el('div', { class: 'r41-set-hero-ico' },
+    el('img', { src: P.avatar || 'assets/avatar.svg', alt: '', width: '36', height: '36', class: 'r41-set-avatar' }));
+
+  if (settingsSub) {
+    const sub = el('div', { class: 'r41-set-sub' });
+    const titles = { sync: '数据与同步', logs: '操作记录', shortcuts: '快捷键设置' };
+    const desc = { sync: '本地数据包、备份与跨设备同步', logs: '检索、筛选与导出全部操作流水', shortcuts: '自定义全局快捷键与按键规则' };
+    const hero = el('div', { class: 'r41-set-hero' },
+      el('div', { class: 'r41-set-hero-l' },
+        avatar,
+        el('div', {}, el('h1', { text: titles[settingsSub] || '设置' }),
+          el('p', { text: desc[settingsSub] || '设置与偏好' }))));
+    const body = el('div', { class: 'r41-set-sub-body' }, ...arr.slice(1));
+    if (arr[0]) sub.append(arr[0]);
+    sub.append(hero, body);
+    shell.append(sub);
+    return [shell];
+  }
+
+  const groups = arr.filter(n => n && n.classList && n.classList.contains('set-group'));
+  const others = arr.filter(n => !n || !n.classList || !n.classList.contains('set-group'));
+  const hero = el('div', { class: 'r41-set-hero' },
+    el('div', { class: 'r41-set-hero-l' },
+      avatar,
+      el('div', {}, el('h1', { text: '设置' }),
+        el('p', { text: '外观偏好、个人资料、效率工具与数据维护，一处完成' }))),
+    el('div', { class: 'r41-set-hero-meta' },
+      el('span', { class: 'r41-set-pill' }, el('span', { text: '存储' }), el('b', { text: STORE_LABEL[storeMode] || '浏览器存储' })),
+      el('span', { class: 'r41-set-pill' }, el('span', { text: '主题' }), el('b', { text: modeLabel })),
+      el('span', { class: 'r41-set-pill' }, el('span', { text: '主色' }), el('b', { text: accentEnt ? accentEnt[1] : '默认' }))));
+
+  const side = el('aside', { class: 'r41-set-side', 'aria-label': '设置导航' },
+    el('div', { class: 'r41-set-side-t', text: '设置分类' }));
+  const nav = el('div', { class: 'r41-set-nav' });
+  side.append(nav);
+  const subNav = el('div', { class: 'r41-set-nav' },
+    el('button', { type: 'button', onclick: () => handleAct({ dataset: { act: 'open-shortcuts' } }) },
+      ico(ICO.keyboard), el('span', { text: '快捷键设置' })),
+    el('button', { type: 'button', onclick: () => handleAct({ dataset: { act: 'open-sync' } }) },
+      ico(ICO.database), el('span', { text: '数据与同步' })),
+    el('button', { type: 'button', onclick: () => handleAct({ dataset: { act: 'open-logs' } }) },
+      ico(ICO.history), el('span', { text: '操作记录' })));
+  side.append(el('div', { class: 'r41-set-side-sep' }), subNav);
+
+  const main = el('div', { class: 'r41-set-main' });
+  groups.forEach((g, i) => {
+    const wrap = el('section', { class: 'r41-set-sec', id: 'r41-sec-' + i });
+    const head = g.querySelector('.set-group-head');
+    const label = head?.querySelector('h2')?.textContent || '设置';
+    const icon = head?.querySelector('.ricon')?.cloneNode(true) || ico(ICO.palette);
+    const nb = el('button', { type: 'button', onclick: () => {
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      nav.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === nb));
+    } }, icon, el('span', { text: label }));
+    nav.append(nb);
+    wrap.append(g);
+    main.append(wrap);
+  });
+  others.forEach(n => main.append(n));
+  if (nav.firstElementChild) nav.firstElementChild.classList.add('on');
+  shell.append(hero, el('div', { class: 'r41-set-layout' }, side, main));
+  return [shell];
 };
 </script>
 </body>
