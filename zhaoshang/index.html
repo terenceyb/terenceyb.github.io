@@ -4548,6 +4548,72 @@ html.side-collapsed #sideBottom .side-fs { display: none; }
   #r45TrashPage .r45-tr-detail { padding-left: 12px; }
 }
 @media print { #r45TrashPage { display: none !important; } }
+
+/* ===== R46：项目列表冻结「项目名称」列（复选框列 + 名称列同时固定） ===== */
+#view .ptable.project-table thead th.col-name,
+#view .ptable.project-table tbody td.cell-title {
+  position: sticky; left: 40px; z-index: 5;
+  background: var(--surface);
+  box-shadow: 1px 0 0 var(--border);
+}
+#view .ptable.project-table thead th.col-name { z-index: 9; background: var(--surface-2); }
+#view .ptable.project-table tbody tr:hover td.cell-title { background: var(--surface-2); }
+#view .ptable.project-table thead th.c-chk, #view .ptable.project-table tbody td.c-chk { z-index: 6; }
+#view .ptable.project-table thead th.c-chk { z-index: 10; }
+
+/* ===== R46：三个管理弹窗统一现代卡片与底部按钮成组 ===== */
+#dlgBox.r45-mgr .dlg-foot { justify-content: flex-end; gap: 8px; }
+#dlgBox.r45-mgr .r45-mgr-status { margin-right: auto; }
+#dlgBox.r45-mgr .sct-add { margin-top: 8px; }
+#dlgBox.r45-mgr .sct-add .btn {
+  width: 100%; min-height: 34px; justify-content: center;
+  border: 1px dashed var(--border-strong); background: var(--surface-2);
+  color: var(--text-2); font-weight: 500;
+}
+#dlgBox.r45-mgr .sct-add .btn:hover { border-color: var(--accent); color: var(--accent-text); background: var(--accent-soft); }
+/* 单位管理：新增入口上移至列表上方，已添加单位双列卡片 */
+#dlgBox.r45-mgr.r45-org .om-v2 { gap: 8px; }
+#dlgBox.r45-mgr.r45-org .om-v2-bar { display: flex; gap: 8px; align-items: center; }
+#dlgBox.r45-mgr.r45-org .om-v2-bar input { flex: 1; min-width: 0; }
+#dlgBox.r45-mgr.r45-org .om-v2-add {
+  display: flex; align-items: center; gap: 8px; margin: 0;
+  padding: 7px; border: 1px solid var(--border); border-radius: 9px;
+  background: var(--surface-2);
+}
+#dlgBox.r45-mgr.r45-org .om-v2-add input {
+  flex: 1; min-width: 0; min-height: 32px; height: 32px;
+  padding: 4px 10px; border-radius: 7px; background: var(--surface);
+}
+#dlgBox.r45-mgr.r45-org .om-v2-add .btn { flex: none; min-height: 32px; padding: 0 14px; }
+#dlgBox.r45-mgr.r45-org .om-v2-list {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px; max-height: 300px; align-content: start; padding-right: 4px;
+}
+#dlgBox.r45-mgr.r45-org .om-v2-row {
+  min-height: 38px; padding: 4px 6px 4px 8px; gap: 6px;
+  border-radius: 8px; overflow: hidden;
+}
+#dlgBox.r45-mgr.r45-org .om-v2-ico { flex: none; width: 24px; height: 24px; }
+#dlgBox.r45-mgr.r45-org .om-v2-inp { min-width: 0; width: 100%; padding: 3px 6px; }
+#dlgBox.r45-mgr.r45-org .om-v2-used { padding: 2px 6px; font-size: calc(10px * var(--fs)); }
+#dlgBox.r45-mgr.r45-org .om-v2-row .icon-btn { flex: none; }
+#dlgBox.r45-mgr.r45-org .om-v2-foot { display: none; }
+/* 通讯录分类管理：双列卡片 + 虚线新增行 */
+#dlgBox.r45-mgr.r45-cat #catRows {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+}
+#dlgBox.r45-mgr.r45-cat .cat-row { margin: 0 !important; padding: 5px 7px; min-height: 40px; }
+#dlgBox.r45-mgr.r45-cat .cat-row input[type="text"] { min-width: 0; padding: 4px 8px; }
+#dlgBox.r45-mgr.r45-cat .cat-tag { white-space: nowrap; }
+#dlgBox.r45-mgr.r45-cat .cat-add {
+  margin-top: 8px; padding: 6px; border: 1px dashed var(--border-strong); border-radius: 9px;
+  background: var(--surface-2);
+}
+#dlgBox.r45-mgr.r45-cat .cat-add input[type="text"] { flex: 1; min-width: 0; background: var(--surface); }
+@media (max-width: 620px) {
+  #dlgBox.r45-mgr.r45-org .om-v2-list,
+  #dlgBox.r45-mgr.r45-cat #catRows { grid-template-columns: 1fr; }
+}
 </style>
 
 </head>
@@ -9004,7 +9070,7 @@ function openSchTypeManage() {
   const form = el('form', { novalidate: true });
   form.append(
     el('p', { class: 'view-sub', style: { marginBottom: '10px' },
-      text: '自定义行程类型名称与颜色（色块可点击选任意颜色）。删除正在使用的类型时，相关行程会自动改归第一个类型。' }),
+      text: '自定义名称与颜色；删除使用中的类型时，相关行程自动改归第一个类型。' }),
     list,
     el('div', { class: 'sct-add' }, addBtn),
     el('div', { class: 'dlg-foot' },
@@ -10459,11 +10525,11 @@ function openOrgManage() {
     el('div', { class: 'dlg-head' },
       el('h2', { id: 'dlgTitle', text: '单位管理' }),
       el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
-    el('p', { class: 'view-sub', text: '可直接修改单位名称，保存后自动同步到每位相关联系人与个人资料；删除单位会清空对应联系人的单位字段。' }),
+    el('p', { class: 'view-sub', text: '可直接改名，保存后同步所有联系人；删除单位会清空对应联系人的单位字段。' }),
     el('div', { class: 'om-v2' },
       el('div', { class: 'om-v2-bar' }, search),
-      box, cnt,
       el('div', { class: 'om-v2-add' }, newInp, addBtn),
+      box, cnt,
       el('div', { class: 'dlg-foot' },
         el('button', { class: 'btn', type: 'button', text: '取消', onclick: closeDlg }),
         saveBtn))
@@ -10565,7 +10631,7 @@ function openCatManage() {
   const form = el('form', { novalidate: true });
   form.append(
     el('p', { class: 'view-sub', style: { marginBottom: '10px' },
-      text: '分类为通讯录标准字段：内置 4 类不可删除，可追加自定义分类；自定义分类可改名或删除（有联系人使用时需先调整归属）。' }),
+      text: '内置 4 类不可删除；自定义分类可改名或删除（有联系人使用时需先调整归属）。' }),
     wrap,
     el('div', { class: 'cat-add' }, addI, addBtn),
     el('div', { class: 'dlg-foot' },
