@@ -4317,6 +4317,43 @@ html.side-collapsed #sideBottom .side-fs { display: none; }
   #importPreviewPage .r43-imp-scroll { max-height: calc(100dvh - 320px); }
   #importPreviewPage .r43-imp-tag { margin-left: 0; }
 }
+
+/* ===== R44：行程表单紧凑现代 / 设置侧栏全程固定 / 跨天条纹去重叠 ===== */
+/* 1. 新建行程（通用表单编辑器）紧凑化：降低控件高度、缩小字号、统一圆角与间距 */
+#dlg #editForm .dlg-head { margin-bottom: 10px; }
+#dlg #editForm .dlg-head h2 { font-size: calc(15.5px * var(--fs)); }
+#dlg #editForm .form-grid { gap: 9px 12px; }
+#dlg #editForm .field { gap: 3px; }
+#dlg #editForm .field > label { font-size: calc(11.5px * var(--fs)); margin-bottom: 2px; }
+#dlg #editForm .field input:not([type="checkbox"]):not([type="hidden"]):not([type="file"]):not(.pp-search),
+#dlg #editForm .field select, #dlg #editForm .field textarea {
+  min-height: 34px; height: 34px; padding: 5px 9px;
+  font-size: calc(12.5px * var(--fs)); line-height: 1.35; border-radius: 7px;
+}
+#dlg #editForm .field textarea { height: auto; min-height: 56px; max-height: 120px; line-height: 1.5; }
+#dlg #editForm .field input[type="checkbox"] { min-height: 0; }
+#dlg #editForm .proj-pick-btn { min-height: 34px; height: 34px; padding: 3px 9px;
+  font-size: calc(12.5px * var(--fs)); border-radius: 7px; }
+#dlg #editForm .proj-pick-chip { font-size: calc(11px * var(--fs)); padding: 1px 6px; }
+#dlg #editForm .proj-pick-panel { max-height: 156px; padding: 5px; border-radius: 9px; }
+#dlg #editForm .field .pp-search { min-height: 30px; height: 30px; padding: 4px 8px;
+  font-size: calc(12px * var(--fs)); border-radius: 6px; margin-bottom: 4px; }
+#dlg #editForm .proj-pick-opt { min-height: 30px; padding: 4px 8px; border-radius: 6px;
+  font-size: calc(12px * var(--fs)); }
+#dlg #editForm .proj-pick-opt input[type="checkbox"] { min-height: 0; width: 14px; height: 14px; }
+#dlg #editForm .combo-opt, #dlg #editForm .combo-panel .combo-opt {
+  min-height: 32px; padding: 5px 8px; font-size: calc(12px * var(--fs)); }
+#dlg #editForm .combo-tip { font-size: calc(11px * var(--fs)); padding: 5px 8px; }
+#dlg #editForm .dlg-foot { margin-top: 12px; padding-top: 10px; }
+#dlg #editForm .dlg-foot .btn { min-height: 36px; font-size: calc(12.5px * var(--fs)); }
+
+/* 2. 设置页：顶部横幅已删除，侧栏吸顶到 topbar 下方并全程固定 */
+#view .r43-set { padding-top: 16px; padding-bottom: 92px; }
+#view .r43-set-side { top: var(--r43-nav-top, 72px); max-height: calc(100vh - 92px); overflow: auto; }
+
+/* 4. 跨天 / 全天色块：清除 ::before 残留的 9px 左外边距，左条纹与文字留足间距 */
+.wcal-allday-ev::before, .wcal-span::before { margin: 0 !important; }
+.wcal-allday-ev, .wcal-span { padding-left: 14px !important; }
 </style>
 
 </head>
@@ -9298,13 +9335,9 @@ function renderWeekCalendar() {
       evs.push({ kind: 'sch', st, en: end, label: a + ' ' + (s.purpose || s.type || '日程'),
         sub: s.place || '', color: schColor(s.type), act: 'cal-view', id: s.id, task: false });
     });
-    tasks.forEach(t => {
-      const st = 9 * 60, en = 10 * 60;    // 任务无精确时间：默认显示在 09:00–10:00，参与分栏排版
-      evs.push({ kind: 'task', st, en, label: '任务 · ' + (t.title || '未命名任务'),
-        sub: (t.status || '待办') + (t.due ? ' · 截止 ' + t.due : ''),
-        color: isOverdue(t) ? 'var(--danger)' : (t.status === '已完成' ? 'var(--ok)' : 'var(--accent)'),
-        act: 'cal-task', id: t.id, task: true });
-    });
+    /* R44：任务已在「全天」行展示，不再注入定时列参与分栏；
+       否则即使定时列没有同时段日程，任务虚拟 09:00–10:00 也会把真实日程挤成半宽 */
+    void tasks;
     /* 重叠簇 → 轨道分配 */
     evs.sort((a, b) => a.st - b.st || a.en - b.en);
     const clusters = [];
@@ -15452,10 +15485,9 @@ showDialog = function (nodes, mode) {
 /* 2. 设置页：顶部概览吸顶固定 + 左上侧栏固定 + 均衡行内排版 */
 const _r43OrigSettings = renderSettings;
 const r43SyncSetSticky = () => {
-  const hd = $('#view .r43-set-header');
-  if (!hd) return;
-  document.documentElement.style.setProperty('--r43-nav-top', (60 + hd.offsetHeight + 12) + 'px');
-  $$('#view .r42-panel').forEach(p => { p.style.scrollMarginTop = (hd.offsetHeight + 78) + 'px'; });
+  /* R44：顶部概览横幅已删除，侧栏吸顶到 topbar 下方 12px 处并全程固定 */
+  document.documentElement.style.setProperty('--r43-nav-top', '72px');
+  $$('#view .r42-panel').forEach(p => { p.style.scrollMarginTop = '78px'; });
 };
 renderSettings = function () {
   const res = _r43OrigSettings.apply(this, arguments);
@@ -15465,11 +15497,7 @@ renderSettings = function () {
     shell.classList.add('r43-set');
     const top = shell.querySelector(':scope > .r42-set-top');
     const nav = shell.querySelector(':scope > .r42-set-grid > .r42-set-nav');
-    if (top) {
-      const hd = el('div', { class: 'r43-set-header' },
-        el('div', { class: 'r43-set-header-in' }, ...Array.from(top.childNodes)));
-      top.replaceWith(hd);
-    }
+    if (top) top.remove();   /* R44：删除顶部「设置 / 状态胶囊」横幅 */
     if (nav) {
       const side = el('div', { class: 'r43-set-side' });
       nav.replaceWith(side); side.append(nav);
