@@ -4354,6 +4354,200 @@ html.side-collapsed #sideBottom .side-fs { display: none; }
 /* 4. 跨天 / 全天色块：清除 ::before 残留的 9px 左外边距，左条纹与文字留足间距 */
 .wcal-allday-ev::before, .wcal-span::before { margin: 0 !important; }
 .wcal-allday-ev, .wcal-span { padding-left: 14px !important; }
+
+/* ===== R45：三个管理弹窗统一现代紧凑设计 ===== */
+#dlgBox.r45-mgr { width: min(700px, calc(100vw - 24px)); padding: 0 20px; }
+#dlgBox.r45-mgr.r45-cat { width: min(620px, calc(100vw - 24px)); }
+#dlgBox.r45-mgr .dlg-head {
+  position: sticky; top: 0; z-index: 8;
+  margin: 0 -20px 12px; padding: 12px 20px;
+  border-bottom: 1px solid var(--border); border-radius: 14px 14px 0 0;
+}
+#dlgBox.r45-mgr .dlg-head h2 { font-size: calc(15.5px * var(--fs)); font-weight: 700; }
+#dlgBox.r45-mgr > .view-sub {
+  margin: 0 0 10px; padding: 7px 10px; border-radius: 8px;
+  background: var(--surface-2); font-size: calc(11.5px * var(--fs)); line-height: 1.45;
+}
+#dlgBox.r45-mgr .dlg-foot {
+  position: sticky; bottom: 0; z-index: 6;
+  margin: 12px -20px 0; padding: 10px 20px;
+  justify-content: space-between; align-items: center;
+  border-radius: 0 0 14px 14px;
+}
+#dlgBox.r45-mgr .dlg-foot .btn { min-height: 34px; font-size: calc(12.5px * var(--fs)); }
+#dlgBox.r45-mgr .r45-mgr-status { font-size: calc(11.5px * var(--fs)); color: var(--text-3); }
+/* 行程类型与颜色：双列紧凑卡片 */
+#dlgBox.r45-mgr .sct-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#dlgBox.r45-mgr .sct-row { margin: 0; padding: 6px 8px; gap: 7px; border-radius: 9px; background: var(--surface-2); }
+#dlgBox.r45-mgr .sct-row input[type="color"] {
+  width: 30px; height: 30px; padding: 1px; border-radius: 6px; cursor: pointer;
+}
+#dlgBox.r45-mgr .sct-row input[type="text"] {
+  min-height: 30px; height: 30px; padding: 4px 8px;
+  font-size: calc(12.5px * var(--fs)); border-radius: 6px;
+}
+#dlgBox.r45-mgr .sct-count {
+  padding: 2px 7px; border-radius: 999px; background: var(--surface);
+  border: 1px solid var(--border); font-size: calc(10.5px * var(--fs)); white-space: nowrap;
+}
+#dlgBox.r45-mgr .sct-row .icon-btn { width: 28px; height: 28px; min-height: 28px; }
+#dlgBox.r45-mgr .sct-add { margin-top: 8px; }
+#dlgBox.r45-mgr .sct-add .btn { min-height: 32px; font-size: calc(12px * var(--fs)); }
+/* 单位管理：紧凑搜索 + 列表 + 内联新增 */
+#dlgBox.r45-mgr .om-v2 { gap: 8px; }
+#dlgBox.r45-mgr .om-v2-bar input {
+  min-height: 32px; height: 32px; font-size: calc(12.5px * var(--fs)); border-radius: 7px;
+}
+#dlgBox.r45-mgr .om-v2-list { max-height: 316px; gap: 5px; }
+#dlgBox.r45-mgr .om-v2-row { min-height: 36px; padding: 4px 8px; gap: 8px; border-radius: 8px; }
+#dlgBox.r45-mgr .om-v2-ico { width: 26px; height: 26px; border-radius: 6px; }
+#dlgBox.r45-mgr .om-v2-inp {
+  min-height: 28px; height: 28px; padding: 3px 8px; font-size: calc(12.5px * var(--fs)); border-radius: 6px;
+}
+#dlgBox.r45-mgr .om-v2-used {
+  padding: 2px 7px; border-radius: 999px; background: var(--surface-2);
+  font-size: calc(10.5px * var(--fs));
+}
+#dlgBox.r45-mgr .om-v2-row .icon-btn { width: 28px; height: 28px; min-height: 28px; }
+#dlgBox.r45-mgr .om-v2-add { padding: 8px; gap: 8px; border-radius: 9px; }
+#dlgBox.r45-mgr .om-v2-add input { min-height: 32px; height: 32px; font-size: calc(12.5px * var(--fs)); }
+#dlgBox.r45-mgr .om-v2-add .btn { min-height: 32px; font-size: calc(12px * var(--fs)); }
+#dlgBox.r45-mgr .om-v2-foot { padding: 0 2px; font-size: calc(11px * var(--fs)); }
+/* 通讯录分类管理：紧凑标签化行 */
+#dlgBox.r45-mgr .cat-row {
+  padding: 5px 8px; gap: 8px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface-2);
+}
+#dlgBox.r45-mgr .cat-row + .cat-row { margin-top: 6px; }
+#dlgBox.r45-mgr .cat-row input[type="text"] {
+  min-height: 30px; height: 30px; padding: 4px 9px; font-size: calc(12.5px * var(--fs)); border-radius: 6px;
+}
+#dlgBox.r45-mgr .cat-tag {
+  padding: 2px 8px; border-radius: 999px; background: var(--surface);
+  border: 1px solid var(--border); font-size: calc(10.5px * var(--fs));
+}
+#dlgBox.r45-mgr .cat-row .icon-btn { width: 28px; height: 28px; min-height: 28px; }
+#dlgBox.r45-mgr .cat-add { margin-top: 8px; gap: 8px; }
+#dlgBox.r45-mgr .cat-add input[type="text"] {
+  min-height: 32px; height: 32px; padding: 4px 9px; font-size: calc(12.5px * var(--fs));
+}
+#dlgBox.r45-mgr .cat-add .btn { min-height: 32px; font-size: calc(12px * var(--fs)); }
+@media (max-width: 620px) {
+  #dlgBox.r45-mgr .sct-list { grid-template-columns: 1fr; }
+}
+
+/* ===== R45：回收站全功能页面 ===== */
+#r45TrashPage {
+  position: fixed; inset: 0; z-index: 94; background: var(--bg); color: var(--text);
+  display: flex; flex-direction: column;
+}
+#r45TrashPage[hidden] { display: none; }
+#r45TrashPage .r45-tr-head {
+  flex: none; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  min-height: 60px; padding: 10px clamp(14px, 3vw, 36px);
+  background: var(--surface); border-bottom: 1px solid var(--border);
+}
+#r45TrashPage .r45-tr-title { margin: 0; font-size: calc(16px * var(--fs)); font-weight: 700; }
+#r45TrashPage .r45-tr-sub { margin: 2px 0 0; font-size: calc(11.5px * var(--fs)); color: var(--text-3); }
+#r45TrashPage .r45-tr-head-acts { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#r45TrashPage .r45-tr-pill {
+  padding: 4px 10px; border-radius: 999px; background: var(--surface-2);
+  font-size: calc(11.5px * var(--fs)); color: var(--text-2);
+}
+#r45TrashPage .r45-tr-body { flex: 1; min-height: 0; overflow: auto; padding: 18px clamp(14px, 3vw, 36px) 28px; }
+#r45TrashPage .r45-tr-inner { max-width: 1400px; margin: 0 auto; }
+#r45TrashPage .r45-tr-stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px; margin-bottom: 16px;
+}
+#r45TrashPage .r45-tr-stat {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 15px;
+}
+#r45TrashPage .r45-tr-stat span { display: block; font-size: calc(11.5px * var(--fs)); color: var(--text-3); }
+#r45TrashPage .r45-tr-stat b {
+  display: block; margin-top: 3px; font-size: calc(20px * var(--fs)); font-weight: 720;
+  font-variant-numeric: tabular-nums;
+}
+#r45TrashPage .r45-tr-stat.on { border-color: var(--accent); }
+#r45TrashPage .r45-tr-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  overflow: hidden; box-shadow: var(--shadow-1);
+}
+#r45TrashPage .r45-tr-toolbar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+}
+#r45TrashPage .r45-tr-tabs { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+#r45TrashPage .r45-tr-tab {
+  min-height: 30px; padding: 4px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2);
+  font-size: calc(12px * var(--fs));
+}
+#r45TrashPage .r45-tr-tab.on {
+  background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600;
+}
+#r45TrashPage .r45-tr-tools { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#r45TrashPage .r45-tr-search { min-height: 32px; height: 32px; width: 210px; padding: 4px 10px; font-size: calc(12px * var(--fs)); }
+#r45TrashPage .r45-tr-sort { min-height: 32px; height: 32px; padding: 4px 8px; font-size: calc(12px * var(--fs)); }
+#r45TrashPage .r45-tr-selectbar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 8px 16px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+  font-size: calc(11.5px * var(--fs)); color: var(--text-2);
+}
+#r45TrashPage .r45-tr-selectbar .btn { min-height: 28px; padding: 3px 10px; font-size: calc(11.5px * var(--fs)); }
+#r45TrashPage .r45-tr-list { display: flex; flex-direction: column; }
+#r45TrashPage .r45-tr-item { border-bottom: 1px solid var(--border); }
+#r45TrashPage .r45-tr-item:last-child { border-bottom: 0; }
+#r45TrashPage .r45-tr-row {
+  display: flex; align-items: center; gap: 12px; padding: 10px 16px; min-height: 54px;
+}
+#r45TrashPage .r45-tr-row:hover { background: var(--surface-2); }
+#r45TrashPage .r45-tr-row.sel { background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+#r45TrashPage .r45-tr-check { width: 18px; height: 18px; flex: none; cursor: pointer; accent-color: var(--accent); }
+#r45TrashPage .r45-tr-type {
+  flex: none; min-width: 58px; text-align: center; padding: 3px 9px; border-radius: 999px;
+  font-size: calc(11px * var(--fs)); font-weight: 600; background: var(--surface-2); color: var(--text-2);
+}
+#r45TrashPage .r45-tr-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+#r45TrashPage .r45-tr-name {
+  font-size: calc(13px * var(--fs)); font-weight: 600; color: var(--text);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#r45TrashPage .r45-tr-desc {
+  font-size: calc(11.5px * var(--fs)); color: var(--text-3);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#r45TrashPage .r45-tr-time {
+  flex: none; font-size: calc(11.5px * var(--fs)); color: var(--text-3); font-variant-numeric: tabular-nums;
+}
+#r45TrashPage .r45-tr-acts { flex: none; display: flex; align-items: center; gap: 6px; }
+#r45TrashPage .r45-tr-acts .btn { min-height: 30px; padding: 4px 10px; font-size: calc(11.5px * var(--fs)); }
+#r45TrashPage .r45-tr-detail {
+  padding: 10px 16px 12px 46px; background: var(--surface-2); border-top: 1px dashed var(--border);
+  font-size: calc(11.5px * var(--fs)); color: var(--text-2);
+}
+#r45TrashPage .r45-tr-dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 6px 18px; }
+#r45TrashPage .r45-tr-dl div { display: flex; gap: 6px; min-width: 0; }
+#r45TrashPage .r45-tr-dl dt { color: var(--text-3); flex: none; }
+#r45TrashPage .r45-tr-dl dd { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#r45TrashPage .r45-tr-empty {
+  padding: 56px 20px; text-align: center; color: var(--text-3);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+#r45TrashPage .r45-tr-empty b { font-size: calc(14px * var(--fs)); color: var(--text-2); }
+#r45TrashPage .r45-tr-foot {
+  flex: none; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px clamp(14px, 3vw, 36px); background: var(--surface);
+  border-top: 1px solid var(--border); box-shadow: 0 -4px 18px rgba(0,0,0,.04);
+}
+#r45TrashPage .r45-tr-foot-msg { margin-right: auto; font-size: calc(12px * var(--fs)); color: var(--text-2); }
+#r45TrashPage .r45-tr-batch[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  #r45TrashPage .r45-tr-time, #r45TrashPage .r45-tr-tools .r45-tr-sort { display: none; }
+  #r45TrashPage .r45-tr-row { gap: 8px; padding: 9px 12px; }
+  #r45TrashPage .r45-tr-detail { padding-left: 12px; }
+}
+@media print { #r45TrashPage { display: none !important; } }
 </style>
 
 </head>
@@ -15692,6 +15886,341 @@ openProjectImportPreview = function (head, raw, fname) {
 };
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && r43ImportPage && !$('#dlg')?.open) { e.preventDefault(); r43CloseImportPage(); }
+});
+
+/* ===== R45：三个管理弹窗统一现代紧凑设计（仅视觉包装，业务钩子和 id 全保留） ===== */
+const _r45OrigShowDialog = showDialog;
+showDialog = function () {
+  const res = _r45OrigShowDialog.apply(this, arguments);
+  const box = $('#dlgBox');
+  const title = $('#dlgTitle')?.textContent || '';
+  const cls = title === '行程类型与颜色' ? 'r45-sct'
+    : title === '单位管理' ? 'r45-org'
+    : title === '通讯录分类管理' ? 'r45-cat' : '';
+  if (cls) {
+    box.classList.add('r45-mgr', cls);
+    const foot = box.querySelector('.dlg-foot');
+    if (foot && !foot.querySelector('.r45-mgr-status')) {
+      const st = el('span', { class: 'r45-mgr-status' });
+      foot.prepend(st);
+      const sync = () => {
+        if (cls === 'r45-sct') {
+          const rows = $$('.sct-row', box).length;
+          const used = $$('.sct-count', box).reduce((n, x) => n + (parseInt(x.textContent, 10) || 0), 0);
+          st.textContent = rows + ' 个类型 · ' + used + ' 条行程';
+        } else if (cls === 'r45-org') {
+          const rows = $$('.om-v2-row', box).length;
+          st.textContent = '共 ' + rows + ' 个单位 · 改名自动同步联系人';
+        } else {
+          const rows = $$('.cat-row', box).length;
+          const std = $$('.cat-tag', box).filter(x => x.textContent.includes('标准')).length;
+          st.textContent = '共 ' + rows + ' 类 · 内置 ' + std + ' 类';
+        }
+      };
+      sync();
+      box.addEventListener('input', sync);
+      box.addEventListener('click', sync);
+    }
+  }
+  return res;
+};
+
+/* ===== R45：回收站全功能页面（搜索 / 类型筛选 / 排序 / 批量恢复与删除 / 详情预览） ===== */
+const R45_TRASH_LABELS = {
+  name: '名称', title: '标题', investor: '投资方', org: '单位', duty: '职务', tel: '电话', mobile: '手机',
+  email: '邮箱', category: '分类', stage: '阶段', type: '类型', date: '日期', time: '时间', status: '状态',
+  priority: '优先级', due: '截止', purpose: '用途', note: '备注', desc: '说明', created: '创建', updated: '更新',
+  pid: '所属项目', content: '内容', text: '内容', leaders: '关联领导', allDay: '全天', address: '地点'
+};
+const r45TrashState = { q: '', type: '', sort: 'new', sel: new Set(), open: new Set() };
+let r45TrashPage = null;
+const r45TrTypeName = it => it.type === 'progress' ? '进展' : (TITLES[it.type] || it.type || '其他');
+const r45TrashItems = () => Array.isArray(DB.trash) ? DB.trash : [];
+const r45TrashText = it => {
+  if (it.type === 'progress') {
+    const g = it.data?.g || {};
+    return [g.text, g.content, g.title, g.note, g.at, g.date].filter(Boolean).join(' ');
+  }
+  const d = it.data || {};
+  return [d.name, d.title, d.investor, d.org, d.duty, d.tel, d.mobile, d.category, d.note].filter(Boolean).join(' ');
+};
+const r45TrashSummary = it => {
+  if (it.type === 'progress') {
+    const d = it.data || {}, g = d.g || {};
+    const pname = (DB.projects || []).find(p => p.id === d.pid)?.name || '原项目已删除';
+    return '所属：' + pname + (g.text ? ' · ' + String(g.text).replace(/[*_#`]/g, '').slice(0, 60) : '');
+  }
+  const d = it.data || {};
+  return [d.investor && '投资方：' + d.investor, d.org && '单位：' + d.org,
+    d.duty && '职务：' + d.duty, d.category && '分类：' + d.category,
+    d.date && '日期：' + d.date, d.time && '时间：' + d.time, d.title && '标题：' + d.title]
+    .filter(Boolean).join(' · ') || '无附加摘要';
+};
+function r45TrashFiltered() {
+  const q = r45TrashState.q.trim().toLowerCase();
+  let arr = r45TrashItems().filter(it => {
+    if (r45TrashState.type && r45TrTypeName(it) !== r45TrashState.type) return false;
+    if (!q) return true;
+    return String(it.label || '').toLowerCase().includes(q) || r45TrashText(it).toLowerCase().includes(q);
+  });
+  if (r45TrashState.sort === 'old') arr = arr.slice().sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  else if (r45TrashState.sort === 'name') arr = arr.slice().sort((a, b) => String(a.label).localeCompare(String(b.label), 'zh-CN'));
+  else arr = arr.slice().sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  return arr;
+}
+function r45TrashDetailRows(it) {
+  let data = it.data || {};
+  if (it.type === 'progress') {
+    const p = (DB.projects || []).find(x => x.id === data.pid);
+    data = Object.assign({ 所属项目: p ? p.name : '原项目已删除' }, data.g || {});
+  }
+  return Object.entries(data)
+    .filter(([k, v]) => v !== '' && v != null && typeof v !== 'object' && !Array.isArray(v))
+    .slice(0, 12)
+    .map(([k, v]) => [R45_TRASH_LABELS[k] || k, String(v).slice(0, 160)]);
+}
+function r45RenderTrashList() {
+  const page = r45TrashPage;
+  if (!page) return;
+  const list = r45TrashFiltered();
+  const validIds = new Set(r45TrashItems().map(x => x.id));
+  [...r45TrashState.sel].forEach(id => { if (!validIds.has(id)) r45TrashState.sel.delete(id); });
+  const host = page.querySelector('.r45-tr-list');
+  const foot = page.querySelector('.r45-tr-foot');
+  const selBar = page.querySelector('.r45-tr-selectbar');
+  const pill = page.querySelector('.r45-tr-pill');
+  if (pill) pill.textContent = '共 ' + r45TrashItems().length + ' 项';
+  const selMsg = selBar?.querySelector('.r45-tr-selmsg');
+  if (selMsg) selMsg.textContent = '已选 ' + r45TrashState.sel.size + ' 项 / 当前显示 ' + list.length + ' 项';
+  if (!list.length) {
+    host.replaceChildren(el('div', { class: 'r45-tr-empty' },
+      ico(ICO.trash), el('b', { text: r45TrashItems().length ? '没有匹配的回收站项目' : '回收站为空' }),
+      el('span', { text: r45TrashItems().length ? '试试调整搜索词或类型筛选' : '删除的项目、联络人、任务、行程与进展会先放在这里，可随时恢复' })));
+  } else {
+    host.replaceChildren(...list.map(it => {
+      const checked = r45TrashState.sel.has(it.id);
+      const opened = r45TrashState.open.has(it.id);
+      const row = el('div', { class: 'r45-tr-row' + (checked ? ' sel' : '') },
+        el('input', { type: 'checkbox', class: 'r45-tr-check', 'aria-label': '选择：' + (it.label || '未命名'),
+          checked: checked || null, dataset: { act: 'trash-select', tid: it.id } }),
+        el('span', { class: 'r45-tr-type', text: r45TrTypeName(it) }),
+        el('div', { class: 'r45-tr-main' },
+          el('b', { class: 'r45-tr-name', text: it.label || '未命名', title: it.label || '未命名' }),
+          el('span', { class: 'r45-tr-desc', text: r45TrashSummary(it), title: r45TrashSummary(it) })),
+        el('span', { class: 'r45-tr-time', text: tstr(it.at) }),
+        el('div', { class: 'r45-tr-acts' },
+          el('button', { class: 'btn', type: 'button', text: opened ? '收起' : '详情', dataset: { act: 'trash-detail', tid: it.id } }),
+          el('button', { class: 'btn', type: 'button', text: '恢复', dataset: { act: 'trash-restore', tid: it.id } }),
+          el('button', { class: 'btn', type: 'button', text: '彻底删除', style: { color: 'var(--danger)' },
+            dataset: { act: 'trash-del', tid: it.id } })));
+      const item = el('div', { class: 'r45-tr-item' }, row);
+      if (opened) {
+        const rows = r45TrashDetailRows(it);
+        item.append(el('div', { class: 'r45-tr-detail' },
+          el('dl', { class: 'r45-tr-dl' }, ...(rows.length
+            ? rows.map(([k, v]) => el('div', {}, el('dt', { text: k + '：' }), el('dd', { text: v, title: v })))
+            : [el('div', {}, el('span', { text: '无可读字段' }))]))));
+      }
+      return item;
+    }));
+  }
+  if (foot) {
+    const msg = foot.querySelector('.r45-tr-foot-msg');
+    const batch = foot.querySelector('.r45-tr-batch');
+    const n = r45TrashState.sel.size;
+    if (msg) msg.textContent = '显示 ' + list.length + ' / 共 ' + r45TrashItems().length + ' 项' + (r45TrashState.type ? ' · 类型：' + r45TrashState.type : '') + (n ? ' · 已选 ' + n + ' 项' : '');
+    if (batch) {
+      batch.hidden = !n;
+      const bn = batch.querySelector('.r45-tr-bn');
+      if (bn) bn.textContent = String(n);
+    }
+  }
+  const tabs = page.querySelector('.r45-tr-tabs');
+  if (tabs) $$('.r45-tr-tab', tabs).forEach(b => b.classList.toggle('on', (b.dataset.value || '') === r45TrashState.type));
+  const stats = page.querySelectorAll('.r45-tr-stat');
+  stats.forEach(s => s.classList.toggle('on', (s.dataset.value || '') === r45TrashState.type));
+}
+function r45RenderTrash() {
+  const page = r45TrashPage;
+  if (!page) return;
+  const all = r45TrashItems();
+  const types = [...new Set(all.map(r45TrTypeName))];
+  const counts = { 全部: all.length };
+  types.forEach(t => { counts[t] = all.filter(x => r45TrTypeName(x) === t).length; });
+  const body = page.querySelector('.r45-tr-body');
+  body.replaceChildren(el('div', { class: 'r45-tr-inner' },
+    el('div', { class: 'r45-tr-stats' }, ...Object.entries(counts).map(([k, v]) =>
+      el('button', { class: 'r45-tr-stat' + ((r45TrashState.type || '全部') === k ? ' on' : ''),
+        type: 'button', dataset: { act: 'trash-filter', value: k === '全部' ? '' : k } },
+        el('span', { text: k }), el('b', { text: String(v) })))),
+    el('div', { class: 'r45-tr-card' },
+      el('div', { class: 'r45-tr-toolbar' },
+        el('div', { class: 'r45-tr-tabs', role: 'group', 'aria-label': '按类型筛选' },
+          ...['全部', ...types].map(t => el('button', {
+            class: 'r45-tr-tab' + ((r45TrashState.type || '全部') === t ? ' on' : ''),
+            type: 'button', dataset: { act: 'trash-filter', value: t === '全部' ? '' : t }, text: t
+          }))),
+        el('div', { class: 'r45-tr-tools' },
+          el('input', { type: 'search', class: 'r45-tr-search', placeholder: '搜索名称 / 内容',
+            'aria-label': '搜索回收站', spellcheck: 'false', value: r45TrashState.q }),
+          el('select', { class: 'r45-tr-sort', 'aria-label': '排序方式', dataset: { act: 'trash-sort' } },
+            el('option', { value: 'new', text: '最新删除', selected: r45TrashState.sort === 'new' }),
+            el('option', { value: 'old', text: '最早删除', selected: r45TrashState.sort === 'old' }),
+            el('option', { value: 'name', text: '按名称', selected: r45TrashState.sort === 'name' })))),
+      el('div', { class: 'r45-tr-selectbar' },
+        el('button', { class: 'btn', type: 'button', text: '全选当前', dataset: { act: 'trash-select-all' } }),
+        el('button', { class: 'btn', type: 'button', text: '反选', dataset: { act: 'trash-invert' } }),
+        el('button', { class: 'btn', type: 'button', text: '取消选择', dataset: { act: 'trash-clear-sel' } }),
+        el('span', { class: 'r45-tr-selmsg', text: '已选 0 项 / 当前显示 ' + r45TrashFiltered().length + ' 项' })),
+      el('div', { class: 'r45-tr-list' }))));
+  const search = page.querySelector('.r45-tr-search');
+  search.addEventListener('input', () => { r45TrashState.q = search.value; r45RenderTrashList(); });
+  page.querySelector('.r45-tr-sort').addEventListener('change', e => {
+    r45TrashState.sort = e.target.value; r45RenderTrashList();
+  });
+  r45RenderTrashList();
+}
+function r45OpenTrashPage() {
+  if ($('#dlg')?.open) closeDlg();
+  if (!r45TrashPage) {
+    const page = el('div', { id: 'r45TrashPage' },
+      el('header', { class: 'r45-tr-head' },
+        el('button', { class: 'btn', type: 'button', dataset: { act: 'trash-close' } },
+          ico(ICO.back, 'sm'), el('span', { text: '返回' })),
+        el('div', {}, el('h1', { class: 'r45-tr-title', text: '回收站' }),
+          el('p', { class: 'r45-tr-sub', text: '已删除的项目、联络人、任务、行程与进展均暂存于此，可搜索、预览并恢复' })),
+        el('div', { class: 'r45-tr-head-acts' },
+          el('span', { class: 'r45-tr-pill', text: '共 0 项' }),
+          el('button', { class: 'btn', type: 'button', dataset: { act: 'trash-refresh' } },
+            ico(ICO.refresh, 'sm'), el('span', { text: '刷新' })),
+          el('button', { class: 'btn', type: 'button', style: { color: 'var(--danger)' }, dataset: { act: 'trash-clear' } },
+            ico(ICO.trash, 'sm'), el('span', { text: '清空回收站' })))),
+      el('div', { class: 'r45-tr-body' }),
+      el('footer', { class: 'r45-tr-foot' },
+        el('span', { class: 'r45-tr-foot-msg' }),
+        el('div', { class: 'r45-tr-batch', hidden: true, style: { display: 'flex', gap: '8px', alignItems: 'center' } },
+          el('span', { class: 'r45-tr-bn', text: '0' }),
+          el('span', { text: '项已选' }),
+          el('button', { class: 'btn btn-primary', type: 'button', dataset: { act: 'trash-batch-restore' }, text: '批量恢复' }),
+          el('button', { class: 'btn', type: 'button', style: { color: 'var(--danger)' },
+            dataset: { act: 'trash-batch-del' }, text: '批量彻底删除' }))));
+    document.body.append(page);
+    r45TrashPage = page;
+  }
+  r45TrashPage.hidden = false;
+  r45RenderTrash();
+  updateTrashBadge();
+}
+function r45CloseTrashPage() {
+  if (r45TrashPage) { r45TrashPage.remove(); r45TrashPage = null; }
+  r45TrashState.sel.clear(); r45TrashState.open.clear();
+  updateTrashBadge();
+}
+/* 恢复单项：仅在归档条目有稳定 id/ts 且确已存在时判重，避免无 id 进展被误判为重复 */
+function r45RestoreOne(it) {
+  if (it.type === 'progress') {
+    const p = (DB.projects || []).find(x => x.id === it.data?.pid);
+    if (!p) return false;
+    p.progress = p.progress || [];
+    const g = it.data.g;
+    const k = g && (g.id || g.ts);
+    if (k && p.progress.some(x => String(x.id || x.ts) === String(k))) return false;
+    p.progress.unshift(g); p.updated = now();
+    return true;
+  }
+  const coll = COLL[it.type];
+  if (!coll || !it.data?.id || DB[coll].some(x => x.id === it.data.id)) return false;
+  DB[coll].unshift(it.data);
+  return true;
+}
+function r45BatchRestore(ids) {
+  const items = r45TrashItems().filter(x => ids.includes(x.id));
+  if (!items.length) return toast('请先勾选要恢复的项目');
+  return confirmAction('确定恢复选中的 ' + items.length + ' 项？', () => {
+    let ok = 0, skip = 0;
+    mutate(() => {
+      items.forEach(it => {
+        if (r45RestoreOne(it)) { DB.trash = DB.trash.filter(x => x.id !== it.id); ok++; } else skip++;
+      });
+    }, { type: '编辑', text: '批量恢复回收站 ' + ok + ' 项' });
+    r45TrashState.sel.clear();
+    r45RenderTrash();
+    render();
+    toast('已恢复 ' + ok + ' 项' + (skip ? '，' + skip + ' 项因原位置已存在或原项目已删除而跳过' : ''));
+  });
+}
+function r45BatchPurge(ids) {
+  const items = r45TrashItems().filter(x => ids.includes(x.id));
+  if (!items.length) return toast('请先勾选要彻底删除的项目');
+  return confirmAction('确定彻底删除选中的 ' + items.length + ' 项？此操作不可撤销。', () => {
+    mutate(() => { DB.trash = (DB.trash || []).filter(x => !ids.includes(x.id)); },
+      { type: '编辑', text: '批量彻底删除回收站 ' + items.length + ' 项' });
+    r45TrashState.sel.clear();
+    r45RenderTrash();
+    toast('已彻底删除 ' + items.length + ' 项');
+  });
+}
+/* 覆盖旧回收站函数：保留签名与动作码，刷新改为全屏页面 */
+openTrashDialog = r45OpenTrashPage;
+restoreTrashItem = function (tid) {
+  const it = (DB.trash || []).find(x => x.id === tid);
+  if (!it) return;
+  let done = false;
+  mutate(() => {
+    if (r45RestoreOne(it)) { DB.trash = DB.trash.filter(x => x.id !== tid); done = true; }
+  }, { type: '编辑', text: '从回收站恢复：' + it.label });
+  r45TrashState.sel.delete(tid); r45TrashState.open.delete(tid);
+  if (done) { render(); toast('已恢复：' + it.label); }
+  else toast('无法恢复：原项目已不存在或同 ID 记录已存在');
+  if (r45TrashPage) r45RenderTrash(); else updateTrashBadge();
+};
+purgeTrashItem = function (tid) {
+  return confirmAction('确定彻底删除该回收站项目？此操作不可撤销。', () => {
+    mutate(() => { DB.trash = (DB.trash || []).filter(x => x.id !== tid); }, { type: '编辑', text: '清空回收站单项' });
+    r45TrashState.sel.delete(tid); r45TrashState.open.delete(tid);
+    if (r45TrashPage) r45RenderTrash(); else updateTrashBadge();
+    toast('已彻底删除');
+  });
+};
+clearTrash = function () {
+  const n = r45TrashItems().length;
+  if (!n) return toast('回收站为空');
+  return confirmAction('确定清空回收站中的 ' + n + ' 项？此操作不可撤销。', () => {
+    mutate(() => { DB.trash = []; }, { type: '编辑', text: '清空回收站（' + n + ' 项）' });
+    r45TrashState.sel.clear(); r45TrashState.open.clear();
+    if (r45TrashPage) r45RenderTrash(); else updateTrashBadge();
+    toast('已清空回收站');
+  });
+};
+const _r45OrigHandleAct = handleAct;
+handleAct = function (n) {
+  const a = n?.dataset?.act, tid = n?.dataset?.tid;
+  if (a === 'trash-close') return r45CloseTrashPage();
+  if (a === 'trash-refresh') return r45RenderTrash();
+  if (a === 'trash-filter') { r45TrashState.type = n.dataset.value || ''; r45TrashState.sel.clear(); return r45RenderTrashList(); }
+  if (a === 'trash-select') {
+    if (n.checked) r45TrashState.sel.add(tid); else r45TrashState.sel.delete(tid);
+    return r45RenderTrashList();
+  }
+  if (a === 'trash-select-all') {
+    r45TrashFiltered().forEach(it => r45TrashState.sel.add(it.id));
+    return r45RenderTrashList();
+  }
+  if (a === 'trash-invert') {
+    r45TrashFiltered().forEach(it => r45TrashState.sel.has(it.id) ? r45TrashState.sel.delete(it.id) : r45TrashState.sel.add(it.id));
+    return r45RenderTrashList();
+  }
+  if (a === 'trash-clear-sel') { r45TrashState.sel.clear(); return r45RenderTrashList(); }
+  if (a === 'trash-detail') {
+    if (r45TrashState.open.has(tid)) r45TrashState.open.delete(tid); else r45TrashState.open.add(tid);
+    return r45RenderTrashList();
+  }
+  if (a === 'trash-batch-restore') return r45BatchRestore([...r45TrashState.sel]);
+  if (a === 'trash-batch-del') return r45BatchPurge([...r45TrashState.sel]);
+  return _r45OrigHandleAct.apply(this, arguments);
+};
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && r45TrashPage && !$('#dlg')?.open) { e.preventDefault(); r45CloseTrashPage(); }
 });
 </script>
 </body>
