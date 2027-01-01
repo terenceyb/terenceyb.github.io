@@ -5137,6 +5137,297 @@ select:focus-visible { outline: none; border-color: var(--accent);
 @media (max-width: 600px) {
   .r51-sel-opt { min-height: 42px; font-size: 15px; }
 }
+
+/* ===================== R52：进展两行 / 管理弹窗扁平 / 导入预览 / 复制电话 / 列表锁滚动 / 设置加宽 / 多条件排序 ===================== */
+/* 1. 看板卡片最近进展：超出两行截断，悬浮 title 查看全文 */
+.kan-card .k-latest { white-space: normal; }
+.kan-card .kl-txt {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  white-space: normal; overflow: hidden; word-break: break-word; text-overflow: clip;
+}
+
+/* 2. 通讯录分类管理：沿用单位管理的扁平列表（行无卡框、输入框无边框、聚焦细环） */
+#dlgBox.r45-mgr.r45-cat > .view-sub { margin: 0 0 10px; padding: 0 2px; color: var(--text-3); }
+#dlgBox.r45-mgr.r45-cat #catRows {
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px;
+  max-height: 312px; padding: 2px 2px 2px 0; overflow-y: auto;
+}
+#dlgBox.r45-mgr.r45-cat .cat-row {
+  margin: 0 !important; min-height: 38px; padding: 4px 4px 4px 8px; gap: 6px;
+  border: 0; border-radius: 8px; background: transparent; box-shadow: none;
+  transition: background .15s ease;
+}
+#dlgBox.r45-mgr.r45-cat .cat-row:hover,
+#dlgBox.r45-mgr.r45-cat .cat-row:focus-within { background: var(--surface-2); border: 0; box-shadow: none; }
+#dlgBox.r45-mgr.r45-cat .cat-row input[type="text"] {
+  min-width: 0; height: 30px; min-height: 30px; padding: 0 8px;
+  border: 0; border-radius: 7px; background: transparent; box-shadow: none;
+  font-size: calc(12.5px * var(--fs)); font-weight: 550;
+  transition: background .15s ease, box-shadow .15s ease;
+}
+#dlgBox.r45-mgr.r45-cat .cat-row input[type="text"]:hover { border: 0; background: var(--surface); }
+#dlgBox.r45-mgr.r45-cat .cat-row input[type="text"]:focus,
+#dlgBox.r45-mgr.r45-cat .cat-row input[type="text"]:focus-visible {
+  outline: none; border: 0; background: var(--surface);
+  box-shadow: 0 0 0 1px var(--accent), 0 0 0 4px var(--accent-soft);
+}
+#dlgBox.r45-mgr.r45-cat .cat-row input[type="text"]:disabled {
+  -webkit-text-fill-color: var(--text-2); opacity: 1; color: var(--text-2);
+}
+#dlgBox.r45-mgr.r45-cat .cat-row input[type="text"]:disabled:hover { background: transparent; }
+#dlgBox.r45-mgr.r45-cat .cat-tag {
+  padding: 0 2px; border: 0; border-radius: 0; background: transparent;
+  color: var(--text-3); font-size: calc(10.5px * var(--fs)); font-weight: 500; white-space: nowrap;
+}
+#dlgBox.r45-mgr.r45-cat .cat-row .icon-btn {
+  width: 30px; height: 30px; min-width: 30px; min-height: 30px;
+  border: 0; border-radius: 7px; background: transparent; color: var(--text-3);
+  box-shadow: none; opacity: .55; transition: opacity .15s ease, background .15s ease, color .15s ease;
+}
+#dlgBox.r45-mgr.r45-cat .cat-row:hover .icon-btn,
+#dlgBox.r45-mgr.r45-cat .cat-row:focus-within .icon-btn { opacity: 1; }
+#dlgBox.r45-mgr.r45-cat .cat-row .icon-btn:hover:not(:disabled) { background: var(--danger-soft); color: var(--danger); }
+#dlgBox.r45-mgr.r45-cat .cat-row .icon-btn:disabled { opacity: .22; }
+#dlgBox.r45-mgr.r45-cat .cat-add {
+  margin-top: 8px; padding: 0; gap: 8px;
+  border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+#dlgBox.r45-mgr.r45-cat .cat-add:focus-within { border: 0; box-shadow: none; }
+#dlgBox.r45-mgr.r45-cat .cat-add input[type="text"] {
+  flex: 1; min-width: 0; height: 34px; min-height: 34px; padding: 0 12px;
+  border: 0; border-radius: 9px; background: var(--surface-2); box-shadow: none;
+  font-size: calc(12.5px * var(--fs)); transition: background .15s ease, box-shadow .15s ease;
+}
+#dlgBox.r45-mgr.r45-cat .cat-add input[type="text"]:hover { border: 0; background: var(--surface-3); }
+#dlgBox.r45-mgr.r45-cat .cat-add input[type="text"]:focus,
+#dlgBox.r45-mgr.r45-cat .cat-add input[type="text"]:focus-visible {
+  outline: none; border: 0; background: var(--surface);
+  box-shadow: 0 0 0 1px var(--accent), 0 0 0 4px var(--accent-soft);
+}
+#dlgBox.r45-mgr.r45-cat .cat-add .btn {
+  flex: none; height: 34px; min-height: 34px; padding: 0 16px;
+  border: 0; border-radius: 9px; background: var(--accent); color: #fff;
+  font-size: calc(12.5px * var(--fs)); font-weight: 600;
+}
+#dlgBox.r45-mgr.r45-cat .dlg-close {
+  border: 0; border-radius: 9px; background: var(--surface-2); color: var(--text-2); box-shadow: none;
+}
+#dlgBox.r45-mgr.r45-cat .dlg-close:hover { background: var(--surface-3); color: var(--text); }
+
+/* 3. 行程类型与颜色：去卡片边框与嵌套框线，扁平无框列表 */
+#dlgBox.r45-mgr.r45-sct > .view-sub { margin: 0 0 10px; padding: 0 2px; color: var(--text-3); }
+#dlgBox.r45-mgr.r45-sct .sct-list { gap: 2px; max-height: 340px; overflow-y: auto; padding: 2px; }
+#dlgBox.r45-mgr.r45-sct .sct-row {
+  padding: 4px 4px 4px 8px; gap: 6px; border: 0; border-radius: 8px;
+  background: transparent; box-shadow: none; transition: background .15s ease;
+}
+#dlgBox.r45-mgr.r45-sct .sct-row:hover,
+#dlgBox.r45-mgr.r45-sct .sct-row:focus-within { background: var(--surface-2); border: 0; box-shadow: none; }
+#dlgBox.r45-mgr.r45-sct .sct-row input[type="color"] {
+  width: 26px; height: 26px; padding: 0; border: 0; border-radius: 7px; background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 14%, transparent); cursor: pointer;
+}
+#dlgBox.r45-mgr.r45-sct .sct-row input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+#dlgBox.r45-mgr.r45-sct .sct-row input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 7px; }
+#dlgBox.r45-mgr.r45-sct .sct-row input[type="text"] {
+  min-width: 0; height: 30px; min-height: 30px; padding: 0 8px;
+  border: 0; border-radius: 7px; background: transparent; box-shadow: none;
+  font-size: calc(12.5px * var(--fs)); font-weight: 550;
+  transition: background .15s ease, box-shadow .15s ease;
+}
+#dlgBox.r45-mgr.r45-sct .sct-row input[type="text"]:hover { border: 0; background: var(--surface); }
+#dlgBox.r45-mgr.r45-sct .sct-row input[type="text"]:focus,
+#dlgBox.r45-mgr.r45-sct .sct-row input[type="text"]:focus-visible {
+  outline: none; border: 0; background: var(--surface);
+  box-shadow: 0 0 0 1px var(--accent), 0 0 0 4px var(--accent-soft);
+}
+#dlgBox.r45-mgr.r45-sct .sct-count {
+  padding: 0 2px; border: 0; border-radius: 0; background: transparent;
+  color: var(--text-3); font-size: calc(10.5px * var(--fs)); font-weight: 500; white-space: nowrap;
+}
+#dlgBox.r45-mgr.r45-sct .sct-row .icon-btn {
+  width: 30px; height: 30px; min-width: 30px; min-height: 30px;
+  border: 0; border-radius: 7px; background: transparent; color: var(--text-3);
+  box-shadow: none; opacity: .55; transition: opacity .15s ease, background .15s ease, color .15s ease;
+}
+#dlgBox.r45-mgr.r45-sct .sct-row:hover .icon-btn,
+#dlgBox.r45-mgr.r45-sct .sct-row:focus-within .icon-btn { opacity: 1; }
+#dlgBox.r45-mgr.r45-sct .sct-row .icon-btn:hover:not(:disabled) { background: var(--danger-soft); color: var(--danger); }
+#dlgBox.r45-mgr.r45-sct .sct-row .icon-btn:disabled { opacity: .22; }
+#dlgBox.r45-mgr.r45-sct .sct-add { margin-top: 8px; }
+#dlgBox.r45-mgr.r45-sct .sct-add .btn {
+  width: 100%; height: 36px; min-height: 36px; padding: 0 14px;
+  border: 0; border-radius: 9px; background: var(--surface-2); color: var(--text-2);
+  font-size: calc(12.5px * var(--fs)); font-weight: 600; box-shadow: none;
+}
+#dlgBox.r45-mgr.r45-sct .sct-add .btn:hover { background: var(--surface-3); color: var(--text); }
+#dlgBox.r45-mgr.r45-sct .dlg-close {
+  border: 0; border-radius: 9px; background: var(--surface-2); color: var(--text-2); box-shadow: none;
+}
+#dlgBox.r45-mgr.r45-sct .dlg-close:hover { background: var(--surface-3); color: var(--text); }
+
+/* 4. 导入预览页面：表格常驻横向拖动条 + 单元格小字号 + 精致选中态与多选高亮 */
+#importPreviewPage .r43-imp-scroll { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text-3) 55%, transparent) transparent; }
+#importPreviewPage .r43-imp-scroll::-webkit-scrollbar { width: 8px; height: 0; }
+#importPreviewPage .r43-imp-scroll::-webkit-scrollbar:horizontal { display: none; }
+#importPreviewPage .r43-imp-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-3) 55%, transparent); border-radius: 4px;
+}
+#importPreviewPage .r43-imp-scroll::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+#importPreviewPage .imp-wrap { overflow: visible; }   /* 滚动统一由外层 .r43-imp-scroll 承担，供底部拖动条联动 */
+/* 桌面视口：卡片撑满剩余高度，表格内部滚动，横向拖动条始终贴在卡片底部可见 */
+@media (min-width: 761px) {
+  #importPreviewPage .r43-imp-body { overflow: hidden; display: flex; }
+  #importPreviewPage .r43-imp-inner { display: flex; flex-direction: column; min-height: 0; width: 100%; }
+  #importPreviewPage .r43-imp-stats { flex: none; }
+  #importPreviewPage .r43-imp-card { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  #importPreviewPage .r43-imp-legend { flex: none; }
+  #importPreviewPage .r43-imp-scroll { flex: 1 1 auto; min-height: 150px; max-height: none; }
+}
+#importPreviewPage .imp-hscroll {
+  flex: none; margin: 0; padding: 6px 14px 8px;
+  background: var(--surface); border-top: 1px solid var(--border);
+}
+#importPreviewPage .imp-table td { padding: 4px 6px; }
+#importPreviewPage .imp-table.r52-picking .imp-cell { user-select: none; -webkit-user-select: none; }
+#importPreviewPage .imp-map { min-height: 34px; height: 34px; font-size: calc(12.5px * var(--fs)); }
+#importPreviewPage .imp-cell {
+  height: 30px; min-height: 30px; padding: 4px 8px;
+  font-size: calc(12.5px * var(--fs)); font-weight: 500;
+  border: 1px solid transparent; border-radius: 6px;
+  background: transparent; box-shadow: none;
+  transition: background .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+@media (hover: hover) { #importPreviewPage .imp-cell:hover { background: var(--surface-2); } }
+#importPreviewPage .imp-cell:focus,
+#importPreviewPage .imp-cell:focus-visible {
+  outline: none; background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+#importPreviewPage .imp-cell.sel {
+  background: color-mix(in srgb, var(--accent) 11%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+#importPreviewPage .imp-cell.sel:focus,
+#importPreviewPage .imp-cell.sel:focus-visible {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface)); border-color: var(--accent);
+}
+@media (max-width: 760px) {
+  #importPreviewPage .imp-cell, #importPreviewPage .imp-map { font-size: 16px; }
+}
+
+/* 5. 通讯录复制电话：双号码二级选择浮层 */
+.r52-phone-pop {
+  position: fixed; z-index: 2700; width: min(264px, calc(100vw - 16px));
+  padding: 6px; border: 1px solid var(--border-strong); border-radius: 14px;
+  background: var(--surface); color: var(--text);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, .18), 0 2px 8px rgba(15, 23, 42, .08);
+}
+.r52-phone-opt {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px;
+  padding: 6px 10px; border: 0; border-radius: 9px; background: transparent; text-align: left; cursor: pointer;
+  transition: background .12s ease;
+}
+.r52-phone-opt:hover, .r52-phone-opt:focus-visible { background: var(--surface-2); outline: none; }
+.r52-phone-opt .ricon { flex: none; color: var(--accent); }
+.r52-phone-opt .r52-pk { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+.r52-phone-opt .r52-pk b { font-size: calc(10.5px * var(--fs)); font-weight: 600; color: var(--text-3); }
+.r52-phone-opt .r52-pk span { font-size: calc(13px * var(--fs)); font-weight: 600; color: var(--text);
+  font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r52-phone-opt .r52-go { flex: none; font-size: calc(11px * var(--fs)); font-weight: 600; color: var(--accent-text); }
+
+/* 6. 列表页（项目 / 通讯录）：整页高度锁定，仅表格内部滚动，避免滚动时顶栏压住筛选条 */
+.main-wrap:has(> #view > .table-wrap) { height: 100vh; height: 100dvh; overflow: hidden; }
+
+/* 7. 设置页加宽：设置中心与更多设置二级页统一放宽，内容多列化 */
+#view .r42-set.r43-set { max-width: 1500px; padding-left: 24px; padding-right: 24px; }
+#view .r42-sub { max-width: 1500px; padding-left: 24px; padding-right: 24px; }
+#view .r42-set-grid { grid-template-columns: 232px minmax(0, 1fr); gap: 28px; }
+#view .r43-set .r42-set-grid { grid-template-columns: 232px minmax(0, 1fr); gap: 28px; }
+#view .r42-main { gap: 22px; }
+#view .r42-panel-h { padding: 16px 24px 12px; }
+#view .r42-row { padding: 13px 24px; gap: 12px 28px; }
+#view .r42-profile { padding: 18px 24px; gap: 22px; }
+#view .r42-profile .pe-fields { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px 16px; }
+#view .r42-sub .r42-set-body { gap: 18px; }
+.r50-sc-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px 14px; }
+.r50-chips { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.r50-kv { grid-template-columns: 156px minmax(0, 1fr); }
+.r50-two-col { gap: 18px; }
+@media (max-width: 900px) {
+  #view .r42-set-grid, #view .r43-set .r42-set-grid { grid-template-columns: 1fr; gap: 16px; }
+  #view .r42-set.r43-set, #view .r42-sub { padding-left: 14px; padding-right: 14px; }
+}
+@media (max-width: 600px) {
+  #view .r42-panel-h { padding: 14px 16px 10px; }
+  #view .r42-row { padding: 12px 16px; }
+  #view .r42-profile { padding: 14px 16px; }
+}
+
+/* 8. 多条件排序：排序栏多条件入口 + 排序设置弹窗 */
+.proj-sort-bar .psort-more {
+  display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 9px;
+  border: 0; border-radius: 7px; background: transparent; color: var(--text-2);
+  font-size: calc(11.5px * var(--fs)); font-weight: 600; white-space: nowrap;
+  transition: background .15s ease, color .15s ease;
+}
+.proj-sort-bar .psort-more:hover { background: var(--surface-2); color: var(--text); }
+.proj-sort-bar .psort-more .ricon { color: var(--text-3); }
+.proj-sort-bar .psort-more.on { background: var(--accent-soft); color: var(--accent-text); }
+.proj-sort-bar .psort-more.on .ricon { color: var(--accent-text); }
+.proj-sort-bar .psort-more .n {
+  display: inline-grid; place-items: center; min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: 999px; background: var(--accent); color: #fff; font-size: 10px; font-weight: 700;
+  line-height: 1;
+}
+.proj-sort-bar .psort-more.on .n { background: var(--accent); color: #fff; }
+@media (max-width: 600px) {
+  .proj-sort-bar .psort-more .lbl { display: none; }
+}
+.r52-sort-dialog { width: 100%; }
+.r52-sort-rows { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 10px; }
+.r52-sort-row {
+  display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 30px 30px 30px; align-items: center; gap: 6px;
+  padding: 6px 8px; border-radius: 10px; background: var(--surface-2);
+}
+.r52-sort-row .r52-no {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 999px;
+  background: var(--surface); color: var(--text-2); font-size: calc(11px * var(--fs)); font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.r52-sort-row select {
+  min-width: 0; width: 100%; height: 34px; min-height: 34px; padding: 0 26px 0 10px;
+  border: 1px solid transparent; border-radius: 8px; background-color: var(--surface);
+  font-size: calc(12.5px * var(--fs)); font-weight: 600; color: var(--text); cursor: pointer;
+}
+.r52-sort-row .r52-dir {
+  display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 10px;
+  border: 0; border-radius: 8px; background: var(--surface); color: var(--text-2);
+  font-size: calc(12px * var(--fs)); font-weight: 600; white-space: nowrap; cursor: pointer;
+}
+.r52-sort-row .r52-dir:hover { background: var(--surface-3); color: var(--text); }
+.r52-sort-row .r52-dir .ricon { color: var(--accent-text); }
+.r52-sort-row .icon-btn {
+  width: 30px; height: 30px; min-width: 30px; min-height: 30px; border: 0; border-radius: 7px;
+  background: transparent; color: var(--text-3); box-shadow: none;
+}
+.r52-sort-row .icon-btn:hover:not(:disabled) { background: var(--surface); color: var(--text); }
+.r52-sort-row .icon-btn.del:hover:not(:disabled) { background: var(--danger-soft); color: var(--danger); }
+.r52-sort-row .icon-btn:disabled { opacity: .28; }
+.r52-sort-add {
+  display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 38px;
+  border: 0; border-radius: 10px; background: var(--surface-2); color: var(--text-2);
+  font-size: calc(12.5px * var(--fs)); font-weight: 600; transition: background .15s ease, color .15s ease;
+}
+.r52-sort-add:hover:not(:disabled) { background: var(--surface-3); color: var(--text); }
+.r52-sort-add:disabled { opacity: .45; cursor: not-allowed; }
+.r52-sort-empty {
+  display: grid; place-items: center; gap: 4px; padding: 22px 12px; margin-bottom: 10px;
+  border-radius: 10px; background: var(--surface-2); color: var(--text-3);
+  font-size: calc(12px * var(--fs)); text-align: center;
+}
 </style>
 
 </head>
@@ -5434,7 +5725,7 @@ let calCursor = new Date();
 /* 5.1 页面滚动记忆：视图上下文变化时进入新页面回到顶部，返回时恢复之前位置 */
 let viewCtx = '', scrollMem = {};
 /* 1.1 项目列表：高级筛选条件 + 排序状态（跨渲染保留） */
-const projView = { conds: [], sort: { k: '', dir: 'asc' } };
+const projView = { conds: [], sort: { k: '', dir: 'asc', list: [] } };
 
 const ROW_DENSITIES = [['compact', '紧凑', 36], ['normal', '标准', 42], ['roomy', '宽松', 50], ['touch', '触控', 56]];
 const rowDensity = () => { const v = pref(KEYS.rowDensity, 'normal'); return ROW_DENSITIES.some(x => x[0] === v) ? v : 'normal'; };
@@ -7583,7 +7874,8 @@ function kanbanCard(p) {
         el('span', { text: '3+3+5 · ' + p.ind335 })) : null),
     cells.length ? el('div', { class: 'k-grid' }, ...cells.map(d => cell(d.ic, d.l, d.get(p)))) : null,
     latest ? el('div', { class: 'k-latest' },
-      el('div', { class: 'kl-txt', text: latest.slice(0, 120) })) : null,
+      el('div', { class: 'kl-txt', text: latest, title: latest,
+        'aria-label': '最新进展：' + latest })) : null,
     el('div', { class: 'k-foot' },
       el('span', { class: 'k-time' }, ico(ICO.time, 'sm'), el('span', { text: '更新 ' + dstr(p.updated || p.created || now()) })),
       el('div', { class: 'k-acts' },
@@ -7602,6 +7894,66 @@ function contactAct(icon, label, act, value, emptyTip) {
   const b = tAct(icon, label, act, null, { value });
   if (!value) { b.disabled = true; b.dataset.tip = emptyTip || ('无' + String(label).replace(/^复制/, '') + '可复制'); }
   return b;
+}
+/* R52：联系人同时有联系电话与手机时，点击弹出二级选择分别复制；只有一个则直接复制该号码 */
+function contactPhoneAct(c) {
+  const tel = String(c.tel || '').trim(), mob = String(c.mobile || '').trim();
+  if (tel && mob) return tAct(ICO.phone, '复制电话', 'contact-copy-phone', c.id, { tip: '复制电话（选择联系电话或手机）' });
+  return contactAct(ICO.phone, '复制电话', 'copy', tel || mob, '无电话可复制');
+}
+let r52PhonePop = null;
+function closeContactPhonePop() {
+  if (!r52PhonePop) return;
+  const p = r52PhonePop; r52PhonePop = null;
+  p.el.remove();
+  document.removeEventListener('keydown', p.onKey, true);
+  document.removeEventListener('pointerdown', p.onDown, true);
+  window.removeEventListener('resize', p.onClose, true);
+  window.removeEventListener('scroll', p.onClose, true);
+}
+function openContactPhonePop(anchor, c) {
+  closeContactPhonePop();
+  const tel = String(c.tel || '').trim(), mob = String(c.mobile || '').trim();
+  const rows = [];
+  const addOpt = (ic, label, val) => {
+    const b = el('button', { class: 'r52-phone-opt', type: 'button', role: 'menuitem',
+      'aria-label': '复制' + label + ' ' + val },
+      ico(ic, 'sm'),
+      el('span', { class: 'r52-pk' }, el('b', { text: label }), el('span', { text: val })),
+      el('span', { class: 'r52-go', text: '复制' }));
+    b.addEventListener('click', async () => {
+      closeContactPhonePop();
+      const ok = await copyTextSafe(val);
+      if (ok) { inlineOk(anchor); toast('已复制' + label + '：' + val); }
+      else toast('复制失败，请手动选择号码');
+    });
+    rows.push(b);
+  };
+  if (tel) addOpt(ICO.phone, '联系电话', tel);
+  if (mob) addOpt(ICO.phone, '手机', mob);
+  const pop = el('div', { class: 'r52-phone-pop', role: 'menu', 'aria-label': '选择要复制的号码：' + (c.name || '联络人') }, ...rows);
+  document.body.append(pop);
+  const onClose = () => closeContactPhonePop();
+  const onKey = e => {
+    if (e.key !== 'Escape') return;
+    e.preventDefault(); e.stopPropagation(); closeContactPhonePop();
+    if (anchor.isConnected) { try { anchor.focus(); } catch (err) {} }
+  };
+  const onDown = e => { if (!pop.contains(e.target)) closeContactPhonePop(); };
+  const r = anchor.getBoundingClientRect();
+  const pw = pop.offsetWidth, ph = pop.offsetHeight, vw = innerWidth, vh = innerHeight;
+  const left = Math.max(8, Math.min(r.right - pw, vw - pw - 8));
+  let top = r.bottom + 6;
+  if (top + ph > vh - 8) top = Math.max(8, r.top - ph - 6);
+  pop.style.left = Math.round(left) + 'px'; pop.style.top = Math.round(top) + 'px';
+  r52PhonePop = { el: pop, onKey, onDown, onClose };
+  document.addEventListener('keydown', onKey, true);
+  window.addEventListener('resize', onClose, true);
+  window.addEventListener('scroll', onClose, true);
+  setTimeout(() => {
+    if (r52PhonePop && r52PhonePop.el === pop) document.addEventListener('pointerdown', onDown, true);
+  }, 0);
+  if (rows[0]) { try { rows[0].focus({ preventScroll: true }); } catch (err) {} }
 }
 /* 列表下方常驻横向滚动条：自绘轨道与滑块，始终显示（内容未溢出时滑块占满且不可拖） */
 function hScrollBar(wrap) {
@@ -8119,21 +8471,150 @@ function matchProjCond(p, c) {
   }
   return true;
 }
+/* R52：多条件排序（按条件顺序依次比较，最多 4 个条件；空值始终排在末尾） */
+const PROJ_SORT_MAX = 4, CONTACT_SORT_MAX = 4;
+function normProjSortList(list) {
+  const out = [], seen = new Set();
+  (list || []).forEach(it => {
+    if (!it || !it.k || seen.has(it.k)) return;
+    if (!PROJECT_FILTER_FIELDS.some(f => f.k === it.k)) return;
+    seen.add(it.k); out.push({ k: it.k, dir: it.dir === 'desc' ? 'desc' : 'asc' });
+  });
+  return out.slice(0, PROJ_SORT_MAX);
+}
+function getProjSortList() {
+  const l = projView.sort.list;
+  if (Array.isArray(l) && l.length) return normProjSortList(l);
+  return projView.sort.k ? normProjSortList([{ k: projView.sort.k, dir: projView.sort.dir }]) : [];
+}
+function setProjSortList(list) {
+  const clean = normProjSortList(list);
+  projView.sort.list = clean;
+  projView.sort.k = clean[0] ? clean[0].k : '';
+  projView.sort.dir = clean[0] ? clean[0].dir : 'asc';
+}
+function normContactSortList(list) {
+  const out = [], seen = new Set();
+  (list || []).forEach(it => {
+    if (!it || !it.k || seen.has(it.k)) return;
+    if (!CONTACT_SORTS.some(([k]) => k === it.k)) return;
+    seen.add(it.k); out.push({ k: it.k, dir: it.dir === 'desc' ? 'desc' : 'asc' });
+  });
+  return out.slice(0, CONTACT_SORT_MAX);
+}
+function getContactSortList() {
+  const l = filters.csortList;
+  if (Array.isArray(l) && l.length) return normContactSortList(l);
+  return normContactSortList([{ k: filters.csort || 'name', dir: filters.cdir || 'asc' }]);
+}
+function setContactSortList(list) {
+  const clean = normContactSortList(list);
+  filters.csortList = clean;
+  filters.csort = clean[0] ? clean[0].k : 'name';
+  filters.cdir = clean[0] ? clean[0].dir : 'asc';
+}
+/* 排序栏「多条件」入口按钮 */
+function sortMoreBtn(act, n) {
+  return el('button', { class: 'psort-more' + (n > 1 ? ' on' : ''), type: 'button', dataset: { act },
+    'aria-label': '多条件排序设置' + (n > 1 ? '（当前 ' + n + ' 个条件）' : ''), title: '多条件排序 / 恢复默认排序' },
+    ico(ICO.sort, 'sm'), el('span', { class: 'lbl', text: '多条件' }),
+    n > 1 ? el('span', { class: 'n', text: String(n) }) : null);
+}
+/* 排序设置弹窗：增删 / 排序条件、切换升降序、恢复默认 */
+function openSortDialog(kind) {
+  const isProj = kind === 'proj';
+  const fields = isProj
+    ? PROJECT_FILTER_FIELDS.map(f => ({ k: f.k, l: f.l }))
+    : CONTACT_SORTS.map(([k, l]) => ({ k, l }));
+  const save = list => isProj ? setProjSortList(list) : setContactSortList(list);
+  const max = isProj ? PROJ_SORT_MAX : CONTACT_SORT_MAX;
+  let list = (isProj ? getProjSortList() : getContactSortList()).map(c => Object.assign({}, c));
+  const rows = el('div', { class: 'r52-sort-rows' });
+  const addBtn = el('button', { class: 'r52-sort-add', type: 'button' }, ico(ICO.add, 'sm'), el('span', { text: '添加排序条件' }));
+  const draw = () => {
+    if (!list.length) {
+      rows.replaceChildren(el('div', { class: 'r52-sort-empty' },
+        el('span', { text: '当前为默认排序，未设置排序条件' }),
+        el('small', { text: isProj ? '默认顺序即项目的原始排列；添加条件后按顺序依次比较'
+          : '默认按姓名升序；添加条件后按顺序依次比较' })));
+    } else {
+      rows.replaceChildren(...list.map((c, i) => {
+        const sel = el('select', { 'aria-label': '第 ' + (i + 1) + ' 个排序条件的字段' },
+          ...fields.map(f => el('option', { value: f.k, text: f.l, selected: f.k === c.k })));
+        sel.addEventListener('change', () => { list[i].k = sel.value; draw(); });
+        const dirBtn = el('button', { class: 'r52-dir', type: 'button',
+          'aria-label': (c.dir === 'desc' ? '降序' : '升序') + '，点击切换',
+          title: c.dir === 'desc' ? '降序（点击切换升序）' : '升序（点击切换降序）' },
+          ico(c.dir === 'desc' ? ICO.down : ICO.up, 'sm'), el('span', { text: c.dir === 'desc' ? '降序' : '升序' }));
+        dirBtn.addEventListener('click', () => { list[i].dir = c.dir === 'desc' ? 'asc' : 'desc'; draw(); });
+        const up = el('button', { class: 'icon-btn', type: 'button', 'aria-label': '上移该排序条件', title: '上移',
+          disabled: i === 0 || null }, ico(ICO.up, 'sm'));
+        up.addEventListener('click', () => { const t = list[i - 1]; list[i - 1] = list[i]; list[i] = t; draw(); });
+        const down = el('button', { class: 'icon-btn', type: 'button', 'aria-label': '下移该排序条件', title: '下移',
+          disabled: i === list.length - 1 || null }, ico(ICO.down, 'sm'));
+        down.addEventListener('click', () => { const t = list[i + 1]; list[i + 1] = list[i]; list[i] = t; draw(); });
+        const del = el('button', { class: 'icon-btn del', type: 'button', 'aria-label': '移除该排序条件', title: '移除' }, ico(ICO.trash, 'sm'));
+        del.addEventListener('click', () => { list.splice(i, 1); draw(); });
+        return el('div', { class: 'r52-sort-row' }, el('span', { class: 'r52-no', text: String(i + 1) }),
+          sel, dirBtn, up, down, del);
+      }));
+    }
+    addBtn.disabled = list.length >= max || null;
+    const lbl = addBtn.querySelector('span'); if (lbl) lbl.textContent = list.length >= max ? '最多 ' + max + ' 个排序条件' : '添加排序条件';
+  };
+  addBtn.addEventListener('click', () => {
+    if (list.length >= max) return;
+    const used = new Set(list.map(c => c.k));
+    const nf = fields.find(f => !used.has(f.k)) || fields[0];
+    list.push({ k: nf.k, dir: 'asc' }); draw();
+  });
+  draw();
+  const resetBtn = el('button', { class: 'btn', type: 'button', text: '恢复默认排序', style: { marginRight: 'auto' } });
+  const form = el('form', { novalidate: true },
+    el('p', { class: 'view-sub', style: { marginBottom: '10px' },
+      text: '按列表从上到下依次比较：前一个条件相同时再比较下一个，空值始终排在末尾。' }),
+    rows, addBtn,
+    el('div', { class: 'dlg-foot' }, resetBtn,
+      el('button', { class: 'btn', type: 'button', text: '取消', onclick: closeDlg }),
+      el('button', { class: 'btn btn-primary', type: 'submit', text: '应用排序' })));
+  resetBtn.addEventListener('click', () => {
+    save([]);
+    if (isProj) pageIndex = 0; else cPage = 0;
+    closeDlg(); render(); toast('已恢复默认排序');
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const seen = new Set(), clean = [];
+    list.forEach(c => { if (c.k && !seen.has(c.k)) { seen.add(c.k); clean.push(c); } });
+    save(clean);
+    if (isProj) pageIndex = 0; else cPage = 0;
+    closeDlg(); render();
+    toast(clean.length ? '已应用 ' + clean.length + ' 个排序条件' : '已恢复默认排序');
+  });
+  showDialog([
+    el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: (isProj ? '项目' : '通讯录') + '排序设置' }),
+      el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
+    form]);
+}
 function sortProjectList(list) {
-  const k = projView.sort.k;
-  if (!k) return list;
-  const f = projFieldDef(k), dir = projView.sort.dir === 'desc' ? -1 : 1;
-  const weight = p => projFieldValue(p, k);
+  const conds = getProjSortList();
+  if (!conds.length) return list;
+  const meta = conds.map(c => ({ k: c.k, dir: c.dir === 'desc' ? -1 : 1, f: projFieldDef(c.k) }));
   return list.slice().sort((a, b) => {
-    const x = weight(a), y = weight(b);
-    const ex = x === '' || x == null, ey = y === '' || y == null;
-    if (ex && ey) return 0;
-    if (ex) return 1;                       // 空值始终排在末尾
-    if (ey) return -1;
-    if (f && f.t === 'num') return (Number(x) - Number(y)) * dir;
-    if (f && f.t === 'bool') return ((x === '是' ? 1 : 0) - (y === '是' ? 1 : 0)) * dir;
-    if (f && f.t === 'date') return String(x).localeCompare(String(y)) * dir;
-    return String(x).localeCompare(String(y), 'zh-CN', { numeric: true }) * dir;
+    for (const c of meta) {
+      const x = projFieldValue(a, c.k), y = projFieldValue(b, c.k);
+      const ex = x === '' || x == null, ey = y === '' || y == null;
+      if (ex && ey) continue;
+      if (ex) return 1;                       // 空值始终排在末尾
+      if (ey) return -1;
+      let r;
+      if (c.f && c.f.t === 'num') r = Number(x) - Number(y);
+      else if (c.f && c.f.t === 'bool') r = (x === '是' ? 1 : 0) - (y === '是' ? 1 : 0);
+      else if (c.f && c.f.t === 'date') r = String(x).localeCompare(String(y));
+      else r = String(x).localeCompare(String(y), 'zh-CN', { numeric: true });
+      if (r) return r * c.dir;
+    }
+    return 0;
   });
 }
 /* 列表口径：视图与 Excel 导出共用，保证导出内容 = 当前筛选结果 */
@@ -8152,16 +8633,19 @@ function projTools() {
       el('button', { class: 'pf-chip-x', type: 'button', 'aria-label': '移除筛选条件：' + f.l,
         dataset: { act: 'proj-cond-del', value: String(i) } }, ico(ICO.close, 'sm')));
   }).filter(Boolean);
+  const plist = getProjSortList();
+  const p0 = plist[0] || { k: '', dir: 'asc' };
   const sortBar = el('div', { class: 'proj-sort-bar', role: 'group', 'aria-label': '项目排序' },
     el('span', { class: 'psort-lab' }, ico(ICO.sort, 'sm'), el('span', { text: '排序' })),
     el('select', { id: 'projSortSel', 'aria-label': '排序字段' },
-      el('option', { value: '', text: '默认顺序', selected: !projView.sort.k }),
-      ...PROJECT_FILTER_FIELDS.map(f => el('option', { value: f.k, text: f.l, selected: projView.sort.k === f.k }))),
+      el('option', { value: '', text: '默认顺序', selected: !p0.k }),
+      ...PROJECT_FILTER_FIELDS.map(f => el('option', { value: f.k, text: f.l, selected: p0.k === f.k }))),
     el('button', { class: 'psort-dir', type: 'button', dataset: { act: 'proj-sort-dir' },
-      'aria-label': projView.sort.dir === 'desc' ? '降序，点击切换升序' : '升序，点击切换降序',
-      title: projView.sort.dir === 'desc' ? '降序（点击切换）' : '升序（点击切换）',
-      disabled: !projView.sort.k || null },
-      ico(projView.sort.dir === 'desc' ? ICO.down : ICO.up, 'sm')));
+      'aria-label': p0.dir === 'desc' ? '降序，点击切换升序' : '升序，点击切换降序',
+      title: p0.dir === 'desc' ? '降序（点击切换）' : '升序（点击切换）',
+      disabled: !p0.k || null },
+      ico(p0.dir === 'desc' ? ICO.down : ICO.up, 'sm')),
+    sortMoreBtn('proj-sort-multi', plist.length));
   return el('div', { class: 'proj-tools' },
     el('div', { class: 'pt-left' },
       btn(ICO.filter, n ? '筛选（' + n + '）' : '高级筛选', n ? 'btn-primary' : '', 'proj-filter'),
@@ -8782,18 +9266,22 @@ const contactFiltered = () => {
   const list = DB.contacts.filter(c => (!filters.category || c.category === filters.category) &&
     (!filters.q || CONTACT_FIELDS.map(([k]) => c[k]).join(' ').toLowerCase().includes(filters.q.toLowerCase())) &&
     contactConds.every(cond => matchContactCond(c, cond)));
-  const k = contactSortKey(), dir = contactSortDir() === 'desc' ? -1 : 1;
+  const conds = getContactSortList().map(c => ({ k: c.k, dir: c.dir === 'desc' ? -1 : 1 }));
   return list.slice().sort((a, b) => {
-    if (k === 'lastContact') {
-      const x = Number(a.lastContact) || 0, y = Number(b.lastContact) || 0;
-      if (x === y) return 0;
-      return (x - y) * dir;
+    for (const c of conds) {
+      if (c.k === 'lastContact') {
+        const x = Number(a.lastContact) || 0, y = Number(b.lastContact) || 0;
+        if (x === y) continue;
+        return (x - y) * c.dir;
+      }
+      const x = String(a[c.k] || ''), y = String(b[c.k] || '');
+      if (!x && !y) continue;
+      if (!x) return 1;                     // 空值始终排在末尾
+      if (!y) return -1;
+      const r = x.localeCompare(y, 'zh-CN', { numeric: true });
+      if (r) return r * c.dir;
     }
-    const x = String(a[k] || ''), y = String(b[k] || '');
-    if (!x && !y) return 0;
-    if (!x) return 1;
-    if (!y) return -1;
-    return x.localeCompare(y, 'zh-CN', { numeric: true }) * dir;
+    return 0;
   });
 };
 
@@ -10958,7 +11446,7 @@ function renderContactTable(list) {
       el('td', { class: 't-acts' },
         el('div', { class: 't-acts-grid three' },
           contactAct(ICO.mail, '复制邮箱', 'copy', c.email || '', '无邮箱可复制'),
-          contactAct(ICO.phone, '复制电话', 'copy', c.tel || c.mobile || '', '无电话可复制'),
+          contactPhoneAct(c),
           tAct(ICO.edit, '编辑', 'edit-item', c.id, { type: 'contact' }))));
   });
   return el('div', { class: 'table-wrap' }, el('table', { class: 'ptable contact-table' },
@@ -11209,6 +11697,8 @@ function openCatManage() {
   ]);
 }
 function renderContacts() {
+  const clist = getContactSortList();
+  const c0 = clist[0] || { k: 'name', dir: 'asc' };
   const head = viewBar([
     el('input', { type: 'search', placeholder: '搜索姓名 / 单位 / 职务', 'aria-label': '搜索联络人',
       spellcheck: 'false', autocomplete: 'off', dataset: { filter: 'q' } }),
@@ -11216,13 +11706,14 @@ function renderContacts() {
     el('div', { class: 'proj-sort-bar', role: 'group', 'aria-label': '通讯录排序' },
       el('span', { class: 'psort-lab' }, ico(ICO.sort, 'sm'), el('span', { text: '排序' })),
       el('select', { id: 'contactSortSel', 'aria-label': '排序字段' },
-        el('option', { value: 'name', text: '姓名', selected: (!filters.csort || filters.csort === 'name') }),
+        el('option', { value: 'name', text: '姓名', selected: c0.k === 'name' }),
         ...CONTACT_SORTS.filter(([k]) => k !== 'name').map(([k, l]) =>
-          el('option', { value: k, text: l, selected: filters.csort === k }))),
+          el('option', { value: k, text: l, selected: c0.k === k }))),
       el('button', { class: 'psort-dir', type: 'button', dataset: { act: 'contact-sort-dir' },
-        'aria-label': contactSortDir() === 'desc' ? '降序，点击切换升序' : '升序，点击切换降序',
-        title: contactSortDir() === 'desc' ? '降序（点击切换）' : '升序（点击切换）' },
-        ico(contactSortDir() === 'desc' ? ICO.down : ICO.up, 'sm')))
+        'aria-label': c0.dir === 'desc' ? '降序，点击切换升序' : '升序，点击切换降序',
+        title: c0.dir === 'desc' ? '降序（点击切换）' : '升序（点击切换）' },
+        ico(c0.dir === 'desc' ? ICO.down : ICO.up, 'sm')),
+      sortMoreBtn('contact-sort-multi', clist.length))
   ], [contactActionBtn()]);
   if (!DB.contacts.length) return [head,
     emptyState(ICO.contacts, '通讯录为空', '点击右上角「新建联络人」或「批量上传通讯录」，也可加载示例数据', demoActions())];
@@ -12327,18 +12818,23 @@ async function handleAct(n) {
     case 'side-expand': if (!isMobile() && document.documentElement.classList.contains('side-collapsed')) toggleSide(); return;
     case 'col-pick': return openColPick();
     case 'proj-filter': return openProjectFilter();
-    case 'proj-head-sort':
-      if (projView.sort.k === v) {
-        if (projView.sort.dir === 'asc') projView.sort.dir = 'desc';
-        else { projView.sort.k = ''; projView.sort.dir = 'asc'; }   // 第三态：恢复默认
-      } else { projView.sort.k = v; projView.sort.dir = 'asc'; }
+    case 'proj-head-sort': {
+      const cur = getProjSortList();
+      const only = cur.length === 1 && cur[0].k === v ? cur[0] : null;
+      if (only) {
+        if (only.dir === 'asc') setProjSortList([{ k: v, dir: 'desc' }]);
+        else setProjSortList([]);                 // 第三态：恢复默认
+      } else setProjSortList([{ k: v, dir: 'asc' }]);
       pageIndex = 0; return render();
+    }
     case 'proj-head-filter': return openColFilter(v);
     case 'proj-calc': return openProjectCalc();
-    case 'proj-sort-dir':
-      if (!projView.sort.k) return;
-      projView.sort.dir = projView.sort.dir === 'desc' ? 'asc' : 'desc';
-      return render();
+    case 'proj-sort-multi': return openSortDialog('proj');
+    case 'proj-sort-dir': {
+      const cur = getProjSortList(); if (!cur.length) return;
+      cur[0].dir = cur[0].dir === 'desc' ? 'asc' : 'desc';
+      setProjSortList(cur); return render();
+    }
     case 'proj-cond-del': {
       projView.conds.splice(Number(v), 1); pageIndex = 0; render();
       return toast(projView.conds.length ? '已移除筛选条件' : '已清空筛选条件');
@@ -12377,16 +12873,22 @@ async function handleAct(n) {
     case 'proj-print': return printDetail(id);
     case 'stage-change': return openStageChange(id, n);
     case 'contacts-import': return openContactsImport();
-    case 'contact-sort-dir':
-      filters.cdir = contactSortDir() === 'desc' ? 'asc' : 'desc';
-      return render();
+    case 'contact-sort-multi': return openSortDialog('contact');
+    case 'contact-sort-dir': {
+      const cur = getContactSortList();
+      cur[0].dir = cur[0].dir === 'desc' ? 'asc' : 'desc';
+      setContactSortList(cur); return render();
+    }
     case 'contact-head-filter': return openContactColFilter(v);
-    case 'contact-col-sort':
-      if (filters.csort === v) {
-        if (contactSortDir() === 'asc') filters.cdir = 'desc';
-        else { filters.csort = ''; filters.cdir = 'asc'; }   // 第三态：恢复默认
-      } else { filters.csort = v; filters.cdir = 'asc'; }
-      return render();
+    case 'contact-col-sort': {
+      const cur = getContactSortList();
+      const only = cur.length === 1 && cur[0].k === v ? cur[0] : null;
+      if (only) {
+        if (only.dir === 'asc') setContactSortList([{ k: v, dir: 'desc' }]);
+        else setContactSortList([]);              // 第三态：恢复默认（姓名升序）
+      } else setContactSortList([{ k: v, dir: 'asc' }]);
+      cPage = 0; return render();
+    }
     case 'set-filter':
       filters[n.dataset.key] = v || '';
       return render();
@@ -12542,9 +13044,18 @@ async function handleAct(n) {
     }
     case 'copy': {
       (async () => {
-        try { await navigator.clipboard.writeText(v); inlineOk(n); }
-        catch (e) { toast('复制失败，请手动选择号码'); }
+        const ok = await copyTextSafe(v);
+        if (ok) {
+          inlineOk(n);
+          const what = String(n.dataset.tip || '内容').replace(/^复制/, '');
+          toast('已复制' + what + (v ? '：' + v : ''));
+        } else toast('复制失败，请手动选择内容');
       })(); return;
+    }
+    case 'contact-copy-phone': {
+      const c = (DB.contacts || []).find(x => x.id === id);
+      if (c) openContactPhonePop(n, c);
+      return;
     }
     case 'cal-kind': filters.calKind = v || 'all'; return render();
     case 'cal-type': filters.type = (v && filters.type === v) ? '' : (v || ''); return render();
@@ -12633,12 +13144,28 @@ function bindEvents() {
   });
   document.addEventListener('change', e => {
     if (e.target.id === 'projSortSel') {
-      projView.sort.k = e.target.value;
-      if (!projView.sort.k) projView.sort.dir = 'asc';
+      const v = e.target.value;
+      const explicit = Array.isArray(projView.sort.list) && projView.sort.list.length;
+      if (!v) setProjSortList([]);
+      else if (!explicit) setProjSortList([{ k: v, dir: 'asc' }]);
+      else {
+        const cur = getProjSortList();
+        const same = cur[0] && cur[0].k === v;
+        setProjSortList([{ k: v, dir: same ? cur[0].dir : 'asc' }, ...cur.filter(c => c.k !== v)]);
+      }
       pageIndex = 0; render(); return;
     }
     if (e.target.id === 'contactSortSel') {
-      filters.csort = e.target.value; render(); return;
+      const v = e.target.value;
+      const explicit = Array.isArray(filters.csortList) && filters.csortList.length;
+      if (!v) setContactSortList([]);
+      else if (!explicit) setContactSortList([{ k: v, dir: 'asc' }]);
+      else {
+        const cur = getContactSortList();
+        const same = cur[0] && cur[0].k === v;
+        setContactSortList([{ k: v, dir: same ? cur[0].dir : 'asc' }, ...cur.filter(c => c.k !== v)]);
+      }
+      cPage = 0; render(); return;
     }
     const k = e.target.dataset && e.target.dataset.filter;
     if (k) { filters[k] = e.target.value; pageIndex = 0; cPage = 0; renderKeepFocus(); }
@@ -16406,16 +16933,43 @@ const r43OpenImportPage = cfg => {
       class: 'imp-cell', type: 'text', value: cells[i] || '',
       'aria-label': '第 ' + (i + 1) + ' 列', spellcheck: 'false' }))),
       el('td', {}, el('button', { class: 'imp-rm', type: 'button', text: '删除',
-        'aria-label': '删除该行', onclick: () => { tr.remove(); if (ctx) ctx.check(); } })));
+        'aria-label': '删除该行', onclick: () => { tr.remove(); r52Clear(); if (ctx) ctx.check(); } })));
     tbody.append(tr);
   });
   tbl.append(thead, tbody);
+  /* R52：单元格多选（单击 / Shift 连选 / Ctrl 加选 / 拖拽矩形框选），Delete 批量清空所选内容 */
+  let r52Anchor = null, r52Down = null, r52Dragging = false, r52JustDragged = false, r52Sel = new Set();
+  const r52Pos = inp => {
+    const tr = inp.closest('tr');
+    if (!tr || tr.parentElement !== tbody) return null;
+    return { r: Array.prototype.indexOf.call(tbody.rows, tr),
+      c: Array.prototype.indexOf.call(tr.querySelectorAll('.imp-cell'), inp) };
+  };
+  const r52Key = p => p.r + ':' + p.c;
+  const r52Paint = () => {
+    $$('.imp-cell.sel', tbody).forEach(x => x.classList.remove('sel'));
+    r52Sel.forEach(k => {
+      const rc = k.split(':'), tr = tbody.rows[Number(rc[0])];
+      const inp = tr && tr.querySelectorAll('.imp-cell')[Number(rc[1])];
+      if (inp) inp.classList.add('sel');
+    });
+  };
+  const r52Rect = (a, b) => {
+    const keys = [];
+    for (let r = Math.min(a.r, b.r); r <= Math.max(a.r, b.r); r++)
+      for (let c = Math.min(a.c, b.c); c <= Math.max(a.c, b.c); c++) keys.push(r + ':' + c);
+    return keys;
+  };
+  const r52SelectOne = p => { r52Anchor = p; r52Sel = new Set([r52Key(p)]); r52Paint(); };
+  const r52Clear = () => { r52Anchor = null; r52Down = null; r52Dragging = false; r52Sel = new Set(); r52Paint(); };
   const statTotal = el('b', { text: String(shown.length) });
   const statOk = el('b', { text: '0' });
   const statBad = el('b', { text: '0' });
   const statMap = el('b', { text: String(maps.filter(Boolean).length) });
   const status = el('div', { class: 'r43-imp-status', role: 'status', 'aria-live': 'polite' });
   const submit = el('button', { class: 'btn btn-primary', type: 'button', text: '确认导入' });
+  const impScroll = el('div', { class: 'r43-imp-scroll' }, el('div', { class: 'imp-wrap' }, tbl));
+  const impHbar = hScrollBar(impScroll); impHbar.classList.add('imp-hscroll');
   const page = el('div', { id: 'importPreviewPage', role: 'region', 'aria-label': '导入解析预览' },
     el('div', { class: 'r43-imp-head' },
       el('button', { class: 'btn r41-pfp-back', type: 'button', onclick: r43CloseImportPage },
@@ -16434,7 +16988,7 @@ const r43OpenImportPage = cfg => {
           el('div', { class: 'r43-imp-legend' },
             el('div', {}, el('b', { text: cfg.legend }), el('p', { text: cfg.tip })),
             el('span', { class: 'r42-badge', text: '来源：' + fname })),
-          el('div', { class: 'r43-imp-scroll' }, el('div', { class: 'imp-wrap' }, tbl))))),
+          impScroll, impHbar))),
     el('div', { class: 'r43-imp-foot' }, status,
       ...cfg.extraBtns,
       el('button', { class: 'btn', type: 'button', text: '取消', onclick: r43CloseImportPage }),
@@ -16443,6 +16997,77 @@ const r43OpenImportPage = cfg => {
   r43ImportPage = page;
   const ctx = { tbl, maps, status, submit, statOk, statBad, statMap, check: () => cfg.check(ctx) };
   tbl.addEventListener('input', e => { if (e.target.classList.contains('imp-cell')) cfg.check?.(ctx); });
+  /* R52 多选事件：按下记录起点、移动拖选矩形、单击单选、Shift 连选、Ctrl 加选、Delete 批量清空 */
+  tbl.addEventListener('pointerdown', e => {
+    if (e.button !== undefined && e.button !== 0) return;
+    const inp = e.target.closest && e.target.closest('input.imp-cell'); if (!inp) return;
+    const p = r52Pos(inp); if (!p) return;
+    r52Down = p;
+    if (e.shiftKey && r52Anchor) {
+      e.preventDefault(); r52Sel = new Set(r52Rect(r52Anchor, p)); r52Paint();
+      try { inp.focus({ preventScroll: true }); } catch (err) {}
+    } else if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      const k = r52Key(p);
+      if (r52Sel.has(k) && r52Sel.size > 1) r52Sel.delete(k); else r52Sel.add(k);
+      r52Anchor = p; r52Paint();
+      try { inp.focus({ preventScroll: true }); } catch (err) {}
+    } else r52Anchor = p;
+  });
+  window.addEventListener('pointermove', e => {
+    if (!r52Down || !tbl.isConnected) return;
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    const inp = under && under.closest && under.closest('input.imp-cell');
+    if (!inp || !tbody.contains(inp)) return;
+    const p = r52Pos(inp); if (!p) return;
+    if (!r52Dragging && p.r === r52Down.r && p.c === r52Down.c) return;
+    r52Dragging = true; tbl.classList.add('r52-picking');
+    r52Sel = new Set(r52Rect(r52Down, p)); r52Paint();
+  });
+  window.addEventListener('pointerup', () => {
+    if (!r52Down) return;
+    r52Down = null;
+    if (r52Dragging) {
+      r52Dragging = false; r52JustDragged = true; tbl.classList.remove('r52-picking');
+      try { getSelection().removeAllRanges(); } catch (err) {}
+      setTimeout(() => { r52JustDragged = false; }, 0);
+    }
+  }, true);
+  tbl.addEventListener('focusin', e => {
+    const inp = e.target.closest && e.target.closest('input.imp-cell'); if (!inp) return;
+    if (r52Down || r52Dragging) return;
+    const p = r52Pos(inp); if (!p) return;
+    if (e.shiftKey && r52Anchor) { r52Sel = new Set(r52Rect(r52Anchor, p)); r52Paint(); }
+    else if (e.ctrlKey || e.metaKey) {
+      const k = r52Key(p);
+      if (r52Sel.has(k) && r52Sel.size > 1) r52Sel.delete(k); else r52Sel.add(k);
+      r52Anchor = p; r52Paint();
+    } else r52SelectOne(p);
+  });
+  tbl.addEventListener('click', e => {
+    if (r52JustDragged) return;
+    const inp = e.target.closest && e.target.closest('input.imp-cell'); if (!inp) return;
+    const p = r52Pos(inp); if (!p) return;
+    if (e.shiftKey || e.ctrlKey || e.metaKey) return;
+    if (!(r52Sel.size === 1 && r52Sel.has(r52Key(p)))) {
+      r52SelectOne(p);
+      if (document.activeElement !== inp) { try { inp.focus({ preventScroll: true }); } catch (err) {} }
+    }
+  });
+  tbl.addEventListener('keydown', e => {
+    if (e.key !== 'Delete' && e.key !== 'Backspace') return;
+    if (r52Sel.size < 2) return;               /* 单格时保留输入框的正常删字与退格 */
+    e.preventDefault();
+    let cleared = 0;
+    r52Sel.forEach(k => {
+      const rc = k.split(':'), tr = tbody.rows[Number(rc[0])];
+      const inp = tr && tr.querySelectorAll('.imp-cell')[Number(rc[1])];
+      if (inp && inp.value !== '') { inp.value = ''; cleared++; }
+    });
+    cfg.check?.(ctx);
+    r52Paint();
+    toast(cleared ? '已清空所选 ' + cleared + ' 个单元格内容' : '所选单元格均为空');
+  });
   submit.addEventListener('click', () => cfg.onSubmit?.(ctx));
   cfg.check(ctx);
   return ctx;
