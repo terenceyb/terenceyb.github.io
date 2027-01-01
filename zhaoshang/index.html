@@ -4694,6 +4694,79 @@ html.side-collapsed #sideBottom .side-fs { display: none; }
 #dlgBox.r45-mgr.r45-org .om-v2-add input,
 #dlgBox.r45-mgr.r45-cat .cat-add input[type="text"] { height: 34px; min-height: 34px; }
 #dlgBox.r45-mgr .sct-add .btn { background: var(--surface); border: 1px dashed var(--border-strong); }
+
+/* ===================== R48：搜索框现代简约风格 + 聚焦态重设计 ===================== */
+/* 全局顶栏搜索 / 页面顶部搜索统一：白底 + 1px 淡边 + 10px 圆角 + 左侧放大镜 + 轻阴影 */
+.search-box input,
+.view-filters input[type="search"] {
+  height: 40px; min-height: 40px;
+  padding: 0 14px 0 38px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 16px;                     /* 移动端 16px 防 iOS 聚焦缩放，桌面在下方收敛 */
+  box-shadow: 0 1px 2px rgba(20, 30, 50, .04);
+  outline: none;
+  transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+.search-box input::placeholder,
+.view-filters input[type="search"]::placeholder { color: var(--text-3); }
+.search-box .s-ico { left: 14px; color: var(--text-3); transition: color .16s ease; }
+/* 页面内搜索框（项目 / 通讯录）同样带放大镜图标，与全局搜索观感一致 */
+.view-filters input[type="search"] {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b95a3' stroke-width='2.1' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 13px center;
+  background-size: 16px 16px;
+}
+:root[data-theme="dark"] .view-filters input[type="search"] {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23748196' stroke-width='2.1' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E");
+}
+/* 回收站页顶部工具栏搜索框：同风格、紧凑尺寸 */
+#r45TrashPage .r45-tr-search {
+  min-height: 32px; height: 32px; width: 220px;
+  padding: 0 12px 0 33px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: calc(12.5px * var(--fs));
+  box-shadow: 0 1px 2px rgba(20, 30, 50, .04);
+  outline: none;
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b95a3' stroke-width='2.1' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 11px center;
+  background-size: 14px 14px;
+  transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+:root[data-theme="dark"] #r45TrashPage .r45-tr-search {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23748196' stroke-width='2.1' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E");
+}
+@media (hover: hover) {
+  .search-box input:hover,
+  .view-filters input[type="search"]:hover,
+  #r45TrashPage .r45-tr-search:hover { border-color: var(--border-strong); }
+}
+/* 聚焦激活态：主题色细边 + 3px 柔和光晕，替代厚重的双层实心焦点环 */
+.search-box input:focus,
+.search-box input:focus-visible,
+.view-filters input[type="search"]:focus,
+.view-filters input[type="search"]:focus-visible,
+#r45TrashPage .r45-tr-search:focus,
+#r45TrashPage .r45-tr-search:focus-visible {
+  outline: none;
+  border-radius: 10px;
+  border-color: color-mix(in srgb, var(--accent) 72%, var(--border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
+  background-color: var(--surface);
+}
+#r45TrashPage .r45-tr-search:focus,
+#r45TrashPage .r45-tr-search:focus-visible { border-radius: 9px; }
+.search-box:focus-within .s-ico { color: var(--accent); }
+@media (min-width: 761px) {
+  .search-box input,
+  .view-filters input[type="search"] { font-size: calc(13.5px * var(--fs)); }
+}
 </style>
 
 </head>
@@ -15166,20 +15239,26 @@ projectDetail = function (id) {
   return out;
 };
 
-/* 6. 行程列表筛选器放在「今日行程」左侧 */
+/* 6. 行程列表筛选器放在「今日行程」左侧；R48：无日程空态时同样放到标签栏下方，不挤在标签栏左侧 */
 const _r37OrigSchedule = renderSchedule;
 renderSchedule = function () {
   const res = _r37OrigSchedule.apply(this, arguments);
   if (viewMode.schedule !== 'list') return res;
   const tileRow = res.find(n => n && n.classList && n.classList.contains('ov-stats'));
   const bar = res[0] && res[0].querySelector('.view-filters');
-  if (!tileRow || !bar) return res;
+  if (!bar) return res;
   const moves = [...bar.querySelectorAll('.sf-btn[data-filter="type"], .sch-ym-box')];
   if (!moves.length) return res;
   const row = el('div', { class: 'r37-sch-filter-row' },
-    el('div', { class: 'r37-sch-filters' }, ...moves), tileRow);
-  const idx = res.indexOf(tileRow);
-  if (idx >= 0) res[idx] = row;
+    el('div', { class: 'r37-sch-filters' }, ...moves), tileRow || null);
+  if (tileRow) {
+    const idx = res.indexOf(tileRow);
+    if (idx >= 0) res[idx] = row;
+    return res;
+  }
+  /* 空态（无日程）：筛选行插在吸顶标签栏之后、空状态卡片之前 */
+  const sticky = res[0] && res[0].classList && res[0].classList.contains('sch-sticky') ? 0 : -1;
+  res.splice(sticky + 1, 0, row);
   return res;
 };
 
