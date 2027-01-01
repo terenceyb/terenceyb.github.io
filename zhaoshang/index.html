@@ -5078,6 +5078,65 @@ html.side-collapsed #sideBottom .side-fs { display: none; }
   .r50-chips { grid-template-columns: 1fr; }
   .r50-search input, .r50-select select { height: 40px; min-height: 40px; font-size: 16px; }
 }
+
+/* ===================== R51：进展对齐与徽标配色 / 分页输入框 / 列宽 / 下拉菜单重设计 ===================== */
+/* 1. 进展条目：时间与序号徽标统一高度并垂直居中；徽标底色与项目阶段色同源 */
+.prog-meta { min-height: 22px; margin-bottom: 6px; gap: 6px 8px; }
+.prog-meta .prog-time { margin-bottom: 0; display: inline-flex; align-items: center; height: 22px;
+  line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prog-seq { display: inline-flex; align-items: center; height: 22px; padding: 0 9px;
+  border-radius: 999px; line-height: 1; font-size: calc(11px * var(--fs)); font-weight: 650;
+  border: 1px solid transparent; letter-spacing: .01em; }
+.pd-progress .prog-seq {
+  color: color-mix(in srgb, var(--stage-c, var(--accent)) 52%, var(--text));
+  background: color-mix(in srgb, var(--stage-c, var(--accent)) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--stage-c, var(--accent)) 24%, transparent);
+}
+.prog-card .pg-time { display: inline-flex; align-items: center; height: 22px; padding: 0 9px;
+  border-radius: 999px; background: var(--surface-3); color: var(--text-2);
+  font-size: calc(11px * var(--fs)); font-weight: 550; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* 2. 分页自定义条数：移除数字微调器、加宽输入框并缩小占位文字，保证「自定义」完整显示 */
+.pager .pager-custom { width: 80px; padding: 0 8px; appearance: textfield; -moz-appearance: textfield; }
+.pager .pager-custom::-webkit-outer-spin-button,
+.pager .pager-custom::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.pager .pager-custom::placeholder { font-size: calc(11px * var(--fs)); color: var(--text-3); }
+@media (max-width: 600px) { .pager .pager-custom { width: 84px; } }
+
+/* 3. 项目名称列可调列宽：为右侧拖动手柄留出空间 */
+.ptable thead th.col-name { padding-right: 14px; }
+
+/* 4. 下拉控件统一：柔和聚焦环 + 自定义下拉菜单 */
+select:focus-visible { outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+.r51-sel-pop { position: fixed; inset: auto; margin: 0; z-index: 2600;
+  min-width: 132px; max-width: min(360px, calc(100vw - 16px));
+  max-height: min(328px, 52vh); overflow-y: auto; overscroll-behavior: contain;
+  padding: 6px; border: 1px solid var(--border-strong); border-radius: 14px;
+  background: var(--surface); color: var(--text);
+  box-shadow: 0 18px 42px rgba(15,23,42,.18), 0 2px 8px rgba(15,23,42,.08);
+  scrollbar-width: thin; }
+.r51-sel-pop[popover] { display: none; }
+.r51-sel-pop[popover]:popover-open { display: block; }
+.r51-sel-pop:not([popover]) { display: block; }
+.r51-sel-opt { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px;
+  padding: 0 10px; border: 0; border-radius: 9px; background: transparent; color: var(--text);
+  font: inherit; font-size: calc(13px * var(--fs)); font-weight: 500; text-align: left;
+  white-space: nowrap; cursor: pointer; transition: background .12s ease, color .12s ease; }
+.r51-sel-opt .r51-sel-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.r51-sel-opt .ricon { flex: none; opacity: 0; color: var(--accent); font-size: calc(14px * var(--fs)); }
+@media (hover: hover) { .r51-sel-opt:hover:not(:disabled) { background: var(--surface-2); } }
+.r51-sel-opt.active:not(:disabled) { background: var(--surface-2); }
+.r51-sel-opt.on { background: var(--accent-soft); color: var(--accent-text); font-weight: 650; }
+.r51-sel-opt.on .ricon { opacity: 1; }
+.r51-sel-opt.on.active:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 17%, var(--surface)); }
+.r51-sel-opt:disabled { opacity: .42; cursor: not-allowed; }
+.r51-sel-group { padding: 7px 10px 4px; font-size: calc(11px * var(--fs));
+  font-weight: 650; color: var(--text-3); }
+@media (max-width: 600px) {
+  .r51-sel-opt { min-height: 42px; font-size: 15px; }
+}
 </style>
 
 </head>
@@ -7724,7 +7783,10 @@ function bindColResize(wrap, scope) {
     if (th.classList.contains('th-spacer')) return 0;
     if (th.classList.contains('c-chk')) return scope === 'contact' ? 34 : 40;
     if (th.classList.contains('th-acts')) return actW;
-    if (i === baseIdx) return baseW;
+    if (i === baseIdx) {
+      const sv = Number(saved[colKey(th)]);
+      return Math.max(minW, Math.min(900, Math.round(sv || baseW)));
+    }
     const k = colKey(th);
     const def = scope === 'contact' ? (contactW[k] || 120) : (PROJ_DEFAULT_W[k] || 138);
     const w = saved[k] || Math.max(def, headerMinW(th));
@@ -7751,12 +7813,12 @@ function bindColResize(wrap, scope) {
   const skipResize = th => th.classList.contains('th-acts') || th.classList.contains('c-chk') || th.classList.contains('th-spacer');
   cols.forEach((th, i) => {
     cg.append(el('col', { style: { width: widths[i] + 'px' } }));
-    if (i === baseIdx || skipResize(th)) return;
+    if (skipResize(th)) return;
     th.append(el('span', { class: 'th-resize', 'aria-hidden': 'true' }));
   });
   syncTableWidth();
   cols.forEach((th, i) => {
-    if (i === baseIdx || skipResize(th)) return;
+    if (skipResize(th)) return;
     const h = $('.th-resize', th);
     h.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;
@@ -8963,6 +9025,13 @@ function progressEditor(initial) {
     let editing = !textVal;              // 新建的空白进展直接进入编辑态
     let dt = null, ed = null, de = null, att = null;
     const title = el('span', { text: '第 1 次进展' });
+    const timeTag = el('span', { class: 'pg-time', text: tstr(tsVal) });
+    const syncTimeTag = () => {
+      const raw = dt ? String(dt.value || '').trim().replace(' ', 'T') : '';
+      const t = raw ? new Date(raw).getTime() : 0;
+      if (t) tsVal = t;
+      timeTag.textContent = tstr(tsVal);
+    };
     const preview = el('div', { class: 'prog-view md-view' });
     const previewDepts = el('div', { class: 'prog-depts', hidden: true });
     const editWrap = el('div', { class: 'pg-edit' });
@@ -8977,7 +9046,8 @@ function progressEditor(initial) {
     const buildEditor = () => {
       if (dt) return;
       dt = el('input', { id: 'pgt_' + uid('t'), type: 'datetime-local', 'aria-label': '进展时间', value: dstrLocal(tsVal) });
-      dt.addEventListener('change', () => renumber());
+      dt.addEventListener('input', syncTimeTag);
+      dt.addEventListener('change', () => { syncTimeTag(); renumber(); });
       ed = richEditor(textVal);
       de = deptEditor(deptsVal, { optional: true });
       de.node.classList.add('pg-dept-editor');
@@ -9000,12 +9070,14 @@ function progressEditor(initial) {
       if (on) {
         buildEditor();
         dt.value = dstrLocal(tsVal);
+        syncTimeTag();
         preview.hidden = true; previewDepts.hidden = true; editWrap.hidden = false;
         btnEdit.textContent = '完成编辑'; btnEdit.setAttribute('aria-expanded', 'true');
       } else {
         syncFromEditor();
         if (de) deptsVal = de.read();
         if (att) { const ar = att.read(); filesVal = ar.files; }
+        syncTimeTag();
         preview.replaceChildren(...renderRichNodes(textVal));
         drawDepts(deptsVal);
         preview.hidden = false; editWrap.hidden = true;
@@ -9029,7 +9101,7 @@ function progressEditor(initial) {
       item.remove(); renumber();
     });
     item.append(
-      el('div', { class: 'sub-head' }, ico(ICO.time), title, el('span', { class: 'sp' }, btnEdit, del)),
+      el('div', { class: 'sub-head' }, ico(ICO.time), title, timeTag, el('span', { class: 'sp' }, btnEdit, del)),
       preview, previewDepts, editWrap);
     preview.replaceChildren(...renderRichNodes(textVal));
     drawDepts(deptsVal);
@@ -17043,6 +17115,192 @@ writeToFS = async function () {
   finally { r47SyncingFS = false; }
   return r;
 };
+
+/* ===================== R51：全局自定义下拉菜单（替代原生 select 系统菜单） ===================== */
+(() => {
+  let st = null, popSeq = 0, typeBuf = '', typeT = 0;
+  const canPopover = typeof HTMLElement.prototype.showPopover === 'function';
+  const skipSel = sel => !sel || sel.multiple || (sel.size && sel.size > 1);
+
+  const close = refocus => {
+    if (!st) return;
+    const cur = st; st = null;
+    if (cur.timer) clearInterval(cur.timer);
+    if (cur.popover) { try { if (cur.pop.matches(':popover-open')) cur.pop.hidePopover(); } catch (e) {} }
+    cur.pop.remove();
+    cur.sel.removeAttribute('aria-expanded');
+    cur.sel.removeAttribute('aria-activedescendant');
+    cur.sel.removeAttribute('aria-haspopup');
+    document.removeEventListener('keydown', onKey, true);
+    window.removeEventListener('resize', onWinClose, true);
+    window.removeEventListener('scroll', onScroll, true);
+    if (refocus && cur.sel.isConnected) {
+      try { cur.sel.focus({ preventScroll: true }); } catch (e) { try { cur.sel.focus(); } catch (e2) {} }
+    }
+  };
+  const onWinClose = () => close(false);
+  const onScroll = e => {
+    if (!st) return;
+    if (e.target === st.pop || (st.pop.contains && st.pop.contains(e.target))) return;
+    close(false);
+  };
+  const place = () => {
+    if (!st) return;
+    const { sel, pop } = st;
+    const r = sel.getBoundingClientRect();
+    if (!r.width && !r.height) { close(false); return; }
+    const vw = window.innerWidth, vh = window.innerHeight, pad = 8, gap = 6;
+    pop.style.minWidth = Math.max(132, Math.min(Math.round(r.width), vw - pad * 2)) + 'px';
+    const pw = pop.offsetWidth, ph = pop.offsetHeight;
+    let left = Math.max(pad, Math.min(r.left, vw - pw - pad));
+    let top = r.bottom + gap;
+    if (top + ph > vh - pad) {
+      const above = r.top - gap - ph;
+      top = above >= pad ? above : Math.max(pad, vh - ph - pad);
+    }
+    pop.style.left = Math.round(left) + 'px';
+    pop.style.top = Math.round(top) + 'px';
+  };
+  const setActive = (i, doScroll) => {
+    if (!st) return;
+    st.active = i;
+    st.items.forEach(x => x.b.classList.toggle('active', x.i === i));
+    const hit = st.items.find(x => x.i === i);
+    if (!hit) return;
+    if (st.sel.isConnected) st.sel.setAttribute('aria-activedescendant', hit.b.id);
+    if (doScroll) { try { hit.b.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+  };
+  const choose = i => {
+    if (!st) return;
+    const sel = st.sel, item = st.items.find(x => x.i === i);
+    if (!item || item.o.disabled) return;
+    const changed = sel.selectedIndex !== i;
+    close(false);
+    if (!sel.isConnected) return;
+    if (changed) {
+      sel.selectedIndex = i;
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    if (sel.isConnected) { try { sel.focus({ preventScroll: true }); } catch (e) {} }
+  };
+  const move = dir => {
+    if (!st) return;
+    const list = st.items.filter(x => !x.o.disabled);
+    if (!list.length) return;
+    let pos = list.findIndex(x => x.i === st.active);
+    if (pos < 0) pos = dir > 0 ? -1 : 0;
+    pos = (pos + dir + list.length) % list.length;
+    setActive(list[pos].i, true);
+  };
+  const onKey = e => {
+    if (!st) return;
+    e.stopPropagation();
+    const k = e.key;
+    if (k === 'Escape') { e.preventDefault(); close(true); return; }
+    if (k === 'Tab') { close(false); return; }
+    if (k === 'ArrowDown' || k === 'ArrowUp') {
+      e.preventDefault(); move(k === 'ArrowDown' ? 1 : -1); return;
+    }
+    if (k === 'Home' || k === 'End') {
+      e.preventDefault();
+      const list = st.items.filter(x => !x.o.disabled);
+      if (list.length) setActive((k === 'Home' ? list[0] : list[list.length - 1]).i, true);
+      return;
+    }
+    if (k === 'Enter' || k === ' ') { e.preventDefault(); choose(st.active); return; }
+    if (k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      const t = Date.now();
+      typeBuf = (t - typeT > 600 ? '' : typeBuf) + k.toLowerCase();
+      typeT = t;
+      const list = st.items.filter(x => !x.o.disabled);
+      const hit = list.find(x => String(x.o.text || '').trim().toLowerCase().startsWith(typeBuf))
+        || list.find(x => String(x.o.text || '').toLowerCase().includes(typeBuf));
+      if (hit) setActive(hit.i, true);
+    }
+  };
+  const open = sel => {
+    if (st) close(false);
+    const cur = sel.selectedIndex;
+    const pop = el('div', { class: 'r51-sel-pop', role: 'listbox',
+      'aria-label': sel.getAttribute('aria-label') || '选项' });
+    const items = [];
+    let group = null;
+    Array.from(sel.options).forEach((o, i) => {
+      if (o.hidden) return;
+      const g = o.parentElement && o.parentElement.tagName === 'OPTGROUP' ? o.parentElement : null;
+      if (g && g !== group) pop.append(el('div', { class: 'r51-sel-group', text: g.label || '' }));
+      group = g;
+      const b = el('button', { class: 'r51-sel-opt' + (i === cur ? ' on' : ''), type: 'button',
+        role: 'option', id: 'r51-opt-' + (++popSeq), 'aria-selected': String(i === cur),
+        title: o.text, dataset: { r51i: String(i) } },
+        el('span', { class: 'r51-sel-txt', text: o.text }),
+        ico(ICO.check, 'sm'));
+      if (o.disabled) { b.disabled = true; b.setAttribute('aria-disabled', 'true'); }
+      b.addEventListener('click', () => choose(i));
+      items.push({ o, b, i });
+      pop.append(b);
+    });
+    if (!items.length) return;
+    pop.style.visibility = 'hidden';
+    pop.style.left = '0px'; pop.style.top = '0px';
+    let popover = false;
+    if (canPopover) { pop.setAttribute('popover', 'manual'); popover = true; }
+    /* 弹窗（dialog）打开时挂在弹窗内部：否则浮层位于模态弹窗外的 inert 子树，点击会穿透到弹窗底层 */
+    const dlgHost = document.querySelector('dialog[open]');
+    const host = dlgHost || document.body;
+    host.append(pop);
+    if (popover) {
+      try { pop.showPopover(); }
+      catch (e) { popover = false; pop.removeAttribute('popover'); if (pop.parentElement !== host) host.append(pop); }
+    }
+    const firstEnabled = items.find(x => !x.o.disabled) || items[0];
+    const curItem = cur >= 0 ? items.find(x => x.i === cur && !x.o.disabled) : null;
+    typeBuf = ''; typeT = 0;
+    st = { sel, pop, items, active: (curItem || firstEnabled).i, popover, timer: 0 };
+    sel.setAttribute('aria-haspopup', 'listbox');
+    sel.setAttribute('aria-expanded', 'true');
+    place();
+    setActive(st.active, false);
+    pop.style.visibility = '';
+    document.addEventListener('keydown', onKey, true);
+    window.addEventListener('resize', onWinClose, true);
+    window.addEventListener('scroll', onScroll, true);
+    st.timer = setInterval(() => {
+      if (!st) return;
+      if (!st.sel.isConnected || !st.pop.isConnected) close(false);
+    }, 250);
+  };
+  const onDown = e => {
+    const sel = e.target && e.target.closest ? e.target.closest('select') : null;
+    if (st) {
+      if (e.target === st.pop || (st.pop.contains && st.pop.contains(e.target))) return;
+      if (sel === st.sel) { e.preventDefault(); close(true); return; }
+      close(false);
+    }
+    if (!sel || skipSel(sel) || sel.disabled) return;
+    e.preventDefault();
+    try { sel.focus({ preventScroll: true }); } catch (err) { try { sel.focus(); } catch (e2) {} }
+    open(sel);
+  };
+  document.addEventListener('pointerdown', onDown, true);
+  if (!window.PointerEvent) document.addEventListener('mousedown', onDown, true);
+  document.addEventListener('click', e => {
+    const sel = e.target && e.target.closest ? e.target.closest('select') : null;
+    if (sel && !skipSel(sel)) e.preventDefault();
+  }, true);
+  document.addEventListener('keydown', e => {
+    if (st) return;
+    const sel = e.target && e.target.closest ? e.target.closest('select') : null;
+    if (!sel || skipSel(sel) || sel.disabled) return;
+    const k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowUp' || k === 'Enter' || k === ' ') {
+      e.preventDefault();
+      open(sel);
+      if (st && (k === 'ArrowDown' || k === 'ArrowUp')) move(k === 'ArrowDown' ? 1 : -1);
+    }
+  }, true);
+})();
 </script>
 </body>
 </html>
