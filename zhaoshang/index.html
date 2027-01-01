@@ -4920,6 +4920,164 @@ html.side-collapsed #sideBottom .side-fs { display: none; }
 @media (max-width: 620px) {
   #dlgBox.r45-mgr.r45-org .om-v2-list { grid-template-columns: 1fr; }
 }
+
+/* ===================== R50：列表列宽独立调整 / 设置二级页加宽与现代排版 ===================== */
+/* 1. 列表尾部弹性占位列：剩余宽度只由该列吸收，拖拽任一列宽都只影响被调整列 */
+.ptable thead th.th-spacer {
+  padding: 0 !important; border-left: 0 !important; border-right: 0 !important;
+  background: var(--surface-2) !important; box-shadow: none !important;
+  pointer-events: none;
+}
+.ptable tbody td.td-spacer {
+  padding: 0 !important; border-left: 0 !important; border-right: 0 !important;
+  background: transparent !important; box-shadow: none !important;
+  pointer-events: none;
+}
+.ptable.project-table thead tr > th:nth-last-child(3),
+.ptable.contact-table thead tr > th:nth-last-child(3),
+.ptable.project-table tbody tr > td:nth-last-child(3),
+.ptable.contact-table tbody tr > td:nth-last-child(3) { padding-right: 18px; }
+
+/* 2. 设置二级页：加宽到与设置中心同宽（1140px），统一现代面板与排版 */
+#view .r42-sub { max-width: 1140px; padding: 20px 22px 60px; }
+#view .r42-sub .view-bar { margin-bottom: 18px; }
+#view .r42-sub .r42-set-body { display: flex; flex-direction: column; gap: 16px; }
+#view .r42-sub .card.set-block { border-radius: 14px; padding: 18px 20px; }
+#view .r42-sub .btn { min-height: 36px; padding: 6px 13px; border-radius: 9px; font-size: calc(12.5px * var(--fs)); }
+#view .r42-sub .btn-sm { min-height: 32px; padding: 4px 10px; font-size: calc(12px * var(--fs)); }
+
+.r50-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.r50-card-head { display: flex; align-items: center; gap: 12px; padding: 15px 20px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border); }
+.r50-card-ico { width: 36px; height: 36px; border-radius: 10px; background: var(--accent-soft);
+  color: var(--accent-text); display: grid; place-items: center; flex: none;
+  font-size: calc(16px * var(--fs)); }
+.r50-card-tt { flex: 1 1 260px; min-width: 0; }
+.r50-card-tt h2 { margin: 0; font-size: calc(15px * var(--fs)); font-weight: 680;
+  letter-spacing: -.01em; color: var(--text); }
+.r50-card-tt p { margin: 3px 0 0; font-size: calc(12px * var(--fs)); color: var(--text-3); line-height: 1.5; }
+.r50-card-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+
+/* 2.1 快捷键设置 */
+.r50-sc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px;
+  padding: 14px 18px 16px; }
+.r50-sc-grid .sc-row { display: flex; align-items: center; gap: 10px; min-height: 52px;
+  padding: 6px 8px 6px 14px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); transition: background .15s ease, border-color .15s ease; }
+@media (hover: hover) { .r50-sc-grid .sc-row:hover { background: var(--surface-2); border-color: var(--border-strong); } }
+.r50-sc-grid .sc-name { flex: 1 1 auto; min-width: 0; font-size: calc(13px * var(--fs)); font-weight: 550;
+  color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r50-sc-grid .sc-keys { flex: none; }
+.r50-sc-grid .sc-keys .kbd { height: 26px; min-width: 26px; padding: 0 7px;
+  font-size: calc(11px * var(--fs)); border-radius: 7px; }
+.r50-sc-grid .btn-sm { flex: none; }
+.r50-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.r50-two-col > .r50-card { display: flex; flex-direction: column; }
+.r50-rules { list-style: none; margin: 0; padding: 14px 20px 18px;
+  display: flex; flex-direction: column; gap: 10px; }
+.r50-rules li { position: relative; padding-left: 16px; font-size: calc(12.5px * var(--fs));
+  line-height: 1.65; color: var(--text-2); }
+.r50-rules li::before { content: ""; position: absolute; left: 2px; top: .68em; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--accent); opacity: .75; }
+.r50-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px;
+  padding: 14px 20px 4px; }
+.r50-chip { display: flex; align-items: center; gap: 8px; min-width: 0;
+  font-size: calc(12px * var(--fs)); color: var(--text-2); }
+.r50-chip .kbd { flex: none; height: 25px; min-width: 25px; padding: 0 7px;
+  font-size: calc(11px * var(--fs)); border-radius: 7px; }
+.r50-steps-wrap { padding: 14px 20px 18px; }
+.r50-sub-t { margin-bottom: 10px; font-size: calc(12px * var(--fs)); font-weight: 650; color: var(--text); }
+.r50-steps { list-style: none; margin: 0; padding: 0; counter-reset: r50step;
+  display: flex; flex-direction: column; gap: 9px; }
+.r50-steps li { counter-increment: r50step; position: relative; padding-left: 26px;
+  font-size: calc(12.5px * var(--fs)); line-height: 1.6; color: var(--text-2); }
+.r50-steps li::before { content: counter(r50step); position: absolute; left: 0; top: .15em;
+  width: 18px; height: 18px; border-radius: 50%; background: var(--accent-soft);
+  color: var(--accent-text); font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+
+/* 2.2 数据与同步 */
+.r50-kv { grid-template-columns: 120px minmax(0, 1fr); margin: 0; padding: 16px 20px;
+  gap: 9px 16px; font-size: calc(12.5px * var(--fs)); }
+.r50-kv dt { color: var(--text-3); }
+.r50-kv dd { margin: 0; color: var(--text); }
+.r50-rows { padding: 2px 20px 10px; }
+.r50-rows .set-row { padding: 11px 0; }
+.r50-rows .set-row:last-child { border-bottom: 0; padding-bottom: 6px; }
+.r50-card-pad { padding: 16px 20px 18px; }
+.r50-storage-detail { margin-top: 14px; }
+.r50-guide .fs-guide { margin: 0; }
+.r50-guide .fs-guide-title { margin: 0; padding: 15px 20px 12px; border-bottom: 1px solid var(--border);
+  font-size: calc(13.5px * var(--fs)); font-weight: 650; color: var(--text); }
+.r50-guide .fs-guide-grid { padding: 14px 20px 16px; gap: 12px; }
+.r50-guide .fs-guide-card { border-radius: 10px; }
+
+/* 2.3 操作记录 */
+.r50-log-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 12px 20px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.r50-search { position: relative; flex: 1 1 280px; min-width: 0; display: flex; align-items: center; }
+.r50-search > .ricon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+  font-size: calc(14px * var(--fs)); color: var(--text-3); pointer-events: none; }
+.r50-search input { width: 100%; height: 36px; padding: 0 12px 0 32px; border: 1px solid var(--border);
+  border-radius: 10px; background: var(--surface); color: var(--text);
+  font-size: calc(13px * var(--fs)); box-shadow: none;
+  transition: border-color .15s ease, box-shadow .15s ease; }
+.r50-search input::placeholder { color: var(--text-3); }
+.r50-search input:hover { border-color: var(--border-strong); }
+.r50-search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.r50-search:focus-within > .ricon { color: var(--accent); }
+.r50-select { flex: none; }
+.r50-select select { height: 36px; min-height: 36px; padding: 0 30px 0 12px;
+  border: 1px solid var(--border); border-radius: 10px;
+  background-color: var(--surface); color: var(--text); font-size: calc(12.5px * var(--fs)); }
+.r50-select select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.r50-log-count { margin-left: auto; font-size: calc(11.5px * var(--fs)); color: var(--text-3); white-space: nowrap; }
+.r50-log-list { display: flex; flex-direction: column; }
+.r50-log-row { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 4px 18px;
+  padding: 13px 20px; }
+.r50-log-row + .r50-log-row { border-top: 1px solid var(--border); }
+@media (hover: hover) { .r50-log-row:hover { background: var(--surface-2); } }
+.r50-log-side { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.r50-log-time { font-size: calc(11.5px * var(--fs)); color: var(--text-3);
+  font-variant-numeric: tabular-nums; white-space: nowrap; }
+.r50-log-tag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px 1px 6px;
+  border-radius: 999px; font-size: calc(11px * var(--fs)); font-weight: 600;
+  background: var(--surface-3); color: var(--text-2); }
+.r50-log-tag .ricon { font-size: calc(12px * var(--fs)); }
+.r50-log-tag.t-proj { color: #7756e8; background: color-mix(in srgb, #7756e8 13%, var(--surface)); }
+.r50-log-tag.t-task { color: #2f6bff; background: color-mix(in srgb, #2f6bff 13%, var(--surface)); }
+.r50-log-tag.t-sch { color: #0e9f9f; background: color-mix(in srgb, #0e9f9f 13%, var(--surface)); }
+.r50-log-tag.t-lead { color: var(--warn); background: var(--warn-soft); }
+.r50-log-tag.t-stage { color: var(--accent-text); background: var(--accent-soft); }
+.r50-log-main { min-width: 0; }
+.r50-log-text { font-size: calc(13px * var(--fs)); line-height: 1.55; color: var(--text); word-break: break-word; }
+.r50-log-main .oplog-diffs { margin-top: 5px; }
+.r50-log-ref { margin-top: 4px; font-size: calc(11.5px * var(--fs)); color: var(--text-3); word-break: break-word; }
+.r50-empty { display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 44px 20px 48px; color: var(--text-3); text-align: center; }
+.r50-empty .ricon.lg { font-size: calc(28px * var(--fs)); opacity: .55; }
+.r50-empty p { margin: 0; font-size: calc(13px * var(--fs)); color: var(--text-2); }
+.r50-empty small { font-size: calc(11.5px * var(--fs)); }
+
+@media (max-width: 900px) {
+  .r50-two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .r50-sc-grid { grid-template-columns: 1fr; }
+  .r50-log-row { grid-template-columns: 1fr; gap: 6px; }
+  .r50-log-side { flex-direction: row; align-items: center; gap: 8px; }
+}
+@media (max-width: 600px) {
+  #view .r42-sub { padding: 14px 12px 48px; }
+  #view .r42-sub .btn { min-height: 40px; }
+  .r50-card-head { padding: 14px; }
+  .r50-card-acts { width: 100%; margin-left: 0; }
+  .r50-kv { grid-template-columns: 1fr; gap: 4px 0; padding: 14px; }
+  .r50-kv dd { margin-bottom: 8px; }
+  .r50-rows, .r50-card-pad, .r50-log-bar, .r50-log-row { padding-left: 14px; padding-right: 14px; }
+  .r50-sc-grid, .r50-rules, .r50-chips, .r50-steps-wrap { padding-left: 14px; padding-right: 14px; }
+  .r50-chips { grid-template-columns: 1fr; }
+  .r50-search input, .r50-select select { height: 40px; min-height: 40px; font-size: 16px; }
+}
 </style>
 
 </head>
@@ -7526,6 +7684,15 @@ function bindColResize(wrap, scope) {
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { saved = {}; }
   const thead = $('thead tr', table);
+  /* R50：表尾插入不可交互的弹性占位列，剩余宽度只由该列吸收；拖动任意列宽都不会带动其它列 */
+  if (!$('.th-spacer', thead)) {
+    const actsTh = $('.th-acts', thead);
+    if (actsTh) thead.insertBefore(el('th', { scope: 'col', class: 'th-spacer', 'aria-hidden': 'true' }), actsTh);
+    $$('tbody tr', table).forEach(tr => {
+      const actsTd = $('.t-acts', tr);
+      if (actsTd) tr.insertBefore(el('td', { class: 'td-spacer', 'aria-hidden': 'true' }), actsTd);
+    });
+  }
   const cols = $$('th', thead);
   const colKey = th => th.dataset.col || (th.dataset.colK || 'acts');
   const contactW = (typeof CONTACT_COL_W !== 'undefined') ? CONTACT_COL_W : {};
@@ -7554,6 +7721,7 @@ function bindColResize(wrap, scope) {
     return Math.min(280, Math.ceil(tw) + 64);
   };
   const widths = cols.map((th, i) => {
+    if (th.classList.contains('th-spacer')) return 0;
     if (th.classList.contains('c-chk')) return scope === 'contact' ? 34 : 40;
     if (th.classList.contains('th-acts')) return actW;
     if (i === baseIdx) return baseW;
@@ -7562,9 +7730,11 @@ function bindColResize(wrap, scope) {
     const w = saved[k] || Math.max(def, headerMinW(th));
     return Math.max(minW, Math.min(900, Math.round(w || def)));
   });
-  /* R24：剩余宽度只由单一弹性列吸收，禁止浏览器按比例扩宽操作列，保证操作栏恒定贴最右 */
-  const flexIdx = baseIdx >= 0 ? baseIdx : widths.findIndex((w, i) =>
-    i > 0 && !cols[i].classList.contains('th-acts') && !cols[i].classList.contains('c-chk'));
+  /* R24/R50：剩余宽度只由尾部弹性占位列吸收，任何数据列宽度都不随其它列拖拽而变化 */
+  const spacerIdx = cols.findIndex(th => th.classList.contains('th-spacer'));
+  const flexIdx = spacerIdx >= 0 ? spacerIdx
+    : (baseIdx >= 0 ? baseIdx : widths.findIndex((w, i) =>
+        i > 0 && !cols[i].classList.contains('th-acts') && !cols[i].classList.contains('c-chk')));
   const syncTableWidth = () => {
     const total = widths.reduce((a, b) => a + b, 0);
     const wrap = table.closest('.table-wrap');
@@ -7578,14 +7748,15 @@ function bindColResize(wrap, scope) {
     table.style.width = full + 'px';
     table.style.minWidth = full + 'px';
   };
+  const skipResize = th => th.classList.contains('th-acts') || th.classList.contains('c-chk') || th.classList.contains('th-spacer');
   cols.forEach((th, i) => {
     cg.append(el('col', { style: { width: widths[i] + 'px' } }));
-    if (i === baseIdx || th.classList.contains('th-acts') || th.classList.contains('c-chk')) return;
+    if (i === baseIdx || skipResize(th)) return;
     th.append(el('span', { class: 'th-resize', 'aria-hidden': 'true' }));
   });
   syncTableWidth();
   cols.forEach((th, i) => {
-    if (i === baseIdx || th.classList.contains('th-acts') || th.classList.contains('c-chk')) return;
+    if (i === baseIdx || skipResize(th)) return;
     const h = $('.th-resize', th);
     h.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;
@@ -7631,7 +7802,7 @@ function bindColDrag(wrap) {
       const byKey = new Map(cur.map((k, i) => [k, cells[i + shift]]));
       const frag = document.createDocumentFragment();
       want.forEach(k => { if (byKey.get(k)) frag.append(byKey.get(k)); });
-      row.insertBefore(frag, acts);
+      row.insertBefore(frag, row.querySelector('.td-spacer, .th-spacer') || acts);
     });
   };
   let drag = null;
@@ -11072,20 +11243,58 @@ function timelineNodes(logs, showProject) {
 }
 /* ---------- 模块七：设置（原侧栏底部信息与功能全部迁入） ---------- */
 /* ---------- 操作记录（原时间线流水，并入设置） ---------- */
+/* R50：设置二级页统一面板头与操作记录行构造 */
+function r50CardHead(icon, title, desc, ...acts) {
+  const list = acts.filter(Boolean);
+  return el('div', { class: 'r50-card-head' },
+    el('span', { class: 'r50-card-ico', 'aria-hidden': 'true' }, ico(icon, 'sm')),
+    el('div', { class: 'r50-card-tt' },
+      el('h2', { text: title }),
+      desc ? el('p', { text: desc }) : null),
+    list.length ? el('div', { class: 'r50-card-acts' }, ...list) : null);
+}
+function r50LogRow(l) {
+  const diffs = Array.isArray(l.diffs) ? l.diffs : [];
+  const proj = l.projectId ? nameOf(DB.projects, l.projectId) : '';
+  const ref = [proj, l.refName].filter(Boolean).join(' · ');
+  return el('div', { class: 'r50-log-row' },
+    el('div', { class: 'r50-log-side' },
+      el('span', { class: 'r50-log-time', text: tstr(l.ts) }),
+      el('span', { class: 'r50-log-tag ' + (OPLOG_TYPE_CLS[l.type] || 't-sys') },
+        ico(OPLOG_TYPE_ICON[l.type] || ICO.history, 'sm'), el('span', { text: l.type || '操作' }))),
+    el('div', { class: 'r50-log-main' },
+      el('div', { class: 'r50-log-text', text: l.text || '' }),
+      diffs.length ? el('div', { class: 'oplog-diffs' },
+        ...diffs.slice(0, 8).map(d => el('div', { class: 'oplog-diff', text: '· ' + diffText(d) })),
+        diffs.length > 8 ? el('div', { class: 'oplog-diff d-more', text: '· 另有 ' + (diffs.length - 8) + ' 项修改' }) : null) : null,
+      ref ? el('div', { class: 'r50-log-ref', text: '相关对象：' + ref }) : null));
+}
 function opLogNodes() {
   const q = (filters.logq || '').toLowerCase(), t = filters.logtype || '';
   const list = DB.logs.filter(l => (!t || l.type === t) &&
     (!q || [l.text, l.refName, l.type].join(' ').toLowerCase().includes(q)));
-  const sel = el('select', { 'aria-label': '记录类型', dataset: { filter: 'logtype' }, style: { fontSize: '16px' } });
+  const sel = el('select', { 'aria-label': '记录类型', dataset: { filter: 'logtype' } });
   sel.append(opts(['沟通','指示','行程','项目','任务','联络','编辑','系统'], t, '全部类型'));
+  const shown = list.slice(0, 50);
   return [
-    el('div', { class: 'oplog-bar' },
-      el('input', { type: 'search', placeholder: '检索操作记录', 'aria-label': '检索操作记录',
-        spellcheck: 'false', autocomplete: 'off', dataset: { filter: 'logq' },
-        style: { fontSize: '16px' } }),
-      sel, btn(ICO.download, '导出记录', '', 'export-logs'), btn(ICO.trash, '清空记录', '', 'clear-logs')),
-    list.length ? el('div', { class: 'card oplog-list' }, timelineNodes(list.slice(0, 50), true))
-      : el('p', { class: 'view-sub', text: '暂无操作记录，新建项目、任务、行程或记录联络后会自动留痕' })
+    el('section', { class: 'r50-card' },
+      r50CardHead(ICO.history, '操作记录',
+        '共 ' + (DB.logs || []).length + ' 条操作记录，按时间倒序显示最近 50 条；可检索、按类型筛选、导出或清空',
+        btn(ICO.download, '导出记录', '', 'export-logs'),
+        btn(ICO.trash, '清空记录', '', 'clear-logs')),
+      el('div', { class: 'r50-log-bar' },
+        el('div', { class: 'r50-search' },
+          ico(ICO.search, 'sm'),
+          el('input', { type: 'search', placeholder: '检索操作记录', 'aria-label': '检索操作记录',
+            spellcheck: 'false', autocomplete: 'off', value: filters.logq || '',
+            dataset: { filter: 'logq' } })),
+        el('div', { class: 'r50-select' }, sel),
+        el('span', { class: 'r50-log-count', text: (q || t) ? ('命中 ' + list.length + ' 条') : ('最近 ' + shown.length + ' 条') })),
+      shown.length
+        ? el('div', { class: 'r50-log-list' }, ...shown.map(r50LogRow))
+        : el('div', { class: 'r50-empty' }, ico(ICO.history, 'lg'),
+            el('p', { text: '暂无符合条件的操作记录' }),
+            el('small', { text: '新建项目、任务、行程或记录联络后会自动留痕' })))
   ];
 }
 /* ---------- 设置：精简排版，原侧栏底部功能 + 操作记录 ---------- */
@@ -11289,83 +11498,89 @@ function storageVisNodes() {
 }
 const kv = (k, v, key) => [el('dt', { text: k }),
   el('dd', Object.assign({ text: v }, key ? { dataset: { k: key } } : {}))];
-/* 数据与同步二级页面主体（主设置页与二级页共用） */
+/* 数据与同步二级页面主体（仅二级页使用；按「同步 / 存储 / 数据包说明」拆分为独立面板） */
 function dataSyncNodes(backups) {
   return [
-    el('dl', { class: 'kv' }, ...[
-      ...kv('当前数据源', (STORE_LABEL[storeMode] || '浏览器存储') + ' · ' + (STORE_NOTE[storeMode] || '')),
-      ...kv('最后保存', DB.meta.lastSaved ? tstr(DB.meta.lastSaved) : '尚未保存', 'lastSaved'),
-      ...kv('自动保存', '个人资料停止输入 3 秒后保存 · 其余改动 800ms 防抖 · 每 30 秒定时 · 切后台 / 关闭页面立即写入')
-    ]),
-    setRow('立即保存', btn(ICO.save, '保存到当前数据源', '', 'save-now'),
-      storeMode === 'fs' ? btn(ICO.folder, '整理已移除附件', '', 'prune-att') : btn(ICO.refresh, '刷新存储占用', '', 'storage-refresh'),
-      storeMode === 'fs' ? btn(ICO.folder, '整理重复项目目录', '', 'prune-dup-proj') : null),
-    setRow('本地文件夹',
-      el('span', { class: 'fs-status ' + (storeMode === 'fs' ? 'on' : (HAS_FS ? 'off' : 'no')) },
-        ico(storeMode === 'fs' ? ICO.checkCircle : (HAS_FS ? ICO.closeCircle : ICO.alert), 'sm'),
-        el('span', { text: storeMode === 'fs' ? '已连接本地文件夹' : (HAS_FS ? '未连接本地文件夹' : '当前浏览器不支持直连') })),
-      el('div', { class: 'fs-btns' }, HAS_FS
-        ? [btn(ICO.folder, storeMode === 'fs' ? '更换文件夹' : '连接本地文件夹', '', 'connect-fs'),
-           storeMode === 'fs' ? btn(ICO.close, '断开同步', '', 'fs-disconnect') : null]
-        : el('span', { class: 'set-note', text: '请用下方「数据包」导出 / 导入' }))),
-    setRow('数据包', btn(ICO.download, '导出', '', 'export'),
-      btn(ICO.lock, '加密导出', '', 'export-encrypted'),
-      btn(ICO.upload, '导入', '', 'import'),
-      btn(ICO.folderAdd, '导出离线包', 'btn-primary', 'export-offline')),
-    setRow('启动备份', btn(ICO.history, '查看与恢复（' + backups.length + ' 份）', '', 'backups')),
-    ...storageVisNodes(),
-    el('details', { class: 'storage-detail' }, el('summary', { text: '存储明细与配额检测' }),
-      el('div', { id: 'storageBox' }, ...renderStorageBox())),
-    fsV4Guide()
+    el('section', { class: 'r50-card' },
+      r50CardHead(ICO.database, '数据与同步', '当前数据源、自动保存策略与本地数据包'),
+      el('dl', { class: 'kv r50-kv' }, ...[
+        ...kv('当前数据源', (STORE_LABEL[storeMode] || '浏览器存储') + ' · ' + (STORE_NOTE[storeMode] || '')),
+        ...kv('最后保存', DB.meta.lastSaved ? tstr(DB.meta.lastSaved) : '尚未保存', 'lastSaved'),
+        ...kv('自动保存', '个人资料停止输入 3 秒后保存 · 其余改动 800ms 防抖 · 每 30 秒定时 · 切后台 / 关闭页面立即写入')
+      ]),
+      el('div', { class: 'r50-rows' },
+        setRow('立即保存', btn(ICO.save, '保存到当前数据源', '', 'save-now'),
+          storeMode === 'fs' ? btn(ICO.folder, '整理已移除附件', '', 'prune-att') : btn(ICO.refresh, '刷新存储占用', '', 'storage-refresh'),
+          storeMode === 'fs' ? btn(ICO.folder, '整理重复项目目录', '', 'prune-dup-proj') : null),
+        setRow('本地文件夹',
+          el('span', { class: 'fs-status ' + (storeMode === 'fs' ? 'on' : (HAS_FS ? 'off' : 'no')) },
+            ico(storeMode === 'fs' ? ICO.checkCircle : (HAS_FS ? ICO.closeCircle : ICO.alert), 'sm'),
+            el('span', { text: storeMode === 'fs' ? '已连接本地文件夹' : (HAS_FS ? '未连接本地文件夹' : '当前浏览器不支持直连') })),
+          el('div', { class: 'fs-btns' }, HAS_FS
+            ? [btn(ICO.folder, storeMode === 'fs' ? '更换文件夹' : '连接本地文件夹', '', 'connect-fs'),
+               storeMode === 'fs' ? btn(ICO.close, '断开同步', '', 'fs-disconnect') : null]
+            : el('span', { class: 'set-note', text: '请用下方「数据包」导出 / 导入' }))),
+        setRow('数据包', btn(ICO.download, '导出', '', 'export'),
+          btn(ICO.lock, '加密导出', '', 'export-encrypted'),
+          btn(ICO.upload, '导入', '', 'import'),
+          btn(ICO.folderAdd, '导出离线包', 'btn-primary', 'export-offline')),
+        setRow('启动备份', btn(ICO.history, '查看与恢复（' + backups.length + ' 份）', '', 'backups')))),
+    el('section', { class: 'r50-card' },
+      r50CardHead(ICO.chart, '存储占用', '浏览器本地存储与本地数据包占用分布'),
+      el('div', { class: 'r50-card-pad' },
+        ...storageVisNodes(),
+        el('details', { class: 'storage-detail r50-storage-detail' },
+          el('summary', { text: '存储明细与配额检测' }),
+          el('div', { id: 'storageBox' }, ...renderStorageBox())))),
+    el('section', { class: 'r50-card r50-guide' }, fsV4Guide())
   ];
 }
 function renderSettings() {
   if (settingsSub === 'sync') {
     let bks = []; try { bks = JSON.parse(localStorage.getItem(KEYS.backups) || '[]'); } catch (e) {}
-    return [viewBar([btn(ICO.back, '返回设置', '', 'settings-back')], []),
-      setBlock(ICO.database, '数据与同步', '', ...dataSyncNodes(bks))];
+    return [viewBar([btn(ICO.back, '返回设置', '', 'settings-back')], []), ...dataSyncNodes(bks)];
   }
   if (settingsSub === 'logs') {
-    return [
-      viewBar([btn(ICO.back, '返回设置', '', 'settings-back')], []),
-      el('p', { class: 'view-sub', text: '共 ' + (DB.logs || []).length + ' 条操作记录，按时间倒序显示最近 50 条；可检索、按类型筛选、导出或清空。' }),
-      ...opLogNodes()
-    ];
+    return [viewBar([btn(ICO.back, '返回设置', '', 'settings-back')], []), ...opLogNodes()];
   }
   if (settingsSub === 'shortcuts') {
+    const tips = [
+      ['Alt + 1-5', '切换板块'], ['Alt + N', '新建'], ['/', '搜索'],
+      ['Alt + T', '主题'], ['Alt + L', '视图'], ['Shift + /', '一览']
+    ];
+    const rules = [
+      '弹窗打开或录制快捷键时，全局快捷键暂停响应，避免误操作。',
+      '在输入框内仅响应带 Alt / Ctrl / Meta 的组合键，单键不会打断输入。',
+      '新组合键若与其他功能重复会提示并拒绝保存；按 Esc 取消录制。',
+      '自定义配置保存在本机浏览器，清空业务数据也不会丢失。'
+    ];
+    const steps = [
+      '点击功能右侧的「修改」按钮，进入按键捕获状态。',
+      '按下希望使用的组合键（建议 Alt / Ctrl + 字母或数字），系统会即时检查是否与其它功能冲突。',
+      '冲突时会提示并拒绝保存；按 Esc 取消捕获；随时可点击「恢复默认快捷键」还原。'
+    ];
     return [
       viewBar([btn(ICO.back, '返回设置', '', 'settings-back')], []),
-      el('div', { class: 'set-grid' },
-        setBlock(ICO.keyboard, '快捷键设置', '',
-          el('div', { class: 'sc-list' }, ...SC_ACTIONS.map(a => el('div', { class: 'sc-row' },
-            el('span', { class: 'sc-name', text: a.l }),
-            el('span', { class: 'sc-keys' }, ...comboLabel(shortcutOf(a.id)).map(p => el('kbd', { class: 'kbd', text: p }))),
-            btn(ICO.edit, '修改', 'btn-sm', 'sc-edit', { id: a.id })))),
-          el('div', { class: 'set-row-ctrl', style: { marginTop: '10px' } },
-            btn(ICO.refresh, '恢复默认快捷键', '', 'sc-reset'),
-            btn(ICO.info, '快捷键一览', '', 'sc-help'),
-            el('span', { class: 'set-note', text: '点击「修改」后按下新的组合键即可；建议使用 Alt / Ctrl 组合，避免输入时误触。' }))),
-        setBlock(ICO.info, '使用规则', '',
-          el('div', { class: 'sc-help-list' },
-            el('p', { class: 'view-sub', text: '· 弹窗打开或录制快捷键时，全局快捷键暂停响应，避免误操作。' }),
-            el('p', { class: 'view-sub', text: '· 在输入框内仅响应带 Alt / Ctrl / Meta 的组合键，单键不会打断输入。' }),
-            el('p', { class: 'view-sub', text: '· 新组合键若与其他功能重复会提示并拒绝保存；按 Esc 取消录制。' }),
-            el('p', { class: 'view-sub', text: '· 自定义配置保存在本机浏览器，清空业务数据也不会丢失。' })),
-          el('div', { class: 'sc-help-tips' },
-            el('div', { class: 'sc-help-tips-t', text: '默认组合速查' }),
-            el('div', { class: 'sc-help-tips-row' },
-              el('span', { class: 'kbd', text: 'Alt + 1-5' }), el('span', { text: '切换板块' }),
-              el('span', { class: 'kbd', text: 'Alt + N' }), el('span', { text: '新建' }),
-              el('span', { class: 'kbd', text: '/' }), el('span', { text: '搜索' }),
-              el('span', { class: 'kbd', text: 'Alt + T' }), el('span', { text: '主题' }),
-              el('span', { class: 'kbd', text: 'Alt + L' }), el('span', { text: '视图' }),
-              el('span', { class: 'kbd', text: 'Shift + /' }), el('span', { text: '一览' }))),
-          el('div', { class: 'sc-help-tips' },
-            el('div', { class: 'sc-help-tips-t', text: '修改步骤' }),
-            el('ol', { class: 'sc-help-steps' },
-              el('li', { text: '点击左侧对应功能右侧的「修改」按钮，进入按键捕获状态。' }),
-              el('li', { text: '按下希望使用的组合键（建议 Alt / Ctrl + 字母或数字），系统会即时检查是否与其它功能冲突。' }),
-              el('li', { text: '冲突时会提示并拒绝保存；按 Esc 取消捕获；随时可点击「恢复默认快捷键」还原。' }))))),
+      el('section', { class: 'r50-card' },
+        r50CardHead(ICO.keyboard, '快捷键设置', '点击「修改」后按下新的组合键即可；建议使用 Alt / Ctrl 组合，避免输入时误触',
+          btn(ICO.refresh, '恢复默认快捷键', '', 'sc-reset'),
+          btn(ICO.info, '快捷键一览', '', 'sc-help')),
+        el('div', { class: 'r50-sc-grid' }, ...SC_ACTIONS.map(a => el('div', { class: 'sc-row' },
+          el('span', { class: 'sc-name', text: a.l }),
+          el('span', { class: 'sc-keys' }, ...comboLabel(shortcutOf(a.id)).map(p => el('kbd', { class: 'kbd', text: p }))),
+          btn(ICO.edit, '修改', 'btn-sm', 'sc-edit', { id: a.id }))))),
+      el('div', { class: 'r50-two-col' },
+        el('section', { class: 'r50-card' },
+          r50CardHead(ICO.info, '使用规则', '使用全局快捷键前建议先了解以下约定'),
+          el('ul', { class: 'r50-rules' }, ...rules.map(t => el('li', { text: t })))),
+        el('section', { class: 'r50-card' },
+          r50CardHead(ICO.listCheck, '默认组合速查', '常用键位与修改步骤'),
+          el('div', { class: 'r50-chips' }, ...tips.map(([k, l]) =>
+            el('span', { class: 'r50-chip' }, el('span', { class: 'kbd', text: k }), el('span', { text: l })))),
+          el('div', { class: 'r50-steps-wrap' },
+            el('div', { class: 'r50-sub-t', text: '修改步骤' }),
+            el('ol', { class: 'r50-steps' }, ...steps.map(t => el('li', { text: t })))))
+      )
     ];
   }
   const head = viewHead('设置', '', []);
@@ -12155,6 +12370,7 @@ async function handleAct(n) {
       list.push(card); saveStatCards(list); render(); toast('已添加统计：' + card.title); return;
     }
     case 'sc-edit': return openShortcutEdit(id);
+    case 'sc-help': return openShortcutHelp();
     case 'sc-reset':
       try { localStorage.removeItem(KEYS.shortcuts); } catch (e) {}
       render(); return toast('已恢复默认快捷键');
