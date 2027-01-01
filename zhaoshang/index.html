@@ -5445,8 +5445,8 @@ select:focus-visible { outline: none; border-color: var(--accent);
 .ptable[data-row-density="normal"]  { --row-h: 42px; --act-sz: 34px; --act-ico: 16px; }
 .ptable[data-row-density="roomy"]   { --row-h: 50px; --act-sz: 40px; --act-ico: 17px; }
 .ptable[data-row-density="touch"]   { --row-h: 56px; --act-sz: 44px; --act-ico: 18px; }
-.ptable[data-row-density="tall"]    { --row-h: 72px; --act-sz: 40px; --act-ico: 17px; }
-.ptable[data-row-density="xtall"]   { --row-h: 96px; --act-sz: 44px; --act-ico: 18px; }
+.ptable[data-row-density="tall"]    { --row-h: 72px; --act-sz: 34px; --act-ico: 16px; }
+.ptable[data-row-density="xtall"]   { --row-h: 96px; --act-sz: 34px; --act-ico: 16px; }
 /* 6③ 行高足够高时允许单元格内容多行展示 */
 .ptable.wrap-cells tbody td { white-space: normal; text-overflow: clip; word-break: break-word; line-height: 1.42; }
 .ptable.wrap-cells tbody td.cell-title { max-width: none; }
@@ -5570,6 +5570,37 @@ select:focus-visible { outline: none; border-color: var(--accent);
   .pd-ent-contacts .ent-contact-list { grid-template-columns: 1fr; }
 }
 
+
+/* ===================== R54：不展示字段 / 投资方四字段同行 / 打印协调部门两列 / 打印进展时间轴节点 ===================== */
+.proj-hide-list { max-height: 54vh; overflow: auto; margin: 4px 0 10px; padding-right: 2px; }
+.proj-hide-group { margin-bottom: 10px; }
+.proj-hide-gtitle { font-size: calc(11.5px * var(--fs)); font-weight: 650; color: var(--text-3); margin: 0 0 6px 2px; }
+.proj-hide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
+.proj-hide-opt { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 10px;
+  border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--text);
+  font-size: calc(12.5px * var(--fs)); cursor: pointer; }
+.proj-hide-opt input { width: 16px; height: 16px; flex: none; }
+.proj-hide-opt.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+@media (hover: hover) { .proj-hide-opt:hover { border-color: var(--accent); } }
+@media (max-width: 600px) { .proj-hide-grid { grid-template-columns: 1fr; } }
+/* 投资方信息：投资方名称 / 企业性质 / 注册资本金 / 投资方背景 同一行（列数随可见字段数） */
+.r38-investor-sec .pd-fields { grid-template-columns: repeat(var(--inv-cols, 4), minmax(0, 1fr)); }
+/* 打印：协调部门一行两列 */
+#pdPrintHost .pp-rows.pp-rows-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
+#pdPrintHost .pp-rows.pp-rows-2 .pp-row { grid-template-columns: 96px 1fr; padding: 5px 8px; }
+/* 打印：进展时间轴节点放在项顶横线与左侧竖线交叉点，完整展示、颜色随项目状态 */
+#pdPrintHost .pd-progress-list.pp-prog-list { padding: 6px 0 0 12px; overflow: visible !important; }
+#pdPrintHost .prog-item.pp-prog { position: relative; margin: 0; padding: 14px 16px 14px 18px;
+  border-left: 3px solid var(--stage-c, var(--accent)) !important;
+  border-top: 1px solid var(--pp-line) !important; border-bottom: 0 !important;
+  overflow: visible !important; z-index: 1; }
+#pdPrintHost .prog-item.pp-prog:last-child { border-bottom: 1px solid var(--pp-line) !important; }
+#pdPrintHost .prog-item.pp-prog::before { content: ""; position: absolute; top: -5px; left: -6px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--stage-c, var(--accent)) !important; z-index: 3; box-shadow: none; }
+
+@media (max-width: 900px) { .r38-investor-sec .pd-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .r38-investor-sec .pd-fields { grid-template-columns: 1fr; } }
 </style>
 
 </head>
@@ -5660,6 +5691,58 @@ const KEYS = { real: 'wb.real.v1', theme: 'wb.theme.v1', backups: 'wb.backups.v1
                rowHProj: 'wb.rowH.proj.v1', rowHContact: 'wb.rowH.contact.v1',
                colWProj: 'wb.colW.proj.v1', colWContact: 'wb.colW.contact.v1',
                cardCols: 'wb.cardCols.v1', shortcuts: 'wb.shortcuts.v1', statsCards: 'wb.stats.cards.v1' };
+
+/* ===== R54：项目「不展示字段」系统级配置（设置后所有页面统一隐藏，数据仍保留、可随时恢复） ===== */
+const PROJ_HIDE_DEFS = [
+  { g: '基本信息', k: 'key', l: '重点项目' },
+  { g: '基本信息', k: 'stage', l: '项目阶段' },
+  { g: '基本信息', k: 'origin', l: '来源地' },
+  { g: '基本信息', k: 'originCountry', l: '具体国家' },
+  { g: '基本信息', k: 'source', l: '项目来源' },
+  { g: '基本信息', k: 'ind335', l: '3+3+5产业' },
+  { g: '基本信息', k: 'indCat', l: '产业类别' },
+  { g: '基本信息', k: 'updated', l: '更新时间' },
+  { g: '基本信息', k: 'created', l: '创建时间' },
+  { g: '基本信息', k: 'talkTime', l: '在谈时间' },
+  { g: '基本信息', k: 'landTime', l: '落地时间' },
+  { g: '基本信息', k: 'pauseTime', l: '暂停时间' },
+  { g: '投资方信息', k: 'investor', l: '投资方名称' },
+  { g: '投资方信息', k: 'investorNature', l: '投资方企业性质' },
+  { g: '投资方信息', k: 'regCapital', l: '注册资本金' },
+  { g: '投资方信息', k: 'investorBg', l: '投资方背景' },
+  { g: '投资方信息', k: 'investorInfo', l: '投资方基本情况' },
+  { g: '拟落地业务与分析', k: 'biz', l: '拟落地业务' },
+  { g: '拟落地业务与分析', k: 'demand', l: '投资方诉求' },
+  { g: '拟落地业务与分析', k: 'tech', l: '技术（行业优势）' },
+  { g: '拟落地业务与分析', k: 'prospect', l: '前景分析' },
+  { g: '拟落地业务与分析', k: 'pros', l: '项目利弊分析' },
+  { g: '拟落地业务与分析', k: 'carrierPlan', l: '拟落地载体' },
+  { g: '产业与经济指标', k: 'investAmount', l: '拟投资金额' },
+  { g: '产业与经济指标', k: 'revenue', l: '预计营业收入' },
+  { g: '产业与经济指标', k: 'tax', l: '预计缴税' },
+  { g: '产业与经济指标', k: 'employ', l: '预计用工' },
+  { g: '关联信息', k: 'depts', l: '协调部门' },
+  { g: '关联信息', k: 'contacts', l: '企业对接人及联系方式' }
+];
+const PROJ_HIDE_KEY = 'wb.proj.hideFields.v1';
+let _projHideCache = null;
+function projHiddenSet() {
+  if (_projHideCache) return _projHideCache;
+  let arr = [];
+  try { arr = JSON.parse(localStorage.getItem(PROJ_HIDE_KEY) || '[]'); } catch (e) { arr = []; }
+  _projHideCache = new Set((Array.isArray(arr) ? arr : []).filter(k => PROJ_HIDE_DEFS.some(d => d.k === k)));
+  return _projHideCache;
+}
+function projFieldHidden(k) { return projHiddenSet().has(k); }
+function saveProjHidden(keys) {
+  const clean = Array.from(new Set((keys || []).filter(k => PROJ_HIDE_DEFS.some(d => d.k === k))));
+  try { localStorage.setItem(PROJ_HIDE_KEY, JSON.stringify(clean)); } catch (e) {}
+  _projHideCache = null;
+  return clean;
+}
+function projFilterFields() {
+  return (typeof PROJECT_FILTER_FIELDS !== 'undefined' ? PROJECT_FILTER_FIELDS : []).filter(f => !projFieldHidden(f.k));
+}
 const ROUTES = [
   { id: 'board',    name: '项目',     ico: 'ri-dashboard-line',  sub: '招商项目跟进' },
   { id: 'schedule', name: '任务行程', ico: 'ri-calendar-line',   sub: '任务、外勤与出差' },
@@ -6963,7 +7046,8 @@ function openProjectBatchEdit() {
     ['indCat', '产业类别', 'select', IND_CAT],
     ['investAmount', '拟投资金额（万元）', 'number', null],
     ['carrierPlan', '拟落地载体', 'text', null]
-  ];
+  ].filter(([k]) => !projFieldHidden(k));
+  if (!fields.length) return toast('可批量修改的字段均已被设为不展示');
   const set = {};
   const grid = el('div', { class: 'form-grid' });
   fields.forEach(([k, l, t, o]) => {
@@ -7690,6 +7774,7 @@ function bizTimeField(p, key, lab, ic) {
 /* ---------- 企业对接人及联系方式：可从通讯录选取，也可直接新建并同步至通讯录 ---------- */
 const entContactText = c => [c && c.name, c && c.duty, c && c.org, c && c.tel, c && c.mobile, c && c.email].filter(Boolean).join(' / ');
 function enterpriseContactsCard(p) {
+  if (projFieldHidden('contacts')) return null;
   const wrap = el('section', { class: 'card pd-ent-contacts' });   /* R53：简约现代重设计 */
   const draw = () => {
     const list = (p.contacts || []).slice();
@@ -7826,10 +7911,14 @@ function projectDetail(id) {
   const stageC = 'var(' + CARD_COLORS[Math.max(0, STAGES.indexOf(p.stage)) % CARD_COLORS.length] + ')';
   const cardTitle = (ic, cls, text) => el('div', { class: 'pd-card-title' },
     el('span', { class: 'pd-ico ' + cls, 'aria-hidden': 'true' }, ico(ic, 'sm')), el('span', { text }));
-  const archSec = (title, ic, cls, fields) => el('div', { class: 'pd-arch-sec' },
-    el('div', { class: 'pd-arch-head' },
-      el('span', { class: 'pd-ico ' + cls, 'aria-hidden': 'true' }, ico(ic, 'sm')), el('span', { text: title })),
-    el('div', { class: 'pd-fields' }, ...fields));
+  const archSec = (title, ic, cls, fields) => {
+    const fs = fields.filter(Boolean);
+    if (!fs.length) return null;
+    return el('div', { class: 'pd-arch-sec' },
+      el('div', { class: 'pd-arch-head' },
+        el('span', { class: 'pd-ico ' + cls, 'aria-hidden': 'true' }, ico(ic, 'sm')), el('span', { text: title })),
+      el('div', { class: 'pd-fields' }, ...fs));
+  };
   /* 字段卡：名称前带 icon；单选项 / 枚举值加底色；长内容跨整行；多行文本按 **…** 仅加粗选中部分 */
   const fld = (l, val, ic, pick, wide, long) => el('div', { class: 'pd-field' + (pick ? ' pick' : '') + (wide ? ' wide' : '') + (long ? ' pf-long' : '') },
     el('div', { class: 'pf-l' }, ico(ic, 'sm'), el('span', { text: l })),
@@ -7839,15 +7928,16 @@ function projectDetail(id) {
   /* ① 概览 */
   const hero = el('div', { class: 'pd-hero card' },
     el('div', { class: 'pd-hero-main' },
-      el('div', { class: 'pd-hero-title' }, el('h1', { text: p.name }), p.key ? star() : null),
-      el('div', { class: 'pd-hero-chips' }, stageChip(p.stage),
-        p.ind335 ? el('span', { class: 'chip s2', text: p.ind335 }) : null,
-        el('span', { class: 'chip', text: '来源地 · ' + originText(p) }),
-        el('span', { class: 'chip', text: '更新 ' + dstr(p.updated || p.created || now()) }))),
+      el('div', { class: 'pd-hero-title' }, el('h1', { text: p.name }), (p.key && !projFieldHidden('key')) ? star() : null),
+      el('div', { class: 'pd-hero-chips' },
+        projFieldHidden('stage') ? null : stageChip(p.stage),
+        (p.ind335 && !projFieldHidden('ind335')) ? el('span', { class: 'chip s2', text: p.ind335 }) : null,
+        projFieldHidden('origin') ? null : el('span', { class: 'chip', text: '来源地 · ' + originText(p) }),
+        projFieldHidden('updated') ? null : el('span', { class: 'chip', text: '更新 ' + dstr(p.updated || p.created || now()) }))),
     el('div', { class: 'pd-hero-acts' },
       btn(ICO.back, '返回', '', 'back-board'),
       btn(ICO.progress, '更新进展', 'btn-primary', 'progress-add', { id: p.id }),
-      btn(ICO.swap, '变更状态', '', 'stage-change', { id: p.id }),
+      projFieldHidden('stage') ? null : btn(ICO.swap, '变更状态', '', 'stage-change', { id: p.id }),
       btn(ICO.edit, '编辑项目', '', 'edit-item', { type: 'project', id: p.id }),
       btn(ICO.print, '打印', '', 'detail-print', { id: p.id })));
 
@@ -7869,7 +7959,7 @@ function projectDetail(id) {
             dataset: { act: 'progress-del', id: p.id, value: String(g.id || g.ts) } }, ico(ICO.trash, 'sm'))),
         renderRich(g.text),
         progressFileChips(p, g),
-        (g.depts || []).some(d => d && d.name) ? el('div', { class: 'prog-depts' }, ico(ICO.dept, 'sm'),
+        (!projFieldHidden('depts') && (g.depts || []).some(d => d && d.name)) ? el('div', { class: 'prog-depts' }, ico(ICO.dept, 'sm'),
           el('span', { class: 'pg-dept-lab', text: '协调部门' }),
           ...(g.depts || []).filter(d => d && d.name).map(d => el('span', { class: 'dept-chip',
             text: d.name + ((d.contacts || []).some(c => c.name) ? ' · ' + (d.contacts || []).map(c => c.name).filter(Boolean).join('、') : '') }))) : null)))
@@ -7880,52 +7970,69 @@ function projectDetail(id) {
   const logCard = projectLogCard(p, logs, tasks, schs);
 
   /* ④ 左栏：核心指标 */
-  const metrics = el('div', { class: 'pd-metrics' }, ...[
-    ['拟投资金额', fmtNum(p.investAmount), '万元'],
-    ['预计营业收入', fmtNum(p.revenue), '万元/年'],
-    ['预计缴税', fmtNum(p.tax), '万元/年'],
-    ['预计用工', fmtNum(p.employ), '人']
-  ].map(([l, n, u]) => el('div', { class: 'pd-metric' },
+  const metricDefs = [
+    ['investAmount', '拟投资金额', fmtNum(p.investAmount), '万元'],
+    ['revenue', '预计营业收入', fmtNum(p.revenue), '万元/年'],
+    ['tax', '预计缴税', fmtNum(p.tax), '万元/年'],
+    ['employ', '预计用工', fmtNum(p.employ), '人']
+  ].filter(([k]) => !projFieldHidden(k));
+  const metrics = metricDefs.length ? el('div', { class: 'pd-metrics' }, ...metricDefs.map(([k, l, n, u]) => el('div', { class: 'pd-metric' },
     el('div', { class: 'pm-l', text: l }),
     el('div', { class: 'pm-v' }, el('span', { class: 'pm-num', text: n }),
-      u ? el('span', { class: 'pm-unit', text: u }) : null))));
+      u ? el('span', { class: 'pm-unit', text: u }) : null)))) : null;
 
-  /* ⑤ 左栏：项目档案（三个分区合并为一个模块） */
-  const archive = el('section', { class: 'card pd-archive', style: { '--stage-c': stageC } },
-    archSec('基本信息', ICO.info, 'c1', [
-      ...(p.key ? [fld('重点项目', el('span', { class: 'pf-star', text: '是' }), ICO.star, true)] : []),
-      fld('项目阶段', p.stage, ICO.swap, true),
-      fld('来源地', originText(p), ICO.map, true),
-      fld('项目来源', projectSourceView(p), ICO.source, true),
-      fld('3+3+5产业', p.ind335, ICO.shapes, true),
-      fld('产业类别', p.indCat, ICO.layout, true),
-      fld('更新时间', tstr(p.updated || p.created || now()), ICO.time),
-      fld('在谈时间', bizTimeField(p, 'talkTime', '在谈时间', ICO.chat), ICO.chat),
-      ...BIZ_TIME_FIELDS.filter(([k]) => k === stageBizTimeKey(p)).map(([k, l, ic]) => fld(l, bizTimeField(p, k, l, ic), ic))
-    ]),
-    archSec('投资方信息', ICO.building, 'c2', [
-      fld('投资方名称', enterpriseSearchBox(p.investor), ICO.building),
-      fld('企业性质', p.investorNature, ICO.shield, true),
-      fld('投资方背景', p.investorBg, ICO.sparkle, true),
-      fld('注册资本金', p.regCapital, ICO.funds)
-    ]),
-    el('div', { class: 'pd-biz-sec' }, archSec('拟落地业务与分析', ICO.text, 'c3', [
-      fld('拟落地业务', p.biz, ICO.briefcase, false, false, true),
-      fld('投资方诉求', p.demand, ICO.chat, false, false, true),
-      fld('技术（行业优势）', p.tech, ICO.magic, false, false, true),
-      fld('前景分析', p.prospect, ICO.trend, false, false, true),
-      fld('项目利弊分析', p.pros, ICO.scales, false, false, true),
-      fld('拟落地载体', p.carrierPlan, ICO.roadMap, false, false, true)
-    ])));
+  /* ⑤ 左栏：项目档案（三个分区合并为一个模块；R54：不展示字段过滤 + 投资方四字段同行） */
+  const basicFields = [
+    (!projFieldHidden('key') && p.key) ? fld('重点项目', el('span', { class: 'pf-star', text: '是' }), ICO.star, true) : null,
+    !projFieldHidden('stage') ? fld('项目阶段', p.stage, ICO.swap, true) : null,
+    !projFieldHidden('origin') ? fld('来源地', originText(p), ICO.map, true) : null,
+    !projFieldHidden('source') ? fld('项目来源', projectSourceView(p), ICO.source, true) : null,
+    !projFieldHidden('ind335') ? fld('3+3+5产业', p.ind335, ICO.shapes, true) : null,
+    !projFieldHidden('indCat') ? fld('产业类别', p.indCat, ICO.layout, true) : null,
+    !projFieldHidden('updated') ? fld('更新时间', tstr(p.updated || p.created || now()), ICO.time) : null,
+    !projFieldHidden('talkTime') ? fld('在谈时间', bizTimeField(p, 'talkTime', '在谈时间', ICO.chat), ICO.chat) : null,
+    ...BIZ_TIME_FIELDS.filter(([k]) => k === stageBizTimeKey(p) && !projFieldHidden(k)).map(([k, l, ic]) => fld(l, bizTimeField(p, k, l, ic), ic))
+  ].filter(Boolean);
+  const invTopDefs = [
+    !projFieldHidden('investor') ? fld('投资方名称', enterpriseSearchBox(p.investor), ICO.building) : null,
+    !projFieldHidden('investorNature') ? fld('企业性质', p.investorNature, ICO.shield, true) : null,
+    !projFieldHidden('regCapital') ? fld('注册资本金', p.regCapital, ICO.funds) : null,
+    !projFieldHidden('investorBg') ? fld('投资方背景', p.investorBg, ICO.sparkle, true) : null
+  ].filter(Boolean);
+  let invInfoNode = null;
+  if (!projFieldHidden('investorInfo')) {
+    invInfoNode = fld('投资方基本情况', p.investorInfo, ICO.fileText, false, true, true);
+    invInfoNode.dataset.r37 = 'investorInfo';
+  }
+  const invSec = archSec('投资方信息', ICO.building, 'c2', [...invTopDefs, invInfoNode]);
+  if (invSec) {
+    invSec.classList.add('r38-investor-sec');
+    invSec.style.setProperty('--inv-cols', String(Math.max(1, invTopDefs.length)));
+  }
+  const bizSec = archSec('拟落地业务与分析', ICO.text, 'c3', [
+    !projFieldHidden('biz') ? fld('拟落地业务', p.biz, ICO.briefcase, false, false, true) : null,
+    !projFieldHidden('demand') ? fld('投资方诉求', p.demand, ICO.chat, false, false, true) : null,
+    !projFieldHidden('tech') ? fld('技术（行业优势）', p.tech, ICO.magic, false, false, true) : null,
+    !projFieldHidden('prospect') ? fld('前景分析', p.prospect, ICO.trend, false, false, true) : null,
+    !projFieldHidden('pros') ? fld('项目利弊分析', p.pros, ICO.scales, false, false, true) : null,
+    !projFieldHidden('carrierPlan') ? fld('拟落地载体', p.carrierPlan, ICO.roadMap, false, false, true) : null
+  ]);
+  const archSecs = [
+    archSec('基本信息', ICO.info, 'c1', basicFields),
+    invSec,
+    bizSec ? el('div', { class: 'pd-biz-sec' }, bizSec) : null
+  ].filter(Boolean);
+  const archive = archSecs.length ? el('section', { class: 'card pd-archive', style: { '--stage-c': stageC } }, ...archSecs) : null;
 
   /* ⑥ 左栏：协调部门 + 关联任务 / 行程 */
+  const deptCard = projFieldHidden('depts') ? null : el('div', { class: 'card' }, cardTitle(ICO.dept, 'c5', '需要协调的部门（' + depts.length + '）'),
+    ...(depts.length ? depts.map(d => el('div', { class: 'dept-line' },
+      el('strong', { text: d.name || '未命名部门' }),
+      el('span', { text: (d.contacts || []).map(c => c.name + (c.phone ? '（' + c.phone + '）' : '')).join('、') || '暂无联系人' })))
+      : [el('p', { class: 'view-sub', text: '暂无协调部门，编辑项目可添加' })]));
   const related = el('div', {},
     el('div', {},
-      el('div', { class: 'card' }, cardTitle(ICO.dept, 'c5', '需要协调的部门（' + depts.length + '）'),
-        ...(depts.length ? depts.map(d => el('div', { class: 'dept-line' },
-          el('strong', { text: d.name || '未命名部门' }),
-          el('span', { text: (d.contacts || []).map(c => c.name + (c.phone ? '（' + c.phone + '）' : '')).join('、') || '暂无联系人' })))
-          : [el('p', { class: 'view-sub', text: '暂无协调部门，编辑项目可添加' })])),
+      deptCard,
       el('div', { class: 'card pd-rel-task', style: { marginTop: '14px' } },
         cardTitle(ICO.listCheck, 'c1', '关联任务（' + tasks.length + '）'),
         ...(tasks.length ? tasks.map(t => {
@@ -7994,12 +8101,12 @@ function cardCols() {
   let ks = null;
   try { ks = JSON.parse(localStorage.getItem(KEYS.cardCols) || 'null'); } catch (e) { ks = null; }
   if (!Array.isArray(ks) || !ks.length) ks = DEFAULT_CARD_COLS.slice();
-  return ks.filter(k => CARD_FIELD_DEFS.some(d => d.k === k));
+  return ks.filter(k => CARD_FIELD_DEFS.some(d => d.k === k) && !projFieldHidden(k));
 }
 function openCardColPick() {
   const chosen = new Set(cardCols());
   const box = el('div', { class: 'col-pick card-col-pick', id: 'cardColList' },
-    ...CARD_FIELD_DEFS.map(d => el('label', { class: 'pick-row' },
+    ...CARD_FIELD_DEFS.filter(d => !projFieldHidden(d.k)).map(d => el('label', { class: 'pick-row' },
       el('input', { type: 'checkbox', value: d.k, checked: chosen.has(d.k), 'aria-label': '卡片显示字段：' + d.l }),
       el('span', { text: d.l }))));
   showDialog([
@@ -8035,16 +8142,17 @@ function kanbanCard(p) {
     style: { '--kc': kc }, dataset: { id: p.id, card: 'project' },
     'aria-label': '项目卡片：' + p.name + '，当前阶段' + (p.stage || '未设阶段') },
     el('div', { class: 'k-top' }, el('div', { class: 'k-name', text: p.name }),
-      p.key ? ico(ICO.star, 'k-star') : null),
-    el('div', { class: 'k-chips' }, stageChip(p.stage),
-      p.ind335 ? el('span', { class: 'chip k-ind335' }, ico(ICO.shapes, 'sm'),
+      (p.key && !projFieldHidden('key')) ? ico(ICO.star, 'k-star') : null),
+    el('div', { class: 'k-chips' },
+      projFieldHidden('stage') ? null : stageChip(p.stage),
+      (p.ind335 && !projFieldHidden('ind335')) ? el('span', { class: 'chip k-ind335' }, ico(ICO.shapes, 'sm'),
         el('span', { text: '3+3+5 · ' + p.ind335 })) : null),
     cells.length ? el('div', { class: 'k-grid' }, ...cells.map(d => cell(d.ic, d.l, d.get(p)))) : null,
     latest ? el('div', { class: 'k-latest' },
       el('div', { class: 'kl-txt', text: latest, title: latest,
         'aria-label': '最新进展：' + latest })) : null,
     el('div', { class: 'k-foot' },
-      el('span', { class: 'k-time' }, ico(ICO.time, 'sm'), el('span', { text: '更新 ' + dstr(p.updated || p.created || now()) })),
+      projFieldHidden('updated') ? null : el('span', { class: 'k-time' }, ico(ICO.time, 'sm'), el('span', { text: '更新 ' + dstr(p.updated || p.created || now()) })),
       el('div', { class: 'k-acts' },
         el('button', { class: 'k-open', type: 'button', 'aria-label': '查看「' + p.name + '」项目详情',
           title: '查看项目详情', dataset: { act: 'open-detail', id: p.id } }, ico(ICO.eye, 'sm'), el('span', { text: '详情' })),
@@ -8282,7 +8390,7 @@ function bindColResize(wrap, scope) {
   let cg = $('colgroup', table);
   if (!cg) { cg = el('colgroup'); table.insertBefore(cg, table.firstChild); }
   cg.replaceChildren();
-  const actSz = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--act-sz')) || 34;
+  const actSz = parseFloat(getComputedStyle(table).getPropertyValue('--act-sz')) || 34;
   const actW = Math.round(actSz * (scope === 'contact' ? 3 : 4) + (scope === 'contact' ? 6 * 2 : 6 * 3) + 10 + 8);
   /* R25：项目列默认宽度按列键固定，避免 nowrap 内容宽度把某列撑到 900px 造成溢出失衡 */
   const PROJ_DEFAULT_W = {
@@ -8453,7 +8561,7 @@ function bindColDrag(wrap) {
 function openColPick() {
   const chosen = new Set(visibleCols().map(c => c.k)); chosen.add('name');
   const order = visibleCols().map(c => c.k);
-  PROJECT_COLUMNS.forEach(c => { if (!order.includes(c.k)) order.push(c.k); });
+  PROJECT_COLUMNS.forEach(c => { if (!order.includes(c.k) && !projFieldHidden(c.k)) order.push(c.k); });
   if (order[0] !== 'name') { order.splice(order.indexOf('name'), 1); order.unshift('name'); }
   const pmap = new Map(PROJECT_COLUMNS.map(c => [c.k, c]));
   const list = el('div', { class: 'col-pick', id: 'colList' }, ...order.map(k => {
@@ -8556,7 +8664,8 @@ function openColPick() {
     e.preventDefault();
     const shownOrder = $$('.pick-row', list).map(r => r.dataset.k);
     const ks = shownOrder.filter(k => k === 'name' || chosen.has(k));
-    saveColOrder(ks);
+    const keptHidden = String(pref(KEYS.cols, '') || '').split(',').filter(k => k && projFieldHidden(k) && !ks.includes(k));
+    saveColOrder(ks.concat(keptHidden));
     pageIndex = 0; closeDlg(); render(); toast('表格字段已更新');
   });
   showDialog([el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '自定义表格字段' }),
@@ -8645,7 +8754,7 @@ function normProjSortList(list) {
   const out = [], seen = new Set();
   (list || []).forEach(it => {
     if (!it || !it.k || seen.has(it.k)) return;
-    if (!PROJECT_FILTER_FIELDS.some(f => f.k === it.k)) return;
+    if (!PROJECT_FILTER_FIELDS.some(f => f.k === it.k) || projFieldHidden(it.k)) return;
     seen.add(it.k); out.push({ k: it.k, dir: it.dir === 'desc' ? 'desc' : 'asc' });
   });
   return out.slice(0, PROJ_SORT_MAX);
@@ -8692,7 +8801,7 @@ function sortMoreBtn(act, n) {
 function openSortDialog(kind) {
   const isProj = kind === 'proj';
   const fields = isProj
-    ? PROJECT_FILTER_FIELDS.map(f => ({ k: f.k, l: f.l }))
+    ? projFilterFields().map(f => ({ k: f.k, l: f.l }))
     : CONTACT_SORTS.map(([k, l]) => ({ k, l }));
   const save = list => isProj ? setProjSortList(list) : setContactSortList(list);
   const max = isProj ? PROJ_SORT_MAX : CONTACT_SORT_MAX;
@@ -8789,11 +8898,12 @@ function sortProjectList(list) {
 const projectFiltered = () => DB.projects.filter(p => (!filters.stage || p.stage === filters.stage) &&
   (!filters.q || [p.name, p.investor, p.ind335, p.indCat, p.industry, plainMd((p.progress || []).map(g => g.text).join(' '))]
     .join(' ').toLowerCase().includes(filters.q.toLowerCase())) &&
-  projView.conds.every(c => matchProjCond(p, c)));
+  projView.conds.filter(c => !projFieldHidden(c.k)).every(c => matchProjCond(p, c)));
 /* 列表工具条：筛选（生效条件摘要）/ 全字段排序 / 计算 */
 function projTools() {
-  const n = projView.conds.length;
-  const chips = projView.conds.map((c, i) => {
+  const activeConds = projView.conds.map((c, i) => ({ c, i })).filter(({ c }) => !projFieldHidden(c.k));
+  const n = activeConds.length;
+  const chips = activeConds.map(({ c, i }) => {
     const f = projFieldDef(c.k); if (!f) return null;
     const t = f.t, hasVal = !['empty', 'notEmpty'].includes(c.op);
     return el('span', { class: 'pf-chip', title: f.l + ' ' + projOpLabel(t, c.op) + (hasVal ? ' ' + c.v : '') },
@@ -8807,7 +8917,7 @@ function projTools() {
     el('span', { class: 'psort-lab' }, ico(ICO.sort, 'sm'), el('span', { text: '排序' })),
     el('select', { id: 'projSortSel', 'aria-label': '排序字段' },
       el('option', { value: '', text: '默认顺序', selected: !p0.k }),
-      ...PROJECT_FILTER_FIELDS.map(f => el('option', { value: f.k, text: f.l, selected: p0.k === f.k }))),
+      ...projFilterFields().map(f => el('option', { value: f.k, text: f.l, selected: p0.k === f.k }))),
     el('button', { class: 'psort-dir', type: 'button', dataset: { act: 'proj-sort-dir' },
       'aria-label': p0.dir === 'desc' ? '降序，点击切换升序' : '升序，点击切换降序',
       title: p0.dir === 'desc' ? '降序（点击切换）' : '升序（点击切换）',
@@ -8894,7 +9004,7 @@ function openColFilter(k) {
 }
 /* 高级筛选弹窗：多条件 AND，字段随类型切换运算符与输入控件 */
 function openProjectFilter() {
-  let conds = projView.conds.map(c => Object.assign({}, c));
+  let conds = projView.conds.filter(c => !projFieldHidden(c.k)).map(c => Object.assign({}, c));
   const rows = el('div', { class: 'pf-rows' });
   const preview = el('div', { class: 'pf-preview', role: 'status', 'aria-live': 'polite' });
   const valueOptions = f => {
@@ -8916,10 +9026,10 @@ function openProjectFilter() {
       ' 个项目（点击「应用筛选」生效）';
   };
   const buildRow = (c, idx) => {
-    const f = projFieldDef(c.k) || PROJECT_FILTER_FIELDS[0];
+    const f = projFieldDef(c.k) || projFilterFields()[0] || PROJECT_FILTER_FIELDS[0];
     const row = el('div', { class: 'pf-row' });
     const fSel = el('select', { class: 'pf-field', 'aria-label': '筛选字段' });
-    PROJECT_FILTER_FIELDS.forEach(opt => fSel.append(el('option', { value: opt.k, text: opt.l })));
+    projFilterFields().forEach(opt => fSel.append(el('option', { value: opt.k, text: opt.l })));
     fSel.value = f.k;
     const opSel = el('select', { class: 'pf-op', 'aria-label': '筛选条件' });
     const fillOps = () => {
@@ -9456,18 +9566,20 @@ const contactFiltered = () => {
 function renderBoard() {
   if (detailId) return projectDetail(detailId);
   if (viewMode.board === 'stats') return renderStatsView();     // 6 新增「统计」视图
+  /* R54：隐藏「项目阶段」时看板无阶段分列可依，自动回落到列表 */
+  const bmode = (viewMode.board === 'kanban' && projFieldHidden('stage')) ? 'list' : viewMode.board;
   const head = viewBar([
     el('input', { type: 'search', placeholder: '搜索项目名称 / 投资方 / 产业', 'aria-label': '搜索项目',
       spellcheck: 'false', autocomplete: 'off', dataset: { filter: 'q' } }),
     selectFilter('stage', '阶段', STAGES, filters.stage)
-  ], [viewMode.board === 'list' ? btn(ICO.settings, '高级设置', '', 'proj-adv-menu')
+  ], [bmode === 'list' ? btn(ICO.settings, '高级设置', '', 'proj-adv-menu')
       : btn(ICO.layout, '卡片字段', '', 'card-col-pick'),
-      segmented([['kanban', '看板'], ['list', '列表'], ['stats', '统计']], viewMode.board, 'switch-board'),
+      segmented([['kanban', '看板'], ['list', '列表'], ['stats', '统计']].filter(([v]) => !(v === 'kanban' && projFieldHidden('stage'))), bmode, 'switch-board'),
       btn(ICO.downloadFile, '导出 Excel', '', 'export-project-xls')]);
   if (!DB.projects.length) return [head,
     emptyState(ICO.chart, '还没有项目', '点击右上角「新建项目」开始，或加载一份示例数据熟悉界面', demoActions())];
   const list = projectFiltered();
-  if (viewMode.board === 'kanban') {
+  if (bmode === 'kanban') {
     const cols = KANBAN_STAGES.map((s, i) => {
       const items = list.filter(p => (p.stage || KANBAN_STAGES[0]) === s);
       return el('section', { class: 'kan-col', dataset: { col: s }, 'aria-label': '阶段：' + s },
@@ -9570,7 +9682,7 @@ function pf(k, l, t, x) {
   if (t === 'checkbox') {                       // 卡片式勾选：与相邻输入框同高，不再小而突兀
     const cb = el('input', { id, name: k, type: 'checkbox' });
     cb.checked = !!x.val;
-    return el('div', { class: 'field key-field' + (x.full ? ' full' : '') },
+    return el('div', { class: 'field key-field' + (x.full ? ' full' : ''), dataset: { field: k } },
       el('label', { class: 'key-check', for: id },
         cb, ico(PF_ICON(k), 'sm'), el('span', { class: 'kc-t', text: l }),
         el('span', { class: 'kc-state', 'aria-hidden': 'true', text: cb.checked ? '已标记' : '未标记' })),
@@ -9589,7 +9701,7 @@ function pf(k, l, t, x) {
       autocomplete: 'off', placeholder: x.ph || l });
     input.value = x.val == null ? '' : String(x.val);
   }
-  const field = el('div', { class: 'field' + (x.full ? ' full' : '') },
+  const field = el('div', { class: 'field' + (x.full ? ' full' : ''), dataset: { field: k } },
     el('label', { for: id }, ico(PF_ICON(k), 'sm'), el('span', { text: l + (x.req ? ' *' : '') })),
     input,
     x.hint ? el('span', { class: 'hint', text: x.hint }) : null);
@@ -9827,7 +9939,7 @@ const projectSourceField = p => {
   input.addEventListener('focus', () => show(''));
   input.addEventListener('click', () => show(''));
   input.addEventListener('input', () => { delete input.dataset.srefType; delete input.dataset.srefId; show(input.value); });
-  return el('div', { class: 'field full' },
+  return el('div', { class: 'field full', dataset: { field: 'source' } },
     el('label', { for: 'pf_source' }, ico(PF_ICON('source'), 'sm'), el('span', { text: '项目来源' })),
     el('div', { class: 'combo' }, input, panel));
 };
@@ -9916,6 +10028,22 @@ function openProjectEditor(id) {
   de.node.classList.add('dept-section');
   pe.node.classList.add('prog-section');
   form.append(grid, de.node, pe.node);
+  /* R54：不展示字段在编辑 / 新建表单中也不出现（保存时保留原值或默认值） */
+  if (projHiddenSet().size) {
+    $$('[data-field]', grid).forEach(n => { if (projFieldHidden(n.dataset.field)) n.remove(); });
+    $$('.edit-row4', grid).forEach(r => { if (!r.querySelector('.field')) r.remove(); });
+    let curSec = null, hasField = false;
+    [...grid.children].forEach(n => {
+      if (n.classList.contains('form-section')) {
+        if (curSec && !hasField) curSec.remove();
+        curSec = n; hasField = false;
+      } else if (n.querySelector && n.querySelector('.field')) {
+        hasField = true;
+      }
+    });
+    if (curSec && !hasField) curSec.remove();
+    if (projFieldHidden('depts')) de.node.remove();
+  }
   const submit = el('button', { class: 'btn btn-primary', type: 'submit', text: item ? '保存修改' : '创建项目' });
   form.append(el('div', { class: 'dlg-foot' },
     item ? el('button', { class: 'btn', type: 'button', text: '删除', dataset: { act: 'delete-item', id, type: 'project' },
@@ -9925,13 +10053,15 @@ function openProjectEditor(id) {
   /* 来源地 → 具体国家联动 */
   const orgSel = $('#pf_origin', grid), cnI = $('#pf_originCountry', grid);
   const syncOrigin = () => {
+    if (!orgSel || !cnI) return;
     const off = orgSel.value !== '海外';
     cnI.disabled = off;
     cnI.setAttribute('aria-disabled', String(off));
     cnI.title = off ? '来源地选择「海外」后才可填写具体国家' : '';
     if (off) cnI.value = '';
   };
-  orgSel.addEventListener('change', syncOrigin); syncOrigin();
+  if (orgSel) orgSel.addEventListener('change', syncOrigin);
+  syncOrigin();
   const keyCb = $('#pf_key', form);
   if (keyCb) {
     const kc = keyCb.closest('.key-check');
@@ -9950,10 +10080,12 @@ function openProjectEditor(id) {
     PROJECT_FIELD_KEYS.forEach(k => {
       const n = form.elements[k];
       if (n) obj[k] = k === 'key' ? n.checked : String(n.value || '').trim();
+      else if (!item) obj[k] = k === 'key' ? false : (k === 'stage' ? STAGES[0] : '');   /* 编辑时隐藏字段不写入，原值原样保留 */
     });
     const srcInp = form.elements.source;
-    obj.sourceRef = srcInp && srcInp.dataset.srefId
-      ? { type: srcInp.dataset.srefType, id: srcInp.dataset.srefId } : null;
+    obj.sourceRef = srcInp
+      ? (srcInp.dataset.srefId ? { type: srcInp.dataset.srefType, id: srcInp.dataset.srefId } : null)
+      : (item ? oldSourceRef : null);
     obj.landTime = item ? (item.landTime || '') : '';
     obj.pauseTime = item ? (item.pauseTime || '') : '';
     obj.progress = pe.read().map(g => Object.assign({}, g, { files: g.files || [] }));
@@ -12808,7 +12940,9 @@ function readFileData(file, maxBytes) {
   });
 }
 const fmtNum = v => (v === '' || v == null || isNaN(Number(v))) ? '—' : Number(v).toLocaleString('zh-CN');
-const originText = p => p && p.origin === '海外' ? '海外' + (p.originCountry ? ' · ' + p.originCountry : '') : (p && p.origin) || '—';
+const originText = p => p && p.origin === '海外' && !projFieldHidden('originCountry')
+  ? '海外' + (p.originCountry ? ' · ' + p.originCountry : '')
+  : (p && p.origin) || '—';
 const schTime = s => {
   if (!s) return '';
   if (s.allDay === '是') return '全天';
@@ -12871,7 +13005,7 @@ function visibleCols() {
   let ks = raw ? raw.split(',').filter(k => PROJECT_COLUMNS.some(c => c.k === k)) : DEFAULT_COLS.slice();
   if (!ks.length) ks = DEFAULT_COLS.slice();
   ks = ['name', ...ks.filter(k => k !== 'name')];        // 项目名称固定第一列，不可调整
-  return ks.map(k => PROJECT_COLUMNS.find(c => c.k === k)).filter(Boolean);
+  return ks.filter(k => !projFieldHidden(k)).map(k => PROJECT_COLUMNS.find(c => c.k === k)).filter(Boolean);
 }
 /* 合并项目「需要协调的部门」与各条进展里添加的协调部门（部门按名称、联系人按姓名+电话去重） */
 function mergeDepts(base, progress) {
@@ -14323,12 +14457,24 @@ function statMeasureVal(item, m) {
   const n = Number(v);
   return isFinite(n) ? n : 0;
 }
+function statDimsOf(srcKey, src) {
+  return srcKey === 'project' ? src.dims.filter(d => !projFieldHidden(d.k)) : src.dims;
+}
+function statMeasuresOf(srcKey, src) {
+  return srcKey === 'project' ? src.measures.filter(m => !projFieldHidden(m.k)) : src.measures;
+}
+function statCfgHidden(c) {
+  if (!c || c.src !== 'project') return false;
+  return !!(projFieldHidden(c.row) || (c.col && projFieldHidden(c.col)) || projFieldHidden(c.measure));
+}
 function statsData(cfg) {
   const src = STAT_SOURCES[cfg.src] || STAT_SOURCES.project;
+  const dims = statDimsOf(cfg.src, src), measures = statMeasuresOf(cfg.src, src);
   const list = DB[src.coll] || [];
-  const rowDef = src.dims.find(d => d.k === cfg.row) || src.dims[0];
-  const colDef = cfg.col ? (src.dims.find(d => d.k === cfg.col) || null) : null;
-  const mDef = src.measures.find(m => m.k === cfg.measure) || src.measures[0];
+  const rowDef = dims.find(d => d.k === cfg.row) || dims[0];
+  const colDef = cfg.col ? (dims.find(d => d.k === cfg.col) || null) : null;
+  const mDef = measures.find(m => m.k === cfg.measure) || measures[0];
+  if (!rowDef || !mDef) return { rows: [], cols: [''], cell: () => 0, totalAll: 0, total: 0, rowDef: { l: '—' }, colDef: null, mDef: { l: '—' }, src, sub: src.l + ' · 字段已隐藏' };
   const map = new Map(), rows = [], cols = colDef ? [] : ['全部'];
   list.forEach(item => {
     const rvs = statDimVals(item, rowDef);
@@ -14501,7 +14647,7 @@ function statCardNode(c) {
     (c.legend && c.type !== 'donut') ? statLegend(data) : null);
 }
 function renderStatsView() {
-  const cards = statCards();
+  const cards = statCards().filter(c => !statCfgHidden(c));
   const kpi = statGrid([
     [DB.projects.length, '在跟项目', ICO.building, '--s1'],
     [DB.tasks.filter(t => t.status !== '已完成').length, '待办任务', ICO.listCheck, '--s2'],
@@ -14512,7 +14658,7 @@ function renderStatsView() {
     btn(ICO.add, '新建统计图 / 表', 'btn-primary', 'stats-new')
   ], [
     cards.length ? btn(ICO.trash, '清空自定义统计', '', 'stats-clear') : null,
-    segmented([['kanban', '看板'], ['list', '列表'], ['stats', '统计']], viewMode.board, 'switch-board'),
+    segmented([['kanban', '看板'], ['list', '列表'], ['stats', '统计']].filter(([v]) => !(v === 'kanban' && projFieldHidden('stage'))), viewMode.board, 'switch-board'),
     btn(ICO.downloadFile, '导出 Excel', '', 'export-project-xls')
   ]);
   head.classList.add('stats-head');
@@ -14521,7 +14667,7 @@ function renderStatsView() {
     : el('div', { class: 'card stats-empty' },
         el('h3', { text: '还没有自定义统计' }),
         el('p', { class: 'view-sub', text: '可按项目 / 任务 / 行程的任意字段创建统计图与统计表：支持柱状图、条形图、环形图、折线图与统计表，行维度、列维度、图例和数值标签均可自定义。' }),
-        el('div', { class: 'stats-tpl' }, ...STAT_TEMPLATES.map((t, i) =>
+        el('div', { class: 'stats-tpl' }, ...STAT_TEMPLATES.map((t, i) => ({ t, i })).filter(({ t }) => !statCfgHidden(t)).map(({ t, i }) =>
           el('button', { class: 'stats-tpl-btn', type: 'button', dataset: { act: 'stats-tpl', value: String(i) } },
             ico(STAT_TYPE_ICON[t.type] || ICO.chart, 'sm'), el('span', { text: '添加「' + t.title + '」' })))));
   return [head, el('div', { class: 'stats-view' },
@@ -14552,10 +14698,12 @@ function openStatCardEditor(id) {
   let keepRow = st.row, keepCol = st.col, keepMea = st.measure;
   const fillOpts = () => {
     const src = STAT_SOURCES[srcSel.value] || STAT_SOURCES.project;
-    rowSel.replaceChildren(...src.dims.map(d => el('option', { value: d.k, text: d.l, selected: keepRow === d.k })));
+    const dims = statDimsOf(srcSel.value, src), measures = statMeasuresOf(srcSel.value, src);
+    rowSel.replaceChildren(...(dims.length ? dims.map(d => el('option', { value: d.k, text: d.l, selected: keepRow === d.k }))
+      : [el('option', { value: '', text: '（暂无可统计字段）' })]));
     colSel.replaceChildren(el('option', { value: '', text: '（不分组，单系列）' }),
-      ...src.dims.map(d => el('option', { value: d.k, text: d.l, selected: keepCol === d.k })));
-    meaSel.replaceChildren(...src.measures.map(m => el('option', { value: m.k, text: m.l, selected: keepMea === m.k })));
+      ...dims.map(d => el('option', { value: d.k, text: d.l, selected: keepCol === d.k })));
+    meaSel.replaceChildren(...measures.map(m => el('option', { value: m.k, text: m.l, selected: keepMea === m.k })));
   };
   fillOpts();
   srcSel.addEventListener('change', () => { keepRow = ''; keepCol = ''; keepMea = ''; fillOpts(); });
@@ -14581,6 +14729,7 @@ function openStatCardEditor(id) {
   );
   form.addEventListener('submit', e => {
     e.preventDefault();
+    if (srcSel.value === 'project' && !statDimsOf('project', STAT_SOURCES.project).length) return toast('项目字段已全部设置为不展示，暂无可统计字段');
     const rowLab = (rowSel.options[rowSel.selectedIndex] || {}).text || '统计';
     const card = {
       id: st.id, title: titleInp.value.trim() || (rowLab + '统计'),
@@ -14646,13 +14795,13 @@ function buildPrintDetailDoc(id) {
       el('div', { class: 'pp-kicker', text: kicker }),
       el('h1', { class: 'pp-title', text: title }),
       el('div', { class: 'pp-tags' },
-        el('span', { class: 'pp-tag' }, el('span', { class: 'pp-dot' }), el('span', { text: p.stage || '未设阶段' })),
-        ...(p.key ? [el('span', { class: 'pp-tag', text: '★ 重点项目' })] : []),
-        el('span', { class: 'pp-tag', text: '来源地 · ' + originText(p) }),
-        ...(p.ind335 ? [el('span', { class: 'pp-tag', text: p.ind335 })] : []))),
+        projFieldHidden('stage') ? null : el('span', { class: 'pp-tag' }, el('span', { class: 'pp-dot' }), el('span', { text: p.stage || '未设阶段' })),
+        (p.key && !projFieldHidden('key')) ? el('span', { class: 'pp-tag', text: '★ 重点项目' }) : null,
+        projFieldHidden('origin') ? null : el('span', { class: 'pp-tag', text: '来源地 · ' + originText(p) }),
+        (p.ind335 && !projFieldHidden('ind335')) ? el('span', { class: 'pp-tag', text: p.ind335 }) : null)),
     el('div', { class: 'pp-head-r' },
       el('div', { class: 'pp-pageno', text: pno(page) + ' / ' + pno(totalPages) }),
-      el('div', { class: 'pp-date', text: '更新 ' + tstr(p.updated || p.created || now()) })));
+      projFieldHidden('updated') ? null : el('div', { class: 'pp-date', text: '更新 ' + tstr(p.updated || p.created || now()) })));
   const foot = page => el('footer', { class: 'pp-foot' },
     el('span', { text: '招商业务工作台 · 项目档案 · ' + p.name }),
     el('span', { text: '第 ' + page + ' 页 / 共 ' + totalPages + ' 页 · 打印日期 ' + today }));
@@ -14665,43 +14814,65 @@ function buildPrintDetailDoc(id) {
   const grid = (...items) => el('div', { class: 'pp-grid' }, ...items);
   const fieldVal = v => v instanceof Node ? v.textContent.trim() : String(v || '').trim();
 
-  /* 页 1：项目其他信息 */
-  const metrics = el('div', { class: 'pp-metrics' }, ...[
-    ['拟投资金额', fmtNum(p.investAmount), '万元'],
-    ['预计营业收入', fmtNum(p.revenue), '万元/年'],
-    ['预计缴税', fmtNum(p.tax), '万元/年'],
-    ['预计用工', fmtNum(p.employ), '人']
-  ].map(([l, n, u]) => el('div', { class: 'pp-metric' },
-    el('div', { class: 'pp-ml', text: l }),
-    el('div', { class: 'pp-mv' }, el('span', { text: n }), el('span', { class: 'pp-mu', text: u })))));
-  /* R53：项目阶段 / 来源地 / 3+3+5 产业 / 产业类别 四项固定同一行（独立四列网格） */
+  /* 页 1：项目其他信息（R54：按「不展示字段」过滤；投资方四字段同一行；协调部门两列） */
+  const metricDefs = [
+    ['investAmount', '拟投资金额', fmtNum(p.investAmount), '万元'],
+    ['revenue', '预计营业收入', fmtNum(p.revenue), '万元/年'],
+    ['tax', '预计缴税', fmtNum(p.tax), '万元/年'],
+    ['employ', '预计用工', fmtNum(p.employ), '人']
+  ].filter(([k]) => !projFieldHidden(k));
+  const metrics = metricDefs.length ? el('div', { class: 'pp-metrics', style: { gridTemplateColumns: 'repeat(' + metricDefs.length + ', minmax(0, 1fr))' } },
+    ...metricDefs.map(([k, l, n, u]) => el('div', { class: 'pp-metric' },
+      el('div', { class: 'pp-ml', text: l }),
+      el('div', { class: 'pp-mv' }, el('span', { text: n }), el('span', { class: 'pp-mu', text: u }))))) : null;
+
   const baseTop = [
-    cell('项目阶段', p.stage), cell('来源地', originText(p)),
-    cell('3+3+5 产业', p.ind335), cell('产业类别', p.indCat)
-  ];
+    !projFieldHidden('stage') ? cell('项目阶段', p.stage) : null,
+    !projFieldHidden('origin') ? cell('来源地', originText(p)) : null,
+    !projFieldHidden('ind335') ? cell('3+3+5 产业', p.ind335) : null,
+    !projFieldHidden('indCat') ? cell('产业类别', p.indCat) : null
+  ].filter(Boolean);
   const baseFields = [
-    cell('项目来源', fieldVal(projectSourceView(p))),
-    cell('在谈时间', fmtBizTime(p.talkTime) || '—'),
-    ...(p.key ? [cell('重点项目', '是')] : []),
-    ...BIZ_TIME_FIELDS.filter(([k]) => k === stageBizTimeKey(p)).map(([k, l]) => cell(l, fieldVal(bizTimeField(p, k, l))))
-  ];
-  const invFields = [
-    cell('投资方名称', p.investor), cell('企业性质', p.investorNature),
-    cell('投资方背景', p.investorBg), cell('注册资本金', p.regCapital), cell('投资方基本情况', p.investorInfo, true)
-  ];
+    !projFieldHidden('source') ? cell('项目来源', fieldVal(projectSourceView(p))) : null,
+    !projFieldHidden('talkTime') ? cell('在谈时间', fmtBizTime(p.talkTime) || '—') : null,
+    (p.key && !projFieldHidden('key')) ? cell('重点项目', '是') : null,
+    ...BIZ_TIME_FIELDS.filter(([k]) => k === stageBizTimeKey(p) && !projFieldHidden(k)).map(([k, l]) => cell(l, fieldVal(bizTimeField(p, k, l))))
+  ].filter(Boolean);
+  const basicNode = (baseTop.length || baseFields.length) ? sec('基本信息', '', el('div', { class: 'pp-base' },
+    baseTop.length ? el('div', { class: 'pp-grid pp-grid4', style: { gridTemplateColumns: 'repeat(' + baseTop.length + ', minmax(0, 1fr))' } }, ...baseTop) : null,
+    baseFields.length ? grid(...baseFields) : null)) : null;
+
+  const invTop = [
+    !projFieldHidden('investor') ? cell('投资方名称', p.investor) : null,
+    !projFieldHidden('investorNature') ? cell('企业性质', p.investorNature) : null,
+    !projFieldHidden('regCapital') ? cell('注册资本金', p.regCapital) : null,
+    !projFieldHidden('investorBg') ? cell('投资方背景', p.investorBg) : null
+  ].filter(Boolean);
+  const invInfo = !projFieldHidden('investorInfo') ? cell('投资方基本情况', p.investorInfo, true) : null;
+  const invNode = (invTop.length || invInfo) ? sec('投资方信息', '', el('div', { class: 'pp-base' },
+    invTop.length ? el('div', { class: 'pp-grid pp-grid4', style: { gridTemplateColumns: 'repeat(' + invTop.length + ', minmax(0, 1fr))' } }, ...invTop) : null,
+    invInfo ? grid(invInfo) : null)) : null;
+
   const bizFields = [
-    cell('拟落地业务', p.biz), cell('投资方诉求', p.demand),
-    cell('技术（行业优势）', p.tech), cell('前景分析', p.prospect),
-    cell('项目利弊分析', p.pros), cell('拟落地载体', p.carrierPlan)
-  ];
+    !projFieldHidden('biz') ? cell('拟落地业务', p.biz) : null,
+    !projFieldHidden('demand') ? cell('投资方诉求', p.demand) : null,
+    !projFieldHidden('tech') ? cell('技术（行业优势）', p.tech) : null,
+    !projFieldHidden('prospect') ? cell('前景分析', p.prospect) : null,
+    !projFieldHidden('pros') ? cell('项目利弊分析', p.pros) : null,
+    !projFieldHidden('carrierPlan') ? cell('拟落地载体', p.carrierPlan) : null
+  ].filter(Boolean);
+  const bizNode = bizFields.length ? sec('拟落地业务与分析', '', grid(...bizFields)) : null;
+
   const depts = p.depts || [];
-  const deptRows = el('div', { class: 'pp-rows' }, ...(depts.length ? depts.map(d => el('div', { class: 'pp-row' },
+  const deptRows = projFieldHidden('depts') ? null : el('div', { class: 'pp-rows pp-rows-2' }, ...(depts.length ? depts.map(d => el('div', { class: 'pp-row' },
     el('span', { class: 'pp-rk', text: d.name || '未命名部门' }),
     el('span', { class: 'pp-rv', text: (d.contacts || []).map(c => c.name + (c.phone ? '（' + c.phone + '）' : '')).join('、') || '暂无联系人' })))
     : [el('div', { class: 'pp-row' }, el('span', { class: 'pp-rk', text: '暂无' }),
         el('span', { class: 'pp-rv', text: '编辑项目可添加协调部门' }))]));
+  const deptNode = deptRows ? sec('需要协调的部门', depts.length + ' 个部门', deptRows) : null;
+
   const contacts = p.contacts || [];
-  const contactCards = el('div', { class: 'pp-contacts' }, ...(contacts.length ? contacts.map(c =>
+  const contactCards = projFieldHidden('contacts') ? null : el('div', { class: 'pp-contacts' }, ...(contacts.length ? contacts.map(c =>
     el('div', { class: 'pp-contact' },
       el('span', { class: 'pp-cn', text: c.name || '未命名' }),
       c.duty ? el('span', { class: 'pp-cd', text: c.duty }) : null,
@@ -14709,13 +14880,9 @@ function buildPrintDetailDoc(id) {
       el('div', { class: 'pp-cm', text: [c.tel && '电话 ' + c.tel, c.mobile && '手机 ' + c.mobile,
         c.wechat && '微信 ' + c.wechat, c.email && '邮箱 ' + c.email].filter(Boolean).join(' · ') || '暂无联系方式' })))
     : [el('div', { class: 'pp-contact', text: '暂无企业对接人' })]));
-  const p1Body = el('div', { class: 'pp-body' }, metrics,
-    sec('基本信息', '', el('div', { class: 'pp-base' },
-      el('div', { class: 'pp-grid pp-grid4' }, ...baseTop), grid(...baseFields))),
-    sec('投资方信息', '', grid(...invFields)),
-    sec('拟落地业务与分析', '', grid(...bizFields)),
-    sec('需要协调的部门', depts.length + ' 个部门', deptRows),
-    sec('企业对接人及联系方式', contacts.length + ' 位', contactCards));
+  const contactNode = contactCards ? sec('企业对接人及联系方式', contacts.length + ' 位', contactCards) : null;
+
+  const p1Body = el('div', { class: 'pp-body' }, metrics, basicNode, invNode, bizNode, deptNode, contactNode);
   const p1 = el('div', { class: 'pd-print-inner pp-inner', style: { '--stage-c': stageC } },
     head('招商项目档案 / PROJECT PROFILE', p.name, 1), p1Body, foot(1));
   const pages = [el('div', { class: 'pd-print-page', 'data-page': '1' }, p1)];
@@ -14729,7 +14896,7 @@ function buildPrintDetailDoc(id) {
       ...(chunk.length ? chunk.map(g => {
         const files = (g.files || []).filter(f => f && f.name).map(f =>
           el('span', { class: 'pp-pg-file' }, ico(fileIcon(f.name), 'sm'), el('span', { text: f.name })));
-        const gdepts = (g.depts || []).filter(d => d && d.name).map(d => d.name +
+        const gdepts = projFieldHidden('depts') ? [] : (g.depts || []).filter(d => d && d.name).map(d => d.name +
           ((d.contacts || []).some(c => c.name) ? ' · ' + (d.contacts || []).map(c => c.name).filter(Boolean).join('、') : ''));
         return el('div', { class: 'prog-item pp-prog' },
           el('div', { class: 'pp-pg-head' },
@@ -15079,7 +15246,10 @@ function openProjAdvPop(anchor) {
       onclick: () => closeProjAdvPop() }, ico(ICO.listCheck, 'sm'), el('span', { text: '选择字段' })),
     el('button', { class: 'cal-dd-opt', type: 'button', role: 'menuitem',
       onclick: () => { closeProjAdvPop(); openRowHSetting('proj'); } },
-      ico(ICO.settings, 'sm'), el('span', { text: '行高调节' })));
+      ico(ICO.settings, 'sm'), el('span', { text: '行高调节' })),
+    el('button', { class: 'cal-dd-opt', type: 'button', role: 'menuitem',
+      onclick: () => { closeProjAdvPop(); openProjHiddenDlg(); } },
+      ico(ICO.eye, 'sm'), el('span', { text: '不展示字段' })));
   const mask = el('div', { class: 'stage-pop-mask' });
   const wrap = el('div', { class: 'stage-pop-wrap' }, mask, pop);
   document.body.append(wrap);
@@ -15111,6 +15281,44 @@ function openRowHSetting(scope) {
         el('span', { class: 'rowh-px', text: h + 'px' })))),
     el('div', { class: 'dlg-foot' }, el('button', { class: 'btn', type: 'button', text: '关闭', onclick: closeDlg }))
   ]);
+}
+/* R54：不展示字段弹窗 —— 勾选的字段在系统所有页面（列表 / 看板 / 详情 / 编辑 / 统计 / 打印）均不展示 */
+function openProjHiddenDlg() {
+  const cur = projHiddenSet();
+  const groups = [...new Set(PROJ_HIDE_DEFS.map(d => d.g))];
+  const list = el('div', { class: 'proj-hide-list', id: 'projHideList' });
+  groups.forEach(g => {
+    list.append(el('div', { class: 'proj-hide-group' },
+      el('div', { class: 'proj-hide-gtitle', text: g }),
+      el('div', { class: 'proj-hide-grid' }, ...PROJ_HIDE_DEFS.filter(d => d.g === g).map(d =>
+        el('label', { class: 'proj-hide-opt' + (cur.has(d.k) ? ' on' : '') },
+          el('input', { type: 'checkbox', value: d.k, checked: cur.has(d.k), 'aria-label': '不展示字段：' + d.l }),
+          el('span', { text: d.l }))))));
+  });
+  list.addEventListener('change', e => {
+    const lb = e.target.closest('.proj-hide-opt');
+    if (lb) lb.classList.toggle('on', e.target.checked);
+  });
+  const form = el('form', { id: 'projHideForm', novalidate: true },
+    el('p', { class: 'view-sub', text: '勾选后，该字段及其内容将在项目列表、看板卡片、项目详情、编辑页、统计与打印预览中全部不展示；数据仍完整保留，取消勾选即可恢复展示。项目名称固定展示。' }),
+    list,
+    el('div', { class: 'dlg-foot' },
+      el('button', { class: 'btn', type: 'button', text: '恢复全部显示', style: { marginRight: 'auto' },
+        onclick: () => { saveProjHidden([]); closeDlg(); render(); toast('已恢复展示全部项目字段'); } }),
+      el('button', { class: 'btn', type: 'button', text: '取消', onclick: closeDlg }),
+      el('button', { class: 'btn btn-primary', type: 'submit', text: '保存' })));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const keys = $$('input[type="checkbox"]', list).filter(cb => cb.checked).map(cb => cb.value);
+    saveProjHidden(keys);
+    closeDlg(); render();
+    toast(keys.length ? '已隐藏 ' + keys.length + ' 个字段，系统所有页面均不再展示' : '已恢复展示全部项目字段');
+  });
+  showDialog([
+    el('div', { class: 'dlg-head' }, el('h2', { id: 'dlgTitle', text: '不展示字段' }),
+      el('button', { class: 'icon-btn dlg-close', type: 'button', 'aria-label': '关闭弹窗', onclick: closeDlg }, ico(ICO.close))),
+    form
+  ], 'wide');
 }
 
 /* 打印本周日程：A4 独立排版，按日分块，内容超出自动分页 */
@@ -16517,7 +16725,7 @@ projectDetail = function (id) {
   });
   const fields = sec && sec.querySelector('.pd-fields');
   if (sec) sec.classList.add('r38-investor-sec');
-  if (fields && !fields.querySelector('[data-r37="investorInfo"]')) {
+  if (fields && !fields.querySelector('[data-r37="investorInfo"]') && !projFieldHidden('investorInfo')) {
     fields.append(el('div', { class: 'pd-field pf-long wide', dataset: { r37: 'investorInfo' } },
       el('div', { class: 'pf-l' }, ico(ICO.fileText, 'sm'), el('span', { text: '投资方基本情况' })),
       el('div', { class: 'pf-v' }, ...(p.investorInfo ? mdInline(String(p.investorInfo))
