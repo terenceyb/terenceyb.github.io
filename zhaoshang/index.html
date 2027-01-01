@@ -4767,6 +4767,159 @@ html.side-collapsed #sideBottom .side-fs { display: none; }
   .search-box input,
   .view-filters input[type="search"] { font-size: calc(13.5px * var(--fs)); }
 }
+
+/* ===================== R49：冻结列无缝 / 分页简约化 / 设置侧栏固定 / 单位管理去框线 ===================== */
+/* 1. 项目列表冻结列：复选框列 40px 与名称列 left:40px 无缝衔接，横向滚动不再露出底层信息 */
+#view .ptable.project-table thead th.c-chk,
+#view .ptable.project-table tbody td.c-chk {
+  width: 40px; min-width: 40px; max-width: 40px;
+  padding-left: 0; padding-right: 0; left: 0;
+}
+#view .ptable.project-table thead th.col-name,
+#view .ptable.project-table tbody td.cell-title { left: 40px; }
+#view .ptable.project-table tbody tr:hover td.c-chk { background: var(--surface-2); }
+
+/* 2. 分页条现代简约：统一 30px 高度、去边框、轻量选中态 */
+.pager { padding: 8px 14px; }
+.pager-right { gap: 10px; }
+.pager-sizes { gap: 2px; }
+.pager .pager-size,
+.pager .pager-nav-btn,
+.pager .pager-num {
+  height: 30px; min-height: 30px; min-width: 30px; width: auto;
+  padding: 0 8px; border: 0; border-radius: 8px;
+  background: transparent; box-shadow: none;
+  color: var(--text-2); font-size: calc(12px * var(--fs)); font-weight: 500;
+}
+.pager .pager-size { padding: 0 7px; }
+.pager .pager-size[aria-pressed="true"] {
+  background: var(--accent-soft); color: var(--accent-text); font-weight: 650;
+}
+.pager .pager-custom {
+  width: 58px; height: 30px; min-height: 30px; padding: 0 6px;
+  border: 0; border-radius: 8px; background: var(--surface-2);
+  color: var(--text); font-size: calc(12px * var(--fs)); text-align: center;
+  box-shadow: none;
+}
+.pager .pager-custom::placeholder { color: var(--text-3); }
+.pager .pager-custom:focus,
+.pager .pager-custom:focus-visible {
+  outline: none; background: var(--surface);
+  box-shadow: 0 0 0 1px var(--accent), 0 0 0 3px var(--accent-soft);
+}
+.pager .pager-nav { gap: 2px; padding-left: 10px; border-left: 1px solid var(--border); }
+.pager .pager-num.on {
+  background: var(--accent-soft); color: var(--accent-text);
+  border: 0; font-weight: 700;
+}
+:root[data-theme="dark"] .pager .pager-num.on { color: var(--accent-text); }
+@media (hover: hover) {
+  .pager .pager-size:hover:not([aria-pressed="true"]),
+  .pager .pager-nav-btn:hover:not(:disabled),
+  .pager .pager-num:hover:not(.on) { background: var(--surface-2); color: var(--text); }
+}
+@media (max-width: 600px) {
+  .pager { padding: 8px 10px; }
+  .pager .pager-size, .pager .pager-nav-btn, .pager .pager-num { min-width: 36px; height: 36px; min-height: 36px; }
+  .pager .pager-custom { width: 62px; height: 36px; min-height: 36px; }
+}
+
+/* 3. 设置页侧栏：top 与初始位置一致，右侧内容滚动时固定不动 */
+#view .r43-set-side {
+  top: var(--r43-nav-top, 98px);
+  max-height: calc(100vh - var(--r43-nav-top, 98px) - 16px);
+}
+#view .r42-sub { padding-top: 14px; }
+
+/* 4. 单位管理弹窗：去嵌套框线，改为清爽的扁平编辑列表 */
+#dlgBox.r45-mgr.r45-org > .view-sub {
+  margin: 0 0 10px; padding: 0 2px; border-radius: 0; background: transparent;
+  color: var(--text-3);
+}
+#dlgBox.r45-mgr.r45-org .om-v2 { gap: 8px; }
+#dlgBox.r45-mgr.r45-org .om-v2-bar input,
+#dlgBox.r45-mgr.r45-org .om-v2-add input {
+  height: 34px; min-height: 34px; padding: 0 12px;
+  border: 0; border-radius: 9px;
+  background: var(--surface-2); color: var(--text);
+  font-size: calc(12.5px * var(--fs));
+  box-shadow: none;
+  transition: background .15s ease, box-shadow .15s ease;
+}
+#dlgBox.r45-mgr.r45-org .om-v2-bar input:hover,
+#dlgBox.r45-mgr.r45-org .om-v2-add input:hover { background: var(--surface-3); }
+#dlgBox.r45-mgr.r45-org .om-v2-bar input:focus,
+#dlgBox.r45-mgr.r45-org .om-v2-add input:focus {
+  outline: none; background: var(--surface);
+  box-shadow: 0 0 0 1px var(--accent), 0 0 0 4px var(--accent-soft);
+}
+#dlgBox.r45-mgr.r45-org .om-v2-add {
+  padding: 0; gap: 8px; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+#dlgBox.r45-mgr.r45-org .om-v2-add:focus-within { border-color: transparent; box-shadow: none; }
+#dlgBox.r45-mgr.r45-org .om-v2-add input { flex: 1; }
+#dlgBox.r45-mgr.r45-org .om-v2-add .btn {
+  flex: none; height: 34px; min-height: 34px; padding: 0 16px;
+  border: 0; border-radius: 9px; background: var(--accent); color: #fff;
+  font-size: calc(12.5px * var(--fs)); font-weight: 600;
+}
+#dlgBox.r45-mgr.r45-org .om-v2-list {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px; max-height: 312px; padding: 2px 2px 2px 0; overflow-y: auto; background: transparent;
+}
+#dlgBox.r45-mgr.r45-org .om-v2-row {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr) auto 30px; align-items: center;
+  gap: 6px; min-height: 38px; padding: 4px 4px 4px 8px;
+  border: 0; border-radius: 8px; background: transparent; box-shadow: none;
+  transition: background .15s ease;
+}
+#dlgBox.r45-mgr.r45-org .om-v2-row:hover,
+#dlgBox.r45-mgr.r45-org .om-v2-row:focus-within {
+  background: var(--surface-2); border: 0; box-shadow: none;
+}
+#dlgBox.r45-mgr.r45-org .om-v2-ico {
+  width: 22px; height: 22px; border-radius: 0; background: transparent; color: var(--text-3);
+}
+#dlgBox.r45-mgr.r45-org .om-v2-inp {
+  width: 100%; min-width: 0; height: 30px; min-height: 30px;
+  padding: 0 8px; border: 0; border-radius: 7px;
+  background: transparent; color: var(--text);
+  font-size: calc(12.5px * var(--fs)); font-weight: 550;
+  box-shadow: none; transition: background .15s ease, box-shadow .15s ease;
+}
+#dlgBox.r45-mgr.r45-org .om-v2-row:hover .om-v2-inp { background: var(--surface); }
+#dlgBox.r45-mgr.r45-org .om-v2-inp:hover { background: var(--surface); }
+#dlgBox.r45-mgr.r45-org .om-v2-inp:focus,
+#dlgBox.r45-mgr.r45-org .om-v2-inp:focus-visible {
+  outline: none; background: var(--surface);
+  box-shadow: 0 0 0 1px var(--accent), 0 0 0 4px var(--accent-soft);
+}
+#dlgBox.r45-mgr.r45-org .om-v2-inp.invalid { box-shadow: 0 0 0 1px var(--danger); }
+#dlgBox.r45-mgr.r45-org .om-v2-used {
+  padding: 0 2px; border: 0; border-radius: 0; background: transparent;
+  color: var(--text-3); font-size: calc(10.5px * var(--fs)); font-weight: 500;
+}
+#dlgBox.r45-mgr.r45-org .om-v2-row .icon-btn {
+  width: 30px; height: 30px; min-width: 30px; min-height: 30px;
+  border: 0; border-radius: 7px; background: transparent; color: var(--text-3);
+  box-shadow: none; opacity: .55; transition: opacity .15s ease, background .15s ease, color .15s ease;
+}
+#dlgBox.r45-mgr.r45-org .om-v2-row:hover .icon-btn,
+#dlgBox.r45-mgr.r45-org .om-v2-row:focus-within .icon-btn { opacity: 1; }
+#dlgBox.r45-mgr.r45-org .om-v2-row .icon-btn:hover:not(:disabled) {
+  background: var(--danger-soft); color: var(--danger);
+}
+#dlgBox.r45-mgr.r45-org .om-v2-row .icon-btn:focus-visible {
+  opacity: 1; outline: none; box-shadow: 0 0 0 2px var(--accent-soft); border-radius: 7px;
+}
+#dlgBox.r45-mgr.r45-org .dlg-close {
+  border: 0; border-radius: 9px; background: var(--surface-2); color: var(--text-2); box-shadow: none;
+}
+#dlgBox.r45-mgr.r45-org .dlg-close:hover { background: var(--surface-3); color: var(--text); }
+#dlgBox.r45-mgr.r45-org .dlg-close:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+@media (max-width: 620px) {
+  #dlgBox.r45-mgr.r45-org .om-v2-list { grid-template-columns: 1fr; }
+}
 </style>
 
 </head>
@@ -7401,7 +7554,7 @@ function bindColResize(wrap, scope) {
     return Math.min(280, Math.ceil(tw) + 64);
   };
   const widths = cols.map((th, i) => {
-    if (th.classList.contains('c-chk')) return 34;
+    if (th.classList.contains('c-chk')) return scope === 'contact' ? 34 : 40;
     if (th.classList.contains('th-acts')) return actW;
     if (i === baseIdx) return baseW;
     const k = colKey(th);
@@ -15679,15 +15832,9 @@ renderSettings = function () {
   const accentEnt = ACCENTS.find(([v]) => v === pref(KEYS.accent, 'blue'));
   const avatar = el('img', { src: P.avatar || 'assets/avatar.svg', alt: '', width: '32', height: '32', class: 'r41-set-avatar' });
 
-  /* 二级页（同步 / 操作记录 / 快捷键）：沿用原有功能节点，仅套用 R42 洁净外壳 */
+  /* 二级页（同步 / 操作记录 / 快捷键）：沿用原有功能节点，仅套用 R42 洁净外壳；R49 删除顶部标题头 */
   if (settingsSub) {
-    const titles = { sync: '数据与同步', logs: '操作记录', shortcuts: '快捷键设置' };
-    const desc = { sync: '本地数据包、备份与跨设备同步', logs: '检索、筛选与导出全部操作流水', shortcuts: '自定义全局快捷键与按键规则' };
     const sub = el('div', { class: 'r42-sub' });
-    sub.append(el('div', { class: 'r42-set-top' },
-      el('div', { class: 'r41-set-hero-l' }, avatar,
-        el('div', {}, el('h1', { text: titles[settingsSub] || '设置' }),
-          el('p', { text: desc[settingsSub] || '设置与偏好' })))));
     if (arr[0]) sub.append(arr[0]);
     sub.append(el('div', { class: 'r42-set-body' }, ...arr.slice(1)));
     return [sub];
@@ -15908,9 +16055,18 @@ showDialog = function (nodes, mode) {
 /* 2. 设置页：顶部概览吸顶固定 + 左上侧栏固定 + 均衡行内排版 */
 const _r43OrigSettings = renderSettings;
 const r43SyncSetSticky = () => {
-  /* R44：顶部概览横幅已删除，侧栏吸顶到 topbar 下方 12px 处并全程固定 */
-  document.documentElement.style.setProperty('--r43-nav-top', '72px');
-  $$('#view .r42-panel').forEach(p => { p.style.scrollMarginTop = '78px'; });
+  /* R44：顶部概览横幅已删除；R49 让侧栏 top 等于初始位置，滚动时完全固定不再上移 */
+  const side = $('#view .r43-set-side');
+  let top = 98;
+  if (side) {
+    const prev = side.style.position;
+    side.style.position = 'static';
+    const y = Math.round(side.getBoundingClientRect().top + window.scrollY);
+    side.style.position = prev;
+    if (y > 0) top = y;
+  }
+  document.documentElement.style.setProperty('--r43-nav-top', top + 'px');
+  $$('#view .r42-panel').forEach(p => { p.style.scrollMarginTop = (top + 6) + 'px'; });
 };
 renderSettings = function () {
   const res = _r43OrigSettings.apply(this, arguments);
